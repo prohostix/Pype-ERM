@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { LandingSections } from './LandingSections';
 import { PublicFooter } from './marketing/PublicFooter';
 import { reveal, useScrollEffects } from './marketing/scrollEffects';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
   // Other public pages link to /#book-demo to open the demo form here.
@@ -51,11 +52,7 @@ export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
             className="flex items-center gap-2.5 md:gap-3.5 cursor-pointer"
             onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
           >
-            <img src="/erm-logo-green.png" alt="PYPE ERM Logo" className="block h-10 md:h-12 w-auto" />
-            <div className="flex items-baseline gap-1.5 whitespace-nowrap select-none leading-none">
-              <span className="text-xl sm:text-2xl md:text-[28px] font-bold tracking-tight text-slate-500">pype</span>
-              <span className="text-base sm:text-xl md:text-[21px] font-black tracking-wider text-slate-900">ERM</span>
-            </div>
+            <BrandLogo className="text-[22px] sm:text-[26px] md:text-[31px]" />
           </div>
 
           <nav className="hidden md:flex items-center justify-center gap-1 lg:gap-3" aria-label="Main">
@@ -65,11 +62,11 @@ export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
           </nav>
 
           <div className="flex items-center gap-2 justify-self-end">
-            <Button variant="ghost" className="hidden sm:inline-flex text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm px-3 h-10" onClick={onGoToLogin}>
-              Log in
+            <Button variant="ghost" className="login-link hidden sm:inline-flex text-slate-900 hover:bg-transparent dark:hover:bg-transparent font-bold text-xs sm:text-sm px-3 h-10" onClick={onGoToLogin}>
+              <span>Log in</span>
             </Button>
             <Button
-              className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 shadow-[0_6px_20px_-8px_rgba(16,24,40,0.2)] font-medium text-xs sm:text-sm px-3 sm:px-5 rounded-full h-10 gap-1.5"
+              className="glow-border bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 shadow-[0_6px_20px_-8px_rgba(16,24,40,0.2)] font-medium text-xs sm:text-sm px-3 sm:px-5 rounded-full h-10 gap-1.5"
               onClick={() => setOpenModal(true)}
             >
               Book a Demo <ArrowUpRight className="hidden sm:block w-3.5 h-3.5" />
@@ -104,7 +101,7 @@ export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
           style={{ background: 'radial-gradient(55% 45% at 50% 35%, rgba(255,255,255,.85), transparent 75%)' }} />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 -z-10 pointer-events-none bg-gradient-to-b from-transparent via-white/70 to-white" />
 
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-semibold tracking-tight text-slate-900 mb-6 mt-6 leading-[1.05] max-w-5xl relative z-10">
+        <h1 className="text-[8.8vw] sm:text-6xl md:text-7xl lg:text-[76px] font-semibold tracking-tight text-slate-900 mb-6 mt-6 leading-[1.05] max-w-5xl relative z-10">
           <span className="hero-word block" style={{ animationDelay: '0ms' }}>Many software hassles.</span>{' '}
           <span className="hero-word block" style={{ animationDelay: '140ms' }}>
             <span className="bg-gradient-to-r from-[#256c1d] via-[#54b947] to-[#2c7722] bg-clip-text text-transparent pb-[0.08em] inline-block">One simple solution.</span>
@@ -112,35 +109,36 @@ export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
         </h1>
 
         <p {...reveal(1)} className="text-slate-500 text-sm sm:text-base max-w-md mb-6 leading-relaxed">
-          One Platform to Run Your Entire Institution. With Smart Workflows.
+          One Platform to Run Your Entire Institution. <strong className="block font-bold text-slate-900">With Smart Workflows.</strong>
         </p>
 
-        <ul {...reveal(1)} className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8 text-sm text-slate-600">
+        <ul {...reveal(1)} className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8 text-sm font-bold text-slate-900">
           {['Role-based access', 'UPI-ready fee collection', 'Guided setup & training'].map(t => (
             <li key={t} className="inline-flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-[#e7f6e3] text-[#256c1d] flex items-center justify-center"><Check className="w-3 h-3" /></span>{t}
+              <span className="w-5 h-5 rounded-full bg-[#2f8a24] text-white flex items-center justify-center ring-4 ring-[#8ae47e]/40"><Check className="w-3 h-3" strokeWidth={4} /></span>{t}
             </li>
           ))}
         </ul>
 
         <div {...reveal(2)} className="flex flex-col sm:flex-row gap-3 mb-10 w-full sm:w-auto justify-center">
           <a href="#valuable-features" className="group inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-7 h-12 rounded-full transition-all hover:-translate-y-0.5 hover:shadow-lg">
-            Explore PYPE ERM <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            Begin Here <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </a>
           <Button
             variant="outline"
-            className="bg-white border-slate-200 text-slate-800 hover:bg-slate-50 text-sm font-semibold px-7 h-12 rounded-full group transition-all hover:-translate-y-0.5 hover:shadow-lg"
+            className="glow-border bg-white border-slate-200 text-slate-800 hover:bg-slate-50 text-sm font-semibold px-7 h-12 rounded-full group transition-all hover:-translate-y-0.5 hover:shadow-lg"
             onClick={() => setOpenModal(true)}
           >
             Book a Free Demo <ArrowRight className="w-4 h-4 ml-2 -rotate-45 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Button>
         </div>
 
-        <p {...reveal(2)} className="text-xs text-slate-500 mb-5">Everything your institution needs, in one login</p>
+        <p {...reveal(2)} className="text-xs text-slate-500 mb-5">Everything your institution requires and more, in one login</p>
         <ul {...reveal(2)} className="flex flex-wrap justify-center gap-x-8 gap-y-3 mb-10 max-w-3xl">
           {([[GraduationCap, 'Admissions'], [IndianRupee, 'Fees'], [CalendarCheck, 'Attendance'], [BookOpen, 'Academics'], [Users, 'HR & Payroll'], [ShieldCheck, 'Compliance']] as const).map(([Icon, c]) => (
-            <li key={c} className="inline-flex items-center gap-2 text-lg font-semibold text-slate-300"><Icon className="w-5 h-5" />{c}</li>
+            <li key={c} className="inline-flex items-center gap-2 text-lg font-semibold text-slate-800"><Icon className="w-5 h-5 text-[#2f8a24]" />{c}</li>
           ))}
+          <li className="inline-flex items-center text-lg font-semibold text-slate-800">and more you require</li>
         </ul>
 
       </section>
@@ -160,7 +158,7 @@ export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
               Tell us which software you use today, and we will show you how it works in PYPE ERM.
             </p>
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-9 text-sm text-emerald-50/90">
-              {['Guided setup & data migration', 'Training for your staff', 'Support after launch'].map(t => (
+              {['We set it up and move your old records', 'We train your staff', 'Help after you start'].map(t => (
                 <li key={t} className="inline-flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-[#54b947]/25 text-[#8ae47e] flex items-center justify-center"><Check className="w-3 h-3" /></span>{t}
                 </li>
@@ -168,7 +166,7 @@ export function LandingPage({ onGoToLogin }: { onGoToLogin: () => void }) {
             </ul>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button
-                className="bg-white hover:bg-emerald-50 text-[#256c1d] text-sm font-semibold px-8 h-12 rounded-full gap-2"
+                className="glow-border bg-white hover:bg-emerald-50 text-[#256c1d] text-sm font-semibold px-8 h-12 rounded-full gap-2"
                 onClick={() => setOpenModal(true)}
               >
                 Book a Free Demo <ArrowUpRight className="w-4 h-4" />

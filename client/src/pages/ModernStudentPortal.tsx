@@ -51,8 +51,7 @@ import {
   DollarSign,
   Info,
   MessageCircle,
-  StickyNote
-} from 'lucide-react';
+  StickyNote, Phone } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -164,7 +163,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
     if (onNavigate) onNavigate(tab);
   };
   const [loading, setLoading] = useState(true);
-  const [portalConfig, setPortalConfig] = useState<{ terms: { title: string; body: string }[]; academicEmail: string; financeEmail: string; generalEmail: string }>({ terms: [], academicEmail: '', financeEmail: '', generalEmail: '' });
+  const [portalConfig, setPortalConfig] = useState<{ terms: { title: string; body: string }[]; academicEmail: string; financeEmail: string; generalEmail: string; supportPhone?: string }>({ terms: [], academicEmail: '', financeEmail: '', generalEmail: '' });
   useEffect(() => {
     api.get('/student-portal/config').then(r => { if (r.data?.data) setPortalConfig(r.data.data); }).catch(() => {});
   }, []);
@@ -3361,6 +3360,24 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       <a href={`mailto:${portalConfig.financeEmail}`} className="inline-flex items-center text-sm text-emerald-600 font-medium hover:underline">
                         {portalConfig.financeEmail} <ArrowRight className="w-4 h-4 ml-1" />
                       </a>
+                    </CardContent>
+                  </Card>)}
+
+                  {/* Phone Support */}
+                  {portalConfig.supportPhone && (<Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden sm:col-span-2 hover:shadow-md transition-all group">
+                    <CardContent className="p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                      <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20 flex-shrink-0 group-hover:scale-110 transition-transform">
+                        <Phone className="w-6 h-6 text-primary" />
+                      </div>
+                      <div className="flex-grow">
+                        <h4 className="font-semibold text-foreground text-lg mb-1">Call Us</h4>
+                        <p className="text-sm text-muted-foreground leading-relaxed mb-2">
+                          Prefer to talk? Call our support team.
+                        </p>
+                        <a href={`tel:${portalConfig.supportPhone.replace(/[^+0-9]/g, '')}`} className="inline-flex items-center text-sm text-primary font-medium hover:underline">
+                          {portalConfig.supportPhone} <ArrowRight className="w-4 h-4 ml-1" />
+                        </a>
+                      </div>
                     </CardContent>
                   </Card>)}
 

@@ -9,8 +9,11 @@ import {
   buildCredentialsEmail,
   buildAdmissionEmail,
   buildFeeReceiptEmail,
+  buildWelcomeEmail,
   OrganizationBrandInfo
 } from '../utils/emailTemplate.js';
+import { buildPortalUrl } from '../utils/portalUrl.js';
+import { redactLog } from '../utils/communicationSecrets.js';
 
 const DEFAULT_TEMPLATES = {
   admission_confirmation: {
@@ -184,6 +187,7 @@ export const testSmtpSettings = asyncHandler(async (req: AuthRequest, res: Respo
       phone: true,
       address: true,
       loginBranding: true,
+      customLoginSlug: true,
       metadata: true
     }
   });
@@ -191,6 +195,7 @@ export const testSmtpSettings = asyncHandler(async (req: AuthRequest, res: Respo
   const existingSmtp = (org?.metadata as any)?.communicationSettings?.smtp || {};
 
   let { host, port, secure, user, pass, fromEmail, fromName, targetEmail } = req.body;
+  const { templateType } = req.body;
 
   if (!pass || pass === '••••••••') {
     pass = existingSmtp.pass;
@@ -254,7 +259,7 @@ export const testSmtpSettings = asyncHandler(async (req: AuthRequest, res: Respo
           phone: org?.phone,
           address: org?.address,
           brandColor: loginBranding?.primaryColor || '#1e40af',
-          portalUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
+          portalUrl: buildPortalUrl(org?.customLoginSlug),
           fromName: fromName || org?.name || 'Educational Institution'
         },
         title: 'SMTP Mail Delivery Verified',
@@ -271,17 +276,33 @@ export const testSmtpSettings = asyncHandler(async (req: AuthRequest, res: Respo
         ],
         actionButton: {
           label: 'Visit Your Organization Portal',
-          url: process.env.FRONTEND_URL || 'http://localhost:5173'
+          url: buildPortalUrl(org?.customLoginSlug)
         },
         secondaryNote: '<strong>Organization Note:</strong> All future notifications sent to students and parents will feature this branded design along with your official logo, contact details, and address.'
       });
 
+      // "Send Live Sample" in the editor sends the chosen template instead of the verification mail
+      const sample = ['welcome', 'credentials', 'admission', 'receipt'].includes(templateType)
+        ? renderSampleEmail(templateType, {
+            name: org?.name || 'Educational Institution',
+            logo: org?.logo || loginBranding?.logoUrl || null,
+            email: org?.email,
+            phone: org?.phone,
+            address: org?.address,
+            brandColor: loginBranding?.primaryColor || '#1e40af',
+            portalUrl: buildPortalUrl(org?.customLoginSlug),
+            fromName: fromName || org?.name || 'Educational Institution',
+            studentSupport: (org?.metadata as any)?.studentPortalConfig,
+          })
+        : null;
+
       await transporter.sendMail({
         from: fromAddr,
         to: targetEmail,
-        subject: `[Test] SMTP Configuration Verified - ${org?.name || 'Pype ERM'}`,
-        text: `Hello!\n\nThis is a verification email from ${org?.name || 'your organization'}. Your SMTP settings are working perfectly!\n\nHost: ${host}\nPort: ${portNum}\nSender: ${fromAddr}`,
-        html: testEmailHtml
+        subject: sample ? `[Sample] ${sample.subject}` : `[Test] SMTP Configuration Verified - ${org?.name || 'Pype ERM'}`,
+        text: sample ? sample.text : `Hello!\n\nThis is a verification email from ${org?.name || 'your organization'}. Your SMTP settings are working perfectly!\n\nHost: ${host}\nPort: ${portNum}\nSender: ${fromAddr}`,
+        html: sample ? sample.html : testEmailHtml,
+        attachDataUrls: true
       });
       console.log(`✅ Test email successfully dispatched to ${targetEmail}!`);
     }
@@ -489,6 +510,47 @@ export const testWhatsAppSettings = asyncHandler(async (req: AuthRequest, res: R
   }
 });
 
+/** Renders a template with sample data, for the preview and the sample mail. */
+function renderSampleEmail(type: string, org: OrganizationBrandInfo): { subject: string; text: string; html: string } {
+  switch (type) {
+    case 'welcome':
+      return buildWelcomeEmail({
+        org,
+        recipientName: 'Rahul Sharma',
+        programName: 'Bachelor of Computer Applications (BCA)',
+        admissionNo: 'ADM-2026-0891'
+      });
+    case 'admission':
+      return buildAdmissionEmail({
+        org,
+        recipientName: 'Rahul Sharma',
+        programName: 'Bachelor of Computer Applications (BCA)',
+        admissionNo: 'ADM-2026-0891',
+        sessionName: 'Academic Year 2026 - 2027'
+      });
+    case 'receipt':
+      return buildFeeReceiptEmail({
+        org,
+        recipientName: 'Rahul Sharma',
+        amount: 25000,
+        receiptNo: 'REC-2026-90812',
+        paymentDate: new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
+        paymentMode: 'Online UPI',
+        balanceAmount: 15000
+      });
+    case 'credentials':
+    default:
+      return buildCredentialsEmail({
+        org,
+        recipientName: 'Rahul Sharma',
+        email: 'rahul.student@example.com',
+        password: 'Pass•84K9L2',
+        userId: 'STU-2026-042',
+        roleTitle: 'Student'
+      });
+  }
+}
+
 export const getEmailTemplatePreview = asyncHandler(async (req: AuthRequest, res: Response) => {
   const orgId = req.user.role === 'superadmin' && req.query.organizationId
     ? (req.query.organizationId as string)
@@ -506,6 +568,7 @@ export const getEmailTemplatePreview = asyncHandler(async (req: AuthRequest, res
       phone: true,
       address: true,
       loginBranding: true,
+      customLoginSlug: true,
       metadata: true
     }
   });
@@ -522,45 +585,12 @@ export const getEmailTemplatePreview = asyncHandler(async (req: AuthRequest, res
     phone: org.phone,
     address: org.address,
     brandColor: loginBranding?.primaryColor || '#1e40af',
-    portalUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
-    fromName: (org.metadata as any)?.communicationSettings?.smtp?.fromName || org.name
+    portalUrl: buildPortalUrl(org?.customLoginSlug),
+    fromName: (org.metadata as any)?.communicationSettings?.smtp?.fromName || org.name,
+    studentSupport: (org.metadata as any)?.studentPortalConfig
   };
 
-  let rendered: { subject: string; text: string; html: string };
-
-  switch (type) {
-    case 'admission':
-      rendered = buildAdmissionEmail({
-        org: brandInfo,
-        recipientName: 'Rahul Sharma',
-        programName: 'Bachelor of Computer Applications (BCA)',
-        admissionNo: 'ADM-2026-0891',
-        sessionName: 'Academic Year 2026 - 2027'
-      });
-      break;
-    case 'receipt':
-      rendered = buildFeeReceiptEmail({
-        org: brandInfo,
-        recipientName: 'Rahul Sharma',
-        amount: 25000,
-        receiptNo: 'REC-2026-90812',
-        paymentDate: new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }),
-        paymentMode: 'Online UPI',
-        balanceAmount: 15000
-      });
-      break;
-    case 'credentials':
-    default:
-      rendered = buildCredentialsEmail({
-        org: brandInfo,
-        recipientName: 'Rahul Sharma',
-        email: 'rahul.student@example.com',
-        password: 'Pass•84K9L2',
-        userId: 'STU-2026-042',
-        roleTitle: 'Student'
-      });
-      break;
-  }
+  const rendered = renderSampleEmail(type, brandInfo);
 
   res.status(200).json({
     success: true,
@@ -597,7 +627,7 @@ export const getOrgCommunicationLogs = asyncHandler(async (req: AuthRequest, res
     where.type = type as string;
   }
   if (status && status !== 'all') {
-    where.status = status as string;
+    where.status = status === 'sent' ? { in: ['sent', 'delivered'] } : (status as string);
   }
   if (search && typeof search === 'string' && search.trim()) {
     const q = search.trim();
@@ -614,7 +644,11 @@ export const getOrgCommunicationLogs = asyncHandler(async (req: AuthRequest, res
     prisma.communicationLog.count({ where }),
     prisma.communicationLog.findMany({
       where,
-      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true, type: true, recipient: true, recipientName: true, subject: true, category: true, content: true,
+        status: true, errorMessage: true, retryCount: true, metadata: true, createdAt: true
+      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       skip,
       take: limitNum
     }),
@@ -627,7 +661,7 @@ export const getOrgCommunicationLogs = asyncHandler(async (req: AuthRequest, res
   res.status(200).json({
     success: true,
     data: {
-      logs,
+      logs: logs.map(redactLog),
       pagination: {
         total,
         page: pageNum,

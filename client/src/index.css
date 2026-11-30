@@ -376,3 +376,42 @@ body[data-scroll-locked] {
 
 /* Communication settings: pill buttons throughout */
 .comm-form [data-slot="button"] { border-radius: 9999px; }
+
+/* The name in BrandLogo */
+.brand-wordmark { font-family: 'Baloo 2', ui-sans-serif, system-ui, sans-serif; }
+
+/* Green gradient border on a button; it circles and glows on hover and keyboard focus */
+@property --glow-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.glow-border { position: relative; border-color: transparent; }
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--glow-angle), #0f4d1a, #256c1d, #54b947, #c8ff8f, #8ae47e, #1f9d6b, #0f4d1a);
+  pointer-events: none;
+  /* Only the ring: the gradient with its middle cut out */
+  padding: 3px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.glow-border:hover, .glow-border:focus-visible { border-color: transparent; box-shadow: 0 0 20px 2px rgba(84, 185, 71, 0.55) !important; }
+.glow-border:hover::before, .glow-border:focus-visible::before { animation: glow-spin 2s linear infinite; }
+@keyframes glow-spin { to { --glow-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .glow-border::before { animation: none !important; }
+}
+
+/* Navbar "Log in": the text turns into a moving bright green gradient on hover and keyboard focus */
+.login-link:hover span, .login-link:focus-visible span {
+  background: linear-gradient(90deg, #157a0c, #3fc41f, #10a86a, #157a0c) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: login-shine 1.8s linear infinite;
+}
+@keyframes login-shine { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .login-link span { animation: none !important; }
+}

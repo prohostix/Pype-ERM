@@ -15,6 +15,7 @@ import { asyncHandler } from '../../utils/asyncHandler.js';
 import { hashPassword, generateUserId } from '../../utils/authUtils.js';
 import { checkStudentOrEnrollmentExists } from '../../utils/studentValidation.js';
 import { enqueueNotification } from '../../utils/notificationQueue.js';
+import { getOrgPortalUrl } from '../../utils/portalUrl.js';
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -174,7 +175,7 @@ export const createPartner = asyncHandler(async (req: AuthRequest, res: Response
     credentials: { email, password: generatedPassword, generated: !chosen },
   });
 
-  const loginUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+  const loginUrl = await getOrgPortalUrl(req.user.organizationId);
   enqueueNotification({
     type: 'CUSTOM_EMAIL',
     data: {
@@ -242,7 +243,7 @@ export const resetPartnerPassword = asyncHandler(async (req: AuthRequest, res: R
   await prisma.user.update({ where: { id: partner.adminUserId }, data: { password: await hashPassword(password) } });
   res.json({ success: true, credentials: { email: partner.email, password, generated: !chosen } });
 
-  const loginUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+  const loginUrl = await getOrgPortalUrl(req.user.organizationId);
   enqueueNotification({
     type: 'CUSTOM_EMAIL',
     data: {

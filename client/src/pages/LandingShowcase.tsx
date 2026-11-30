@@ -42,8 +42,8 @@ function ScheduleMini() {
   return (
     <Mini>
       <div className="flex gap-1.5 mb-3">
-        {['Upcoming', 'Pending', 'Past'].map((t, i) => (
-          <span key={t} className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${i === 0 ? 'bg-[#54b947] text-white' : 'text-slate-500 bg-slate-100'}`}>{t}</span>
+        {['Upcoming Schedules', 'Pending Schedules', 'Previous Schedules'].map((t, i) => (
+          <span key={t} className={`flex-1 flex items-center justify-center text-center leading-tight rounded-xl px-1.5 py-1.5 text-[10px] font-semibold ${i === 0 ? 'bg-[#54b947] text-white' : 'text-slate-500 bg-slate-100'}`}>{t}</span>
         ))}
       </div>
       <p className="text-sm font-semibold text-slate-900">Parent–Teacher Meeting</p>
@@ -90,13 +90,13 @@ function DashMini() {
 
 const BENEFITS = [
   { icon: ShieldCheck, title: 'Built by an expert team', body: 'The team that builds PYPE ERM sets it up, trains your staff and supports you after launch.' },
-  { icon: Zap, title: 'Fast and scalable', body: 'Start with one branch and add more as you grow, on the same set of records.' },
-  { icon: SlidersHorizontal, title: 'Configured for you', body: 'Your structure, roles, approvals and fee rules are set up to match how you work.' },
-  { icon: Gauge, title: 'Maximum efficiency', body: 'Connected admissions, fees, attendance and HR remove repeat data entry and manual follow-ups.' },
-  { icon: Smile, title: 'Easy for every user', body: 'Each person gets a simple dashboard for their job, from principals to parents.' },
+  { icon: Zap, title: 'Quick, and grows with you', body: 'Start with one branch and add more as you grow. All records stay together.' },
+  { icon: SlidersHorizontal, title: 'Set up your way', body: 'Your departments, staff duties, approvals and fee rules are set up to match how you work.' },
+  { icon: Gauge, title: 'Saves time', body: 'Admissions, fees, attendance and staff records are linked, so you do not type the same details twice or follow up by hand.' },
+  { icon: Smile, title: 'Easy for every user', body: 'Each person gets a simple home screen for their job, from principals to parents.' },
 ];
 
-const BENEFIT_CHIPS = ['Role-based access', 'UPI-ready collection', 'Audit-ready reports', 'Automated reminders', 'Centralised data'];
+const BENEFIT_CHIPS = ['Right access for each person', 'Accept UPI payments', 'Reports ready for checking', 'Automatic reminders', 'All records in one place'];
 
 export function LandingShowcase() {
   return (
@@ -105,16 +105,16 @@ export function LandingShowcase() {
         <div {...reveal()} className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-flex rounded-full bg-[#f4f4f2] px-3 py-1 text-xs font-medium text-slate-500">Valuable Features</span>
           <h2 className="mt-4 text-3xl sm:text-4xl font-medium tracking-tight text-slate-900">Customizable Solutions for Every Need</h2>
-          <p className="mt-4 text-slate-600 text-base sm:text-lg">Adapt the platform to your institution with flexible modules that grow with you.</p>
+          <p className="mt-4 text-slate-600 text-base sm:text-lg">Adapt the platform to your institution with <strong className="font-bold text-slate-900">flexible modules</strong> that accelerate your success.</p>
         </div>
 
         <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
-          <CardShell i={0} icon={BarChart3} title="Real-time analytics" sub="Monitor admissions, collections and attendance as they happen."><AnalyticsMini /></CardShell>
+          <CardShell i={0} icon={BarChart3} title="Real-time analytics" sub="Monitor admissions, collections and attendance instantly."><AnalyticsMini /></CardShell>
           <CardShell i={1} icon={CalendarClock} title="Scheduling" sub="Plan classes, meetings and follow-ups across every branch."><ScheduleMini /></CardShell>
           <CardShell i={2} icon={Users} title="Team collaboration" sub="Manage tasks and approvals with your teams efficiently."><TeamMini /></CardShell>
         </div>
         <div className="grid gap-4 sm:gap-5 md:grid-cols-2 mt-4 sm:mt-5">
-          <CardShell i={0} icon={MessageSquare} title="Streamlined communication" sub="Announcements, polls and reminders by email, WhatsApp and push."><ChatMini /></CardShell>
+          <CardShell i={0} icon={MessageSquare} title="Streamlined communication" sub="Announcements, polls and reminders by email, WhatsApp and push notifications."><ChatMini /></CardShell>
           <CardShell i={1} icon={LayoutDashboard} title="Role-based dashboards" sub="Every role sees the metrics that matter to their work."><DashMini /></CardShell>
         </div>
       </section>
@@ -123,8 +123,8 @@ export function LandingShowcase() {
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
           <div {...reveal()} className="self-start">
             <span className="inline-flex rounded-full bg-[#f4f4f2] px-3 py-1 text-xs font-medium text-slate-500">Benefits</span>
-            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900 leading-[1.1]">Unlock a new era of operational excellence</h2>
-            <p className="mt-4 text-slate-600 text-base sm:text-lg max-w-md">Admissions, fees, academics, HR and compliance work together, so your team spends less time chasing data.</p>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900 leading-[1.1]">Run your institution the easier way</h2>
+            <p className="mt-4 text-slate-600 text-base sm:text-lg max-w-md">Admissions, fees, classes, staff and official records are all connected, so your team spends less time searching for information.</p>
             <div className="mt-6 flex flex-wrap gap-2">{BENEFIT_CHIPS.map(c => <Pill key={c}>{c}</Pill>)}</div>
           </div>
           <ul>

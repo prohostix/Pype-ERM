@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/BrandLogo';
 const CONTACT_EMAIL = 'info@pypeerm.com';
 const ADDRESS = ['Prohostix', 'Office No G-07, Jav Tower', 'A-18, Sector 59, Noida', 'Uttar Pradesh 201301, India'];
 const LINK = 'inline-flex items-center hover:text-white transition-colors';
@@ -26,11 +27,7 @@ export function PublicFooter({ onBookDemo }: { onBookDemo?: () => void }) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5">
-              <img src="/erm-logo-green.png" alt="PYPE ERM Logo" className="w-10 h-10 object-contain" />
-              <div className="flex items-baseline gap-1.5 whitespace-nowrap select-none leading-none">
-                <span className="text-xl font-bold tracking-tight text-slate-400">pype</span>
-                <span className="text-base font-black tracking-wider text-white">ERM</span>
-              </div>
+              <BrandLogo dark className="text-[24px]" />
             </div>
             <p className="mt-4 text-sm leading-relaxed max-w-xs">One system for student data, attendance and finance. A product of Prohostix.</p>
           </div>

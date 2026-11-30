@@ -37,11 +37,16 @@ import { PunchWidget } from '@/components/attendance/PunchWidget';
 import { useAuth } from '@/hooks/useAuth';
 import api from '@/lib/api';
 import { EnrollStudentPanel } from '../panels/EnrollStudentPanel';
+import { CardHint } from '../panels/CardHint';
+import { menuHint } from '@/lib/menuHints';
+import { AutoPageGuide } from '../panels/AutoPageGuide';
+import { AutoHints } from '../panels/AutoHints';
 import { InternalMarksPanel } from '../panels/InternalMarksPanel';
 import { StudyCenterWalletPanel } from '../panels/StudyCenterWalletPanel';
 import { StudyCenterEnrollmentsPanel } from '../panels/StudyCenterEnrollmentsPanel';
 
 export interface TableItem {
+  hint?: string; // overrides the sidebar hint from lib/menuHints
   id: string;
   label: string;
   icon?: React.ReactNode;
@@ -324,21 +329,22 @@ export function PrismaLayout({
             }
             const isActive = activeTable === table.id;
             return (
-              <button
-                key={table.id}
-                onClick={() => { onTableChange(table.id); setIsSidebarOpen(false); }}
-                className={cn(
-                  'min-h-[46px] py-2.5 mx-3 px-4 flex items-center gap-3 text-sm text-left rounded-full outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ae47e]/60 border-0 transition-colors duration-200',
-                  isActive
-                    ? 'bg-[#8ae47e] text-[#0b1d14] font-semibold'
-                    : 'bg-transparent text-slate-300 hover:bg-white/10 hover:text-white'
-                )}
-              >
-                <span className={cn('shrink-0 [&>svg]:w-[18px] [&>svg]:h-[18px]', isActive ? 'text-[#0b1d14]' : 'text-slate-400')}>
-                  {table.icon}
-                </span>
-                <span className="truncate">{table.label}</span>
-              </button>
+              <CardHint key={table.id} text={table.hint ?? menuHint(table.id, userRole)} side="right">
+                <button
+                  onClick={() => { onTableChange(table.id); setIsSidebarOpen(false); }}
+                  className={cn(
+                    'min-h-[46px] py-2.5 mx-3 px-4 flex items-center gap-3 text-sm text-left rounded-full outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ae47e]/60 border-0 transition-colors duration-200',
+                    isActive
+                      ? 'bg-[#8ae47e] text-[#0b1d14] font-semibold'
+                      : 'bg-transparent text-slate-300 hover:bg-white/10 hover:text-white'
+                  )}
+                >
+                  <span className={cn('shrink-0 [&>svg]:w-[18px] [&>svg]:h-[18px]', isActive ? 'text-[#0b1d14]' : 'text-slate-400')}>
+                    {table.icon}
+                  </span>
+                  <span className="truncate">{table.label}</span>
+                </button>
+              </CardHint>
             );
           })}
         </nav>
@@ -400,6 +406,8 @@ export function PrismaLayout({
           </div>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <AutoPageGuide pageName={activeTableItem?.label || 'this page'} purpose={menuHint(activeTable || '', userRole)} />
+
             <div className="hidden md:flex items-center gap-2 h-11 px-4 rounded-full bg-white dark:bg-card shadow-sm border border-slate-200/70 dark:border-white/10">
               <span className="w-1.5 h-1.5 rounded-full bg-[#54b947] animate-pulse" />
               <span className="text-xs font-medium text-slate-600 dark:text-muted-foreground capitalize">{schema}</span>
@@ -482,10 +490,11 @@ export function PrismaLayout({
         </header>
 
         <section className="flex-1 overflow-auto p-3 sm:p-4 lg:p-8 lg:pt-2 bg-transparent">
-          <div key={activeTable} className="max-w-[1600px] mx-auto animate-in fade-in zoom-in-[0.98] slide-in-from-bottom-4 duration-500 ease-out fill-mode-both">
+          <div key={activeTable} data-page-content className="max-w-[1600px] mx-auto animate-in fade-in zoom-in-[0.98] slide-in-from-bottom-4 duration-500 ease-out fill-mode-both">
             <PageErrorBoundary>{children}</PageErrorBoundary>
           </div>
         </section>
+        <AutoHints />
       </main>
     </div>
   );

@@ -660,6 +660,7 @@ import { can } from '../access/resolve.js';
 import { userInReach, enrollmentBranchWhere, partnerBranchWhere, withoutPasswords, type PageRequest } from '../access/pageGuard.js';
 import { invoiceBranchWhere } from '../access/invoiceRules.js';
 import { studentBranchWhere } from '../access/studentRules.js';
+import { getOrgPortalUrl } from '../utils/portalUrl.js';
 
 // Targets
 export const getTargets = asyncHandler(async (req: AuthRequest, res: Response) => {
@@ -1006,11 +1007,12 @@ export const createStudyCenter = asyncHandler(async (req: AuthRequest, res: Resp
   });
 
   // Send credentials email
+  const portalUrl = await getOrgPortalUrl(req.user.organizationId);
   await sendEmail(
     targetEmail,
     'Your Study Center Portal Credentials',
-    `Hello ${name} Admin,\n\nYour study center account has been created.\n\nLogin URL: ${process.env.FRONTEND_URL || 'http://localhost:5173'}\nEmail: ${targetEmail}\nPassword: ${generatedPassword}\n\nRegards,\nSchool Administration`,
-    `<p>Hello <strong>${name} Admin</strong>,</p><p>Your study center account has been created.</p><p><strong>Login URL:</strong> <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}">${process.env.FRONTEND_URL || 'http://localhost:5173'}</a><br/><strong>Email:</strong> ${targetEmail}<br/><strong>Password:</strong> ${generatedPassword}</p><p>Regards,<br/>School Administration</p>`
+    `Hello ${name} Admin,\n\nYour study center account has been created.\n\nLogin URL: ${portalUrl}\nEmail: ${targetEmail}\nPassword: ${generatedPassword}\n\nRegards,\nSchool Administration`,
+    `<p>Hello <strong>${name} Admin</strong>,</p><p>Your study center account has been created.</p><p><strong>Login URL:</strong> <a href="${portalUrl}">${portalUrl}</a><br/><strong>Email:</strong> ${targetEmail}<br/><strong>Password:</strong> ${generatedPassword}</p><p>Regards,<br/>School Administration</p>`
   );
 
   res.status(201).json({ success: true, data: { center, user } });

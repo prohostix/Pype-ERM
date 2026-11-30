@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 // Pages whose access an Org Admin can set per user: which menu entries they are, and what to open
 // for someone who was given a page their role's dashboard does not have.
+import { menuHint } from '@/lib/menuHints';
 import type { ReactElement } from 'react';
 import { StudentsPanel } from '@/components/panels/StudentsPanel';
 import { StudentFiltersPanel } from '@/components/panels/StudentFiltersPanel';
@@ -205,7 +206,7 @@ const GRANT_PREFIX = 'access:';
 const PORTAL_ROLES = ['student', 'faculty', 'center_admin', 'study_abroad_admin'];
 
 type AccessHolder = { role: string; access?: UserAccess } | null | undefined;
-interface MenuItem { id: string; label: string; isSection?: boolean }
+interface MenuItem { id: string; label: string; isSection?: boolean; hint?: string }
 
 /** The role's menu, without blocked pages and with the pages added for this user. */
 export const applyAccessToMenu = <T extends MenuItem>(user: AccessHolder, items: T[]): (T | MenuItem)[] => {
@@ -224,7 +225,7 @@ export const applyAccessToMenu = <T extends MenuItem>(user: AccessHolder, items:
   return [
     ...tidy,
     { id: '__additional_access', label: 'Additional Access', isSection: true },
-    ...granted.map((page) => ({ id: GRANT_PREFIX + page.key, label: page.label })),
+    ...granted.map((page) => ({ id: GRANT_PREFIX + page.key, label: page.label, hint: menuHint(page.menuIds[0]) })),
   ];
 };
 

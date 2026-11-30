@@ -87,7 +87,7 @@ export function StudentFeesTab({ student }: { student: any }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div data-tour="profile-fee-totals" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {tile(data.discount ? 'Total fee (after discount)' : 'Total fee', inr(data.total), 'bg-[#f4f6f3] dark:bg-muted/30')}
         {tile('Paid', inr(data.paid), 'bg-[#e3f7dd] text-[#1f6a17] dark:bg-emerald-950/20 dark:text-emerald-300')}
         {tile('Balance', inr(data.balance), data.balance > 0 ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/20 dark:text-amber-300' : 'bg-[#f4f6f3] dark:bg-muted/30')}
@@ -96,7 +96,7 @@ export function StudentFeesTab({ student }: { student: any }) {
       {!data.hasStructure && <p className="text-xs text-muted-foreground">No fee structure is set for this program, so the total comes from the installments.</p>}
 
       {data.schedules.length > 0 && (
-        <div>
+        <div data-tour="profile-installments">
           <h4 className="text-lg font-semibold mb-3">Installments</h4>
           <div className="rounded-3xl bg-[#f4f6f3] dark:bg-muted/30 p-3">
             <Table>
@@ -123,7 +123,7 @@ export function StudentFeesTab({ student }: { student: any }) {
         </div>
       )}
 
-      <div>
+      <div data-tour="profile-payments">
         <h4 className="text-lg font-semibold mb-3">Payments received ({data.payments.length})</h4>
         {data.payments.length === 0 ? (
           <p className="text-sm text-muted-foreground">No payment has been received yet.</p>
@@ -317,7 +317,7 @@ export function StudentCustomFilters({ studentId }: { studentId: string }) {
   const current = (typeId: string) => data.values.find((v) => v.filterTypeId === typeId)?.optionId || NOT_SET;
 
   return (
-    <div>
+    <div data-tour="profile-custom-filters">
       <h3 className="text-base font-semibold text-foreground mb-3 flex items-center gap-2">
         Custom filters<span className="h-px flex-1 bg-border" />
       </h3>

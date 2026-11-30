@@ -40,12 +40,16 @@ import { StudentFeesTab, StudentCommunicationTab, StudentRemarksTab, StudentCust
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { format } from 'date-fns';
 import { useAuth } from '@/hooks/useAuth';
+import { isSalesUser } from '@/lib/salesUser';
+import { PageGuide } from '@/components/panels/PageGuide';
+import { STUDENT_PROFILE_GUIDE } from '@/lib/pageGuides';
 import api from '@/lib/api';
 
 import { CS } from '@/lib/currency';
-export function StudentProfilePanel({ student: initialStudent, onBack }: { student: any; onBack: () => void }) {
+export function StudentProfilePanel({ student: initialStudent, onBack, autoTour }: { student: any; onBack: () => void; autoTour?: boolean }) {
   const { user } = useAuth();
   const isOrgAdmin = ['org_admin', 'superadmin'].includes(user?.role || '');
+  const salesUser = isSalesUser(user);
   const [student, setStudent] = useState<any>(initialStudent);
   const [isResetting, setIsResetting] = useState(false);
   const [enrollments, setEnrollments] = useState<any[]>([]);
@@ -161,16 +165,19 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm text-muted-foreground min-w-0">
-          <Button variant="outline" size="icon" onClick={onBack} className="h-10 w-10 shrink-0 rounded-full bg-white border-slate-200 shadow-sm hover:bg-[#eaf6e6]">
+          <Button data-tour="profile-back" variant="outline" size="icon" onClick={onBack} className="h-10 w-10 shrink-0 rounded-full bg-white border-slate-200 shadow-sm hover:bg-[#eaf6e6]">
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <span>Students</span><span>/</span><span className="font-semibold text-foreground truncate text-base">{student.name}</span>
         </div>
-        {completed ? (
-          <Badge className="bg-[#e3f7dd] text-[#1f6a17] border-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Completed</Badge>
-        ) : (
-          <Badge variant="secondary" className="px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize bg-[#f1f3ef] text-slate-600 border-0">{String(student.status || "").replace(/_/g, " ")}</Badge>
-        )}
+        <div className="flex items-center gap-2 shrink-0">
+          <PageGuide guide={STUDENT_PROFILE_GUIDE} can={{ portal: !salesUser, dropout: isOrgAdmin }} autoPlay={autoTour} />
+          {completed ? (
+            <Badge className="bg-[#e3f7dd] text-[#1f6a17] border-0 px-3.5 py-1.5 rounded-full text-xs font-semibold">Completed</Badge>
+          ) : (
+            <Badge variant="secondary" className="px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize bg-[#f1f3ef] text-slate-600 border-0">{String(student.status || "").replace(/_/g, " ")}</Badge>
+          )}
+        </div>
       </div>
 
       <div className="space-y-6">
@@ -178,7 +185,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
         <Card className="rounded-3xl gap-0 py-0">
           <CardContent className="p-5">
             {/* Identity */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div data-tour="profile-identity" className="flex flex-col sm:flex-row sm:items-center gap-4">
               <Avatar className="w-14 h-14 rounded-2xl shrink-0">
                 <AvatarImage src={photoUrl} className="rounded-2xl object-cover" />
                 <AvatarFallback className="rounded-2xl bg-[#eaf6e6] text-[#256c1d] text-xl font-semibold">
@@ -253,7 +260,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
                   ],
                 },
               ].map((group, gi) => (
-                <div key={group.title} className={gi > 0 ? 'md:pl-8 min-w-0' : 'min-w-0'}>
+                <div key={group.title} data-tour={`profile-group-${group.title}`} className={gi > 0 ? 'md:pl-8 min-w-0' : 'min-w-0'}>
                   <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3">{group.title}</h4>
                   <div className="space-y-2.5">
                     {group.rows.map(({ icon: Icon, label, value, href }: any) => {
@@ -283,32 +290,36 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
         <Tabs defaultValue="personal" orientation="vertical" className="grid lg:grid-cols-[250px_minmax(0,1fr)] gap-5 sm:gap-6 items-start">
           <Card className="rounded-3xl gap-0 py-0 lg:sticky lg:top-24">
             <CardContent className="p-3 sm:p-4">
-              <TabsList className="w-full h-auto bg-transparent p-0 gap-1 rounded-none flex flex-row lg:flex-col items-stretch justify-start overflow-x-auto lg:overflow-visible">
-                  <TabsTrigger value="personal" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+              <TabsList data-tour="profile-tabs" className="w-full h-auto bg-transparent p-0 gap-1 rounded-none flex flex-row lg:flex-col items-stretch justify-start overflow-x-auto lg:overflow-visible">
+                  <TabsTrigger data-tour="tab-personal" value="personal" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <User className="w-4 h-4" /> Personal
                   </TabsTrigger>
-                  <TabsTrigger value="enrollments" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                  <TabsTrigger data-tour="tab-enrollments" value="enrollments" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <GraduationCap className="w-4 h-4" /> Enrollments <span className="opacity-70">({enrollments.length})</span>
                   </TabsTrigger>
-                  <TabsTrigger value="documents" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                  <TabsTrigger data-tour="tab-documents" value="documents" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <FileText className="w-4 h-4" /> Documents
                   </TabsTrigger>
-                  <TabsTrigger value="fees" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                  <TabsTrigger data-tour="tab-fees" value="fees" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <Wallet className="w-4 h-4" /> Fees
                   </TabsTrigger>
-                  <TabsTrigger value="university" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                  <TabsTrigger data-tour="tab-university" value="university" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <Building2 className="w-4 h-4" /> University
                   </TabsTrigger>
-                  <TabsTrigger value="portal" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
-                    <KeyRound className="w-4 h-4" /> Portal access
-                  </TabsTrigger>
-                  <TabsTrigger value="progress" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
-                    <Star className="w-4 h-4" /> Progress
-                  </TabsTrigger>
-                  <TabsTrigger value="communication" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                  {!salesUser && (
+                    <TabsTrigger data-tour="tab-portal" value="portal" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                      <KeyRound className="w-4 h-4" /> Portal access
+                    </TabsTrigger>
+                  )}
+                  {!salesUser && (
+                    <TabsTrigger data-tour="tab-progress" value="progress" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                      <Star className="w-4 h-4" /> Progress
+                    </TabsTrigger>
+                  )}
+                  <TabsTrigger data-tour="tab-communication" value="communication" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <MessageSquare className="w-4 h-4" /> Messages
                   </TabsTrigger>
-                  <TabsTrigger value="remarks" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                  <TabsTrigger data-tour="tab-remarks" value="remarks" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <StickyNote className="w-4 h-4" /> Remarks
                   </TabsTrigger>
                 </TabsList>
@@ -319,7 +330,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
             <CardContent className="p-5 sm:p-6 sm:pt-6">
 
                 {/* Personal Details Tab */}
-                <TabsContent value="personal" className="space-y-8 mt-0">
+                <TabsContent data-tour="panel-personal" value="personal" className="space-y-8 mt-0">
                   <StudentCustomFilters studentId={student.id} />
                   <Section title="Identity">
                     <Field label="Date of Birth" value={fmt(student.dob)} />
@@ -345,7 +356,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
                 </TabsContent>
 
                 {/* University Details Tab */}
-                <TabsContent value="university" className="space-y-8 mt-0">
+                <TabsContent data-tour="panel-university" value="university" className="space-y-8 mt-0">
                   <Section title="Academic">
                     <Field label="University" value={universityName} />
                     <Field label="Program" value={`${programName}${student.specialisation ? ` - ${student.specialisation}` : ''}`} />
@@ -359,12 +370,12 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
                 </TabsContent>
 
                 {/* Fees Tab */}
-                <TabsContent value="fees" className="mt-0">
+                <TabsContent data-tour="panel-fees" value="fees" className="mt-0">
                   <StudentFeesTab student={student} />
                 </TabsContent>
 
                 {/* Documents Tab */}
-                <TabsContent value="documents" className="mt-0">
+                <TabsContent data-tour="panel-documents" value="documents" className="mt-0">
                   <div className="space-y-4">
                     {student.documents && Array.isArray(student.documents) && student.documents.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -392,95 +403,99 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
                 </TabsContent>
 
                 {/* Student Portal Tab */}
-                <TabsContent value="portal" className="mt-0">
-                  <div className="space-y-6">
-                    <div className="flex flex-col gap-2">
-                      <h3 className="text-xl font-semibold">Portal access credentials</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Students can log in to the student portal using these credentials to view their progress, download documents, and check fee statuses.
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="rounded-3xl p-6 space-y-5 bg-[#f4f6f3] dark:bg-muted/30">
-                        <div>
-                          <p className="text-xs text-muted-foreground font-medium mb-1.5">Portal Login URL</p>
-                          <div className="flex items-center gap-2">
-                            <code className="text-sm bg-white px-3 py-1.5 rounded-full select-all">
-                              {typeof window !== 'undefined' ? window.location.origin.replace('admin', 'student') + '/student-portal' : 'https://portal.example.com'}
-                            </code>
+                {!salesUser && (
+                  <TabsContent data-tour="panel-portal" value="portal" className="mt-0">
+                    <div className="space-y-6">
+                      <div className="flex flex-col gap-2">
+                        <h3 className="text-xl font-semibold">Portal access credentials</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Students can log in to the student portal using these credentials to view their progress, download documents, and check fee statuses.
+                        </p>
+                      </div>
+  
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="rounded-3xl p-6 space-y-5 bg-[#f4f6f3] dark:bg-muted/30">
+                          <div>
+                            <p className="text-xs text-muted-foreground font-medium mb-1.5">Portal Login URL</p>
+                            <div className="flex items-center gap-2">
+                              <code className="text-sm bg-white px-3 py-1.5 rounded-full select-all">
+                                {typeof window !== 'undefined' ? window.location.origin.replace('admin', 'student') + '/student-portal' : 'https://portal.example.com'}
+                              </code>
+                            </div>
+                          </div>
+  
+                          <div>
+                            <p className="text-xs text-muted-foreground font-medium mb-1.5">Login Email</p>
+                            <div className="flex items-center gap-2">
+                              <Mail className="w-4 h-4 text-muted-foreground" />
+                              <span className="font-medium select-all">{student.email}</span>
+                            </div>
+                          </div>
+  
+                          <div>
+                            <p className="text-xs text-muted-foreground font-medium mb-1.5">Current Password</p>
+                            <div className="flex items-center gap-2">
+                              <Key className="w-4 h-4 text-muted-foreground" />
+                              {student.credentials?.password ? (
+                                <div className="flex items-center gap-2">
+                                  <span className="font-medium tracking-wide font-mono select-all">{student.credentials.password}</span>
+                                  <Button 
+                                    variant="ghost" 
+                                    size="icon" 
+                                    className="h-6 w-6 ml-1" 
+                                    onClick={() => {
+                                      navigator.clipboard.writeText(student.credentials.password);
+                                      toast.success('Password copied to clipboard');
+                                    }}
+                                    title="Copy Password"
+                                  >
+                                    <Copy className="w-3 h-3" />
+                                  </Button>
+                                </div>
+                              ) : (
+                                <span className="text-muted-foreground italic text-sm">Not set or obscured</span>
+                              )}
+                            </div>
                           </div>
                         </div>
-
-                        <div>
-                          <p className="text-xs text-muted-foreground font-medium mb-1.5">Login Email</p>
-                          <div className="flex items-center gap-2">
-                            <Mail className="w-4 h-4 text-muted-foreground" />
-                            <span className="font-medium select-all">{student.email}</span>
+                        
+                        <div className="flex flex-col justify-center space-y-4 rounded-3xl p-6 bg-rose-50/60 dark:bg-rose-500/5">
+                          <div className="text-center space-y-2 mb-2">
+                            <span className="w-12 h-12 rounded-full bg-white flex items-center justify-center mx-auto"><RefreshCw className="w-5 h-5 text-rose-500" /></span>
+                            <h4 className="font-semibold text-base">Reset password</h4>
+                            <p className="text-sm text-muted-foreground">Generate a new random password for this student. The old password will immediately become invalid.</p>
                           </div>
-                        </div>
-
-                        <div>
-                          <p className="text-xs text-muted-foreground font-medium mb-1.5">Current Password</p>
-                          <div className="flex items-center gap-2">
-                            <Key className="w-4 h-4 text-muted-foreground" />
-                            {student.credentials?.password ? (
-                              <div className="flex items-center gap-2">
-                                <span className="font-medium tracking-wide font-mono select-all">{student.credentials.password}</span>
-                                <Button 
-                                  variant="ghost" 
-                                  size="icon" 
-                                  className="h-6 w-6 ml-1" 
-                                  onClick={() => {
-                                    navigator.clipboard.writeText(student.credentials.password);
-                                    toast.success('Password copied to clipboard');
-                                  }}
-                                  title="Copy Password"
-                                >
-                                  <Copy className="w-3 h-3" />
-                                </Button>
-                              </div>
-                            ) : (
-                              <span className="text-muted-foreground italic text-sm">Not set or obscured</span>
-                            )}
-                          </div>
+                          <Button 
+                            onClick={handleResetPassword} 
+                            disabled={isResetting} 
+                            className="w-full h-11 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold"
+                            variant="destructive"
+                          >
+                            {isResetting ? 'Resetting...' : 'Generate New Password'}
+                          </Button>
                         </div>
                       </div>
-                      
-                      <div className="flex flex-col justify-center space-y-4 rounded-3xl p-6 bg-rose-50/60 dark:bg-rose-500/5">
-                        <div className="text-center space-y-2 mb-2">
-                          <span className="w-12 h-12 rounded-full bg-white flex items-center justify-center mx-auto"><RefreshCw className="w-5 h-5 text-rose-500" /></span>
-                          <h4 className="font-semibold text-base">Reset password</h4>
-                          <p className="text-sm text-muted-foreground">Generate a new random password for this student. The old password will immediately become invalid.</p>
-                        </div>
-                        <Button 
-                          onClick={handleResetPassword} 
-                          disabled={isResetting} 
-                          className="w-full h-11 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold"
-                          variant="destructive"
-                        >
-                          {isResetting ? 'Resetting...' : 'Generate New Password'}
-                        </Button>
-                      </div>
                     </div>
-                  </div>
-                </TabsContent>
+                  </TabsContent>
+                )}
 
                 {/* Student Progress Tab */}
-                <TabsContent value="progress" className="mt-0">
-                  <StudentProgressTab student={student} enrollments={enrollments} onUpdate={refreshData} />
-                </TabsContent>
+                {!salesUser && (
+                  <TabsContent data-tour="panel-progress" value="progress" className="mt-0">
+                    <StudentProgressTab student={student} enrollments={enrollments} onUpdate={refreshData} />
+                  </TabsContent>
+                )}
 
-                <TabsContent value="communication" className="mt-0">
+                <TabsContent data-tour="panel-communication" value="communication" className="mt-0">
                   <StudentCommunicationTab studentId={student.id} />
                 </TabsContent>
 
-                <TabsContent value="remarks" className="mt-0">
+                <TabsContent data-tour="panel-remarks" value="remarks" className="mt-0">
                   <StudentRemarksTab studentId={student.id} />
                 </TabsContent>
 
                 {/* All Enrollments & Upgrades Tab */}
-                <TabsContent value="enrollments" className="space-y-4 mt-0">
+                <TabsContent data-tour="panel-enrollments" value="enrollments" className="space-y-4 mt-0">
                   <div className="flex items-center justify-between gap-3 pb-1">
                     <div>
                       <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Program enrollments</h3>
@@ -515,7 +530,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
                         const passedTerms = acTerms.filter((t: any) => t.isSaved && (t.resultStatus === 'Passed' || t.resultStatus === 'Pass'));
 
                         return (
-                          <div key={enr.id} className="p-5 sm:p-6 rounded-3xl bg-[#f4f6f3] dark:bg-muted/30 space-y-4">
+                          <div key={enr.id} data-tour="profile-enrollment" className="p-5 sm:p-6 rounded-3xl bg-[#f4f6f3] dark:bg-muted/30 space-y-4">
                             <div className="flex items-start justify-between gap-3 flex-wrap">
                               <div>
                                 <div className="flex items-center gap-2 flex-wrap mb-1">
@@ -553,7 +568,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
                                 <span className="block font-mono font-medium">{enr.enrollmentNumber || 'No Enroll No'}</span>
                                 <span>Applied: {enr.createdAt ? format(new Date(enr.createdAt), 'dd MMM yyyy') : 'N/A'}</span>
                                 {isOrgAdmin && enr.status !== 'dropped' && enr.status !== 'completed' && (
-                                  <Button
+                                  <Button data-tour="profile-dropout"
                                     variant="outline"
                                     size="sm"
                                     className="h-6 text-[11px] border-rose-200 text-rose-600 hover:bg-rose-50 hover:text-rose-700 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-950/40 font-medium flex items-center gap-1 shadow-sm mt-0.5"
@@ -611,7 +626,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
 
                             {/* Academic Semester Progress Breakdown */}
                             {acTerms.length > 0 && (
-                              <div className="mt-2 space-y-3">
+                              <div data-tour="profile-terms" className="mt-2 space-y-3">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
                                     <BookOpen className="w-4 h-4 text-primary" />
@@ -811,7 +826,7 @@ export function StudentProfilePanel({ student: initialStudent, onBack }: { stude
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div data-tour={`profile-section-${title}`}>
       <h3 className="text-base font-semibold text-foreground mb-3">{title}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{children}</div>
     </div>

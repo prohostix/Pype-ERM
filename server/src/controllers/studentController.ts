@@ -4,7 +4,6 @@ import prisma from '../lib/prisma.js';
 import { Prisma } from '../generated/client/index.js';
 import { asyncHandler, asyncHandlerWithoutDeleteApproval } from '../utils/asyncHandler.js';
 import { hashPassword, generateUserId } from '../utils/authUtils.js';
-import { sendEmail, sendBrandedStudentCredentials } from '../utils/emailService.js';
 import { enqueueNotification } from '../utils/notificationQueue.js';
 import { normalizeEmail, normalizePhone, checkStudentOrEnrollmentExists } from '../utils/studentValidation.js';
 
@@ -14,58 +13,12 @@ import { isOwnStudentAccount } from '../utils/userGuards.js';
 import type { StudentRequest } from '../access/studentGuard.js';
 import { restrictEnrollment, restrictStudent, studentBranchWhere } from '../access/studentRules.js';
 import { isEntryUser, salesPersonWhere } from '../access/salesEntry.js';
+import { sendStudentWelcomeOnce } from '../utils/welcomeEmail.js';
+import { redactLog } from '../utils/communicationSecrets.js';
 const SALES_ROLES = ['sales_admin', 'sales_sub_admin', 'sales', 'employee', 'student'];
 
-export const getStudents = asyncHandler(async (req: StudentRequest, res: Response) => {
-  const where: any = { organizationId: req.user.organizationId };
-  if (req.query.status) where.status = req.query.status as string;
-  if (req.query.missingEnrollment === 'true') {
-    where.enrollmentNo = null;
-  } else if (req.query.hasEnrollment === 'true') {
-    where.enrollmentNo = { not: null };
-  }
-  
-  if (req.query.reregCompleted === 'true') {
-    where.reregStatus = { path: ['completed'], equals: true };
-  } else if (req.query.reregCompleted === 'false') {
-    where.OR = [
-      { reregStatus: { equals: Prisma.AnyNull } },
-      { reregStatus: { path: ['completed'], equals: false } }
-    ];
-  }
-
-  if (req.query.centerId) {
-    const cId = req.query.centerId as string;
-    delete where.branchId;
-    if (!where.AND) where.AND = [];
-    where.AND.push({
-      OR: [
-        { centerId: cId },
-        { enrollments: { some: { studyCenterId: cId } } }
-      ]
-    });
-  }
-
-  if (req.query.startDate || req.query.endDate) {
-    const dateFilter: any = {};
-    if (req.query.startDate) {
-      dateFilter.gte = new Date(req.query.startDate as string);
-    }
-    if (req.query.endDate) {
-      const end = new Date(req.query.endDate as string);
-      end.setHours(23, 59, 59, 999);
-      dateFilter.lte = end;
-    }
-    if (!where.AND) where.AND = [];
-    where.AND.push({
-      OR: [
-        { enrolledAt: dateFilter },
-        { admissionDate: dateFilter },
-        { createdAt: dateFilter }
-      ]
-    });
-  }
-
+/** Which students a person's role covers. Shared with the dashboard, so its counts match the lists. */
+export const applyStudentScope = async (req: Pick<StudentRequest, 'user'> & { query: any }, where: any) => {
   // Branch-level isolation for students list
   const globalRoles = ['superadmin', 'org_admin', 'ceo', 'general_manager'];
   if (!globalRoles.includes(req.user.role) && req.user.branchId && !req.query.centerId) {
@@ -138,6 +91,59 @@ export const getStudents = asyncHandler(async (req: StudentRequest, res: Respons
       }
     }
   }
+};
+
+export const getStudents = asyncHandler(async (req: StudentRequest, res: Response) => {
+  const where: any = { organizationId: req.user.organizationId };
+  if (req.query.status) where.status = req.query.status as string;
+  if (req.query.missingEnrollment === 'true') {
+    where.enrollmentNo = null;
+  } else if (req.query.hasEnrollment === 'true') {
+    where.enrollmentNo = { not: null };
+  }
+  
+  if (req.query.reregCompleted === 'true') {
+    where.reregStatus = { path: ['completed'], equals: true };
+  } else if (req.query.reregCompleted === 'false') {
+    where.OR = [
+      { reregStatus: { equals: Prisma.AnyNull } },
+      { reregStatus: { path: ['completed'], equals: false } }
+    ];
+  }
+
+  if (req.query.centerId) {
+    const cId = req.query.centerId as string;
+    delete where.branchId;
+    if (!where.AND) where.AND = [];
+    where.AND.push({
+      OR: [
+        { centerId: cId },
+        { enrollments: { some: { studyCenterId: cId } } }
+      ]
+    });
+  }
+
+  if (req.query.startDate || req.query.endDate) {
+    const dateFilter: any = {};
+    if (req.query.startDate) {
+      dateFilter.gte = new Date(req.query.startDate as string);
+    }
+    if (req.query.endDate) {
+      const end = new Date(req.query.endDate as string);
+      end.setHours(23, 59, 59, 999);
+      dateFilter.lte = end;
+    }
+    if (!where.AND) where.AND = [];
+    where.AND.push({
+      OR: [
+        { enrolledAt: dateFilter },
+        { admissionDate: dateFilter },
+        { createdAt: dateFilter }
+      ]
+    });
+  }
+
+  await applyStudentScope(req, where);
 
   // Whatever else was asked for (such as ?centerId), granted users only see their own branch
   if (req.studentLimits) {
@@ -620,7 +626,7 @@ export const createStudent = asyncHandler(async (req: AuthRequest, res: Response
   // Respond immediately to client (0ms delay)
   res.status(201).json({ success: true, data: student });
 
-  // Enqueue credentials email & WhatsApp into background queue
+  // Welcome email & WhatsApp go to the background queue; login details are sent from Student Portal Management
   enqueueNotification({
     type: 'STUDENT_CREDENTIALS',
     data: {
@@ -1068,18 +1074,10 @@ export const bulkImportStudents = asyncHandler(async (req: AuthRequest, res: Res
 
       results.imported++;
 
-      // Send credentials email only for new students
-      try {
-        await sendEmail(
-          s.email,
-          'Your Student Portal Credentials',
-          `Hello ${s.name},\n\nYour account has been created.\n\nLogin URL: ${process.env.FRONTEND_URL || 'http://localhost:5173'}\nEmail: ${s.email}\nPassword: ${defaultPassword}\n\nRegards,\nSchool Administration`,
-          `<p>Hello <strong>${s.name}</strong>,</p><p>Your account has been created.</p><p><strong>Login URL:</strong> <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}">${process.env.FRONTEND_URL || 'http://localhost:5173'}</a><br/><strong>Email:</strong> ${s.email}<br/><strong>Password:</strong> ${defaultPassword}</p><p>Regards,<br/>School Administration</p>`
-        );
-        } catch (emailErr) {
-          console.error(`Failed to send email to ${s.email}:`, emailErr);
-          // Don't fail the whole import if just email fails
-        }
+      // Welcome email for new students only; login details are sent from Student Portal Management
+      if (!studentData.isPrevious) {
+        await sendStudentWelcomeOnce({ to: s.email, recipientName: s.name, organizationId, programName: program.name });
+      }
     } catch (err: any) {
       results.skipped++;
       results.errors.push(`Failed to import student ${s.name || 'Unknown'}: ${err.message}`);
@@ -1904,7 +1902,7 @@ export const getStudentCommunications = asyncHandler(async (req: AuthRequest, re
     orderBy: { createdAt: 'desc' },
     take: 200
   });
-  res.json({ success: true, data: logs });
+  res.json({ success: true, data: logs.map(redactLog) });
 });
 
 const readStaffRemarks = (admissionProgress: any): any[] => {

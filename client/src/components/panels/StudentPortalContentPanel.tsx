@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Trash2, Save, Loader2, BookOpen, CreditCard, MessageSquare, ArrowUp, ArrowDown } from 'lucide-react';
+import { Plus, Trash2, Save, Loader2, BookOpen, CreditCard, MessageSquare, Phone, ArrowUp, ArrowDown } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,6 +15,7 @@ export function StudentPortalContentPanel() {
   const [academicEmail, setAcademicEmail] = useState('');
   const [financeEmail, setFinanceEmail] = useState('');
   const [generalEmail, setGeneralEmail] = useState('');
+  const [supportPhone, setSupportPhone] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -27,6 +28,7 @@ export function StudentPortalContentPanel() {
         setAcademicEmail(d.academicEmail || '');
         setFinanceEmail(d.financeEmail || '');
         setGeneralEmail(d.generalEmail || '');
+        setSupportPhone(d.supportPhone || '');
       } catch { toast.error('Failed to load portal content'); }
       finally { setLoading(false); }
     })();
@@ -42,7 +44,7 @@ export function StudentPortalContentPanel() {
   const save = async () => {
     setSaving(true);
     try {
-      const res = await api.put('/organizations/student-portal-config', { terms, academicEmail, financeEmail, generalEmail });
+      const res = await api.put('/organizations/student-portal-config', { terms, academicEmail, financeEmail, generalEmail, supportPhone });
       setTerms(res.data?.data?.terms || []);
       toast.success('Student portal content saved');
     } catch (e: any) {
@@ -52,10 +54,11 @@ export function StudentPortalContentPanel() {
 
   if (loading) return <div className="flex justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-muted-foreground" /></div>;
 
-  const emailFields = [
-    { label: 'Academic queries email', icon: BookOpen, value: academicEmail, set: setAcademicEmail, ph: 'academics@yourorg.com' },
-    { label: 'Finance & billing email', icon: CreditCard, value: financeEmail, set: setFinanceEmail, ph: 'accounts@yourorg.com' },
-    { label: 'General office email', icon: MessageSquare, value: generalEmail, set: setGeneralEmail, ph: 'info@yourorg.com' },
+  const contactFields = [
+    { label: 'Academic queries email', type: 'email', icon: BookOpen, value: academicEmail, set: setAcademicEmail, ph: 'academics@yourorg.com' },
+    { label: 'Finance & billing email', type: 'email', icon: CreditCard, value: financeEmail, set: setFinanceEmail, ph: 'accounts@yourorg.com' },
+    { label: 'General office email', type: 'email', icon: MessageSquare, value: generalEmail, set: setGeneralEmail, ph: 'info@yourorg.com' },
+    { label: 'Support phone number', type: 'tel', icon: Phone, value: supportPhone, set: setSupportPhone, ph: '+91 98765 43210' },
   ];
 
   return (
@@ -63,21 +66,21 @@ export function StudentPortalContentPanel() {
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">Student Portal Content</h1>
-          <p className="text-sm text-muted-foreground mt-1.5">Terms & Conditions and support emails shown to your students.</p>
+          <p className="text-sm text-muted-foreground mt-1.5">Terms & Conditions and support contacts shown to your students.</p>
         </div>
         <Button onClick={save} disabled={saving} className="h-11 px-6 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">{saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}Save</Button>
       </div>
 
       <Card className="rounded-3xl bg-white border border-slate-100 shadow-none py-7 gap-5">
         <CardHeader className="px-7">
-          <CardTitle className="text-lg font-semibold tracking-tight">Help & Support emails</CardTitle>
+          <CardTitle className="text-lg font-semibold tracking-tight">Help & Support contacts</CardTitle>
           <CardDescription className="mt-1">Shown on the student's Help & Support page. Leave a field empty to hide that card.</CardDescription>
         </CardHeader>
-        <CardContent className="px-7 grid gap-4 sm:grid-cols-3">
-          {emailFields.map(f => (
+        <CardContent className="px-7 grid gap-4 sm:grid-cols-2">
+          {contactFields.map(f => (
             <div key={f.label} className="space-y-1.5">
               <Label className="flex items-center gap-2 text-xs font-semibold"><span className="w-6 h-6 rounded-lg bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center"><f.icon className="w-3.5 h-3.5" /></span>{f.label}</Label>
-              <Input type="email" value={f.value} onChange={e => f.set(e.target.value)} placeholder={f.ph} />
+              <Input type={f.type} value={f.value} onChange={e => f.set(e.target.value)} placeholder={f.ph} />
             </div>
           ))}
         </CardContent>

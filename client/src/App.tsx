@@ -546,7 +546,8 @@ function App() {
     }
 
     if (user.role === 'sales_sub_admin') {
-      return getSalesNavItems(false);
+      // No Escalations page (listed as Approval Requests) for Sales Sub Admin
+      return getSalesNavItems(false).filter((item) => item.id !== 'approval_requests');
     }
 
     if (user.role === 'sales') {

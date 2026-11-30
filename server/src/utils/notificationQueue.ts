@@ -1,4 +1,4 @@
-import { sendBrandedStudentCredentials, sendBrandedFeeReceipt, sendEmail } from './emailService.js';
+import { sendBrandedFeeReceipt, sendEmail } from './emailService.js';
 import {
   sendAdmissionConfirmationWhatsApp,
   sendFeeReceiptWhatsApp,
@@ -6,6 +6,7 @@ import {
   sendLeadWelcomeWhatsApp
 } from './whatsappService.js';
 
+import { sendStudentWelcomeOnce } from './welcomeEmail.js';
 import { findCurrency, getOrgCurrencyCode } from './currency.js';
 export type NotificationJob =
   | {
@@ -137,70 +138,39 @@ class NotificationQueueManager {
   }
 
   private async executeJob(job: NotificationJob): Promise<void> {
-    const { recordCommunicationAudit } = await import('./communicationAudit.js');
+    const { recordCommunicationAudit, assertDelivered, isWhatsAppNotSetUp } = await import('./communicationAudit.js');
 
     switch (job.type) {
       case 'STUDENT_CREDENTIALS': {
         const { data } = job;
         const promises: Promise<any>[] = [];
 
-        // 1. Send credentials email
-        if (data.to && data.password && data.password !== '(Existing student account)') {
-          promises.push(
-            (async () => {
-              try {
-                await sendBrandedStudentCredentials({
-                  to: data.to,
-                  recipientName: data.recipientName,
-                  email: data.email,
-                  password: data.password!,
-                  userId: data.userId,
-                  loginUrl: data.loginUrl,
-                  roleTitle: data.roleTitle,
-                  organizationId: data.organizationId
-                });
-                await recordCommunicationAudit({
-                  organizationId: data.organizationId,
-                  type: 'email',
-                  recipient: data.to,
-                  recipientName: data.recipientName,
-                  subject: 'Student Portal Access Credentials',
-                  category: 'STUDENT_CREDENTIALS',
-                  content: `Student credentials for ${data.recipientName} (ID: ${data.userId || data.admissionNo || 'Student'})`,
-                  status: 'sent',
-                  metadata: data
-                });
-              } catch (err: any) {
-                console.error('[NotificationQueue] Email credentials dispatch error:', err?.message);
-                await recordCommunicationAudit({
-                  organizationId: data.organizationId,
-                  type: 'email',
-                  recipient: data.to,
-                  recipientName: data.recipientName,
-                  subject: 'Student Portal Access Credentials',
-                  category: 'STUDENT_CREDENTIALS',
-                  content: `Student credentials for ${data.recipientName}`,
-                  status: 'failed',
-                  errorMessage: err?.message || 'Email delivery failed',
-                  metadata: data
-                });
-              }
-            })()
-          );
+        // Welcome mail goes first, only to students and only the first time
+        if (data.to && (!data.roleTitle || data.roleTitle === 'Student') && !data.password?.startsWith('(')) {
+          await sendStudentWelcomeOnce({
+            to: data.to,
+            recipientName: data.recipientName,
+            organizationId: data.organizationId,
+            programName: data.programName,
+            admissionNo: data.admissionNo,
+            loginUrl: data.loginUrl
+          });
         }
+
+        // Login details are not emailed on enrollment: staff send them from Student Portal Management
 
         // 2. Send WhatsApp admission confirmation if student phone exists
         if (data.studentPhone) {
           promises.push(
             (async () => {
               try {
-                await sendAdmissionConfirmationWhatsApp({
+                assertDelivered(await sendAdmissionConfirmationWhatsApp({
                   studentPhone: data.studentPhone!,
                   studentName: data.recipientName,
                   programName: data.programName || 'Academic Program',
                   admissionNo: data.admissionNo || data.userId || 'Enrolled',
                   organizationId: data.organizationId
-                });
+                }));
                 await recordCommunicationAudit({
                   organizationId: data.organizationId,
                   type: 'whatsapp',
@@ -214,6 +184,7 @@ class NotificationQueueManager {
                 });
               } catch (err: any) {
                 console.error('[NotificationQueue] WhatsApp admission confirmation error:', err?.message);
+                if (isWhatsAppNotSetUp(err?.message)) return;
                 await recordCommunicationAudit({
                   organizationId: data.organizationId,
                   type: 'whatsapp',
@@ -244,7 +215,7 @@ class NotificationQueueManager {
           promises.push(
             (async () => {
               try {
-                await sendBrandedFeeReceipt({
+                assertDelivered(await sendBrandedFeeReceipt({
                   to: data.to!,
                   recipientName: data.recipientName,
                   amount: data.amount,
@@ -256,7 +227,7 @@ class NotificationQueueManager {
                   paymentId: data.paymentId,
                   admissionNo: data.admissionNo,
                   programName: data.programName
-                });
+                }));
                 await recordCommunicationAudit({
                   organizationId: data.organizationId,
                   type: 'email',
@@ -292,14 +263,14 @@ class NotificationQueueManager {
           promises.push(
             (async () => {
               try {
-                await sendFeeReceiptWhatsApp({
+                assertDelivered(await sendFeeReceiptWhatsApp({
                   studentPhone: data.studentPhone!,
                   studentName: data.recipientName,
                   amount: data.amount,
                   receiptNo: data.receiptNo,
                   organizationId: data.organizationId,
                   paymentId: data.paymentId
-                });
+                }));
                 await recordCommunicationAudit({
                   organizationId: data.organizationId,
                   type: 'whatsapp',
@@ -313,6 +284,7 @@ class NotificationQueueManager {
                 });
               } catch (err: any) {
                 console.error('[NotificationQueue] WhatsApp fee receipt error:', err?.message);
+                if (isWhatsAppNotSetUp(err?.message)) return;
                 await recordCommunicationAudit({
                   organizationId: data.organizationId,
                   type: 'whatsapp',
@@ -336,7 +308,7 @@ class NotificationQueueManager {
 
       case 'PAYMENT_REMINDER': {
         try {
-          await sendPaymentReminderWhatsApp(job.data);
+          assertDelivered(await sendPaymentReminderWhatsApp(job.data));
           await recordCommunicationAudit({
             organizationId: job.data.organizationId,
             type: 'whatsapp',
@@ -350,6 +322,7 @@ class NotificationQueueManager {
           });
         } catch (err: any) {
           console.error('[NotificationQueue] WhatsApp payment reminder error:', err?.message);
+          if (isWhatsAppNotSetUp(err?.message)) break;
           await recordCommunicationAudit({
             organizationId: job.data.organizationId,
             type: 'whatsapp',
@@ -368,7 +341,7 @@ class NotificationQueueManager {
 
       case 'LEAD_WELCOME': {
         try {
-          await sendLeadWelcomeWhatsApp(job.data);
+          assertDelivered(await sendLeadWelcomeWhatsApp(job.data));
           await recordCommunicationAudit({
             organizationId: job.data.organizationId,
             type: 'whatsapp',
@@ -382,6 +355,7 @@ class NotificationQueueManager {
           });
         } catch (err: any) {
           console.error('[NotificationQueue] WhatsApp lead welcome error:', err?.message);
+          if (isWhatsAppNotSetUp(err?.message)) break;
           await recordCommunicationAudit({
             organizationId: job.data.organizationId,
             type: 'whatsapp',
@@ -401,7 +375,7 @@ class NotificationQueueManager {
       case 'CUSTOM_EMAIL': {
         const { to, subject, text, html, organizationId } = job.data;
         try {
-          await sendEmail(to, subject, text, html, organizationId);
+          assertDelivered(await sendEmail(to, subject, text, html, organizationId));
           await recordCommunicationAudit({
             organizationId: organizationId || '',
             type: 'email',

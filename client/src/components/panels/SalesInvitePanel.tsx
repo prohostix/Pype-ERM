@@ -10,6 +10,9 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { isGiven, mayOn } from '@/lib/access';
+import { PageGuide } from '@/components/panels/PageGuide';
+import { CardHint } from '@/components/panels/CardHint';
+import { INVITE_LINKS_GUIDE } from '@/lib/pageGuides';
 
 interface University { id: string; name: string; code: string; }
 interface Program { id: string; name: string; code: string; universityId: string; courseType: string; specialisations?: string[]; }
@@ -33,6 +36,11 @@ const STATUS_COLOR: Record<string, string> = {
   expired: 'bg-rose-50 text-rose-700',
 };
 const STATUS_DOT: Record<string, string> = { pending: 'bg-[#54b947]', used: 'bg-slate-400', expired: 'bg-rose-500' };
+const LINK_HINT: Record<string, string> = {
+  pending: 'This link is waiting to be used. Copy it and send it to the student.',
+  used: 'A student has already applied with this link.',
+  expired: 'This link is past its expiry date and no longer works.',
+};
 
 export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: string; name: string } } = {}) {
   const { user } = useAuth();
@@ -346,6 +354,28 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
     }
   };
 
+  // The page demo asks to see the dialog's steps. It only shows them and loads their lists:
+  // it never moves through the real flow, so no link is generated.
+  useEffect(() => {
+    const show = (e: Event) => {
+      const view = (e as CustomEvent<string>).detail;
+      if (view === 'invite-close') {
+        if (open) closeDialog();
+        return;
+      }
+      const wanted = ({ 'invite-universities': 1, 'invite-programs': 2, 'invite-sessions': 4 } as Record<string, number>)[view];
+      if (!wanted) return;
+      const allUnis = universities.map((u) => u.id);
+      if (wanted === 2 && programs.length === 0 && !loadingPrograms) fetchPrograms(allUnis);
+      if (wanted === 4 && sessions.length === 0 && !loadingSessions) fetchSessions(allUnis);
+      setTotalSteps((wanted === 1 ? 2 : 4) as any);
+      setStep(wanted as any);
+      setOpen(true);
+    };
+    window.addEventListener('page-tour:view', show);
+    return () => window.removeEventListener('page-tour:view', show);
+  });
+
   // Group programs by university name for display
   const programsByUni = programs.reduce<Record<string, { uniName: string; programs: Program[] }>>((acc, p) => {
     const uni = universities.find(u => u.id === p.universityId);
@@ -385,12 +415,21 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
             {fixedEmployee ? 'Make a link, then fill the application for the student, or send the link to them.' : entryMode ? 'Choose the sales employee, make a link, then fill the application yourself or send it to the student.' : 'Generate invite links for prospective academic partners.'}
           </p>
         </div>
-        <div className="flex gap-2.5 shrink-0">
-          <Button variant="outline" onClick={fetchInvites} disabled={loading} className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium gap-2 shadow-sm hover:bg-slate-50">
+        <div className="flex flex-wrap gap-2.5 shrink-0">
+          <PageGuide
+            guide={INVITE_LINKS_GUIDE}
+            can={{
+              create: mayCreate, edit: mayEdit, entry: entryMode, pickEmployee: entryMode && !fixedEmployee, fixedEmployee,
+              universityStep: mayCreate && config?.universityStep !== 'hidden',
+              programStep: mayCreate && config?.programStep !== 'hidden',
+              sessionStep: mayCreate && config?.sessionStep !== 'hidden',
+            }}
+          />
+          <Button data-tour="invite-refresh" variant="outline" onClick={fetchInvites} disabled={loading} className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium gap-2 shadow-sm hover:bg-slate-50">
             <RefreshCw className={cn('w-4 h-4', loading && 'animate-spin')} />Refresh
           </Button>
           {mayCreate && (
-            <Button onClick={handleOpenDialog} className="h-11 px-5 rounded-full text-sm font-semibold gap-2 bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] shadow-sm">
+            <Button data-tour="invite-generate" onClick={handleOpenDialog} className="h-11 px-5 rounded-full text-sm font-semibold gap-2 bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] shadow-sm">
               <Plus className="w-4 h-4" />Generate Invite
             </Button>
           )}
@@ -398,7 +437,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
       </div>
 
       {entryMode && !fixedEmployee && (
-        <div className="rounded-3xl bg-white border border-slate-100 p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div data-tour="invite-employee" className="rounded-3xl bg-white border border-slate-100 p-5 flex flex-col sm:flex-row sm:items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eaf6e6] text-[#256c1d] shrink-0"><UserRound className="w-5 h-5" /></span>
           <div className="flex-1 min-w-0">
             <Label htmlFor="sales-employee" className="text-sm font-semibold">Sales employee (gets the credit)</Label>
@@ -414,30 +453,34 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
 
       {/* Summary */}
       {invites.length > 0 && (
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <div data-tour="invite-summary" className="grid grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           {[
-            { label: 'Total links', value: counts.all, icon: Link },
-            { label: 'Pending', value: counts.pending, icon: Clock },
-            { label: 'Used', value: counts.used, icon: Check },
-            { label: 'Expired', value: counts.expired, icon: RotateCcw },
-          ].map(({ label, value, icon: Icon }) => (
-            <Card key={label} className="rounded-3xl gap-0">
-              <CardContent className="p-6 flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground">{label}</p>
-                  <p className="text-3xl font-semibold tracking-tight mt-1">{value}</p>
-                </div>
-                <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
-                </div>
-              </CardContent>
-            </Card>
+            { label: 'Total links', hint: 'Every invite link in your list, whatever its status.', value: counts.all, icon: Link },
+            { label: 'Pending', hint: 'Links not used yet and still valid.', value: counts.pending, icon: Clock },
+            { label: 'Used', hint: 'Links a student has already applied with.', value: counts.used, icon: Check },
+            { label: 'Expired', hint: 'Links past their expiry date.', value: counts.expired, icon: RotateCcw },
+          ].map(({ label, hint, value, icon: Icon }) => (
+            <CardHint key={label} text={hint}>
+              <div tabIndex={0} className="cursor-help *:h-full">
+                <Card className="rounded-3xl gap-0">
+                  <CardContent className="p-6 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+                      <p className="text-3xl font-semibold tracking-tight mt-1">{value}</p>
+                    </div>
+                    <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CardHint>
           ))}
         </div>
       )}
 
       {fixedEmployee && (
-        <label className="flex w-fit items-center gap-2 text-sm text-slate-600 cursor-pointer">
+        <label data-tour="invite-all-employees" className="flex w-fit items-center gap-2 text-sm text-slate-600 cursor-pointer">
           <Checkbox checked={allEmployees} onCheckedChange={(v) => setAllEmployees(v === true)} />
           Also show links I made for other employees
         </label>
@@ -445,7 +488,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
 
       {/* Status filter */}
       {invites.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div data-tour="invite-filters" className="flex flex-wrap items-center gap-2">
           {([
             { id: 'all', label: 'All' },
             { id: 'pending', label: 'Pending' },
@@ -466,7 +509,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
       {loading ? (
         <div className="space-y-3">{[1,2,3].map(i => <div key={i} className="h-24 bg-[#f4f6f3] rounded-3xl animate-pulse" />)}</div>
       ) : invites.length === 0 ? (
-        <div className="border border-dashed border-slate-300 rounded-3xl p-16 text-center bg-white">
+        <div data-tour="invite-empty" className="border border-dashed border-slate-300 rounded-3xl p-16 text-center bg-white">
           <div className="w-14 h-14 rounded-full bg-[#f4f6f3] flex items-center justify-center mx-auto mb-3">
             <Link className="h-6 w-6 text-muted-foreground" />
           </div>
@@ -481,49 +524,51 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
       ) : (
         <div className="space-y-4">
           {visibleInvites.map(inv => (
-            <Card key={inv.id} className="rounded-3xl gap-0 hover:-translate-y-0.5 transition-all duration-300">
+            <Card key={inv.id} data-tour="invite-card" className="rounded-3xl gap-0 hover:-translate-y-0.5 transition-all duration-300">
               <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div className="flex items-start gap-4 min-w-0 flex-1">
-                  <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
-                    <Link className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className={cn('inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full capitalize', STATUS_COLOR[inv.status])}>
-                        <span className={cn('w-1.5 h-1.5 rounded-full', STATUS_DOT[inv.status])} />{inv.status}
-                      </span>
-                      {entryMode && inv.referrer && <span className="text-xs font-semibold text-slate-700">For {inv.referrer.name}</span>}
-                      <span className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" />Expires {new Date(inv.expiresAt).toLocaleDateString()}</span>
+                <CardHint text={`${LINK_HINT[inv.status] || ''} The tags show what the link offers.`}>
+                  <div tabIndex={0} className="flex items-start gap-4 min-w-0 flex-1 cursor-help">
+                    <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
+                      <Link className="w-5 h-5" />
                     </div>
-                    <p className="text-sm font-mono text-slate-600 truncate mt-2 px-3 py-1.5 rounded-full bg-[#f4f6f3] w-fit max-w-full">{inv.token.substring(0, 24)}...</p>
-                    <div className="flex flex-wrap gap-1.5 mt-3">
-                      {inv.universityIds.map(u => (
-                        <span key={u.id} className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#e3f7dd] text-[#1f6a17]"><GraduationCap className="w-3 h-3" />{u.name}</span>
-                      ))}
-                      {inv.programIds && inv.programIds.map(p => (
-                        <span key={p.id} className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f1f3ef] text-slate-600"><BookOpen className="w-3 h-3" />{p.name}</span>
-                      ))}
-                      {inv.sessionIds && inv.sessionIds.map(sess => (
-                        <span key={sess.id} className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600"><Calendar className="w-3 h-3" />{sess.name}</span>
-                      ))}
+                    <div className="min-w-0 flex-1">
+                      <div data-tour="invite-status" className="flex items-center gap-2.5 flex-wrap">
+                        <span className={cn('inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full capitalize', STATUS_COLOR[inv.status])}>
+                          <span className={cn('w-1.5 h-1.5 rounded-full', STATUS_DOT[inv.status])} />{inv.status}
+                        </span>
+                        {entryMode && inv.referrer && <span className="text-xs font-semibold text-slate-700">For {inv.referrer.name}</span>}
+                        <span className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="w-3 h-3" />Expires {new Date(inv.expiresAt).toLocaleDateString()}</span>
+                      </div>
+                      <p data-tour="invite-token" className="text-sm font-mono text-slate-600 truncate mt-2 px-3 py-1.5 rounded-full bg-[#f4f6f3] w-fit max-w-full">{inv.token.substring(0, 24)}...</p>
+                      <div data-tour="invite-tags" className="flex flex-wrap gap-1.5 mt-3">
+                        {inv.universityIds.map(u => (
+                          <span key={u.id} className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#e3f7dd] text-[#1f6a17]"><GraduationCap className="w-3 h-3" />{u.name}</span>
+                        ))}
+                        {inv.programIds && inv.programIds.map(p => (
+                          <span key={p.id} className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f1f3ef] text-slate-600"><BookOpen className="w-3 h-3" />{p.name}</span>
+                        ))}
+                        {inv.sessionIds && inv.sessionIds.map(sess => (
+                          <span key={sess.id} className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-600"><Calendar className="w-3 h-3" />{sess.name}</span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </CardHint>
                 <div className="flex gap-2 shrink-0">
                   {entryMode && inv.status === 'pending' && (
-                    <Button variant="outline" onClick={() => openApplication(inv)} className="h-11 px-5 rounded-full bg-white border-slate-200 font-semibold gap-2 hover:bg-[#eaf6e6]">
+                    <Button data-tour="invite-fill" variant="outline" onClick={() => openApplication(inv)} className="h-11 px-5 rounded-full bg-white border-slate-200 font-semibold gap-2 hover:bg-[#eaf6e6]">
                       <ExternalLink className="w-4 h-4" />Fill application
                     </Button>
                   )}
                   {inv.status === 'pending' && (
-                    <Button onClick={() => copyLink(inv)} className="h-11 px-5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold gap-2">
+                    <Button data-tour="invite-copy" onClick={() => copyLink(inv)} className="h-11 px-5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold gap-2">
                       {copied === inv.id ? <Check className="w-4 h-4 text-[#8ae47e]" /> : <Copy className="w-4 h-4" />}
                       {copied === inv.id ? 'Copied' : 'Copy link'}
                     </Button>
                   )}
                   {(inv.status === 'used' || inv.status === 'expired') && (
                     mayEdit ? (
-                      <Button variant="outline" onClick={() => handleRegenerate(inv)} disabled={regenerating === inv.id} className="h-11 px-5 rounded-full bg-white border-slate-200 font-semibold gap-2 hover:bg-[#eaf6e6]">
+                      <Button data-tour="invite-regenerate" variant="outline" onClick={() => handleRegenerate(inv)} disabled={regenerating === inv.id} className="h-11 px-5 rounded-full bg-white border-slate-200 font-semibold gap-2 hover:bg-[#eaf6e6]">
                         <RotateCcw className={cn('w-4 h-4', regenerating === inv.id && 'animate-spin')} />Regenerate
                       </Button>
                     ) : null
@@ -536,7 +581,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
       )}
 
       <Dialog open={open} onOpenChange={closeDialog}>
-        <DialogContent className="w-[95vw] sm:max-w-xl p-0 gap-0 overflow-hidden rounded-[2rem] border-0 bg-white max-h-[92vh] flex flex-col">
+        <DialogContent data-tour="invite-dialog" className="w-[95vw] sm:max-w-xl p-0 gap-0 overflow-hidden rounded-[2rem] border-0 bg-white max-h-[92vh] flex flex-col">
           <div className="flex items-start gap-4 px-6 sm:px-8 pt-7 pb-4 shrink-0">
             <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
               <Link className="w-5 h-5" />
@@ -548,7 +593,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
           </div>
 
           {/* Progress */}
-          <div className="px-6 sm:px-8 pb-4 shrink-0">
+          <div data-tour="invite-progress" className="px-6 sm:px-8 pb-4 shrink-0">
             <div className="flex gap-1.5">
               {Array.from({ length: totalSteps }).map((_, i) => (
                 <span key={i} className={cn('h-1.5 flex-1 rounded-full transition-colors', i < step ? 'bg-[#54b947]' : 'bg-[#e9ece7]')} />
@@ -558,7 +603,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
 
           <div className="flex-1 overflow-y-auto px-6 sm:px-8 pb-4">
             {step === 1 && (
-              <div className="space-y-3">
+              <div data-tour="invite-universities" className="space-y-3">
                 <Label className="text-sm font-semibold">Select universities</Label>
                 {universities.length === 0 ? (
                   <p className="text-sm text-muted-foreground">No universities available.</p>
@@ -580,7 +625,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
             )}
 
             {step === 2 && (
-              <div className="space-y-3">
+              <div data-tour="invite-programs" className="space-y-3">
                 <Label className="text-sm font-semibold">Select programs {config?.programStep === 'optional' && <span className="text-muted-foreground font-normal">(optional)</span>}</Label>
                 {loadingPrograms ? (
                   <div className="space-y-2">{[1,2,3].map(i => <div key={i} className="h-12 bg-[#f4f6f3] rounded-2xl animate-pulse" />)}</div>
@@ -639,7 +684,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
             )}
 
             {step === 4 && (
-              <div className="space-y-3">
+              <div data-tour="invite-sessions" className="space-y-3">
                 <Label className="text-sm font-semibold">Select sessions {config?.sessionStep === 'optional' && <span className="text-muted-foreground font-normal">(optional)</span>}</Label>
                 {loadingSessions ? (
                   <div className="space-y-2">{[1,2,3].map(i => <div key={i} className="h-12 bg-[#f4f6f3] rounded-2xl animate-pulse" />)}</div>
@@ -675,7 +720,7 @@ export function SalesInvitePanel({ entryEmployee }: { entryEmployee?: { id: stri
             )}
           </div>
 
-          <DialogFooter className="px-6 sm:px-8 py-5 border-t border-slate-100 gap-2 sm:gap-2 shrink-0 flex-col-reverse sm:flex-row">
+          <DialogFooter data-tour="invite-footer" className="px-6 sm:px-8 py-5 border-t border-slate-100 gap-2 sm:gap-2 shrink-0 flex-col-reverse sm:flex-row">
             {step > 1 && config?.universityStep !== 'hidden' && (
               <Button variant="outline" className="h-11 rounded-full px-5 bg-white border-slate-200 font-semibold" onClick={() => {
                 if (step === 4 && config?.specializationStep !== 'hidden') {

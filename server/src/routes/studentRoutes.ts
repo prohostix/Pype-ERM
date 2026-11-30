@@ -35,6 +35,7 @@ import {
 import { bulkSetStudentFilterValue, setStudentFilterValue, getStudentFilterData } from '../controllers/studentFilterController.js';
 import { protect, authorize, type AuthRequest } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
+import { getPortalAccessList, sendPortalCredentials } from '../controllers/studentPortalAccessController.js';
 import { studentAction, studentContext, studentNotify, studentRead, studentUpdate, type StudentRequest, enrollmentNumberUpdate } from '../access/studentGuard.js';
 import { pageAction } from '../access/pageGuard.js';
 
@@ -61,6 +62,9 @@ router.use(studentContext);
 // Student uniqueness validation
 router.get('/check-unique', checkStudentUniqueness);
 
+// Student Portal Management (must come before /:id routes)
+router.get('/portal-access', noEntryList, getPortalAccessList);
+
 // Internal marks routes (must come before /:id routes)
 router.route('/marks').get(getInternalMarks).post(studentAction('edit', ['ops_admin', 'employee']), createInternalMark);
 router.route('/marks/:id').get(getInternalMark).put(studentAction('edit', ['ops_admin', 'employee']), updateInternalMark).delete(studentAction('delete', ['ops_admin']), deleteInternalMark);
@@ -83,6 +87,9 @@ router.put('/:id/photo/status', studentAction('edit', ['org_admin', 'superadmin'
 // Data-entry staff enrol through the direct wizard but cannot list students
 router.route('/').get(noEntryList, getStudents).post(studentAction('create', ['org_admin', 'superadmin', 'center_admin', 'sales_admin', 'sales_sub_admin', 'employee', 'ops_admin', 'ops_sub_admin', 'general_manager', 'sales_entry']), createStudent);
 router.route('/:id').get(studentRead, getStudent).put(studentUpdate(['org_admin', 'superadmin', 'center_admin', 'sales_admin', 'sales_sub_admin', 'employee', 'ops_admin', 'ops_sub_admin']), updateStudent).delete(studentAction('delete', ['org_admin', 'superadmin']), deleteStudent);
+// Sending login details follows the same permission as saving them
+const asCredentialsChange = (req: AuthRequest, _res: express.Response, next: express.NextFunction) => { req.body = { credentials: {} }; next(); };
+router.post('/:id/send-credentials', noEntryList, asCredentialsChange, studentUpdate(['org_admin', 'superadmin', 'center_admin', 'sales_admin', 'sales_sub_admin', 'employee', 'ops_admin', 'ops_sub_admin']), sendPortalCredentials);
 router.put('/:id/progress/:stepId', studentAction('edit', ['org_admin', 'superadmin', 'center_admin', 'sales_admin', 'sales_sub_admin', 'employee', 'ops_admin', 'ops_sub_admin']), upload.single('proof'), updateAdmissionProgress);
 router.put('/:id/academic-progress', studentAction('edit', ['org_admin', 'superadmin', 'center_admin', 'sales_admin', 'sales_sub_admin', 'employee', 'ops_admin', 'ops_sub_admin']), updateStudentAcademicProgress);
 router.put('/:id/video-block', pageAction('academic_centers', 'edit', ['org_admin', 'superadmin']), setStudentVideoBlock);

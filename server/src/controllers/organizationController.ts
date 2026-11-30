@@ -945,16 +945,22 @@ export const getStudentPortalConfig = asyncHandler(async (req: AuthRequest, res:
     academicEmail: cfg.academicEmail || '',
     financeEmail: cfg.financeEmail || '',
     generalEmail: cfg.generalEmail || '',
+    supportPhone: cfg.supportPhone || '',
   } });
 });
 
 export const updateStudentPortalConfig = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const { terms, academicEmail, financeEmail, generalEmail } = req.body || {};
+  const { terms, academicEmail, financeEmail, generalEmail, supportPhone } = req.body || {};
   for (const e of [academicEmail, financeEmail, generalEmail]) {
     if (e !== undefined && !isEmailish(e)) {
       res.status(400).json({ success: false, message: 'One of the email addresses is not valid.' });
       return;
     }
+  }
+  const phone = String(supportPhone ?? '').trim();
+  if (phone && !/^\+?[0-9\s()-]{6,20}$/.test(phone)) {
+    res.status(400).json({ success: false, message: 'The phone number is not valid.' });
+    return;
   }
   const cleanTerms = (Array.isArray(terms) ? terms : [])
     .map((t: any) => ({ title: String(t?.title || '').trim().slice(0, 200), body: String(t?.body || '').trim().slice(0, 5000) }))
@@ -968,6 +974,7 @@ export const updateStudentPortalConfig = asyncHandler(async (req: AuthRequest, r
     academicEmail: (academicEmail || '').trim(),
     financeEmail: (financeEmail || '').trim(),
     generalEmail: (generalEmail || '').trim(),
+    supportPhone: phone,
   };
   await prisma.organization.update({ where: { id: orgId }, data: { metadata: { ...existing, studentPortalConfig } } });
   res.status(200).json({ success: true, data: studentPortalConfig });

@@ -8,6 +8,9 @@ import { LeavesPanel } from '@/components/panels/LeavesPanel';
 import { AttendancePanel } from '@/components/panels/AttendancePanel';
 import { TasksPanel } from '@/components/panels/TasksPanel';
 import { SalesInvitePanel } from '@/components/panels/SalesInvitePanel';
+import { SalesQuickActions } from '@/components/panels/SalesQuickActions';
+import { SalesSystemGuide } from '@/components/panels/SalesSystemGuide';
+import { CardHint } from '@/components/panels/CardHint';
 import { SalesStudentPipelinePanel } from '@/components/panels/SalesStudentPipelinePanel';
 import { SalesAdminReviewPanel } from '@/components/panels/SalesAdminReviewPanel';
 import { AnnouncementsPanel } from '@/components/panels/AnnouncementsPanel';
@@ -31,7 +34,6 @@ import { ComplaintsPanel } from '@/components/panels/ComplaintsPanel';
 import { ImportantUpdatesPanel } from '@/components/panels/ImportantUpdatesPanel';
 import { ComingSoonPanel } from '@/components/panels/ComingSoonPanel';
 import { MeetingsPanel } from '@/components/panels/MeetingsPanel';
-import { PaymentsPanel } from '@/components/panels/PaymentsPanel';
 import TeamPermissionsPanel from '@/components/panels/TeamPermissionsPanel';
 import { 
   BarChart, 
@@ -100,7 +102,7 @@ export function ModernSalesDashboard({ initialTab, isSubDeptManager, onNavigate 
       case 'team_permissions': return <TeamPermissionsPanel />;
       case 'meetings': return <MeetingsPanel />;
       case 'overview': return (
-        <OverviewContent metrics={metrics} students={students} targets={targets} loading={loading} onNavigate={handleNavigate} />
+        <OverviewContent metrics={metrics} students={students} targets={targets} loading={loading} onNavigate={handleNavigate} onRefresh={fetchAll} />
       );
 
       // Enrollment
@@ -114,12 +116,6 @@ export function ModernSalesDashboard({ initialTab, isSubDeptManager, onNavigate 
       case 'admission_status_overview':
       case 'admission_pipeline': return <SalesStudentPipelinePanel />;
       case 'invite_links': return <SalesInvitePanel />;
-
-      // Payments
-      case 'payments':
-      case 'payment':
-      case 'payment_status':
-      case 'pending_payment': return <PaymentsPanel />;
 
       // My Team
       case 'team_members':
@@ -191,7 +187,7 @@ export function ModernSalesDashboard({ initialTab, isSubDeptManager, onNavigate 
       case 'holidays': return <HolidaysPanel />;
 
       default: return (
-        <OverviewContent metrics={metrics} students={students} targets={targets} loading={loading} onNavigate={handleNavigate} />
+        <OverviewContent metrics={metrics} students={students} targets={targets} loading={loading} onNavigate={handleNavigate} onRefresh={fetchAll} />
       );
     }
   };
@@ -218,7 +214,6 @@ export function getSalesNavItems(isSalesAdmin?: boolean) {
       { id: 'provisional_enrollment', label: 'Provisional Enrollment' },
       { id: 'admission_pipeline', label: 'Admission Pipeline' },
       { id: 'student_status', label: 'Student Status' },
-      { id: 'payment_status', label: 'Payment Status' },
       { id: 'leads', label: 'Lead Management' },
 
       { id: '__my_team', label: 'My Team', isSection: true },
@@ -268,7 +263,6 @@ export function getSalesNavItems(isSalesAdmin?: boolean) {
     { id: '__dashboard', label: 'Dashboard', isSection: true },
     { id: 'overview', label: 'Overview' },
     { id: 'enrolled_students', label: 'Enrolled Students' },
-    { id: 'payment_status', label: 'Payment Status' },
 
     { id: '__pipeline', label: 'Student Pipeline', isSection: true },
     { id: 'invite_links', label: 'Generate Student Link' },
@@ -305,7 +299,7 @@ export function getSalesNavItems(isSalesAdmin?: boolean) {
   ];
 }
 
-function OverviewContent({ metrics, students, targets, loading, onNavigate }: any) {
+function OverviewContent({ metrics, students, targets, loading, onNavigate, onRefresh }: any) {
   const totalStudents = students.length;
   const activeStudents = students.filter((s: any) => s.status === 'active').length;
   const pendingStudents = students.filter((s: any) => s.status === 'pending').length;
@@ -359,11 +353,11 @@ function OverviewContent({ metrics, students, targets, loading, onNavigate }: an
     st === 'active' || st === 'admitted' ? 'bg-[#dff3da] text-[#256c1d]' : st === 'cancelled' || st === 'inactive' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700';
 
   const stats = [
-    { title: 'Total Students Enrolled', value: loading ? '...' : totalStudents, note: `${activeStudents} active`, tab: 'enrolled_students' },
-    { title: 'Pending Verification', value: loading ? '...' : pendingStudents, note: 'Awaiting review', tab: 'enrolled_students' },
-    { title: 'Joined This Month', value: loading ? '...' : thisMonth, note: lastMonth > 0 ? `${thisMonth >= lastMonth ? '+' : ''}${Math.round(((thisMonth - lastMonth) / lastMonth) * 100)}% vs last month` : 'No previous month', tab: 'enrolled_students' },
-    { title: 'Active Targets', value: loading ? '...' : activeTargets.length, note: avgProgress > 0 ? `${avgProgress}% avg progress` : 'No targets yet', tab: 'targets' },
-    { title: 'Pending Tasks', value: loading ? '...' : (metrics.pendingTasks || 0), note: metrics.overdueTasks ? `${metrics.overdueTasks} overdue` : 'On track', tab: 'tasks' },
+    { title: 'Total Students Enrolled', value: loading ? '...' : totalStudents, note: `${activeStudents} active`, tab: 'enrolled_students', hint: "All student records visible to you. The line below counts those with active status." },
+    { title: 'Pending Verification', value: loading ? '...' : pendingStudents, note: 'Awaiting review', tab: 'enrolled_students', hint: "Students whose status is still pending, awaiting review." },
+    { title: 'Joined This Month', value: loading ? '...' : thisMonth, note: lastMonth > 0 ? `${thisMonth >= lastMonth ? '+' : ''}${Math.round(((thisMonth - lastMonth) / lastMonth) * 100)}% vs last month` : 'No previous month', tab: 'enrolled_students', hint: "Students added this calendar month, compared with last month." },
+    { title: 'Active Targets', value: loading ? '...' : activeTargets.length, note: avgProgress > 0 ? `${avgProgress}% avg progress` : 'No targets yet', tab: 'targets', hint: "Targets not yet fully achieved, with their average progress." },
+    { title: 'Pending Tasks', value: loading ? '...' : (metrics.pendingTasks || 0), note: metrics.overdueTasks ? `${metrics.overdueTasks} overdue` : 'On track', tab: 'tasks', hint: "Tasks that are still pending." },
   ];
 
   const RankRows = ({ rows }: { rows: { name: string; value: number }[] }) => {
@@ -387,13 +381,15 @@ function OverviewContent({ metrics, students, targets, loading, onNavigate }: an
     );
   };
 
-  const Panel = ({ title, subtitle, action, children, className = '' }: any) => (
+  const Panel = ({ title, subtitle, hint, action, children, className = '' }: any) => (
     <div className={`rounded-3xl bg-white border border-slate-100 overflow-hidden ${className}`}>
       <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-3">
-        <div>
-          <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-          {subtitle && <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>}
-        </div>
+        <CardHint text={hint}>
+          <div tabIndex={0} className="cursor-help">
+            <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
+            {subtitle && <p className="text-sm text-muted-foreground mt-0.5">{subtitle}</p>}
+          </div>
+        </CardHint>
         {action}
       </div>
       <div className="p-5 sm:p-6">{children}</div>
@@ -408,27 +404,34 @@ function OverviewContent({ metrics, students, targets, loading, onNavigate }: an
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Team Summary</h2>
-        <p className="text-muted-foreground text-sm mt-1.5">Admissions, targets and tasks for your sales team at a glance.</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Team Summary</h2>
+          <p className="text-muted-foreground text-sm mt-1.5">Admissions, targets and tasks for your sales team at a glance.</p>
+        </div>
+        <div className="shrink-0"><SalesSystemGuide admin onNavigate={onNavigate} /></div>
       </div>
+
+      <SalesQuickActions onNavigate={onNavigate} onEnrolled={onRefresh} />
 
       {/* Stats strip */}
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-5 divide-x divide-y lg:divide-y-0 divide-slate-100">
           {stats.map(st => (
-            <button key={st.title} type="button" onClick={() => onNavigate(st.tab)} className="text-left p-5 sm:p-6 hover:bg-[#f7faf6] transition-colors">
-              <p className="text-sm font-medium text-slate-500">{st.title}</p>
-              <p className="text-3xl font-semibold tracking-tight text-slate-900 mt-2">{st.value}</p>
-              <p className="text-xs text-muted-foreground mt-1.5">{st.note}</p>
-            </button>
+            <CardHint key={st.title} text={st.hint}>
+              <button type="button" onClick={() => onNavigate(st.tab)} className="text-left p-5 sm:p-6 hover:bg-[#f7faf6] transition-colors">
+                <p className="text-sm font-medium text-slate-500">{st.title}</p>
+                <p className="text-3xl font-semibold tracking-tight text-slate-900 mt-2">{st.value}</p>
+                <p className="text-xs text-muted-foreground mt-1.5">{st.note}</p>
+              </button>
+            </CardHint>
           ))}
         </div>
       </div>
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Panel className="lg:col-span-2" title="New Admissions" subtitle="Last 6 months">
+        <Panel className="lg:col-span-2" title="New Admissions" hint="Students added in each of the last six months." subtitle="Last 6 months">
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trend} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
@@ -442,7 +445,7 @@ function OverviewContent({ metrics, students, targets, loading, onNavigate }: an
           </div>
         </Panel>
 
-        <Panel title="Student Status" subtitle="Live breakdown">
+        <Panel title="Student Status" hint="How students split between active, pending, inactive and completed." subtitle="Live breakdown">
           {students.length > 0 ? (
             <div className="h-[260px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -463,17 +466,17 @@ function OverviewContent({ metrics, students, targets, loading, onNavigate }: an
 
       {/* Breakdowns */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <Panel title="Program Distribution" subtitle="Top programs by students" action={viewAll('enrolled_students')}>
+        <Panel title="Program Distribution" hint="The programs with the most students." subtitle="Top programs by students" action={viewAll('enrolled_students')}>
           <RankRows rows={programRows} />
         </Panel>
-        <Panel title="University Distribution" subtitle="Top universities by students">
+        <Panel title="University Distribution" hint="The universities with the most students." subtitle="Top universities by students">
           <RankRows rows={universityRows} />
         </Panel>
       </div>
 
       {/* Recent enrollments + targets */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <Panel title="Recent Enrollments" action={viewAll('enrolled_students')}>
+        <Panel title="Recent Enrollments" hint="The five most recently added students." action={viewAll('enrolled_students')}>
           {loading ? (
             <div className="space-y-3">{[1, 2, 3].map(i => <div key={i} className="h-16 bg-slate-100 rounded-2xl animate-pulse" />)}</div>
           ) : recentStudents.length === 0 ? (
@@ -498,7 +501,7 @@ function OverviewContent({ metrics, students, targets, loading, onNavigate }: an
           )}
         </Panel>
 
-        <Panel title="Active Targets" action={viewAll('targets')}>
+        <Panel title="Active Targets" hint="Up to five targets still in progress." action={viewAll('targets')}>
           {loading ? (
             <div className="space-y-3">{[1, 2].map(i => <div key={i} className="h-16 bg-slate-100 rounded-2xl animate-pulse" />)}</div>
           ) : activeTargets.length === 0 ? (
@@ -537,6 +540,7 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
   const [students, setStudents] = useState<any[]>([]);
   const [targets, setTargets] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   // Overview cards follow one month ('YYYY-MM') or 'all' for every month together
   const monthKeyOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   const [month, setMonth] = useState(() => monthKeyOf(new Date()));
@@ -567,7 +571,23 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
       setStudents(studentsRes.data.data || []);
       setTargets(targetsRes.data.data || []);
     }).finally(() => setLoading(false));
-  }, []);
+  }, [reloadKey]);
+
+  // Admission stages are counted on the server from the applications shown on the pipeline page
+  const [stages, setStages] = useState<Record<string, number> | null>(null);
+  const [stagesLoading, setStagesLoading] = useState(true);
+  useEffect(() => {
+    let stale = false;
+    setStagesLoading(true);
+    const [y, m] = month.split('-').map(Number);
+    const params = month === 'all' ? {} : { from: new Date(y, m - 1, 1).toISOString(), to: new Date(y, m, 1).toISOString() };
+    api.get('/sales/admission-status', { params })
+      .then((res) => { if (!stale) setStages(res.data.data); })
+      .catch(() => { if (!stale) setStages(null); })
+      .finally(() => { if (!stale) setStagesLoading(false); });
+    return () => { stale = true; };
+  }, [month, reloadKey]);
+  const stageCount = (key: string) => stages?.[key] ?? '—';
 
   const subDeptName = typeof user?.subDepartmentId === 'object'
     ? user.subDepartmentId?.name
@@ -621,6 +641,21 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {user?.role === 'sales_sub_admin' && (activeTab === 'overview' || activeTab === 'my_subdept') && (
+        <>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            {activeTab === 'overview' ? (
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Overview</h2>
+                <p className="text-muted-foreground text-sm mt-1.5">Your admissions, targets and collections at a glance.</p>
+              </div>
+            ) : <span />}
+            <div className="shrink-0"><SalesSystemGuide onNavigate={handleNavigate} /></div>
+          </div>
+          <SalesQuickActions onNavigate={handleNavigate} onEnrolled={() => setReloadKey(k => k + 1)} />
+        </>
+      )}
+
       {/* Summary strips: Overview page only */}
       {activeTab === 'overview' && (<>
       <StatStrip title="Performance" loading={loading} onNavigate={handleNavigate} action={
@@ -632,19 +667,20 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
           </SelectContent>
         </Select>
       } items={[
-        { label: 'My admissions', value: monthStudents.length, tab: 'enrolled_students' },
-        { label: 'My target', value: targetTotal, tab: 'targets' },
-        { label: 'Achievement', value: `${achievementPct}%`, tab: 'targets', tone: 'text-[#256c1d]' },
-        { label: 'My collection', value: `${CS()}${actualCollection.toLocaleString(numLocale())}`, tab: 'enrolled_students' },
-        { label: 'Expected incentive', value: `${CS()}${expectedIncentive.toLocaleString(numLocale())}`, tab: 'targets' },
+        { label: 'My admissions', value: monthStudents.length, tab: 'enrolled_students', hint: "Students you enrolled or referred, added in the selected month or all time." },
+        { label: 'My target', value: targetTotal, tab: 'targets', hint: "The total of all targets assigned to you." },
+        { label: 'Achievement', value: `${achievementPct}%`, tab: 'targets', hint: "Your average progress across your targets, as a percentage.", tone: 'text-[#256c1d]' },
+        { label: 'My collection', value: `${CS()}${actualCollection.toLocaleString(numLocale())}`, tab: 'enrolled_students', hint: "Payments from your students, for the selected month or all time." },
+        { label: 'Expected incentive', value: `${CS()}${expectedIncentive.toLocaleString(numLocale())}`, tab: 'targets', hint: "Total incentive for the targets you have fully achieved." },
       ]} />
 
-      <StatStrip title="Admission status" loading={loading} onNavigate={handleNavigate} items={[
-        { label: 'Verification pending', value: monthStudents.filter((s: any) => s.status === 'pending').length, tab: 'enrolled_students', tone: 'text-amber-600' },
-        { label: 'Payment pending', value: monthStudents.filter((s: any) => s.status === 'payment_pending').length, tab: 'enrolled_students', tone: 'text-amber-600' },
-        { label: 'Ops handover pending', value: monthStudents.filter((s: any) => s.status === 'ops_pending').length, tab: 'admission_status_overview' },
-        { label: 'Ops accepted', value: monthStudents.filter((s: any) => s.status === 'active').length, tab: 'enrolled_students', tone: 'text-[#256c1d]' },
-        { label: 'Cancelled admissions', value: monthStudents.filter((s: any) => s.status === 'cancelled').length, tab: 'enrolled_students', tone: 'text-red-600' },
+      <StatStrip title="Admission status" loading={stagesLoading} onNavigate={handleNavigate} items={[
+        { label: 'Verification pending', value: stageCount('verificationPending'), tab: 'admission_status_overview', tone: 'text-amber-600', hint: "Applications waiting to be checked by Sales before they move to Operations." },
+        { label: 'Payment pending', value: stageCount('paymentPending'), tab: 'admission_status_overview', tone: 'text-amber-600', hint: "Applications waiting for Finance to verify the payment." },
+        { label: 'Ops handover pending', value: stageCount('opsPending'), tab: 'admission_status_overview', tone: 'text-amber-600', hint: "Applications with Operations for document verification." },
+        { label: 'Enrolled', value: stageCount('enrolled'), tab: 'admission_status_overview', tone: 'text-[#256c1d]', hint: "Applications that have completed admission." },
+        { label: 'Sent back', value: stageCount('sentBack'), tab: 'admission_status_overview', tone: 'text-red-600', hint: "Applications rejected by a reviewer. Open the pipeline to see why and fix them." },
+        { label: 'Cancelled admissions', value: stageCount('cancelled'), tab: 'admission_status_overview', tone: 'text-red-600', hint: "Admissions that were cancelled or dropped." },
       ]} />
       </>)}
 
@@ -655,10 +691,12 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
               <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
                 <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight">Recent enrollments</h3>
-                    <p className="text-sm text-muted-foreground mt-0.5">Your latest admissions</p>
-                  </div>
+                  <CardHint text="Up to five of the students you enrolled or referred.">
+                    <div tabIndex={0} className="cursor-help">
+                      <h3 className="text-lg font-semibold tracking-tight">Recent enrollments</h3>
+                      <p className="text-sm text-muted-foreground mt-0.5">Your latest admissions</p>
+                    </div>
+                  </CardHint>
                   <Button variant="outline" onClick={() => handleNavigate('enrolled_students')} className="h-10 rounded-full px-5 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold">View all</Button>
                 </div>
                 <div className="p-5 sm:p-6 space-y-2">
@@ -679,10 +717,12 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
 
               <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
                 <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight">My targets</h3>
-                    <p className="text-sm text-muted-foreground mt-0.5">Progress against what you were assigned</p>
-                  </div>
+                  <CardHint text="Up to four of your targets, showing progress and what is left.">
+                    <div tabIndex={0} className="cursor-help">
+                      <h3 className="text-lg font-semibold tracking-tight">My targets</h3>
+                      <p className="text-sm text-muted-foreground mt-0.5">Progress against what you were assigned</p>
+                    </div>
+                  </CardHint>
                   <Button variant="outline" onClick={() => handleNavigate('targets')} className="h-10 rounded-full px-5 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold">View all</Button>
                 </div>
                 <div className="p-5 sm:p-6 space-y-2">
@@ -732,12 +772,6 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
           case 'student_status':
           case 'student_details_status':
           case 'my_total_admissions': return <StudentsPanel />;
-
-          // Payments
-          case 'payments':
-          case 'payment':
-          case 'payment_status':
-          case 'pending_payment': return <PaymentsPanel />;
 
           // Pipeline & Invites
           case 'invite_links': return <SalesInvitePanel />;
@@ -791,7 +825,7 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
 
           // Requests & Approvals
           case 'team_requests':
-          case 'approval_requests': return <EscalationsPanel />;
+          case 'approval_requests': return user?.role === 'sales_sub_admin' ? null : <EscalationsPanel />;
           case 'admission_approval': return <SalesAdminReviewPanel />;
           case 'support_requests': return <ComplaintsPanel />;
 
@@ -819,19 +853,21 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
   );
 }
 
-function StatStrip({ title, items, onNavigate, action, loading }: { title: string; action?: React.ReactNode; loading?: boolean; items: { label: string; value: any; tab: string; tone?: string }[]; onNavigate: (tab: string) => void }) {
+function StatStrip({ title, items, onNavigate, action, loading }: { title: string; action?: React.ReactNode; loading?: boolean; items: { label: string; value: any; tab: string; tone?: string; hint?: string }[]; onNavigate: (tab: string) => void }) {
   return (
     <section>
       <div className="flex items-center justify-between gap-3 mb-3"><h3 className="text-lg font-semibold tracking-tight">{title}</h3>{action}</div>
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 divide-x divide-y xl:divide-y-0 divide-slate-100">
+        <div className={`grid grid-cols-2 md:grid-cols-3 ${items.length === 6 ? 'xl:grid-cols-6' : 'xl:grid-cols-5'} divide-x divide-y xl:divide-y-0 divide-slate-100`}>
           {items.map((k) => (
-            <button key={k.label} type="button" onClick={() => onNavigate(k.tab)} className="text-left p-5 sm:p-6 hover:bg-[#f7faf6] transition-colors">
+            <CardHint key={k.label} text={k.hint}>
+            <button type="button" onClick={() => onNavigate(k.tab)} className="text-left p-5 sm:p-6 hover:bg-[#f7faf6] transition-colors">
               <p className="text-sm font-medium text-slate-500">{k.label}</p>
               {loading
                 ? <div className="mt-3 h-8 w-20 rounded-full bg-slate-100 animate-pulse" aria-label="Loading" />
                 : <p className={`text-2xl sm:text-3xl font-semibold tracking-tight mt-2 tabular-nums ${k.tone || 'text-slate-900'}`}>{k.value}</p>}
             </button>
+            </CardHint>
           ))}
         </div>
       </div>

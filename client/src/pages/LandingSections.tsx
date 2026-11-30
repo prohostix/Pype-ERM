@@ -6,29 +6,29 @@ import { PREMIUM_CARD } from './cardStyles';
 import { LandingShowcase } from './LandingShowcase';
 
 const PRICING_FACTORS = [
-  { icon: Layers, title: 'Modules', body: 'Choose the departments and features your institution needs.' },
-  { icon: Users, title: 'Users', body: 'The number of staff who need access to the platform.' },
-  { icon: GraduationCap, title: 'Enrollments', body: 'The number of students you expect to enroll.' },
-  { icon: HardDrive, title: 'Storage', body: 'Space for student documents, records and other files.' },
-  { icon: CalendarClock, title: 'Contract length', body: 'The period your plan covers.' },
+  { icon: Layers, title: 'Features', body: 'Choose the departments and features your institution needs.' },
+  { icon: Users, title: 'Staff', body: 'The number of staff who will use PYPE ERM.' },
+  { icon: GraduationCap, title: 'Students', body: 'The number of students you expect to admit.' },
+  { icon: HardDrive, title: 'File space', body: 'Room to keep student documents, records and other files.' },
+  { icon: CalendarClock, title: 'Plan period', body: 'How long your plan lasts.' },
 ];
 
 const PRICING_INCLUDED = [
-  'Setup of your structure, roles and fee rules',
-  'Web access and the Android app',
-  'Role-based access for every user',
+  'We set up your departments, staff duties and fee rules',
+  'Use it in a web browser or the Android app',
+  'Each person sees what their job needs',
   'Support from the team that builds PYPE ERM',
 ];
 
 const FAQS = [
-  { q: 'What is PYPE ERM?', a: 'PYPE ERM is an Education Resource Management platform that brings admissions, sales, finance, HR, payroll, collections and classes together in one system for educational institutions.' },
-  { q: 'How much does PYPE ERM cost?', a: 'Pricing is custom for each institution. Your quote depends on the modules you need, your number of users and enrollments, storage and contract length. Share your requirements and our team will prepare a quote.' },
-  { q: 'Who uses PYPE ERM?', a: 'Schools, colleges, coaching institutes and study centres. Users include management, HR, finance, sales, operations and collections teams, as well as faculty and students.' },
-  { q: 'What features does PYPE ERM offer?', a: 'Admission management, a sales pipeline, study-centre onboarding, HR and payroll, attendance tracking, fee collections, finance dashboards, programme management, internal marks and role-based access for every user.' },
-  { q: 'Does PYPE ERM handle fee installments and receipts?', a: 'Yes. Fee schedules, installments, payment links, reminders and receipts are built in, so collections teams always know what is paid and what is due.' },
-  { q: 'How do study centres register?', a: 'Study centres register using an invitation link from the organisation admin, submit their details and documents, and go through a verification and approval workflow.' },
-  { q: 'How do students apply?', a: 'Students can apply online through the student application portal by entering their details, choosing a programme and uploading documents.' },
-  { q: 'What does the Collections module do?', a: 'It manages fee payment schedules, tracks overdue and upcoming installments, sends payment reminders, and gives collections teams a dashboard of outstanding receivables.' },
+  { q: 'What is PYPE ERM?', a: 'PYPE ERM is software for running an educational institution. It keeps admissions, sales, money, staff, salaries, fee collection and classes together in one place.' },
+  { q: 'How much does PYPE ERM cost?', a: 'The price is different for each institution. It depends on the features you choose, how many staff and students you have, how much file space you need and how long your plan lasts. Tell us what you need and our team will give you a price.' },
+  { q: 'Who uses PYPE ERM?', a: 'Schools, colleges, coaching institutes and study centres. It is used by managers, office staff, accounts, sales and fee collection teams, teachers and students.' },
+  { q: 'What features does PYPE ERM offer?', a: 'Admissions, following up with interested students, adding new study centres, staff records and salaries, attendance, fee collection, money summaries, courses and internal marks. Each person sees what their job needs.' },
+  { q: 'Can PYPE ERM manage fee instalments and receipts?', a: 'Yes. It handles fee due dates, instalments, payment links, reminders and receipts, so your team always knows what is paid and what is still due.' },
+  { q: 'How do study centres register?', a: 'The institution sends an invitation link. The study centre opens it, fills in its details and uploads its documents. These are then checked and approved.' },
+  { q: 'How do students apply?', a: 'Students can apply online. They enter their details, choose a course and upload their documents.' },
+  { q: 'How does fee collection work?', a: 'It keeps track of when each fee is due, shows late and coming instalments, sends payment reminders and gives your team one screen with all unpaid fees.' },
 ];
 
 const Heading = ({ title, sub }: { title: string; sub: string }) => (
@@ -43,11 +43,11 @@ function Pricing({ onRequestQuote }: { onRequestQuote: () => void }) {
     <section id="pricing" className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 scroll-mt-24">
       <Heading
         title="Pricing"
-        sub="We prepare a quote for each institution instead of publishing fixed plans."
+        sub="We do not have fixed plans. We give each institution its own price."
       />
       <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
         <div className="lg:col-span-3">
-          <h3 className="font-semibold text-lg text-slate-900 mb-2">What your quote is based on</h3>
+          <h3 className="font-semibold text-lg text-slate-900 mb-2">What your price depends on</h3>
           <dl className="divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white px-5 sm:px-6 mt-4">
             {PRICING_FACTORS.map(({ icon: Icon, title, body }, i) => (
               <div key={title} {...reveal(i)} className="flex items-start gap-4 py-4">
@@ -74,7 +74,7 @@ function Pricing({ onRequestQuote }: { onRequestQuote: () => void }) {
             onClick={onRequestQuote}
             className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 h-12 rounded-full transition-colors"
           >
-            Get a custom quote <ArrowRight className="w-4 h-4" />
+            Ask for your price <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

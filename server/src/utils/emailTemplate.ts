@@ -15,7 +15,37 @@ export interface OrganizationBrandInfo {
   brandColor?: string | null;
   portalUrl?: string | null;
   fromName?: string | null;
+  studentSupport?: StudentSupport | null;
 }
+
+/** Contacts from "Student Portal Content", shown only on mails sent to students. */
+export interface StudentSupport {
+  academicEmail?: string;
+  financeEmail?: string;
+  generalEmail?: string;
+  supportPhone?: string;
+  terms?: { title?: string; body?: string }[];
+}
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const supportContacts = (support?: StudentSupport | null) =>
+  ([
+    ['Academic queries', support?.academicEmail, 'mailto:'],
+    ['Finance & billing', support?.financeEmail, 'mailto:'],
+    ['General office', support?.generalEmail, 'mailto:'],
+    ['Phone support', support?.supportPhone, 'tel:']
+  ] as const).filter(([, value]) => Boolean(value)).map(([label, value, scheme]) => ({
+    label,
+    value: value as string,
+    href: scheme + (scheme === 'tel:' ? (value as string).replace(/[^+0-9]/g, '') : value)
+  }));
+
+const supportText = (support?: StudentSupport | null) => {
+  const contacts = supportContacts(support).map(c => `${c.label}: ${c.value}`).join('\n');
+  return contacts ? `\n\nNeed help?\n${contacts}` : '';
+};
 
 export interface EmailDetailItem {
   label: string;
@@ -29,6 +59,8 @@ export interface EmailActionButton {
 }
 
 export interface BrandedEmailOptions {
+  support?: StudentSupport | null;
+  appendixHtml?: string;
   org: OrganizationBrandInfo;
   title: string;
   subtitle?: string;
@@ -42,16 +74,28 @@ export interface BrandedEmailOptions {
 }
 
 /**
- * Resolves a safe public image URL for the organization logo
+ * Resolves a logo to an address a mail client can load.
+ * Uploads live in a private bucket, so they go through the public /api/v1/uploads proxy.
+ * Embedded data: images are kept as they are; the sender turns them into inline attachments.
  */
-function resolveLogoUrl(logoPath?: string | null): string | null {
+export function resolveLogoUrl(logoPath?: string | null): string | null {
   if (!logoPath) return null;
-  if (logoPath.startsWith('http://') || logoPath.startsWith('https://') || logoPath.startsWith('data:image/')) {
-    return logoPath;
+  if (logoPath.startsWith('data:image/')) return logoPath;
+
+  const publicBase = (process.env.BACKEND_PUBLIC_URL || process.env.API_URL || process.env.FRONTEND_URL || 'https://pypeerm.com')
+    .replace(/\/+$/, '')
+    .replace(/\/api\/v1$/, '');
+
+  const isAbsolute = /^https?:\/\//i.test(logoPath);
+  const url = new URL(logoPath, 'http://localhost');
+  const isS3 = url.hostname.endsWith('amazonaws.com') && url.hostname.includes('s3');
+  const isUpload = url.pathname.startsWith('/uploads/') || url.pathname.startsWith('/api/v1/uploads/');
+  const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+
+  if (isS3 || (isUpload && (!isAbsolute || isLocal))) {
+    return `${publicBase}/api/v1/uploads/${url.pathname.split('/').pop()}`;
   }
-  const backendBase = (process.env.BACKEND_PUBLIC_URL || process.env.API_URL || 'http://localhost:6478').replace(/\/$/, '');
-  const cleanPath = logoPath.startsWith('/') ? logoPath : `/${logoPath}`;
-  return `${backendBase}${cleanPath}`;
+  return isAbsolute ? logoPath : `${publicBase}${url.pathname}`;
 }
 
 /**
@@ -68,7 +112,9 @@ export function renderBrandedEmailHtml(options: BrandedEmailOptions): string {
     contentHtml = '',
     details = [],
     actionButton,
-    secondaryNote
+    secondaryNote,
+    support,
+    appendixHtml
   } = options;
 
   const orgName = org.name || 'Educational Institution';
@@ -228,6 +274,15 @@ export function renderBrandedEmailHtml(options: BrandedEmailOptions): string {
 
           ${noteHtml}
 
+          ${appendixHtml || ''}
+
+          ${supportContacts(support).length ? `
+            <div style="margin-top: 24px; font-size: 13px; color: #475569; line-height: 1.8;">
+              <strong style="color: #0f172a;">Need help?</strong>
+              ${supportContacts(support).map(c => `<br>${c.label}: <a href="${escapeHtml(c.href)}" style="color: ${brandColor}; text-decoration: none; font-weight: 600;">${escapeHtml(c.value)}</a>`).join('')}
+            </div>
+          ` : ''}
+
           <div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #f1f5f9; font-size: 13px; color: #475569;">
             Warm regards,<br>
             <strong style="color: #0f172a;">${org.fromName || orgName}</strong>
@@ -301,6 +356,9 @@ export function buildCredentialsEmail(options: {
 
   const text = `Dear ${recipientName},\n\nWelcome to ${orgName}! Your ${roleTitle.toLowerCase()} account has been successfully configured.\n\nLogin Details:\nPortal: ${portalUrl}\nEmail: ${email}\nPassword: ${password}${userId ? `\nUser ID: ${userId}` : ''}\n\nPlease sign in and change your password upon your first login.\n\nWarm regards,\n${orgName}`;
 
+  const support = roleTitle === 'Student' ? org.studentSupport : null;
+  const help = supportText(support);
+
   const html = renderBrandedEmailHtml({
     org,
     title: `Welcome to ${orgName}`,
@@ -314,10 +372,11 @@ export function buildCredentialsEmail(options: {
       label: 'Sign In to Your Account',
       url: portalUrl
     },
-    secondaryNote: '<strong>Security Tip:</strong> For your protection, please do not share these credentials with anyone. We recommend changing your password after signing in for the first time.'
+    secondaryNote: '<strong>Security Tip:</strong> For your protection, please do not share these credentials with anyone. We recommend changing your password after signing in for the first time.',
+    support
   });
 
-  return { subject, text, html };
+  return { subject, text: text + help, html };
 }
 
 /**
@@ -348,6 +407,9 @@ export function buildAdmissionEmail(options: {
 
   const text = `Dear ${recipientName},\n\nCongratulations! Your admission for ${programName} has been officially approved and confirmed.\n\nAdmission Number: ${admissionNo}\nProgram: ${programName}\n\nWarm regards,\n${orgName}`;
 
+  const support = org.studentSupport;
+  const help = supportText(support);
+
   const html = renderBrandedEmailHtml({
     org,
     title: 'Congratulations on Your Admission!',
@@ -361,10 +423,11 @@ export function buildAdmissionEmail(options: {
       label: 'Open Student Portal',
       url: portalUrl
     },
-    secondaryNote: 'Keep this email for your records. Your Admission Number will be required for all future official correspondence, examinations, and fee payments.'
+    secondaryNote: 'Keep this email for your records. Your Admission Number will be required for all future official correspondence, examinations, and fee payments.',
+    support
   });
 
-  return { subject, text, html };
+  return { subject, text: text + help, html };
 }
 
 /**
@@ -402,6 +465,9 @@ export function buildFeeReceiptEmail(options: {
 
   const text = `Dear ${recipientName},\n\nThank you! We have received your payment of ${formattedAmount} against Receipt #${receiptNo}.\n\nDate: ${paymentDate}\nMode: ${paymentMode}\n\nWarm regards,\n${orgName}`;
 
+  const support = org.studentSupport;
+  const help = supportText(support);
+
   const html = renderBrandedEmailHtml({
     org,
     title: 'Payment Received Successfully',
@@ -411,7 +477,65 @@ export function buildFeeReceiptEmail(options: {
     badgeType: 'success',
     contentHtml: `<p>Thank you for your timely payment. Your transaction has been recorded in the financial ledger, and the summary of this installment is detailed below.</p>`,
     details,
-    secondaryNote: 'This is an official computer-generated receipt. You can also view and download full PDF statements anytime from your student portal.'
+    secondaryNote: 'This is an official computer-generated receipt. You can also view and download full PDF statements anytime from your student portal.',
+    support
+  });
+
+  return { subject, text: text + help, html };
+}
+
+/**
+ * Builds the welcome mail a student receives when first enrolled: programme, Terms & Conditions and support contacts.
+ * Login details are not included; they go in the credentials mail that follows.
+ */
+export function buildWelcomeEmail(options: {
+  org: OrganizationBrandInfo;
+  recipientName: string;
+  programName?: string;
+  admissionNo?: string;
+  loginUrl?: string;
+}): { subject: string; text: string; html: string } {
+  const { org, recipientName, programName, admissionNo } = options;
+  const orgName = org.name || 'Our Institution';
+  const support = org.studentSupport;
+  const terms = (support?.terms || []).filter(t => t.title || t.body);
+
+  const details: EmailDetailItem[] = [];
+  if (programName) details.push({ label: 'Program', value: programName });
+  if (admissionNo) details.push({ label: 'Admission Number', value: admissionNo });
+
+  const message = `Thank you for enrolling with ${orgName}. We are delighted to have you with us.`;
+
+  const subject = `Welcome to ${orgName}`;
+  const termsText = terms.length
+    ? `\n\nTerms & Conditions\n\n${terms.map((t, i) => `${i + 1}. ${t.title || ''}\n${t.body || ''}`).join('\n\n')}`
+    : '';
+  const detailsText = details.map(d => `${d.label}: ${d.value}`).join('\n');
+  const text = `Dear ${recipientName},\n\n${message}\n\n${detailsText}${termsText}${supportText(support)}\n\nWarm regards,\n${orgName}`;
+
+  const appendixHtml = terms.length ? `
+    <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #f1f5f9;">
+      <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Terms &amp; Conditions</div>
+      ${terms.map((t, i) => `
+        <div style="margin-bottom: 14px; font-size: 13px; color: #475569; line-height: 1.6;">
+          <strong style="color: #0f172a;">${i + 1}. ${escapeHtml(t.title || '')}</strong><br>
+          ${escapeHtml(t.body || '').replace(/\n/g, '<br>')}
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  const html = renderBrandedEmailHtml({
+    org,
+    title: `Welcome to ${escapeHtml(orgName)}`,
+    subtitle: programName ? `Your enrollment for ${escapeHtml(programName)} has been received.` : 'Your enrollment has been received.',
+    recipientName,
+    badgeText: 'Welcome',
+    badgeType: 'success',
+    contentHtml: `<p>${escapeHtml(message)}</p>`,
+    details,
+    appendixHtml,
+    support
   });
 
   return { subject, text, html };

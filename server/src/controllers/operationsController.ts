@@ -8,6 +8,7 @@ import { enqueueNotification } from '../utils/notificationQueue.js';
 import { can } from '../access/resolve.js';
 import type { PageRequest } from '../access/pageGuard.js';
 import { withoutPortalLogins } from '../access/partnerSecrets.js';
+import { getOrgPortalUrl } from '../utils/portalUrl.js';
 
 // Universities
 export const getUniversities = asyncHandler(async (req: AuthRequest, res: Response) => {
@@ -418,13 +419,14 @@ export const createStudyCenter = asyncHandler(async (req: PageRequest, res: Resp
   res.status(201).json({ success: true, data: withoutPortalLogins(req.user, [center])[0] });
 
   // Enqueue credentials email asynchronously
+  const portalUrl = await getOrgPortalUrl(req.user.organizationId);
   enqueueNotification({
     type: 'CUSTOM_EMAIL',
     data: {
       to: targetEmail,
       subject: 'Your Study Center Portal Credentials',
-      text: `Hello ${name} Admin,\n\nYour study center account has been created.\n\nLogin URL: ${process.env.FRONTEND_URL || 'http://localhost:5173'}\nEmail: ${targetEmail}\nPassword: ${generatedPassword}\n\nRegards,\nSchool Administration`,
-      html: `<p>Hello <strong>${name} Admin</strong>,</p><p>Your study center account has been created.</p><p><strong>Login URL:</strong> <a href="${process.env.FRONTEND_URL || 'http://localhost:5173'}">${process.env.FRONTEND_URL || 'http://localhost:5173'}</a><br/><strong>Email:</strong> ${targetEmail}<br/><strong>Password:</strong> ${generatedPassword}</p><p>Regards,<br/>School Administration</p>`,
+      text: `Hello ${name} Admin,\n\nYour study center account has been created.\n\nLogin URL: ${portalUrl}\nEmail: ${targetEmail}\nPassword: ${generatedPassword}\n\nRegards,\nSchool Administration`,
+      html: `<p>Hello <strong>${name} Admin</strong>,</p><p>Your study center account has been created.</p><p><strong>Login URL:</strong> <a href="${portalUrl}">${portalUrl}</a><br/><strong>Email:</strong> ${targetEmail}<br/><strong>Password:</strong> ${generatedPassword}</p><p>Regards,<br/>School Administration</p>`,
       organizationId: req.user.organizationId
     }
   });

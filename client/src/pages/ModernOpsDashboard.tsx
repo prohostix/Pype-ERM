@@ -1,5 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
 /* eslint-disable react-hooks/set-state-in-effect */
+import { useAuth } from '@/hooks/useAuth';
+import { OpsQuickActions } from '@/components/panels/OpsQuickActions';
+import { OpsSystemGuide } from '@/components/panels/OpsSystemGuide';
+import { CardHint } from '@/components/panels/CardHint';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
@@ -188,6 +192,8 @@ export function getOpsNavItems(role?: string) {
 
 function OverviewContent({ metrics, onNavigate }: { metrics: any; onNavigate: (tab: string) => void }) {
   const [showDocuments, setShowDocuments] = useState(false);
+  const { user } = useAuth();
+  const isOpsAdmin = user?.role === 'ops_admin' || user?.role === 'ops_sub_admin';
   const docsPending = Array.isArray(metrics.documentsPending) ? metrics.documentsPending.length : (metrics.documentsPending || 0);
   const rejectedStudents = Array.isArray(metrics.documentsPending)
     ? metrics.documentsPending.filter((s: any) => s.photoStatus === 'rejected' || s.unapprovedDocs?.some((d: any) => d.status === 'rejected'))
@@ -196,40 +202,47 @@ function OverviewContent({ metrics, onNavigate }: { metrics: any; onNavigate: (t
   return (
     <div className="space-y-6">
       <DocumentsPendingDialog open={showDocuments} onClose={() => setShowDocuments(false)} />
-      <div>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Operations Overview</h2>
-        <p className="text-muted-foreground text-sm mt-1.5">Monitor and manage daily operations</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Operations Overview</h2>
+          <p className="text-muted-foreground text-sm mt-1.5">Monitor and manage daily operations</p>
+        </div>
+        <div className="shrink-0"><OpsSystemGuide onNavigate={onNavigate} teamPermissions={user?.role === 'ops_admin'} /></div>
       </div>
+
+      {isOpsAdmin && <OpsQuickActions onNavigate={onNavigate} onDocuments={() => setShowDocuments(true)} />}
 
       {/* Operations metrics */}
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y divide-slate-100 [&>*:nth-child(-n+2)]:border-t-0">
-          <OpsMetricCard title="Total Students" value={metrics.totalStudents || 0} onClick={() => onNavigate('students')} />
+          <OpsMetricCard title="Total Students" hint="Students on your student list. Click to open it." value={metrics.totalStudents || 0} onClick={() => onNavigate('students')} />
           <OpsMetricCard
-            title="Verification Pendings"
+            title="Verification Pendings" hint="Applications waiting for Operations to check them. Click to review."
             value={metrics.pendingApplications || 0}
             note={metrics.pendingApplications > 0 ? 'Needs review' : 'All clear'}
             tone={metrics.pendingApplications > 0 ? 'warn' : undefined}
             onClick={() => onNavigate('admission_review')}
           />
-          <OpsMetricCard title="Uni Submission Pending" value={metrics.uniSubmissionsPending || 0} onClick={() => onNavigate('university_submission')} />
-          <OpsMetricCard title="Enrollment No Pending" value={metrics.enrollmentNumbersPending || 0} onClick={() => onNavigate('enrollment_number_update')} />
-          <OpsMetricCard title="Documents Pending" value={docsPending} note={metrics.documentsMissing > 0 ? `${metrics.documentsMissing} more have no documents` : undefined} onClick={() => setShowDocuments(true)} />
-          <OpsMetricCard title="Re-registration Pending" value={metrics.reRegistrationPending || 0} onClick={() => onNavigate('re_registration')} />
+          <OpsMetricCard title="Uni Submission Pending" hint="Approved students without an enrollment number who are not yet submitted to the university." value={metrics.uniSubmissionsPending || 0} onClick={() => onNavigate('university_submission')} />
+          <OpsMetricCard title="Enrollment No Pending" hint="Active students still waiting for an enrollment number." value={metrics.enrollmentNumbersPending || 0} onClick={() => onNavigate('enrollment_number_update')} />
+          <OpsMetricCard title="Documents Pending" hint="Current students with a document or photo not yet approved. Click to see them." value={docsPending} note={metrics.documentsMissing > 0 ? `${metrics.documentsMissing} more have no documents` : undefined} onClick={() => setShowDocuments(true)} />
+          <OpsMetricCard title="Re-registration Pending" hint="Active students who have not completed re-registration." value={metrics.reRegistrationPending || 0} onClick={() => onNavigate('re_registration')} />
           <OpsMetricCard
-            title="Admission Closing Alerts"
+            title="Admission Closing Alerts" hint="Students still pending more than 30 days after they were added."
             value={metrics.admissionAlerts || 0}
             tone={(metrics.admissionAlerts || 0) > 0 ? 'bad' : undefined}
             onClick={() => onNavigate('sessions')}
           />
-          <OpsMetricCard title="Today's Tasks" value={metrics.todaysTasks || 0} onClick={() => onNavigate('tasks')} />
+          <OpsMetricCard title="Today's Tasks" hint="Tasks due today." value={metrics.todaysTasks || 0} onClick={() => onNavigate('tasks')} />
         </div>
       </div>
 
       {rejectedStudents.length > 0 && (
         <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
           <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-            <h3 className="text-lg font-semibold tracking-tight">Students with Rejected Documents</h3>
+            <CardHint text="Students with a rejected photo or document that must be uploaded again.">
+              <h3 tabIndex={0} className="text-lg font-semibold tracking-tight cursor-help">Students with Rejected Documents</h3>
+            </CardHint>
             <span className="rounded-full bg-red-100 text-red-700 text-xs font-semibold px-3 py-1">{rejectedStudents.length}</span>
           </div>
           <div className="p-4 sm:p-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -254,8 +267,9 @@ function OverviewContent({ metrics, onNavigate }: { metrics: any; onNavigate: (t
   );
 }
 
-function OpsMetricCard({ title, value, note, tone, onClick }: { title: string; value: number | string; note?: string; tone?: 'warn' | 'bad'; onClick?: () => void }) {
+function OpsMetricCard({ title, value, note, tone, onClick, hint }: { hint?: string; title: string; value: number | string; note?: string; tone?: 'warn' | 'bad'; onClick?: () => void }) {
   return (
+    <CardHint text={hint}>
     <button type="button" className="text-left p-5 sm:p-6 hover:bg-[#f7faf6] transition-colors flex flex-col" onClick={onClick}>
       <p className="text-sm font-medium text-slate-500">{title}</p>
       <p className={cn('text-3xl font-semibold tracking-tight mt-2', tone === 'bad' ? 'text-red-600' : tone === 'warn' ? 'text-amber-600' : 'text-slate-900')}>
@@ -263,5 +277,6 @@ function OpsMetricCard({ title, value, note, tone, onClick }: { title: string; v
       </p>
       {note && <p className="text-xs text-muted-foreground mt-2">{note}</p>}
     </button>
+    </CardHint>
   );
 }

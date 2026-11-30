@@ -1,16 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
-import { RefreshCw, Search, Lock } from 'lucide-react';
+import { RefreshCw, Search, Lock, Send } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import api from '@/lib/api';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { mayOn } from '@/lib/access';
+import { confirmDialog } from '@/lib/confirm';
+
+const statusLabel = (status: string) => status.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+const selectClass = 'h-12 rounded-full bg-[#f4f6f3] border border-transparent px-4 text-sm text-slate-700';
 
 export function StudentPortalManagementPanel() {
   const { user } = useAuth();
@@ -32,29 +36,61 @@ export function StudentPortalManagementPanel() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
 
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+  const [sentFilter, setSentFilter] = useState('');
+  const [statuses, setStatuses] = useState<string[]>([]);
+  const [total, setTotal] = useState(0);
+  const [reload, setReload] = useState(0);
+  const [sendingId, setSendingId] = useState<string | null>(null);
+  const latestRequest = useRef(0);
+
   useEffect(() => {
-    setCurrentPage(1);
+    const timer = setTimeout(() => { setSearch(searchQuery.trim()); setCurrentPage(1); }, 350);
+    return () => clearTimeout(timer);
   }, [searchQuery]);
-  
+
   // Dialog State
   const [manageDialogOpen, setManageDialogOpen] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState<any>(null);
   const [password, setPassword] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
+  // Search, filters and paging run on the server; replies to older requests are ignored
   useEffect(() => {
-    fetchStudents();
-  }, []);
-
-  const fetchStudents = async () => {
+    const requestId = ++latestRequest.current;
     setLoading(true);
+    api.get('/students/portal-access', { params: { page: currentPage, limit: itemsPerPage, search, status: statusFilter, sent: sentFilter } })
+      .then(res => {
+        if (requestId !== latestRequest.current) return;
+        setStudents(res.data.data || []);
+        setTotal(res.data.total);
+        setStatuses(res.data.statuses || []);
+        // The last row of a page can drop out of a filter
+        if (currentPage > 1 && res.data.data.length === 0) setCurrentPage(p => Math.max(1, p - 1));
+      })
+      .catch(() => { if (requestId === latestRequest.current) toast.error('Failed to load students'); })
+      .finally(() => { if (requestId === latestRequest.current) setLoading(false); });
+  }, [currentPage, itemsPerPage, search, statusFilter, sentFilter, reload]);
+
+  const fetchStudents = () => setReload(n => n + 1);
+
+  const handleSendCredentials = async (student: any) => {
+    const again = student.credentialsSentAt ? ' They were sent before.' : '';
+    if (!(await confirmDialog({
+      title: 'Send login details?',
+      message: `${student.name} will receive their portal login by email at ${student.email}.${again} If the saved password no longer works, a new one is set.`,
+      confirmText: 'Send',
+    }))) return;
+    setSendingId(student.id);
     try {
-      const res = await api.get('/students');
-      setStudents(res.data.data || []);
-    } catch (error) {
-      toast.error('Failed to load students');
+      const res = await api.post(`/students/${student.id}/send-credentials`, {}, { timeout: 90000 });
+      toast.success(res.data.message);
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || 'Failed to send login details');
     } finally {
-      setLoading(false);
+      setSendingId(null);
+      fetchStudents();
     }
   };
 
@@ -147,14 +183,6 @@ export function StudentPortalManagementPanel() {
     }
   };
 
-  const filteredStudents = students.filter(s => 
-    s.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-    (s.enrollmentNo && s.enrollmentNo.toLowerCase().includes(searchQuery.toLowerCase())) ||
-    s.email.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const paginatedStudents = filteredStudents.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
-
   return (
     <div className="space-y-6 wizard-form">
       <div className="flex items-start justify-between flex-wrap gap-3">
@@ -169,7 +197,8 @@ export function StudentPortalManagementPanel() {
       </div>
 
       <div className="rounded-3xl bg-white border border-slate-100 p-4">
-        <div className="relative max-w-xl">
+        <div className="flex flex-wrap gap-3">
+        <div className="relative flex-1 min-w-[240px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <Input
             placeholder="Search students by name, email or enrollment..."
@@ -178,32 +207,43 @@ export function StudentPortalManagementPanel() {
             className="pl-11 h-12 rounded-full bg-[#f4f6f3] border-transparent"
           />
         </div>
+        <select aria-label="Student status" value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setCurrentPage(1); }} className={selectClass}>
+          <option value="">All statuses</option>
+          {statuses.map(st => <option key={st} value={st}>{statusLabel(st)}</option>)}
+        </select>
+        <select aria-label="Login details" value={sentFilter} onChange={e => { setSentFilter(e.target.value); setCurrentPage(1); }} className={selectClass}>
+          <option value="">Login details: all</option>
+          <option value="no">Not sent yet</option>
+          <option value="yes">Sent</option>
+        </select>
+        </div>
       </div>
 
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
         <div className="px-6 py-5 flex items-center justify-between border-b border-slate-100">
           <h3 className="text-lg font-semibold tracking-tight">Students</h3>
-          {!loading && <span className="rounded-full bg-[#eaf6e6] text-[#256c1d] text-xs font-semibold px-3 py-1">{filteredStudents.length} found</span>}
+          {!loading && <span className="rounded-full bg-[#eaf6e6] text-[#256c1d] text-xs font-semibold px-3 py-1">{total.toLocaleString()} found</span>}
         </div>
         <div className="p-4 sm:p-5">
           {loading ? (
             <div className="space-y-3">{[1, 2, 3].map(i => <div key={i} className="h-24 bg-slate-100 rounded-2xl animate-pulse" />)}</div>
-          ) : filteredStudents.length === 0 ? (
+          ) : students.length === 0 ? (
             <div className="text-center py-14 text-muted-foreground">
               <p className="text-sm">No students found</p>
             </div>
           ) : (
             <div className="space-y-3">
-              {paginatedStudents.map(student => (
+              {students.map(student => (
                 <div key={student.id} className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#f4f6f3] hover:bg-[#eef5ec] transition-colors">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-slate-900">{student.name}</span>
-                      {student.credentials ? (
-                        <Badge className="rounded-full border-0 px-3 bg-[#dff3da] text-[#256c1d] hover:bg-[#dff3da]">Active</Badge>
-                      ) : (
-                        <Badge className="rounded-full border-0 px-3 bg-slate-200/70 text-slate-600 hover:bg-slate-200/70">Inactive</Badge>
-                      )}
+                      <Badge className={`rounded-full border-0 px-3 ${student.status === 'active' ? 'bg-[#dff3da] text-[#256c1d] hover:bg-[#dff3da]' : 'bg-slate-200/70 text-slate-600 hover:bg-slate-200/70'}`}>
+                        {statusLabel(student.status)}
+                      </Badge>
+                      <Badge className={`rounded-full border-0 px-3 ${student.credentialsSentAt ? 'bg-sky-100 text-sky-700 hover:bg-sky-100' : 'bg-amber-100 text-amber-700 hover:bg-amber-100'}`}>
+                        {student.credentialsSentAt ? `Login sent ${new Date(student.credentialsSentAt).toLocaleDateString()}` : 'Login not sent'}
+                      </Badge>
                       {student.videoBlocked && (
                         <Badge className="rounded-full border-0 px-3 bg-red-100 text-red-700 hover:bg-red-100" title={student.videoBlockReason || undefined}>Videos blocked</Badge>
                       )}
@@ -233,10 +273,23 @@ export function StudentPortalManagementPanel() {
                       </Button>
                     )}
                     {mayEdit && (
+                      // The wrapper carries the hint, because a disabled button shows none
+                      <span title={student.status === 'active' ? undefined : 'Available once the student is active'}>
+                        <Button
+                          className="h-10 rounded-full px-5 bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold"
+                          disabled={student.status !== 'active' || sendingId !== null}
+                          onClick={() => handleSendCredentials(student)}
+                        >
+                          <Send className="w-4 h-4 mr-2" />
+                          {sendingId === student.id ? 'Sending...' : student.credentialsSentAt ? 'Resend Login' : 'Send Login'}
+                        </Button>
+                      </span>
+                    )}
+                    {mayEdit && (
                       <Button
                         className={student.credentials
                           ? 'h-10 rounded-full px-5 bg-white border border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold'
-                          : 'h-10 rounded-full px-5 bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold'}
+                          : 'h-10 rounded-full px-5 bg-white border border-slate-200 text-slate-700 hover:bg-[#eaf6e6] font-semibold'}
                         onClick={() => openManageDialog(student)}
                       >
                         Manage Access
@@ -246,7 +299,7 @@ export function StudentPortalManagementPanel() {
                 </div>
               ))}
               <ListPagination
-                total={filteredStudents.length}
+                total={total}
                 page={currentPage}
                 pageSize={itemsPerPage}
                 onPageChange={setCurrentPage}

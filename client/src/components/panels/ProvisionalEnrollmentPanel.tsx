@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,9 +27,11 @@ import { shrinkImage, TARGET_MAX_BYTES } from '@/lib/uploadFile';
 import { CS, numLocale } from '@/lib/currency';
 import { useAuth } from '@/hooks/useAuth';
 import { mayOn } from '@/lib/access';
-function Section({ icon: Icon, title, children }: { icon: React.ElementType; title: string; children: React.ReactNode }) {
+import { PageGuide } from '@/components/panels/PageGuide';
+import { PROVISIONAL_GUIDE } from '@/lib/pageGuides';
+function Section({ icon: Icon, title, tour, children }: { icon: React.ElementType; title: string; tour: string; children: React.ReactNode }) {
   return (
-  <section className="space-y-4">
+  <section data-tour={tour} className="space-y-4">
     <div className="flex items-center gap-3">
       <span className="w-9 h-9 rounded-full bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center"><Icon className="w-4 h-4" /></span>
       <h3 className="text-base font-semibold text-foreground">{title}</h3>
@@ -185,6 +187,29 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
       default: return selectedFeeStructure.billingCycle.replace('_', ' ');
     }
   })();
+
+  // The page demo picks an example program, so the parts that depend on one can be shown.
+  // Whatever was in the form is put back afterwards; nothing is submitted.
+  const formBeforeDemo = useRef<typeof form | null>(null);
+  useEffect(() => {
+    const show = (e: Event) => {
+      const view = (e as CustomEvent<string>).detail;
+      if (view === 'provisional-restore') {
+        if (formBeforeDemo.current) setForm(formBeforeDemo.current);
+        formBeforeDemo.current = null;
+        return;
+      }
+      if (view !== 'provisional-example' || form.programId) return;
+      // Prefer a program that has the most to show
+      const score = (p: any) => (p.specialisations?.length ? 2 : 0) + (p.feeStructures?.some((f: any) => Number(f.registrationFee) > 0) ? 1 : 0);
+      const example = [...filteredPrograms].sort((a, b) => score(b) - score(a))[0];
+      if (!example) return;
+      formBeforeDemo.current = form;
+      setForm({ ...form, programId: example.id, specialisation: '', universityId: example.university?.id || form.universityId });
+    };
+    window.addEventListener('page-tour:view', show);
+    return () => window.removeEventListener('page-tour:view', show);
+  });
 
   const handleReceiptChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -345,13 +370,18 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header */}
-      <div>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">Provisional Enrollment</h2>
-        <p className="text-muted-foreground text-sm mt-1.5 max-w-2xl">Quickly enroll a student with minimal details and send directly to Finance for receipt verification.</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">Provisional Enrollment</h2>
+          <p className="text-muted-foreground text-sm mt-1.5 max-w-2xl">Quickly enroll a student with minimal details and send directly to Finance for receipt verification.</p>
+        </div>
+        <div className="shrink-0">
+          <PageGuide guide={PROVISIONAL_GUIDE} can={{ pickEmployee: entryMode && !entryEmployee, create: mayCreate }} />
+        </div>
       </div>
 
       {entryMode && !entryEmployee && (
-        <div className="rounded-3xl bg-white border border-slate-100 p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div data-tour="prov-employee" className="rounded-3xl bg-white border border-slate-100 p-5 flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="flex-1 min-w-0">
             <label htmlFor="provisional-employee" className="text-sm font-semibold">Sales employee (gets the credit)</label>
             <p className="text-xs text-muted-foreground">Targets, incentives and reports count for this person.</p>
@@ -369,9 +399,9 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
         {/* Left: details */}
         <Card className="lg:col-span-3 rounded-3xl gap-0">
           <CardContent className="p-6 sm:p-8 space-y-9">
-            <Section icon={GraduationCap} title="Academic details">
+            <Section icon={GraduationCap} title="Academic details" tour="prov-academic">
               <div className="space-y-4">
-                <div className="space-y-1.5">
+                <div data-tour="prov-university" className="space-y-1.5">
                   <Label className="text-sm font-semibold flex items-center gap-1.5"><Building2 className="w-3.5 h-3.5 text-[#256c1d]" /> University</Label>
                   <Select
                     value={form.universityId}
@@ -387,7 +417,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
                   </Select>
                 </div>
 
-                <div className="space-y-1.5">
+                <div data-tour="prov-program" className="space-y-1.5">
                   <Label className="text-sm font-semibold flex items-center gap-1.5"><GraduationCap className="w-3.5 h-3.5 text-[#256c1d]" /> Program</Label>
                   <Select
                     value={form.programId}
@@ -414,7 +444,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
 
                 {/* Specialisation (required when the program has any): only the selected program's own specialisations */}
                 {selectedProgram?.specialisations && selectedProgram.specialisations.length > 0 && (
-                  <div className="space-y-1.5">
+                  <div data-tour="prov-specialisation" className="space-y-1.5">
                     <Label className="text-sm font-semibold flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-[#256c1d]" /> Specialisation <span className="text-rose-500">*</span>
                     </Label>
@@ -432,7 +462,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
                   </div>
                 )}
 
-                <div className="space-y-1.5">
+                <div data-tour="prov-session" className="space-y-1.5">
                   <Label className="text-sm font-semibold flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-[#256c1d]" /> Admission session <span className="text-xs text-muted-foreground font-normal">(optional)</span>
                   </Label>
@@ -463,18 +493,18 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
               </div>
             </Section>
 
-            <Section icon={User} title="Student details">
+            <Section icon={User} title="Student details" tour="prov-student">
               <div className="space-y-4">
-                <div className="space-y-1.5">
+                <div data-tour="prov-name" className="space-y-1.5">
                   <Label className="text-sm font-semibold">Student full name</Label>
                   <Input className="h-11 rounded-xl bg-[#f4f6f3] border-transparent focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20 text-sm px-4" value={form.studentName} onChange={e => setForm(f => ({ ...f, studentName: e.target.value }))} placeholder="John Doe" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
+                  <div data-tour="prov-email" className="space-y-1.5">
                     <Label className="text-sm font-semibold">Email</Label>
                     <Input className="h-11 rounded-xl bg-[#f4f6f3] border-transparent focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20 text-sm px-4" type="email" value={form.studentEmail} onChange={e => setForm(f => ({ ...f, studentEmail: e.target.value }))} placeholder="john@example.com" />
                   </div>
-                  <div className="space-y-1.5">
+                  <div data-tour="prov-phone" className="space-y-1.5">
                     <Label className="text-sm font-semibold">Phone number</Label>
                     <Input className="h-11 rounded-xl bg-[#f4f6f3] border-transparent focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20 text-sm px-4" value={form.studentPhone} onChange={e => setForm(f => ({ ...f, studentPhone: e.target.value }))} placeholder="+91 9876543210" />
                   </div>
@@ -482,12 +512,13 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
               </div>
             </Section>
 
-            <Section icon={IndianRupee} title="Payment">
+            <Section icon={IndianRupee} title="Payment" tour="prov-payment">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <Label className="text-sm font-semibold">Initial payment amount ({CS()})</Label>
                   {regFee > 0 && (
                     <button
+                      data-tour="prov-regfee"
                       type="button"
                       onClick={() => setForm(f => ({ ...f, initialPaymentAmount: String(regFee) }))}
                       className="text-[11px] text-[#256c1d] hover:underline font-semibold inline-flex items-center gap-1"
@@ -515,7 +546,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
         <div className="lg:col-span-2 space-y-5 sm:space-y-6 lg:sticky lg:top-24">
           {/* Program fee structure */}
           {selectedProgram ? (
-            <div className="rounded-3xl bg-[#0b1d14] text-white p-6 space-y-4 relative overflow-hidden">
+            <div data-tour="prov-fees" className="rounded-3xl bg-[#0b1d14] text-white p-6 space-y-4 relative overflow-hidden">
               <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(70% 60% at 50% 0%, rgba(84,185,71,.35), transparent 70%)' }} />
               <div className="relative flex items-start justify-between gap-3">
                 <div>
@@ -529,7 +560,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
 
               {selectedFeeStructure ? (
                 <div className="relative space-y-3">
-                  <div className="grid grid-cols-3 gap-2">
+                  <div data-tour="prov-fee-parts" className="grid grid-cols-3 gap-2">
                     {[['Registration', regFee], ['Tuition', tuitionFee], ['Exam', examFee]].map(([label, amt]) => (
                       <div key={label as string} className="rounded-2xl bg-white/10 p-3">
                         <span className="text-emerald-100/70 block text-[11px]">{label}</span>
@@ -543,7 +574,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
                       <span className="font-medium text-white">{CS()}{additionalFeesTotal.toLocaleString(numLocale())}</span>
                     </div>
                   )}
-                  <div className="flex items-end justify-between pt-3 border-t border-white/15">
+                  <div data-tour="prov-fee-total" className="flex items-end justify-between pt-3 border-t border-white/15">
                     <span className="text-xs font-medium text-emerald-100/70">Total program fee</span>
                     <span className="text-2xl font-semibold text-[#8ae47e] tracking-tight">{CS()}{totalCourseFee.toLocaleString(numLocale())}</span>
                   </div>
@@ -556,14 +587,14 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
               )}
             </div>
           ) : (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-muted-foreground">
+            <div data-tour="prov-fees" className="rounded-3xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-muted-foreground">
               <span className="w-12 h-12 rounded-full bg-[#f4f6f3] flex items-center justify-center mx-auto mb-3"><IndianRupee className="w-5 h-5" /></span>
               Select a program to see its fee structure.
             </div>
           )}
 
           {/* Receipt upload */}
-          <Card className="rounded-3xl gap-0">
+          <Card data-tour="prov-receipt" className="rounded-3xl gap-0">
             <CardContent className="p-6 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <Label className="text-base font-semibold">Payment receipt</Label>
@@ -666,7 +697,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
           </Card>
 
           {mayCreate && (
-            <Button
+            <Button data-tour="prov-submit"
               className="w-full h-12 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-none"
               onClick={handleSubmit}
               disabled={submitting || compressing}

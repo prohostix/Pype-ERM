@@ -1887,8 +1887,9 @@ export const exportAttendance = asyncHandler(async (req: AuthRequest, res: Respo
     where.employeeId = employeeId;
   }
 
+  // Staff attendance only: students share this table and must never be in the report
   const scopedBranchId = getScopedBranchId(req);
-  if (scopedBranchId) where.user = { branchId: scopedBranchId };
+  where.user = { role: { not: 'student' }, ...(scopedBranchId ? { branchId: scopedBranchId } : {}) };
   
   if (startDate || endDate) {
     where.date = {};

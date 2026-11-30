@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   Mail, MessageSquare, Send, CheckCircle2, AlertCircle, Eye, EyeOff,
   Save, RefreshCw, Sparkles, ShieldCheck, PhoneCall, ExternalLink,
   FileText, Check, Copy, HelpCircle, Layers, Palette, Smartphone, Monitor,
-  History, RotateCcw, Search, Filter, Clock, ChevronLeft, ChevronRight, Info, X
+  History, RotateCcw, Search, Filter, Clock, Info, X
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,6 +16,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import api from '@/lib/api';
+import { ListPagination } from '@/components/ui/list-pagination';
+import { confirmDialog } from '@/lib/confirm';
 
 const SMTP_PRESETS: Record<string, { host: string; port: number; secure: boolean }> = {
   gmail: { host: 'smtp.gmail.com', port: 587, secure: false },
@@ -83,6 +85,22 @@ const TEMPLATE_DEFINITIONS = [
   }
 ];
 
+const PURPOSES: Record<string, string> = {
+  FEE_RECEIPT: 'Fee Receipt',
+  STUDENT_CREDENTIALS: 'Student Credentials',
+  STUDENT_WELCOME: 'Welcome',
+  PAYMENT_REMINDER: 'Fee Reminder',
+  LEAD_WELCOME: 'Lead Welcome',
+  BULK_EMAIL: 'Bulk Email',
+  BULK_WHATSAPP: 'WhatsApp Campaign',
+  CUSTOM_EMAIL: 'Notification',
+};
+// The WhatsApp message sent on enrollment is logged under the credentials category
+const purposeLabel = (log: { type: string; category?: string }) =>
+  log.type === 'whatsapp' && log.category === 'STUDENT_CREDENTIALS'
+    ? 'Admission Confirmation'
+    : PURPOSES[log.category || ''] || log.category || 'Notification';
+
 export function CommunicationSettingsPanel() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -139,7 +157,7 @@ export function CommunicationSettingsPanel() {
   const [waTestResult, setWaTestResult] = useState<{ success: boolean; message: string } | null>(null);
 
   // Email Template Preview States
-  const [previewTemplateType, setPreviewTemplateType] = useState<'credentials' | 'admission' | 'receipt'>('credentials');
+  const [previewTemplateType, setPreviewTemplateType] = useState<'welcome' | 'credentials' | 'admission' | 'receipt'>('credentials');
   const [templatePreview, setTemplatePreview] = useState<{ subject: string; text: string; html: string; brandInfo: any } | null>(null);
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [previewDevice, setPreviewDevice] = useState<'desktop' | 'mobile'>('desktop');
@@ -154,34 +172,52 @@ export function CommunicationSettingsPanel() {
   const [logSearch, setLogSearch] = useState('');
   const [logPage, setLogPage] = useState(1);
   const [logPagination, setLogPagination] = useState({ total: 0, totalPages: 1 });
+  const [logLimit, setLogLimit] = useState(10);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const logRequest = useRef(0);
   const [logStats, setLogStats] = useState({ total: 0, sent: 0, failed: 0, emailCount: 0, whatsappCount: 0 });
   const [selectedLog, setSelectedLog] = useState<any | null>(null);
 
   const fetchLogs = async () => {
+    const requestId = ++logRequest.current;
     setLoadingLogs(true);
     try {
       const res = await api.get('/organizations/communication-logs', {
         params: {
           type: logFilterType,
           status: logFilterStatus,
-          search: logSearch,
+          search: debouncedSearch,
           page: logPage,
-          limit: 15
+          limit: logLimit
         }
       });
+      if (requestId !== logRequest.current) return;
       if (res.data?.success) {
         setLogs(res.data.data.logs || []);
         setLogPagination(res.data.data.pagination || { total: 0, totalPages: 1 });
         setLogStats(res.data.data.stats || { total: 0, sent: 0, failed: 0, emailCount: 0, whatsappCount: 0 });
+        // A resend can move the last row of a page out of the filter
+        if (logPage > 1 && res.data.data.logs?.length === 0) setLogPage(p => Math.max(1, p - 1));
       }
     } catch (err: any) {
-      console.error('Failed to load communication logs:', err);
+      if (requestId === logRequest.current) toast.error(err.response?.data?.message || 'Failed to load communication logs');
     } finally {
-      setLoadingLogs(false);
+      if (requestId === logRequest.current) setLoadingLogs(false);
     }
   };
 
+  useEffect(() => {
+    const timer = setTimeout(() => { setDebouncedSearch(logSearch.trim()); setLogPage(1); }, 350);
+    return () => clearTimeout(timer);
+  }, [logSearch]);
+
   const handleResend = async (logItem: any) => {
+    // A second copy of a delivered message is easy to send by accident
+    if (logItem.status !== 'failed' && !(await confirmDialog({
+      title: 'Send again?',
+      message: `This message was already sent. ${logItem.recipientName || logItem.recipient} will receive another copy.`,
+      confirmText: 'Send again',
+    }))) return;
     setResendingId(logItem.id);
     try {
       const res = await api.post(`/organizations/communication-logs/${logItem.id}/resend`);
@@ -191,6 +227,7 @@ export function CommunicationSettingsPanel() {
       }
     } catch (err: any) {
       toast.error(err.response?.data?.message || err.message || 'Failed to resend message');
+      fetchLogs(); // the entry now carries the new failure reason
     } finally {
       setResendingId(null);
     }
@@ -212,7 +249,7 @@ export function CommunicationSettingsPanel() {
     if (activeTab === 'audit_logs') {
       fetchLogs();
     }
-  }, [activeTab, logFilterType, logFilterStatus, logPage]);
+  }, [activeTab, logFilterType, logFilterStatus, logPage, logLimit, debouncedSearch]);
 
   const fetchTemplatePreview = async (type = previewTemplateType) => {
     setLoadingPreview(true);
@@ -243,7 +280,8 @@ export function CommunicationSettingsPanel() {
     try {
       const res = await api.post('/organizations/communication-settings/test-smtp', {
         ...smtp,
-        targetEmail: testEmailTarget
+        targetEmail: testEmailTarget,
+        templateType: previewTemplateType
       });
       toast.success(res.data.message || `Sample branded email dispatched to ${testEmailTarget}!`);
     } catch (err: any) {
@@ -682,6 +720,15 @@ export function CommunicationSettingsPanel() {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2 border-t">
                 {/* Template Type Buttons */}
                 <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={previewTemplateType === 'welcome' ? 'default' : 'outline'}
+                    onClick={() => setPreviewTemplateType('welcome')}
+                    className="text-xs"
+                  >
+                    👋 Welcome
+                  </Button>
                   <Button
                     type="button"
                     size="sm"
@@ -1210,7 +1257,7 @@ export function CommunicationSettingsPanel() {
                     <SelectContent>
                       <SelectItem value="all">All Statuses</SelectItem>
                       <SelectItem value="failed">Failed Only</SelectItem>
-                      <SelectItem value="sent">Sent / Delivered</SelectItem>
+                      <SelectItem value="sent">Sent</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -1284,21 +1331,7 @@ export function CommunicationSettingsPanel() {
 
                             {/* Purpose / Category */}
                             <td className="py-3 px-4">
-                              {log.category === 'FEE_RECEIPT' ? (
-                                <Badge className="bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 border-purple-200 hover:bg-purple-100 text-[10px]">
-                                  Fee Receipt
-                                </Badge>
-                              ) : log.category === 'STUDENT_CREDENTIALS' ? (
-                                <Badge className="bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 border-blue-200 hover:bg-blue-100 text-[10px]">
-                                  Student Credentials
-                                </Badge>
-                              ) : log.category === 'PAYMENT_REMINDER' ? (
-                                <Badge className="bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border-amber-200 hover:bg-amber-100 text-[10px]">
-                                  Fee Reminder
-                                </Badge>
-                              ) : (
-                                <Badge variant="secondary" className="text-[10px]">{log.category || 'Notification'}</Badge>
-                              )}
+                              <Badge variant="secondary" className="text-[10px]">{purposeLabel(log)}</Badge>
                             </td>
 
                             {/* Subject / Message preview */}
@@ -1342,7 +1375,7 @@ export function CommunicationSettingsPanel() {
                               ) : (
                                 <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 gap-1 font-semibold text-[11px] py-0.5">
                                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                                  <span>Delivered</span>
+                                  <span>Sent</span>
                                 </Badge>
                               )}
                             </td>
@@ -1387,36 +1420,14 @@ export function CommunicationSettingsPanel() {
                 </div>
               )}
 
-              {/* Pagination */}
-              {logPagination.totalPages > 1 && (
-                <div className="p-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
-                  <div>
-                    Page {logPage} of {logPagination.totalPages} ({logPagination.total} total logs)
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setLogPage((p) => Math.max(1, p - 1))}
-                      disabled={logPage <= 1 || loadingLogs}
-                      className="h-7 px-2 text-xs"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5 mr-1" />
-                      Prev
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setLogPage((p) => Math.min(logPagination.totalPages, p + 1))}
-                      disabled={logPage >= logPagination.totalPages || loadingLogs}
-                      className="h-7 px-2 text-xs"
-                    >
-                      Next
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </Button>
-                  </div>
-                </div>
-              )}
+              <ListPagination
+                className="px-4 pb-4"
+                total={logPagination.total}
+                page={logPage}
+                pageSize={logLimit}
+                onPageChange={setLogPage}
+                onPageSizeChange={(size) => { setLogLimit(size); setLogPage(1); }}
+              />
             </CardContent>
           </Card>
         </TabsContent>
@@ -1456,7 +1467,7 @@ export function CommunicationSettingsPanel() {
 
                 <div>
                   <div className="text-slate-400 text-[10px] uppercase font-semibold">Purpose</div>
-                  <div className="font-medium text-slate-800 dark:text-slate-200 mt-1">{selectedLog.category}</div>
+                  <div className="font-medium text-slate-800 dark:text-slate-200 mt-1">{purposeLabel(selectedLog)}</div>
                 </div>
 
                 <div>

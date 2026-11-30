@@ -3,24 +3,30 @@ import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { findCurrency, getOrgCurrencyCode } from '../utils/currency.js';
-import { OPS_PENDING_STATUSES } from './enrollmentReviewController.js';
+import { OPS_PENDING_STATUSES, deptReviewWhere } from './enrollmentReviewController.js';
+import { applyStudentScope } from './studentController.js';
 
-/** Students an Operations sub admin's overview covers */
-const subAdminStudentFilter = (assignedIds: any) => [
-  { enrolledBy: null },
-  { referredBy: null },
-  { enrolledBy: { in: assignedIds } },
-  { referredBy: { in: assignedIds } }
-];
+const isOpsRole = (role: string) => role === 'ops_admin' || role === 'ops_sub_admin';
+
+/** The students on this person's student list */
+const dashboardStudentWhere = async (req: AuthRequest) => {
+  const where: any = { organizationId: req.user.organizationId };
+  if (isOpsRole(req.user.role)) await applyStudentScope({ user: req.user, query: {} }, where);
+  return where;
+};
+
+// Students who have left or were refused have no documents or re-registration waiting
+const CLOSED_STUDENT_STATUSES = ['dropped', 'rejected', 'cancelled', 'department_rejected'];
 
 const documentsOf = (s: any): any[] => (Array.isArray(s.documents) ? s.documents : []);
 
 /** Uploaded and waiting on Operations: an unapproved document or photo, or a rejected photo */
 const pendingDocumentStudents = (students: any[]) => students.filter(s => {
+  if (CLOSED_STUDENT_STATUSES.includes(s.status)) return false;
   const docs = documentsOf(s);
   const photoStatus = (s.admissionProgress as any)?.photoStatus;
   if (photoStatus === 'rejected') return true;
-  return docs.length > 0 && (docs.some((d: any) => d && d.status !== 'approved') || photoStatus !== 'approved');
+  return docs.some((d: any) => d && d.status !== 'approved') || (Boolean(s.photo) && photoStatus !== 'approved');
 }).map(s => ({
   id: s.id,
   name: s.name,
@@ -33,15 +39,11 @@ const pendingDocumentStudents = (students: any[]) => students.filter(s => {
 export const getDocumentsPending = asyncHandler(async (req: AuthRequest, res: Response) => {
   const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
   const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '10'), 10) || 10));
-  const where: any = { organizationId: req.user.organizationId };
-  if (req.user.role === 'ops_sub_admin') {
-    const user = await prisma.user.findUnique({ where: { id: req.user.id }, select: { assignedSalesUsers: true } });
-    where.OR = subAdminStudentFilter(Array.isArray(user?.assignedSalesUsers) ? user.assignedSalesUsers : []);
-  }
+  const where = await dashboardStudentWhere(req);
   // The rule reads inside JSON fields, so it is applied here and only the requested page is sent
   const students = await prisma.student.findMany({
     where,
-    select: { id: true, name: true, enrollmentNo: true, admissionProgress: true, documents: true },
+    select: { id: true, name: true, status: true, photo: true, enrollmentNo: true, admissionProgress: true, documents: true },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }]
   });
   const pending = pendingDocumentStudents(students);
@@ -204,32 +206,21 @@ export const getDashboardMetrics = asyncHandler(async (req: AuthRequest, res: Re
   }
 
   if (['ops_admin', 'ops_sub_admin', 'ceo', 'general_manager', 'org_admin'].includes(role)) {
-    let studentWhere: any = { ...orgQuery };
-    let enrollmentWhere: any = { ...orgQuery };
+    const studentWhere = isOpsRole(role) ? await dashboardStudentWhere(req) : { ...orgQuery };
+    // Operations count exactly what Admission Review lists
+    const enrollmentWhere = isOpsRole(role)
+      ? await deptReviewWhere(req, { in: OPS_PENDING_STATUSES })
+      : { ...orgQuery, status: { in: OPS_PENDING_STATUSES } };
 
-    if (role === 'ops_sub_admin') {
-      const opsSubAdmin = await prisma.user.findUnique({ where: { id: req.user.id }, select: { assignedSalesUsers: true } });
-      const assignedIds = Array.isArray(opsSubAdmin?.assignedSalesUsers) ? opsSubAdmin.assignedSalesUsers : [];
-      
-      studentWhere.OR = subAdminStudentFilter(assignedIds);
-
-      enrollmentWhere.OR = [
-        { salesUserId: null },
-        { salesUserId: { in: assignedIds } }
-      ];
-    }
-
-    if (metrics.totalStudents === undefined || role === 'ops_sub_admin') {
+    if (metrics.totalStudents === undefined || isOpsRole(role)) {
       metrics.totalStudents = await prisma.student.count({ where: studentWhere });
     }
-    
-    metrics.pendingApplications = await prisma.enrollment.count({
-      where: { ...enrollmentWhere, status: { in: OPS_PENDING_STATUSES } }
-    });
-    
+
+    metrics.pendingApplications = await prisma.enrollment.count({ where: enrollmentWhere });
+
     const studentsStatus = await prisma.student.findMany({
       where: studentWhere,
-      select: { id: true, name: true, status: true, isPrevious: true, enrollmentNo: true, admissionProgress: true, reregStatus: true, documents: true }
+      select: { id: true, name: true, status: true, isPrevious: true, photo: true, enrollmentNo: true, admissionProgress: true, reregStatus: true, documents: true }
     });
     
     // Only approved, ongoing students without a number are waiting on university submission and numbering
@@ -240,10 +231,12 @@ export const getDashboardMetrics = asyncHandler(async (req: AuthRequest, res: Re
       return !prog?.universitySubmitted && !prog?.uni_sub?.completed;
     }).length;
     
-    metrics.documentsMissing = studentsStatus.filter(s => documentsOf(s).length === 0).length;
+    metrics.documentsMissing = studentsStatus.filter(s => !CLOSED_STUDENT_STATUSES.includes(s.status) && documentsOf(s).length === 0).length;
     metrics.documentsPending = pendingDocumentStudents(studentsStatus);
     
+    // Only admitted, ongoing students can be due to re-register (same rule as the Re-registration page)
     metrics.reRegistrationPending = studentsStatus.filter(s => {
+      if (s.status !== 'active' || s.isPrevious) return false;
       const rereg = s.reregStatus as any;
       return !rereg || !rereg.completed;
     }).length;
@@ -251,7 +244,7 @@ export const getDashboardMetrics = asyncHandler(async (req: AuthRequest, res: Re
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
     metrics.admissionAlerts = await prisma.student.count({
-      where: { ...orgQuery, status: 'pending', createdAt: { lte: thirtyDaysAgo } }
+      where: { AND: [studentWhere, { status: 'pending', createdAt: { lte: thirtyDaysAgo } }] }
     });
     
     const today = new Date();

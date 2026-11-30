@@ -9,6 +9,7 @@ import api from '@/lib/api';
 import { toast } from 'sonner';
 import { PublicFooter } from './PublicFooter';
 import { reveal, useScrollEffects } from './scrollEffects';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export const NAV_LINKS = [
   { href: '/#valuable-features', label: 'Features' },
@@ -105,11 +106,7 @@ export function MarketingShell({ children }: Props) {
       <header className="absolute top-0 z-50 w-full bg-transparent">
         <div className="px-4 sm:px-8 h-16 md:h-[72px] grid grid-cols-[auto_1fr_auto] items-center gap-4">
           <a href="/" className="flex items-center gap-2.5 md:gap-3.5">
-            <img src="/erm-logo-green.png" alt="PYPE ERM Logo" className="block h-10 md:h-12 w-auto" />
-            <span className="flex items-baseline gap-1.5 whitespace-nowrap select-none leading-none">
-              <span className="text-xl sm:text-2xl md:text-[28px] font-bold tracking-tight text-slate-500">pype</span>
-              <span className="text-base sm:text-xl md:text-[21px] font-black tracking-wider text-slate-900">ERM</span>
-            </span>
+            <BrandLogo className="text-[22px] sm:text-[26px] md:text-[31px]" />
           </a>
           <nav className="hidden md:flex items-center justify-center gap-1 lg:gap-3" aria-label="Main">
             {NAV_LINKS.map(l => (
@@ -124,11 +121,11 @@ export function MarketingShell({ children }: Props) {
             ))}
           </nav>
           <div className="flex items-center gap-2 justify-self-end">
-            <Button variant="ghost" className="hidden sm:inline-flex text-slate-600 hover:text-slate-900 font-semibold text-xs sm:text-sm px-3 h-10" onClick={() => (window.location.pathname = '/login')}>
-              Log in
+            <Button variant="ghost" className="login-link hidden sm:inline-flex text-slate-900 hover:bg-transparent dark:hover:bg-transparent font-bold text-xs sm:text-sm px-3 h-10" onClick={() => (window.location.pathname = '/login')}>
+              <span>Log in</span>
             </Button>
             <Button
-              className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 shadow-[0_6px_20px_-8px_rgba(16,24,40,0.2)] font-medium text-xs sm:text-sm px-3 sm:px-5 rounded-full h-10 gap-1.5"
+              className="glow-border bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 shadow-[0_6px_20px_-8px_rgba(16,24,40,0.2)] font-medium text-xs sm:text-sm px-3 sm:px-5 rounded-full h-10 gap-1.5"
               onClick={() => openInquiry()}
             >
               Book a Demo <ArrowUpRight className="hidden sm:block w-3.5 h-3.5" />

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { awaitsReRegistration } from '@/lib/opsPending';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -41,7 +42,7 @@ export function ReRegistrationPanel() {
         api.get('/students?reregCompleted=false'),
         api.get('/students?reregCompleted=true')
       ]);
-      setStudents(pendingRes.data.data || []);
+      setStudents((pendingRes.data.data || []).filter(awaitsReRegistration));
       setCompletedStudents(completedRes.data.data || []);
     } catch (e) {
       console.error(e);

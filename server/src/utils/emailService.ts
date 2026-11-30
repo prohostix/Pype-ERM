@@ -9,6 +9,7 @@ import {
 } from './emailTemplate.js';
 
 import { getOrgCurrencyCode } from './currency.js';
+import { buildPortalUrl } from './portalUrl.js';
 /**
  * Retrieves the full branding details for an organization
  */
@@ -23,6 +24,7 @@ export async function getOrganizationBrandInfo(organizationId: string): Promise<
       phone: true,
       address: true,
       loginBranding: true,
+      customLoginSlug: true,
       metadata: true
     }
   });
@@ -38,8 +40,9 @@ export async function getOrganizationBrandInfo(organizationId: string): Promise<
     phone: org?.phone,
     address: org?.address,
     brandColor: loginBranding?.primaryColor || '#1e40af',
-    portalUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
-    fromName: smtp?.fromName || org?.name || 'Educational Institution'
+    portalUrl: buildPortalUrl(org?.customLoginSlug),
+    fromName: smtp?.fromName || org?.name || 'Educational Institution',
+    studentSupport: (org?.metadata as any)?.studentPortalConfig
   };
 }
 
@@ -82,6 +85,7 @@ export const sendEmail = async (
           phone: true,
           address: true,
           loginBranding: true,
+          customLoginSlug: true,
           metadata: true
         }
       });
@@ -112,7 +116,7 @@ export const sendEmail = async (
             phone: org.phone,
             address: org.address,
             brandColor: loginBranding?.primaryColor || '#1e40af',
-            portalUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
+            portalUrl: buildPortalUrl(org?.customLoginSlug),
             fromName: smtp?.fromName || org.name
           },
           title: subject,
@@ -135,7 +139,7 @@ export const sendEmail = async (
 
   if (!host || !user || !pass) {
     console.log('⚠️ SMTP host, user, or pass not configured. Email logged to console.');
-    return;
+    return false;
   }
 
   try {
@@ -156,11 +160,14 @@ export const sendEmail = async (
       subject,
       text,
       html: finalHtml,
-      attachments
+      attachments,
+      attachDataUrls: true // mail clients block data: images, so send them inline (cid)
     });
     console.log(`✅ Email sent successfully to ${to}`);
+    return true;
   } catch (err: any) {
     console.error(`❌ Failed to send email to ${to}:`, err.message);
+    return false;
   }
 };
 

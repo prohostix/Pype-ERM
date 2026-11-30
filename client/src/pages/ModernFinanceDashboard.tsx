@@ -1,5 +1,8 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 /* eslint-disable react-refresh/only-export-components */
+import { FinanceSystemGuide } from '@/components/panels/FinanceSystemGuide';
+import { FinanceQuickActions } from '@/components/panels/FinanceQuickActions';
+import { useAuth } from '@/hooks/useAuth';
 import { useState, useEffect } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { InvoicesPanel } from '@/components/panels/InvoicesPanel';
@@ -177,6 +180,7 @@ export function getFinanceNavItems() {
 // ─── Overview Content ─────────────────────────────────────────────────────────
 
 function OverviewContent({ onNavigate }: any) {
+  const { user } = useAuth();
   const [data, setData] = useState<any>(null);
   const [branches, setBranches] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -246,11 +250,14 @@ function OverviewContent({ onNavigate }: any) {
             <option value="this_month">This Month</option>
             <option value="all">All Time</option>
           </select>
+          <FinanceSystemGuide onNavigate={onNavigate} teamPermissions={user?.role === 'finance_admin'} />
           <Button onClick={fetchDashboardData} variant="outline" size="icon" className="h-11 w-11 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6]">
             <RefreshCw className="w-4 h-4" />
           </Button>
         </div>
       </div>
+
+      <FinanceQuickActions onNavigate={onNavigate} />
 
       {/* Summary strip */}
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">

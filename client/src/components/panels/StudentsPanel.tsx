@@ -10,6 +10,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { PageGuide } from '@/components/panels/PageGuide';
+import { ADD_STUDENT_GUIDE, STUDENTS_GUIDE } from '@/lib/pageGuides';
+import { isSalesUser } from '@/lib/salesUser';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -408,6 +411,8 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
   const canSend = may('send', byRole);
   const canDelete = may('delete', ['org_admin', 'superadmin'].includes(user?.role || ''));
   const canDownload = may('download', true);
+  // Sales staff do not get the payment schedule or the student's portal login
+  const salesUser = isSalesUser(user);
   // Someone given this page without a finance role is not sent fees or payments
   const feesHidden = Boolean(user?.access?.students?.view?.allowed && !user.access.students.view.byDefault && !user.access.invoices?.view?.allowed);
   const [students, setStudents] = useState<any[]>([]);
@@ -418,6 +423,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [viewingProfileStudent, setViewingProfileStudent] = useState<any>(null);
+  const [tourProfile, setTourProfile] = useState(false); // play the profile demo on arrival
 
   useEffect(() => {
     if (triggerOpen !== undefined) {
@@ -1562,6 +1568,28 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
       { label: 'Documents', type: 'documents', icon: FileText },
       { label: 'Payment Receipt', type: 'receipt', icon: CreditCard },
     ];
+
+  // The form demo asks to see a step. This only changes the step shown: nothing is checked or saved.
+  const stepBeforeDemo = useRef<number | null>(null);
+  useEffect(() => {
+    if (!dialogOpen && !inline) return;
+    const show = (e: Event) => {
+      const view = (e as CustomEvent<string>).detail;
+      if (view === 'form-restore') {
+        if (stepBeforeDemo.current !== null) setFormStep(stepBeforeDemo.current);
+        stepBeforeDemo.current = null;
+        return;
+      }
+      const idx = stepsList.findIndex((st) => `form-${st.type}` === view);
+      if (idx === -1) return;
+      setFormStep((current) => {
+        if (stepBeforeDemo.current === null) stepBeforeDemo.current = current;
+        return idx;
+      });
+    };
+    window.addEventListener('page-tour:view', show);
+    return () => window.removeEventListener('page-tour:view', show);
+  });
 
   const currentStepInfo = stepsList[formStep] || stepsList[0];
   const currentStepType = currentStepInfo?.type || 'admission';
@@ -3152,7 +3180,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
     return (
     <Shell ref={placeInPage ? formShellRef : undefined} className={placeInPage ? "wizard-form w-full rounded-[2rem] border border-slate-100 bg-white overflow-clip flex flex-col" : "wizard-form w-full sm:max-w-3xl h-[100dvh] sm:h-auto sm:max-h-[92vh] p-0 gap-0 flex flex-col rounded-none sm:rounded-[2rem] border-0 bg-white overflow-hidden"} style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
       <DialogHeader className="px-6 sm:px-8 pt-7 pb-4 space-y-4 text-left shrink-0">
-        <div className="flex items-start gap-4">
+        <div data-tour="form-header" className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
             <currentStepInfo.icon className="w-5 h-5" />
           </div>
@@ -3160,10 +3188,15 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
             <Title className="text-2xl font-semibold tracking-tight text-foreground text-left">{editingId || completingEnrollment ? 'Update Student Enrollment' : (entryEmployee ? 'Direct Enrollment' : 'Add New Student Record')}</Title>
             <p className="text-sm text-muted-foreground mt-0.5">Step {formStep + 1} of {stepsList.length} · {currentStepInfo.label}</p>
           </div>
+          {isNewStudentWizard && (
+            <div className="ml-auto mr-8 shrink-0">
+              <PageGuide guide={ADD_STUDENT_GUIDE} can={{ previous: !isSalesMode && !['sales_admin', 'sales_sub_admin'].includes(user?.role || '') }} />
+            </div>
+          )}
         </div>
 
         {/* Step indicator */}
-        <div className="flex items-center overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div data-tour="form-steps" className="flex items-center overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {stepsList.map((step, i) => {
             const done = i < formStep;
             const active = formStep === i;
@@ -3217,7 +3250,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {/* ── STEP 0: STUDENT VERIFICATION (FOR NEW ENROLLMENTS) ── */}
           {currentStepType === 'verify' && (
-            <div className="space-y-5 animate-in fade-in duration-200">
+            <div data-tour="form-verify" className="space-y-5 animate-in fade-in duration-200">
               <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/70 dark:bg-emerald-950/30 dark:border-emerald-900">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-300 rounded-lg">
@@ -3235,7 +3268,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
               {/* Sequential Inputs: Phone Number, Email ID, Full Name */}
               <div className="space-y-4">
                 {/* 1. Phone Input */}
-                <div className="space-y-1.5">
+                <div data-tour="form-phone" className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <Label className="font-medium flex items-center gap-1.5 text-sm">
                       <Phone className="w-4 h-4 text-primary" /> Phone Number <span className="text-rose-500">*</span>
@@ -3273,7 +3306,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                 </div>
 
                 {/* 2. Email Input */}
-                <div className="space-y-1.5">
+                <div data-tour="form-email" className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <Label className="font-medium flex items-center gap-1.5 text-sm">
                       <Mail className="w-4 h-4 text-primary" /> Email Address <span className="text-rose-500">*</span>
@@ -3357,7 +3390,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                 )}
 
                 {/* 3. Full Name Input */}
-                <div className="space-y-1.5">
+                <div data-tour="form-name" className="space-y-1.5">
                   <Label className="font-medium flex items-center gap-1.5 text-sm">
                     <User className="w-4 h-4 text-muted-foreground" /> Student Full Name <span className="text-rose-500">*</span>
                     {formData.name && (phoneCheck.studentData?.name === formData.name || emailCheck.studentData?.name === formData.name) && (
@@ -3437,7 +3470,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {/* ── STEP 1: ADMISSION INFO ── */}
           {currentStepType === 'admission' && (
-            <div className="space-y-4">
+            <div data-tour="form-admission" className="space-y-4">
               {/* Previous student toggle - only show for non-sales admins */}
               {!isSalesMode && !['sales_admin', 'sales_sub_admin'].includes(user?.role || '') && (
                 <div className="flex items-center gap-3 p-3 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/20 dark:border-amber-900">
@@ -3449,7 +3482,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                     className="w-4 h-4 rounded border-slate-300 accent-amber-600"
                   />
                   <div>
-                    <Label htmlFor="isPreviousMain" className="cursor-pointer font-semibold text-amber-800 dark:text-amber-400">Mark as Previous Student</Label>
+                    <Label htmlFor="isPreviousMain" data-tour="form-previous" className="cursor-pointer font-semibold text-amber-800 dark:text-amber-400">Mark as Previous Student</Label>
                     <p className="text-xs text-amber-700 dark:text-amber-500 mt-0.5">Enable this for students admitted before the system was set up</p>
                   </div>
                 </div>
@@ -3471,7 +3504,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                         </SelectContent>
                       </Select>
                     </div>
-                    <div>
+                    <div data-tour="form-university">
                       <Label className="font-medium">University *</Label>
                       <Select value={formData.universityId} onValueChange={(v) => setFormData({ ...formData, universityId: v, programId: '' })}>
                         <SelectTrigger><SelectValue placeholder="Select university..." /></SelectTrigger>
@@ -3484,7 +3517,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                     </div>
                   </>
                 ) : (
-                  <div className="col-span-2">
+                  <div data-tour="form-university" className="col-span-2">
                     <Label className="font-medium">University *</Label>
                     <Select value={formData.universityId} onValueChange={(v) => setFormData({ ...formData, universityId: v, programId: '' })}>
                       <SelectTrigger><SelectValue placeholder="Select university..." /></SelectTrigger>
@@ -3500,7 +3533,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
               {/* Program & Session */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+                <div data-tour="form-program">
                   <Label className="font-medium">Program *</Label>
                   <Select value={formData.programId} onValueChange={(v) => setFormData({ ...formData, programId: v, specialisation: '' })} disabled={!formData.universityId}>
                     <SelectTrigger>
@@ -3516,7 +3549,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+                <div data-tour="form-session">
                   <Label className="font-medium">Session <span className="text-xs text-muted-foreground font-normal">(optional)</span></Label>
                   <Select value={formData.sessionId} onValueChange={(v) => setFormData({ ...formData, sessionId: v === '__none__' ? '' : v })} disabled={!formData.programId}>
                     <SelectTrigger><SelectValue placeholder={formData.programId ? "Select session..." : "Select program first"} /></SelectTrigger>
@@ -3588,7 +3621,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
               {/* Enrollment & Admission Numbers */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+                <div data-tour="form-enrollment-no">
                   <Label className="font-medium">Enrollment Number <span className="text-xs text-muted-foreground font-normal">(optional)</span></Label>
                   <Input
                     placeholder="e.g. PYPEER001"
@@ -3611,7 +3644,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
               {/* Admission Date & Status */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+                <div data-tour="form-admission-date">
                   <Label className="font-medium">Admission Date</Label>
                   <Input
                     type="date"
@@ -3650,7 +3683,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {/* ── STEP 2: PERSONAL DETAILS ── */}
           {currentStepType === 'personal' && (
-            <div className="space-y-4">
+            <div data-tour="form-personal" className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="font-medium">Full Name *</Label>
@@ -3735,7 +3768,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                     required={isFieldReq('religion')}
                   />
                 </div>
-                <div>
+                <div data-tour="form-photo">
                   <Label className="font-medium">Caste / Category {isFieldReq('caste') && '*'}</Label>
                   <Input
                     placeholder="e.g. General, OBC, SC, ST"
@@ -3831,7 +3864,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {/* ── STEP 3: FAMILY INFO ── */}
           {currentStepType === 'family' && (
-            <div className="space-y-4">
+            <div data-tour="form-family" className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label className="font-medium">Father's Name {isFieldReq('fatherName') && '*'}</Label>
@@ -3878,7 +3911,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {/* ── STEP 4: DOCUMENTS ── */}
           {currentStepType === 'documents' && (
-            <div className="space-y-4">
+            <div data-tour="form-documents" className="space-y-4">
               <p className="text-sm text-amber-600 dark:text-amber-400 font-semibold">Please upload the required files directly. All files must be uploaded to save the student record.</p>
               {visibleDocTypes((filteredPrograms.find((p: any) => p.id === formData.programId) || completingEnrollment?.program)?.university?.enrollmentFormConfig || completingEnrollment?.university?.enrollmentFormConfig, getEnrollmentConfig().requiredDocuments).map((docType) => {
                 const isOptional = !isDocReq(docType);
@@ -4016,12 +4049,12 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {/* ── STEP 5: PAYMENT RECEIPT ── */}
           {currentStepType === 'receipt' && (
-            <div className="space-y-4">
+            <div data-tour="form-receipt" className="space-y-4">
               <p className="text-sm text-slate-600 dark:text-slate-400">
                 Upload the fee payment receipt. Once uploaded, it will be sent to the Finance team for verification.
               </p>
 
-              <div className="border rounded-xl p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 space-y-4">
+              <div data-tour="form-receipt-upload" className="border rounded-xl p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 space-y-4">
                 <Label className="font-semibold text-sm">
                   Upload Receipt {(!editingId && !formData.isPrevious) ? '*' : '(Optional for existing/previous)'}
                 </Label>
@@ -4085,12 +4118,12 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
         {/* Footer buttons */}
         <div className={placeInPage ? "sticky bottom-0 z-10 bg-white flex items-center justify-between gap-3 px-6 sm:px-8 py-4 border-t border-slate-100 shadow-[0_-12px_24px_-20px_rgba(11,29,20,0.35)]" : "flex items-center justify-between gap-3 px-6 sm:px-8 py-5 border-t border-slate-100 shrink-0"}>
-          <Button type="button" variant="outline" className="h-11 rounded-full px-5 bg-white border-slate-200 font-semibold" onClick={() => setFormStep(Math.max(0, formStep - 1))} disabled={formStep === 0}>
+          <Button data-tour="form-back" type="button" variant="outline" className="h-11 rounded-full px-5 bg-white border-slate-200 font-semibold" onClick={() => setFormStep(Math.max(0, formStep - 1))} disabled={formStep === 0}>
             ← Back
           </Button>
           <div className="text-xs font-medium text-muted-foreground hidden sm:block">Step {formStep + 1} of {stepsList.length}</div>
           {formStep < maxStepIndex ? (
-            <Button type="submit" className="h-11 rounded-full px-7 bg-slate-900 hover:bg-slate-800 text-white font-semibold" disabled={verifyingStudentCheck || (currentStepType === 'verify' && conflictBasis === 'prompt')}>
+            <Button data-tour="form-next" type="submit" className="h-11 rounded-full px-7 bg-slate-900 hover:bg-slate-800 text-white font-semibold" disabled={verifyingStudentCheck || (currentStepType === 'verify' && conflictBasis === 'prompt')}>
               {verifyingStudentCheck ? (
                 <>
                   <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> Verifying...
@@ -4132,7 +4165,8 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
     return (
       <StudentProfilePanel
         student={viewingProfileStudent}
-        onBack={() => setViewingProfileStudent(null)}
+        autoTour={tourProfile}
+        onBack={() => { setViewingProfileStudent(null); setTourProfile(false); }}
       />
     );
   }
@@ -4146,8 +4180,14 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
         </div>
 
         <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+          <PageGuide
+            guide={STUDENTS_GUIDE}
+            next={filteredStudents[0] && { label: 'Tour a student’s details', run: () => { setTourProfile(true); setViewingProfileStudent(filteredStudents[0]); } }}
+            can={{ create: canCreate, edit: canEdit, import: canImport, send: canSend, delete: canDelete, download: canDownload, report: canBuildReport, schedule: !feesHidden && !salesUser, login: canEdit && !salesUser, select: isOrgAdmin }}
+          />
+
           {/* Export Excel Button */}
-          {canDownload && <Button
+          {canDownload && <Button data-tour="student-export"
             variant="outline"
             onClick={handleExportExcel}
             disabled={isExporting || filteredStudents.length === 0}
@@ -4167,7 +4207,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
           {canBuildReport && (
             <>
-              <Button
+              <Button data-tour="student-report"
                 variant="outline"
                 onClick={() => setReportDialogOpen(true)}
                 className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium shadow-sm hover:bg-slate-50"
@@ -4181,7 +4221,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
           )}
 
           {canImport && (
-            <Button variant="outline" onClick={() => setBulkDialogOpen(true)} className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium shadow-sm hover:bg-slate-50">
+            <Button data-tour="student-import" variant="outline" onClick={() => setBulkDialogOpen(true)} className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium shadow-sm hover:bg-slate-50">
               <Upload className="w-4 h-4 sm:mr-2" /> <span className="hidden sm:inline">Bulk Import</span>
             </Button>
           )}
@@ -4191,7 +4231,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
               <Dialog open={dialogOpen} onOpenChange={handleDialogOpenChange}>
                 {canCreate && (
                   <DialogTrigger asChild>
-                    <Button className="h-11 px-5 rounded-full text-sm font-semibold bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] shadow-sm"><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Add Student</span></Button>
+                    <Button data-tour="student-add" className="h-11 px-5 rounded-full text-sm font-semibold bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] shadow-sm"><Plus className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Add Student</span></Button>
                   </DialogTrigger>
                 )}
                 {renderStudentFormModalContent()}
@@ -4203,7 +4243,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
       {/* Tabs / Filtering Option */}
       <Tabs value={activeFilter} onValueChange={(val) => handleTabChange(val as any)} className="w-full">
-        <TabsList className="h-auto w-full flex flex-wrap justify-start gap-2 bg-transparent p-0">
+        <TabsList data-tour="student-tabs" className="h-auto w-full flex flex-wrap justify-start gap-2 bg-transparent p-0">
           {([
             { value: 'all', label: 'All Students', count: students.length, dot: 'bg-slate-400', ring: 'data-[state=active]:ring-slate-400/60', text: 'data-[state=active]:text-slate-900 dark:data-[state=active]:text-white' },
             { value: 'active', label: 'Active', count: statusCounts.active || 0, dot: 'bg-emerald-500', ring: 'data-[state=active]:ring-emerald-400/60', text: 'data-[state=active]:text-emerald-700 dark:data-[state=active]:text-emerald-300' },
@@ -4240,7 +4280,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
               Student Directory
             </CardTitle>
             <span className="rounded-full bg-[#e3f7dd] px-3 py-1 text-xs font-semibold text-[#1f6a17]">
-              {filteredStudents.length} of {students.length} students
+              <span data-tour="student-count">{filteredStudents.length} of {students.length} students</span>
             </span>
           </div>
         </CardHeader>
@@ -4249,7 +4289,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
             <div className="relative flex-1 max-w-xl">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-              <Input
+              <Input data-tour="student-search"
                 placeholder="Search by name, email, roll no..."
                 className="pl-11 pr-9 h-11 rounded-full bg-white border-slate-200 shadow-sm text-sm"
                 value={searchQuery}
@@ -4261,7 +4301,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                 </button>
               )}
             </div>
-            <Button
+            <Button data-tour="student-filters"
               type="button"
               variant="outline"
               onClick={() => setFiltersOpen(true)}
@@ -4281,7 +4321,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
           </div>
 
           <Dialog open={filtersOpen} onOpenChange={setFiltersOpen}>
-            <DialogContent className="w-[95vw] sm:max-w-6xl p-0 gap-0 overflow-hidden rounded-[2rem] border-0 bg-white max-h-[92vh] flex flex-col" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
+            <DialogContent data-tour="student-filters-panel" className="w-[95vw] sm:max-w-6xl p-0 gap-0 overflow-hidden rounded-[2rem] border-0 bg-white max-h-[92vh] flex flex-col" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
               <DialogHeader className="px-6 sm:px-8 pt-7 pb-4 space-y-1 text-left shrink-0">
                 <DialogTitle className="text-2xl font-semibold tracking-tight text-foreground text-left">Filters</DialogTitle>
                 <p className="text-sm text-muted-foreground">Narrow the student list by state, university, program, branch, session, date and more.</p>
@@ -4792,9 +4832,9 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                     className={`group grid grid-cols-1 xl:grid-cols-[minmax(0,2.2fr)_minmax(0,1.3fr)_minmax(0,1.5fr)_auto] items-center gap-x-6 gap-y-4 px-4 sm:px-5 py-5 rounded-xl transition-colors duration-200 ${isSelected ? 'bg-[#eaf6e6] ring-2 ring-[#54b947]/40' : 'bg-white dark:bg-slate-900 hover:bg-[#f4f6f3] dark:hover:bg-slate-800/60'}`}
                   >
                     {/* Student */}
-                    <div className="flex items-center gap-4 min-w-0">
+                    <div data-tour="student-row" className="flex items-center gap-4 min-w-0">
                       {isOrgAdmin ? (
-                        <button
+                        <button data-tour="student-check"
                           onClick={() => toggleStudentSelection(student.id)}
                           className="w-6 h-6 flex items-center justify-center text-slate-300 hover:text-[#256c1d] transition-colors shrink-0"
                           aria-label={isSelected ? 'Deselect student' : 'Select student'}
@@ -4877,25 +4917,25 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
                     {/* Actions */}
                     <div className="flex items-center justify-end gap-1.5 xl:pl-2">
-                      <Button variant="outline" size="icon" className="w-10 h-10 rounded-full bg-white border-slate-200 text-slate-600 hover:bg-[#eaf6e6] hover:text-[#256c1d]" onClick={() => setViewingProfileStudent(student)} title="View profile">
+                      <Button data-tour="student-view" variant="outline" size="icon" className="w-10 h-10 rounded-full bg-white border-slate-200 text-slate-600 hover:bg-[#eaf6e6] hover:text-[#256c1d]" onClick={() => setViewingProfileStudent(student)} title="View profile">
                         <Eye className="w-4 h-4" />
                       </Button>
                       {canEdit && (
-                        <Button variant="outline" size="icon" className="w-10 h-10 rounded-full bg-white border-slate-200 text-slate-600 hover:bg-[#eaf6e6] hover:text-[#256c1d]" onClick={() => handleEdit(student)} title="Edit student">
+                        <Button data-tour="student-edit" variant="outline" size="icon" className="w-10 h-10 rounded-full bg-white border-slate-200 text-slate-600 hover:bg-[#eaf6e6] hover:text-[#256c1d]" onClick={() => handleEdit(student)} title="Edit student">
                           <Edit className="w-4 h-4" />
                         </Button>
                       )}
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="icon" className="w-10 h-10 rounded-full bg-white border-slate-200 text-slate-600 hover:bg-[#f4f6f3]" title="More actions">
+                          <Button data-tour="student-more" variant="outline" size="icon" className="w-10 h-10 rounded-full bg-white border-slate-200 text-slate-600 hover:bg-[#f4f6f3]" title="More actions">
                             <MoreHorizontal className="w-4 h-4" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-56 rounded-2xl p-1.5">
                           {canSend && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenNotif(student)}><Bell className="w-4 h-4" />Send notification</DropdownMenuItem>}
                           {canSend && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenWhatsApp(student)}><MessageSquare className="w-4 h-4" />WhatsApp message</DropdownMenuItem>}
-                          {!feesHidden && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenSchedule(student)}><CalendarDays className="w-4 h-4" />Payment schedule</DropdownMenuItem>}
-                          {canEdit && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenCredentials(student)}><Key className="w-4 h-4" />Login credentials</DropdownMenuItem>}
+                          {!feesHidden && !salesUser && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenSchedule(student)}><CalendarDays className="w-4 h-4" />Payment schedule</DropdownMenuItem>}
+                          {canEdit && !salesUser && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenCredentials(student)}><Key className="w-4 h-4" />Login credentials</DropdownMenuItem>}
                           <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenEnrollHistory(student)}><History className="w-4 h-4" />Enrollment history</DropdownMenuItem>
                           {canDelete && (
                             <>
@@ -4913,7 +4953,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
 
               {/* Bulk Floating Action Bar */}
               {isOrgAdmin && selectedStudentIds.size > 0 && (
-                <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-slate-900/95 backdrop-blur-md text-white rounded-full shadow-2xl px-6 py-3 border border-slate-700/50 ring-4 ring-slate-900/10 animate-in slide-in-from-bottom-10 fade-in duration-300">
+                <div data-tour="student-bulk" className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 bg-slate-900/95 backdrop-blur-md text-white rounded-full shadow-2xl px-6 py-3 border border-slate-700/50 ring-4 ring-slate-900/10 animate-in slide-in-from-bottom-10 fade-in duration-300">
                   <div className="flex items-center justify-center bg-emerald-500 text-white font-bold w-6 h-6 rounded-full text-xs">
                     {selectedStudentIds.size}
                   </div>
@@ -4989,7 +5029,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                         Showing <span className="font-semibold text-slate-900 dark:text-white">{(currentPage - 1) * itemsPerPage + 1}–{Math.min(currentPage * itemsPerPage, filteredStudents.length)}</span> of <span className="font-semibold text-slate-900 dark:text-white">{filteredStudents.length.toLocaleString()}</span> students
                       </span>
                       <span className="hidden sm:inline text-slate-300">|</span>
-                      <label className="flex items-center gap-2">
+                      <label data-tour="student-rows" className="flex items-center gap-2">
                         Rows
                         <select
                           value={itemsPerPage}
@@ -5001,7 +5041,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                       </label>
                     </div>
 
-                    <nav className="flex items-center gap-1" aria-label="Pagination">
+                    <nav className="flex items-center gap-1" data-tour="student-pages" aria-label="Pagination">
                       <button type="button" className={`${navBtn} text-slate-600 hover:bg-[#f4f6f3]`} onClick={() => go(1)} disabled={currentPage === 1} aria-label="First page">«</button>
                       <button type="button" className={`${navBtn} text-slate-600 hover:bg-[#f4f6f3]`} onClick={() => go(currentPage - 1)} disabled={currentPage === 1}>Previous</button>
                       {pages.map((n, i) => n === '…' ? (

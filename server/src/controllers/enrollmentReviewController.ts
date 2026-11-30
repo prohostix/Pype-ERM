@@ -15,18 +15,8 @@ export const getPendingReviews = asyncHandler(async (req: AuthRequest, res: Resp
 /** Application statuses waiting for Operations: the Admission Review pending tab and the overview count */
 export const OPS_PENDING_STATUSES = ['payment_pending', 'receipt_submitted', 'submitted', 'document_review', 'dept_review', 'ops_upgrade_verification'];
 
-export const getDeptReviewEnrollments = asyncHandler(async (req: PageRequest, res: Response) => {
-  const { tab } = req.query; // 'pending' | 'completed'
-
-  let statusFilter: any;
-  if (tab === 'completed') {
-    // Enrollments the dept already acted on (approved → finance_review/main flow, or rejected)
-    statusFilter = { in: ['finance_review', 'university_review', 'enrolled', 'rejected', 'department_rejected', 'ops_rejected'] };
-  } else {
-    // Default: pending dept review (including upgrade verification from sales)
-    statusFilter = { in: OPS_PENDING_STATUSES };
-  }
-
+/** The enrollments in a person's review queue. Shared with the dashboard, so its count matches the list. */
+export const deptReviewWhere = async (req: PageRequest, statusFilter: any) => {
   const baseWhere: any = {
     organizationId: req.user.organizationId,
     status: statusFilter,
@@ -90,6 +80,23 @@ export const getDeptReviewEnrollments = asyncHandler(async (req: PageRequest, re
     delete baseWhere.OR;
     baseWhere.AND = [enrollmentBranchWhere(req.user.branchId)];
   }
+
+  return baseWhere;
+};
+
+export const getDeptReviewEnrollments = asyncHandler(async (req: PageRequest, res: Response) => {
+  const { tab } = req.query; // 'pending' | 'completed'
+
+  let statusFilter: any;
+  if (tab === 'completed') {
+    // Enrollments the dept already acted on (approved → finance_review/main flow, or rejected)
+    statusFilter = { in: ['finance_review', 'university_review', 'enrolled', 'rejected', 'department_rejected', 'ops_rejected'] };
+  } else {
+    // Default: pending dept review (including upgrade verification from sales)
+    statusFilter = { in: OPS_PENDING_STATUSES };
+  }
+
+  const baseWhere = await deptReviewWhere(req, statusFilter);
 
   const enrollments = await prisma.enrollment.findMany({
     where: baseWhere,

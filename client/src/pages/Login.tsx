@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Eye, EyeOff, ShieldAlert, AlertCircle, ArrowLeft } from 'lucide-react';
 import { RobotVerification } from '@/components/auth/RobotVerification';
+import { BrandLogo } from '@/components/BrandLogo';
 
 /** A decorative circle that drifts with the cursor (via --mx/--my on the card) and can be dragged; it eases back when released. */
 function DragCircle({ className, style, depth }: { className: string; style?: React.CSSProperties; depth: number }) {
@@ -143,15 +144,11 @@ export function Login() {
           <DragCircle depth={-50} className="absolute right-[-120px] top-[270px] w-[330px] h-[330px] rounded-full border border-white/70 bg-white/30 backdrop-blur-sm" />
 
           <a href="/" aria-label="PYPE ERM home" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
-            <img src="/erm-logo-green.png" alt="PYPE ERM" className="h-14 w-auto" />
-            <span className="flex items-baseline gap-1 leading-none">
-              <span className="text-3xl font-bold tracking-tight text-slate-500">pype</span>
-              <span className="text-2xl font-black tracking-wider text-slate-900">ERM</span>
-            </span>
+            <BrandLogo className="text-[34px]" />
           </a>
 
           <div className="relative z-10">
-            <h2 className="text-4xl lg:text-[44px] font-medium tracking-tight text-[#0b2e18] mb-3 leading-[1.1]">Welcome back. Everything is right where you left it.</h2>
+            <h2 className="text-4xl lg:text-[44px] font-medium tracking-tight text-[#0b2e18] mb-3 leading-[1.1]">Welcome back. Everything is intact, right where you left it.</h2>
             <p className="text-base lg:text-lg leading-relaxed text-slate-600 max-w-md">Sign in to pick up your admissions, fees, attendance and approvals.</p>
           </div>
         </div>

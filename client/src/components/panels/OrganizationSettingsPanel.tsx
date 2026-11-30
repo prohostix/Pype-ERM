@@ -10,10 +10,12 @@ import { useAuth } from '@/hooks/useAuth';
 import { uploadFormFile } from '@/lib/uploadFile';
 import { getCurrencyCode, type CurrencyOption } from '@/lib/currency';
 import { AttendanceRulesCard } from './AttendanceRulesCard';
+import { LogoCropDialog } from './LogoCropDialog';
 
 export function OrganizationSettingsPanel() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
+  const [cropFile, setCropFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [currencyCode, setCurrencyCodeState] = useState(getCurrencyCode());
   const [currencyOptions, setCurrencyOptionsState] = useState<CurrencyOption[]>([]);
@@ -69,75 +71,29 @@ export function OrganizationSettingsPanel() {
     }
   };
 
-  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Choosing a file opens the crop window; the upload happens after cropping
+  const handleLogoPick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // so the same file can be chosen again
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
       toast.error('File size must be less than 2MB');
       return;
     }
+    setCropFile(file);
+  };
 
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.src = url;
-
-    img.onload = async () => {
-      URL.revokeObjectURL(url);
-      
-      const MAX_WIDTH = 600;
-      const MAX_HEIGHT = 150;
-
-      let width = img.width;
-      let height = img.height;
-
-      if (width > MAX_WIDTH || height > MAX_HEIGHT) {
-        const ratio = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height);
-        width = Math.floor(width * ratio);
-        height = Math.floor(height * ratio);
-      }
-
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        toast.error('Browser does not support image compression');
-        return;
-      }
-      ctx.drawImage(img, 0, 0, width, height);
-
-      // Use webp to preserve transparency while allowing compression, or fallback to png
-      const mimeType = file.type === 'image/png' ? 'image/webp' : (file.type || 'image/jpeg');
-      
-      canvas.toBlob(async (blob) => {
-        if (!blob) {
-          toast.error('Failed to compress image');
-          return;
-        }
-
-        const newFileName = file.type === 'image/png' ? file.name.replace(/\.[^/.]+$/, ".webp") : file.name;
-
-        const compressedFile = new File([blob], newFileName, {
-          type: mimeType,
-          lastModified: Date.now(),
-        });
-
-        const toastId = toast.loading(width !== img.width ? 'Compressing and uploading logo...' : 'Uploading logo...');
-        try {
-          const url = await uploadFormFile(compressedFile);
-          setFormData(prev => ({ ...prev, logo: url }));
-          toast.success('Logo uploaded successfully!', { id: toastId });
-        } catch (err: any) {
-          toast.error(err.message || 'Failed to upload logo', { id: toastId });
-        }
-      }, mimeType, 0.9);
-    };
-    
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      toast.error('Invalid image file');
-    };
+  const uploadLogo = async (file: File) => {
+    setCropFile(null);
+    const toastId = toast.loading('Uploading logo...');
+    try {
+      const url = await uploadFormFile(file);
+      setFormData(prev => ({ ...prev, logo: url }));
+      toast.success('Logo uploaded. Press Save Settings to keep it.', { id: toastId });
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to upload logo', { id: toastId });
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -191,14 +147,15 @@ export function OrganizationSettingsPanel() {
               <h3 className="text-base font-semibold">Institution Logo</h3>
               <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
                 Supported formats: PNG, JPG or WebP (max 2MB).<br />
-                <span className="text-xs">Recommended: Fits top navbar (Max {600}x{150}px)</span>
+                <span className="text-xs">You can crop it before it is uploaded.</span>
               </p>
               <Label htmlFor="logo-input" className="cursor-pointer">
                 <div className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[#cfe9c9] bg-white text-[#256c1d] text-sm font-semibold hover:bg-[#eaf6e6] transition-colors">
                   <Upload className="w-4 h-4" /> {logoUrl ? 'Change Logo' : 'Upload Logo'}
                 </div>
               </Label>
-              <input id="logo-input" type="file" className="hidden" accept="image/*" onChange={handleLogoUpload} />
+              <input id="logo-input" type="file" className="hidden" accept="image/*" onChange={handleLogoPick} />
+              <LogoCropDialog file={cropFile} onCancel={() => setCropFile(null)} onDone={uploadLogo} />
             </div>
           </div>
 

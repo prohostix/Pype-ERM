@@ -319,7 +319,8 @@ export const submitStudentApplication = asyncHandler(async (req: Request, res: R
 
 // ─── Sales: Get all enrollments from their invite links ──────────────────────
 
-export const getSalesEnrollmentPipeline = asyncHandler(async (req: PageRequest, res: Response) => {
+// Which applications a person's pipeline covers; null when they may see none
+const pipelineWhere = async (req: PageRequest) => {
   const orgId = req.user.organizationId;
   let allowedIds = [req.user.id];
 
@@ -348,13 +349,20 @@ export const getSalesEnrollmentPipeline = asyncHandler(async (req: PageRequest, 
   } else if (isEntryUser(req.user)) {
     // Data-entry staff work for one sales employee at a time, whom they name
     const named = String(req.query.salesUserId || '');
-    if (!(await entryMayActFor(req.user, named))) {
-      res.json({ success: true, count: 0, data: [], summary: {} });
-      return;
-    }
+    if (!(await entryMayActFor(req.user, named))) return null;
     whereClause.salesUserId = named;
   } else if (!isGlobalAdmin) {
     whereClause.salesUserId = { in: allowedIds };
+  }
+
+  return whereClause;
+};
+
+export const getSalesEnrollmentPipeline = asyncHandler(async (req: PageRequest, res: Response) => {
+  const whereClause = await pipelineWhere(req);
+  if (!whereClause) {
+    res.json({ success: true, count: 0, data: [], summary: {} });
+    return;
   }
 
   const enrollments = await prisma.enrollment.findMany({
@@ -389,6 +397,44 @@ export const getSalesEnrollmentPipeline = asyncHandler(async (req: PageRequest, 
 
   const data = visibleApplications(req, enrollments).map((e: any) => ({ ...e, rejectedBySalesAdmin: isSalesAdminRejected(e) }));
   res.status(200).json({ success: true, count: enrollments.length, summary, data });
+});
+
+// ─── Sales overview: admissions by stage ─────────────────────────────────────
+
+const ADMISSION_STAGES: Record<string, string[]> = {
+  verificationPending: ['sales_verification_pending', 'sales_admin_review', 'provisional_finance_verified', 'university_review'],
+  paymentPending: ['payment_pending', 'provisional_finance_pending', 'finance_review'],
+  opsPending: ['document_review', 'ops_upgrade_verification'],
+  enrolled: ['enrolled', 'completed'],
+  sentBack: ['rejected', 'ops_rejected', 'provisional_finance_rejected', 'university_rejected', 'department_rejected'],
+  cancelled: ['cancelled', 'dropped'],
+};
+
+/** Stage totals over the same applications as the pipeline, optionally for those created in [from, to). */
+export const getAdmissionStatusCounts = asyncHandler(async (req: PageRequest, res: Response) => {
+  const where = await pipelineWhere(req);
+  const parseDate = (v: unknown) => {
+    const d = new Date(String(v || ''));
+    return Number.isNaN(d.getTime()) ? undefined : d;
+  };
+  const from = parseDate(req.query.from);
+  const to = parseDate(req.query.to);
+
+  const rows = where
+    ? await prisma.enrollment.groupBy({
+        by: ['status'],
+        where: { ...where, ...((from || to) && { createdAt: { gte: from, lt: to } }) },
+        _count: { _all: true },
+      })
+    : [];
+
+  const data = Object.fromEntries(
+    Object.entries(ADMISSION_STAGES).map(([stage, statuses]) => [
+      stage,
+      rows.reduce((sum, r) => sum + (statuses.includes(r.status) ? r._count._all : 0), 0),
+    ]),
+  );
+  res.json({ success: true, data });
 });
 
 // ─── Ops: Approve → finance_review (sales-led flow) ──────────────────────────

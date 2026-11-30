@@ -22,7 +22,8 @@ interface TargetsPanelProps {
 export function TargetsPanel({ endpoint, title = 'Target Management' }: TargetsPanelProps) {
   const { user } = useAuth();
   const canManage = (user?.role === 'sales_admin' || user?.role === 'sales_sub_admin') || user?.role === 'ceo' || user?.role === 'org_admin' || user?.role === 'superadmin';
-  const mayCreate = mayOn(user, 'targets', 'create', canManage);
+  // Sales Sub Admin does not add targets from this page
+  const mayCreate = user?.role !== 'sales_sub_admin' && mayOn(user, 'targets', 'create', canManage);
   const mayEdit = mayOn(user, 'targets', 'edit', canManage);
   const mayDelete = mayOn(user, 'targets', 'delete', canManage);
 

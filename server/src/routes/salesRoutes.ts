@@ -26,7 +26,7 @@ import {
   getSessionsByUniversity,
 } from '../controllers/salesController.js';
 import {
-  getSalesEnrollmentPipeline,
+  getAdmissionStatusCounts, getSalesEnrollmentPipeline,
   createDirectEnrollment,
   verifySalesEnrollment,
   resubmitPaymentReceipt,
@@ -92,6 +92,7 @@ router.get('/my-centers/:centerId', staffAndPartnersOnly, pageAction('partners_s
 
 // Sales-led Student applications & Direct enrollment
 router.get('/student-applications', pageAction('admission_pipeline', 'view', null), getSalesEnrollmentPipeline);
+router.get('/admission-status', pageAction('admission_pipeline', 'view', null), getAdmissionStatusCounts);
 router.post('/direct-enroll', createDirectEnrollment);
 router.put('/student-applications/:id/verify', pageAction('admission_pipeline', 'edit', null, { inBranch: enrollmentInBranch }), verifySalesEnrollment);
 router.put('/student-applications/:id/resubmit-receipt', pageAction('admission_pipeline', 'edit', null, { inBranch: enrollmentInBranch }), resubmitPaymentReceipt);

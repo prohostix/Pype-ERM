@@ -1166,5 +1166,6 @@ export const getPortalConfig = asyncHandler(async (req: AuthRequest, res: Respon
     academicEmail: cfg.academicEmail || '',
     financeEmail: cfg.financeEmail || '',
     generalEmail: cfg.generalEmail || '',
+    supportPhone: cfg.supportPhone || '',
   } });
 });

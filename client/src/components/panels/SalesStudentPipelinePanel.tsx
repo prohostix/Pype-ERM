@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { RefreshCw, GraduationCap, Search, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, User, CheckCircle, Clock, XCircle, Plus, Phone, Mail, MessageCircle, Upload, UploadCloud, Trash2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,9 @@ import { visibleDocTypes } from '@/lib/enrollmentDocs';
 
 import { CS } from '@/lib/currency';
 import { mayOn } from '@/lib/access';
+import { PageGuide } from './PageGuide';
+import { CardHint } from './CardHint';
+import { PIPELINE_GUIDE } from '@/lib/pageGuides';
 interface StatusHistoryEntry {
   status: string;
   actorId: string;
@@ -97,6 +100,22 @@ const STAGE_FILTERS: { key: string; label: string }[] = [
   { key: 'enrolled', label: 'Enrolled' },
   { key: 'ops_rejected', label: 'Rejected' },
 ];
+
+// What each status means, shown on hover over an application card
+const STATUS_HINT: Record<string, string> = {
+  ops_upgrade_verification: 'Operations is checking the previous course and the upgrade documents.',
+  sales_admin_review: 'Waiting for the Sales Admin to approve it.',
+  sales_verification_pending: 'Waiting for Sales to check it and send it to Operations.',
+  receipt_submitted: 'The receipt is submitted and Operations has not reviewed it yet.',
+  provisional_finance_pending: 'Provisional enrollment: Finance is verifying the payment receipt.',
+  provisional_finance_verified: 'Finance has verified the receipt. Complete the remaining details.',
+  provisional_finance_rejected: 'Finance rejected the receipt. A new one needs to be uploaded.',
+  document_review: 'Operations is checking the documents.',
+  finance_review: 'Finance is verifying the payment.',
+  enrolled: 'The admission is complete.',
+  ops_rejected: 'Operations sent it back. Fix what is listed and submit it again.',
+  rejected: 'It was rejected. Open the timeline to see why.',
+};
 
 const ROLE_LABELS: Record<string, string> = {
   ops_admin: 'Operations',
@@ -221,6 +240,33 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
     ? { label: rejectedByLabel(e), color: 'bg-red-100 text-red-700 border-red-200', icon: <XCircle className="w-3 h-3" /> }
     : STATUS_CONFIG[status] || { label: status.replace(/_/g, ' '), color: 'bg-muted text-muted-foreground', icon: <Clock className="w-3 h-3" /> };
 
+  // The page demo opens a timeline and the receipt window to explain them. Nothing is sent.
+  const expandedBeforeDemo = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    const show = (e: Event) => {
+      const view = (e as CustomEvent<string>).detail;
+      if (view === 'pipe-timeline') {
+        const first = pagedEnrollments[0];
+        if (!first) return;
+        if (expandedBeforeDemo.current === undefined) expandedBeforeDemo.current = expandedId;
+        setReceiptTarget(null);
+        setExpandedId(first.id);
+      } else if (view === 'pipe-receipt') {
+        const rejected = pagedEnrollments.find(canReuploadReceipt);
+        if (!rejected || receiptTarget) return;
+        setNewReceiptUrl('');
+        setNewReceiptAmount(rejected.initialPaymentAmount != null ? String(rejected.initialPaymentAmount) : '');
+        setReceiptTarget(rejected);
+      } else if (view === 'pipe-close') {
+        if (receiptTarget) setReceiptTarget(null);
+        if (expandedBeforeDemo.current !== undefined) setExpandedId(expandedBeforeDemo.current);
+        expandedBeforeDemo.current = undefined;
+      }
+    };
+    window.addEventListener('page-tour:view', show);
+    return () => window.removeEventListener('page-tour:view', show);
+  });
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6">
@@ -228,13 +274,14 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">Student Application Pipeline</h2>
           <p className="text-sm text-muted-foreground mt-1.5">Track all applications submitted via your invite links</p>
         </div>
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Button variant="outline" onClick={fetchPipeline} disabled={loading} className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium gap-2 shadow-sm hover:bg-slate-50">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <PageGuide guide={PIPELINE_GUIDE} can={{ edit: mayEdit, salesFilter: ['sales_admin', 'sales_sub_admin', 'org_admin', 'superadmin'].includes(user?.role || '') }} />
+          <Button data-tour="pipe-refresh" variant="outline" onClick={fetchPipeline} disabled={loading} className="h-11 px-5 rounded-full bg-white border-slate-200 text-sm font-medium gap-2 shadow-sm hover:bg-slate-50">
             <RefreshCw className={cn('w-4 h-4', loading && 'animate-spin')} />
             Refresh
           </Button>
 
-          <Button
+          <Button data-tour="pipe-direct"
             className="h-11 px-5 rounded-full text-sm font-semibold gap-2 bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] shadow-sm"
             onClick={() => setEnrollDialogOpen(true)}
           >
@@ -266,24 +313,28 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
         const enrolledTotal = cs.enrolled || 0;
         const inProgress = Math.max(0, (cs.total || 0) - enrolledTotal - rejectedTotal);
         return (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          <div data-tour="pipe-totals" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
             {[
-              { label: 'Total applications', value: cs.total || 0, icon: GraduationCap },
-              { label: 'In progress', value: inProgress, icon: Clock },
-              { label: 'Enrolled', value: enrolledTotal, icon: CheckCircle },
-              { label: 'Rejected', value: rejectedTotal, icon: XCircle },
-            ].map(({ label, value, icon: Icon }) => (
-              <Card key={label} className="rounded-3xl gap-0">
-                <CardContent className="p-6 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground">{label}</p>
-                    <p className="text-3xl font-semibold tracking-tight mt-1">{value}</p>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                </CardContent>
-              </Card>
+              { label: 'Total applications', hint: 'Every application you can see, whatever its status.', value: cs.total || 0, icon: GraduationCap },
+              { label: 'In progress', hint: 'Applications not yet enrolled and not rejected.', value: inProgress, icon: Clock },
+              { label: 'Enrolled', hint: 'Applications that have completed admission.', value: enrolledTotal, icon: CheckCircle },
+              { label: 'Rejected', hint: 'Applications sent back by Operations, Finance or Sales Admin.', value: rejectedTotal, icon: XCircle },
+            ].map(({ label, hint, value, icon: Icon }) => (
+              <CardHint key={label} text={hint}>
+                <div tabIndex={0} className="cursor-help *:h-full">
+                  <Card className="rounded-3xl gap-0">
+                    <CardContent className="p-6 flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+                        <p className="text-3xl font-semibold tracking-tight mt-1">{value}</p>
+                      </div>
+                      <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CardHint>
             ))}
           </div>
         );
@@ -291,7 +342,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
 
       {/* Stage filter: one scrollable row, in pipeline order */}
       {computedSummary && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div data-tour="pipe-stages" className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {STAGE_FILTERS.map(({ key, label }) => {
             const cs: any = computedSummary;
             const count = key === 'ops_rejected' ? (cs.ops_rejected || 0) + (cs.rejected || 0) : (cs[key] || 0);
@@ -317,7 +368,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
       <div className="flex flex-col md:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
+          <Input data-tour="pipe-search"
             placeholder="Search by name, email or program..."
             className="pl-11 h-11 rounded-full bg-white border-slate-200 shadow-sm text-sm"
             value={search}
@@ -325,7 +376,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
           />
         </div>
         
-        <select
+        <select data-tour="pipe-status"
           className="h-11 px-4 border border-slate-200 rounded-full text-sm bg-white shadow-sm md:w-[200px]"
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value)}
@@ -337,7 +388,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
         </select>
 
         {['sales_admin', 'sales_sub_admin', 'org_admin', 'superadmin'].includes(user?.role || '') && (
-          <select
+          <select data-tour="pipe-sales"
             className="h-11 px-4 border border-slate-200 rounded-full text-sm bg-white shadow-sm md:w-[220px]"
             value={salesSubFilter}
             onChange={e => setSalesSubFilter(e.target.value)}
@@ -356,7 +407,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
       {loading ? (
         <div className="space-y-4">{[1, 2, 3].map(i => <div key={i} className="h-28 bg-[#f4f6f3] rounded-3xl animate-pulse" />)}</div>
       ) : filtered.length === 0 ? (
-        <Card className="rounded-3xl border border-dashed border-slate-300 shadow-none">
+        <Card data-tour="pipe-empty" className="rounded-3xl border border-dashed border-slate-300 shadow-none">
           <CardContent className="py-16 text-center text-muted-foreground">
             <GraduationCap className="w-10 h-10 mx-auto mb-3 opacity-30" />
             <p className="font-medium">No applications found</p>
@@ -376,34 +427,38 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
             const hasRejected = rejectedDocs.length > 0 || hasRejectedPhoto;
 
             return (
-              <Card key={e.id} className="rounded-3xl gap-0 hover:-translate-y-0.5 transition-all duration-300">
+              <Card key={e.id} data-tour="pipe-card" className="rounded-3xl gap-0 hover:-translate-y-0.5 transition-all duration-300">
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <span className={cn('inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border font-semibold', cfg.color)}>
-                          {cfg.icon}{cfg.label}
-                        </span>
-                        {e.isUpgrade && (
-                          <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold">
-                            🎓 Program Upgrade
-                          </span>
-                        )}
-                        {e.enrollmentNumber && (
-                          <span className="font-mono text-[11px] bg-[#f1f3ef] text-slate-600 px-2.5 py-1 rounded-full">{e.enrollmentNumber}</span>
-                        )}
-                      </div>
-                      <h4 className="font-semibold text-lg text-foreground mt-1">{e.studentName}</h4>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5 mt-3 text-sm text-muted-foreground">
-                        <span className="flex items-center gap-2 min-w-0"><Mail className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{e.studentEmail}</span></span>
-                        <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 shrink-0" />{e.studentPhone}</span>
-                        <span className="flex items-center gap-2 min-w-0"><GraduationCap className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{e.program?.name || 'N/A'} {e.program?.code ? `(${e.program.code})` : ''}</span></span>
-                        <span className="flex items-center gap-2"><Clock className="w-3.5 h-3.5 shrink-0" />Applied {new Date(e.createdAt).toLocaleDateString()}</span>
-                      </div>
+                      <CardHint text={STATUS_HINT[e.status]}>
+                        <div tabIndex={0} className="cursor-help">
+                          <div data-tour="pipe-badge" className="flex items-center gap-2 mb-1 flex-wrap">
+                            <span className={cn('inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border font-semibold', cfg.color)}>
+                              {cfg.icon}{cfg.label}
+                            </span>
+                            {e.isUpgrade && (
+                              <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold">
+                                🎓 Program Upgrade
+                              </span>
+                            )}
+                            {e.enrollmentNumber && (
+                              <span className="font-mono text-[11px] bg-[#f1f3ef] text-slate-600 px-2.5 py-1 rounded-full">{e.enrollmentNumber}</span>
+                            )}
+                          </div>
+                          <h4 className="font-semibold text-lg text-foreground mt-1">{e.studentName}</h4>
+                          <div data-tour="pipe-details" className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5 mt-3 text-sm text-muted-foreground">
+                            <span className="flex items-center gap-2 min-w-0"><Mail className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{e.studentEmail}</span></span>
+                            <span className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 shrink-0" />{e.studentPhone}</span>
+                            <span className="flex items-center gap-2 min-w-0"><GraduationCap className="w-3.5 h-3.5 shrink-0" /><span className="truncate">{e.program?.name || 'N/A'} {e.program?.code ? `(${e.program.code})` : ''}</span></span>
+                            <span className="flex items-center gap-2"><Clock className="w-3.5 h-3.5 shrink-0" />Applied {new Date(e.createdAt).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                      </CardHint>
 
                       {/* Rejected Items Notice */}
                       {hasRejected && (
-                        <div className="mt-3 bg-rose-50 text-rose-700 p-3.5 rounded-2xl text-xs">
+                        <div data-tour="pipe-required" className="mt-3 bg-rose-50 text-rose-700 p-3.5 rounded-2xl text-xs">
                           <strong>Action Required:</strong>
                           <ul className="list-disc pl-4 mt-1">
                             {hasRejectedPhoto && <li>Student Photo was rejected.</li>}
@@ -415,7 +470,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
                       )}
 
                       {/* Communication Options */}
-                      <div className="flex flex-wrap items-center gap-2 mt-3">
+                      <div data-tour="pipe-contact" className="flex flex-wrap items-center gap-2 mt-3">
                         <Button
                           variant="outline"
                           size="sm"
@@ -465,7 +520,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
                       {/* Finance rejected the payment: only the receipt can be re-uploaded */}
                       {canReuploadReceipt(e) && (
                         <div className="mt-4">
-                          <Button
+                          <Button data-tour="pipe-act-receipt"
                             variant="default"
                             size="sm"
                             className="h-10 px-5 rounded-full bg-rose-600 hover:bg-rose-700"
@@ -485,7 +540,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
                       {/* Sales Admin rejected it: the creating sales user or sales admin/manager can edit everything in the same form and re-request */}
                       {mayEdit && isSalesAdminRejection(e) && !!user?.id && (granted || !!forEmployee || e.salesUserId === user.id || e.enteredBy === user.id || ['sales_admin', 'superadmin', 'org_admin', 'branch_manager'].includes(user?.role || '')) && (
                         <div className="mt-4">
-                          <Button
+                          <Button data-tour="pipe-act-resubmit"
                             variant="default"
                             size="sm"
                             className="h-10 px-5 rounded-full bg-rose-600 hover:bg-rose-700"
@@ -504,7 +559,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
                       {/* Verification Action (Only for Ops rejection, provisional verified, or link verification) */}
                       {mayEdit && !isSalesAdminRejection(e) && !canReuploadReceipt(e) && !e.financeRemarks && (hasRejected || e.status === 'sales_verification_pending' || e.status === 'rejected' || e.status === 'ops_rejected' || e.status === 'provisional_finance_verified') && (
                         <div className="mt-4">
-                          <Button variant="default" size="sm" className={cn("h-10 px-5 rounded-full bg-slate-900 hover:bg-slate-800", (hasRejected || e.status === 'ops_rejected' || e.status === 'rejected') && "bg-rose-600 hover:bg-rose-700")} onClick={(evt) => {
+                          <Button data-tour="pipe-act-verify" variant="default" size="sm" className={cn("h-10 px-5 rounded-full bg-slate-900 hover:bg-slate-800", (hasRejected || e.status === 'ops_rejected' || e.status === 'rejected') && "bg-rose-600 hover:bg-rose-700")} onClick={(evt) => {
                             evt.stopPropagation();
                             if (e.status === 'provisional_finance_verified') {
                               // Open full wizard
@@ -524,40 +579,42 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
                       )}
 
                       {/* Current handler */}
-                      {e.status === 'ops_upgrade_verification' && (
-                        <p className="text-xs text-emerald-700 mt-1 font-medium">
-                          🎓 Awaiting Operations to verify previous program completion & upgrade documents
-                        </p>
-                      )}
-                      {e.status === 'document_review' && !hasRejected && (
-                        <p className="text-xs text-yellow-600 mt-1 font-medium">📋 Waiting for Operations review</p>
-                      )}
-                      {e.status === 'finance_review' && (
-                        <p className="text-xs text-emerald-600 mt-1 font-medium">
-                          💰 With Finance{e.departmentReviewer ? ` — verified by ${e.departmentReviewer.name}` : ''}
-                        </p>
-                      )}
-                      {e.status === 'enrolled' && (
-                        <p className="text-xs text-green-600 mt-1 font-medium">
-                          ✅ Enrolled{e.enrolledAt ? ` on ${new Date(e.enrolledAt).toLocaleDateString()}` : ''}
-                          {e.financeReviewer ? ` — approved by ${e.financeReviewer.name}` : ''}
-                        </p>
-                      )}
-                      {(e.status === 'ops_rejected' || e.status === 'rejected') && (
-                        <p className="text-xs text-red-600 mt-1 font-medium">
-                          ❌ {e.departmentRemarks || e.financeRemarks || 'Application rejected — review remarks and resubmit'}
-                        </p>
-                      )}
-                      {e.status === 'provisional_finance_pending' && (
-                        <p className="text-xs text-yellow-600 mt-1 font-medium">💰 Waiting for Finance to verify the provisional payment receipt</p>
-                      )}
-                      {e.status === 'provisional_finance_rejected' && (
-                        <p className="text-xs text-red-600 mt-1 font-medium">
-                          ❌ Finance rejected the provisional receipt: {e.financeRemarks || 're-upload the payment receipt'}
-                        </p>
-                      )}
+                      <div data-tour="pipe-handler" className="empty:hidden">
+                        {e.status === 'ops_upgrade_verification' && (
+                          <p className="text-xs text-emerald-700 mt-1 font-medium">
+                            🎓 Awaiting Operations to verify previous program completion & upgrade documents
+                          </p>
+                        )}
+                        {e.status === 'document_review' && !hasRejected && (
+                          <p className="text-xs text-yellow-600 mt-1 font-medium">📋 Waiting for Operations review</p>
+                        )}
+                        {e.status === 'finance_review' && (
+                          <p className="text-xs text-emerald-600 mt-1 font-medium">
+                            💰 With Finance{e.departmentReviewer ? ` — verified by ${e.departmentReviewer.name}` : ''}
+                          </p>
+                        )}
+                        {e.status === 'enrolled' && (
+                          <p className="text-xs text-green-600 mt-1 font-medium">
+                            ✅ Enrolled{e.enrolledAt ? ` on ${new Date(e.enrolledAt).toLocaleDateString()}` : ''}
+                            {e.financeReviewer ? ` — approved by ${e.financeReviewer.name}` : ''}
+                          </p>
+                        )}
+                        {(e.status === 'ops_rejected' || e.status === 'rejected') && (
+                          <p className="text-xs text-red-600 mt-1 font-medium">
+                            ❌ {e.departmentRemarks || e.financeRemarks || 'Application rejected — review remarks and resubmit'}
+                          </p>
+                        )}
+                        {e.status === 'provisional_finance_pending' && (
+                          <p className="text-xs text-yellow-600 mt-1 font-medium">💰 Waiting for Finance to verify the provisional payment receipt</p>
+                        )}
+                        {e.status === 'provisional_finance_rejected' && (
+                          <p className="text-xs text-red-600 mt-1 font-medium">
+                            ❌ Finance rejected the provisional receipt: {e.financeRemarks || 're-upload the payment receipt'}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <Button
+                    <Button data-tour="pipe-expand"
                       variant="outline"
                       size="sm"
                       onClick={() => setExpandedId(isExpanded ? null : e.id)}
@@ -569,7 +626,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
 
                   {/* Expanded: full status timeline */}
                   {isExpanded && (
-                    <div className="mt-5 pt-5 border-t border-slate-100 dark:border-white/10">
+                    <div data-tour="pipe-timeline" className="mt-5 pt-5 border-t border-slate-100 dark:border-white/10">
                       <p className="text-sm font-semibold text-foreground mb-4">Application timeline</p>
                       <div className="space-y-3">
                         {history.map((h, i) => (
@@ -616,7 +673,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
 
       {/* Pagination */}
       {!loading && filtered.length > PAGE_SIZE && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+        <div data-tour="pipe-pages" className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
           <span>
             Showing {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length.toLocaleString()}
           </span>
@@ -646,7 +703,7 @@ export function SalesStudentPipelinePanel({ forEmployee }: { forEmployee?: { id:
 
       {/* Re-upload payment receipt (after Finance rejection) */}
       <Dialog open={!!receiptTarget} onOpenChange={(open) => { if (!open) setReceiptTarget(null); }}>
-        <DialogContent className="max-w-md">
+        <DialogContent data-tour="pipe-receipt-window" className="max-w-md">
           <DialogHeader>
             <DialogTitle>Re-upload Payment Receipt</DialogTitle>
           </DialogHeader>
