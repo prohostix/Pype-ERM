@@ -273,6 +273,19 @@ export const bulkInitLeaveAllocations = asyncHandler(async (req: PageRequest, re
   });
 });
 
+/** The dates payroll for a month covers, so they can be seen before generating. */
+export const getPayrollPeriod = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const month = String(req.query.month || '');
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    res.status(400).json({ success: false, message: 'Month is required (e.g. YYYY-MM)' });
+    return;
+  }
+  const { startDate, endDate } = await loadPayrollRules(req.user.organizationId, month);
+  const day = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  // The same test generation uses to refuse a cycle that is still running
+  res.json({ success: true, data: { from: day(startDate), to: day(endDate), ended: endDate.getTime() < Date.now() } });
+});
+
 export const generateSmartPayroll = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { month } = req.body;
   if (!month) {

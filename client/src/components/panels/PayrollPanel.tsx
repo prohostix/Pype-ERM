@@ -37,6 +37,9 @@ const STATUS_COLOR: Record<string, string> = {
   paid: 'bg-emerald-100 text-emerald-700',
 };
 
+const formatDay = (day: string) =>
+  new Date(`${day}T00:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
 export function PayrollPanel() {
   const { user } = useAuth();
   const mayCreate = mayOn(user, 'payroll', 'create', true);
@@ -50,6 +53,18 @@ export function PayrollPanel() {
   const [generateOpen, setGenerateOpen] = useState(false);
   const [generateMonth, setGenerateMonth] = useState(new Date().toISOString().slice(0, 7));
   const [generateMode, setGenerateMode] = useState<'smart' | 'basic'>('smart');
+
+  // The salary cycle of the chosen month
+  const [period, setPeriod] = useState<{ month: string; from: string; to: string; ended: boolean } | null>(null);
+  useEffect(() => {
+    if (!generateOpen || !generateMonth) return;
+    let current = true;
+    api.get('/hr/payroll/period', { params: { month: generateMonth } })
+      .then(res => { if (current) setPeriod({ month: generateMonth, ...res.data.data }); })
+      .catch(() => { if (current) setPeriod(null); });
+    return () => { current = false; };
+  }, [generateOpen, generateMonth]);
+  const cycle = period?.month === generateMonth ? period : null;
 
   // Edit
   const [editOpen, setEditOpen] = useState(false);
@@ -324,6 +339,15 @@ export function PayrollPanel() {
               <Label>Month</Label>
               <Input type="month" value={generateMonth} onChange={e => setGenerateMonth(e.target.value)} />
             </div>
+            {cycle && (
+              <div className="p-4 rounded-2xl bg-[#f4f6f3]">
+                <p className="text-xs font-medium text-slate-500">Salary cycle</p>
+                <p className="text-sm font-semibold text-slate-900 mt-0.5">{formatDay(cycle.from)} to {formatDay(cycle.to)}</p>
+                {!cycle.ended && (
+                  <p className="text-xs text-orange-600 mt-1">This cycle has not ended. Smart Generate works after {formatDay(cycle.to)}.</p>
+                )}
+              </div>
+            )}
             <div className="space-y-2">
               <Label>Generation Mode</Label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

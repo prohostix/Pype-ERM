@@ -75,6 +75,7 @@ import {
   upsertLeaveAllocation,
   bulkInitLeaveAllocations,
   generateSmartPayroll,
+  getPayrollPeriod,
   getDeductionsReport,
 } from '../controllers/salaryController.js';
 import { protect, authorize } from '../middleware/auth.js';
@@ -157,6 +158,7 @@ router.route('/leave-allocations/:userId')
   .delete(pageAction('leave_allocation', 'delete', ['hr_admin', 'hr_sub_admin', 'org_admin', 'superadmin']), deleteLeaveAllocation);
 
 // Smart Payroll Generation (uses salary configs + late deductions)
+router.get('/payroll/period', pageAction('payroll', 'create', ['hr_admin', 'hr_sub_admin']), getPayrollPeriod);
 router.post('/payroll/generate-smart', pageAction('payroll', 'create', ['hr_admin', 'hr_sub_admin']), generateSmartPayroll);
 
 // Pay figures, so this needs payroll access and not just attendance access
