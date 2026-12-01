@@ -6,7 +6,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { leaveVisibilityWhere, hrAdminsFor, executivesFor, isGeneralManagerLeaveLocked } from '../utils/leaveScope.js';
 import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { cancelAbsenceLeaves } from '../utils/absenceLeave.js';
-import { currentLeaveMonthFor, orgLeaveCycle } from '../utils/orgLeaveCycle.js';
+import { currentLeaveMonthFor, leaveMonthFor, orgLeaveCycle } from '../utils/orgLeaveCycle.js';
 import { leaveMonthOf, leaveWindows } from '../utils/leavePeriod.js';
 
 // --- Leave Requests ---
@@ -41,9 +41,12 @@ export const getLeaveRequests = asyncHandler(async (req: PageRequest, res: Respo
   res.json({ success: true, count: leaves.length, data: leaves });
 });
 
-/** The leave month running today, which follows the salary cycle. */
+/** The dates of a leave month, which follows the salary cycle: the one asked for, or today's. */
 export const getCurrentLeavePeriod = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const { year, month, from, to } = await currentLeaveMonthFor(req.user.organizationId);
+  const asked = { year: Number(req.query.year), month: Number(req.query.month) };
+  const valid = Number.isInteger(asked.year) && asked.year >= 2000 && asked.year <= 2100
+    && Number.isInteger(asked.month) && asked.month >= 1 && asked.month <= 12;
+  const { year, month, from, to } = await leaveMonthFor(req.user.organizationId, valid ? asked : undefined);
   res.json({ success: true, data: { year, month, from, to } });
 });
 

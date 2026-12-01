@@ -174,6 +174,8 @@ export const PROVISIONAL_GUIDE: PageGuideContent = {
     { title: 'Program', text: 'Choose the course. If you pick it first, its university is filled in for you.', demo: part2('prov-program') },
     { title: 'Specialisation', text: 'Shown only when the program has specialisations, and then you must choose one.', demo: example('prov-specialisation') },
     { title: 'Admission session', text: 'Optional. The list shows active sessions of the chosen university.', demo: example('prov-session') },
+    { title: 'Admission date', text: 'The date the student was admitted. Today is filled in; change it if the admission was on another day.', demo: part2('prov-date') },
+    { title: 'Enrollment number', text: 'Optional. Enter it if one has already been assigned. A number another student has is not accepted.', demo: part2('prov-enrollno') },
     { title: 'Student details', text: 'Only a few details are needed now.', demo: part2('prov-student') },
     { title: 'Full name', text: 'The student’s name as on their ID documents.', demo: part2('prov-name') },
     { title: 'Email', text: 'The student’s email address. It must be correct.', demo: part2('prov-email') },
@@ -184,7 +186,7 @@ export const PROVISIONAL_GUIDE: PageGuideContent = {
     { title: 'Fee parts', text: 'Registration, tuition and exam fees. Any additional charges are listed below them.', demo: example('prov-fee-parts') },
     { title: 'Total program fee', text: 'Everything the course costs in this fee structure.', demo: example('prov-fee-total') },
     { title: 'Payment receipt', text: 'Click to upload a JPG, PNG or PDF of the receipt, up to 2 MB.', details: ['Large images are compressed automatically. A PDF must already be under 2 MB.', 'After choosing a file you see its name, size and a preview for images.', 'Change file picks another one, and Remove clears it.'], demo: part2('prov-receipt') },
-    { title: 'Submit to Finance', text: 'Sends the enrollment and receipt to Finance for verification, then clears the form.', needs: 'create', details: ['Name, email, phone, program, amount and receipt are all required.', 'Follow its progress in the admission pipeline. Once Finance verifies it, complete the remaining details.'], demo: part2('prov-submit') },
+    { title: 'Submit to Finance', text: 'Sends the enrollment and receipt to Finance for verification, then clears the form.', needs: 'create', details: ['Name, email, phone, program, admission date, amount and receipt are all required.', 'Follow its progress in the admission pipeline. Once Finance verifies it, complete the remaining details.'], demo: part2('prov-submit') },
   ],
 };
 

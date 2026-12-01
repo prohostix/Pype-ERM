@@ -481,6 +481,8 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
       setForm(prev => ({
         ...prev,
         studentName: completingEnrollment.studentName || student.name || '',
+        enrollmentNo: student.enrollmentNo || completingEnrollment.enrollmentNumber || '',
+        admissionDate: student.admissionDate ? new Date(student.admissionDate).toISOString().split('T')[0] : '',
         studentEmail: completingEnrollment.studentEmail || student.email || '',
         studentPhone: completingEnrollment.studentPhone || student.phone || '',
         studentAddress: completingEnrollment.studentAddress !== 'To be filled' && completingEnrollment.studentAddress ? completingEnrollment.studentAddress : (student.address || ''),

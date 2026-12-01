@@ -182,7 +182,7 @@ export function ModernSalesDashboard({ initialTab, isSubDeptManager, onNavigate 
 
       // My Portal
       case 'my_profile': return <MyProfilePanel />;
-      case 'my_leaves': return <LeavesPanel />;
+      case 'my_leaves': return <LeavesPanel isMyPortal />;
       case 'my_attendance': return <AttendancePanel isMyPortal />;
       case 'holidays': return <HolidaysPanel />;
 
@@ -838,7 +838,7 @@ function SalesEmployeePortal({ initialTab, user, onNavigate }: { initialTab?: st
           // My Portal
           case 'my_profile': return <MyProfilePanel />;
           case 'my_attendance': return <AttendancePanel isMyPortal />;
-          case 'my_leaves': return <LeavesPanel />;
+          case 'my_leaves': return <LeavesPanel isMyPortal />;
           case 'holidays': return <HolidaysPanel />;
           case 'announcements':
           case 'team_announcements': return <AnnouncementsPanel />;

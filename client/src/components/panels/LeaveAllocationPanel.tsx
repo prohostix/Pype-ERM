@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import api from '@/lib/api';
 import { useAuth } from '@/hooks/useAuth';
+import { useLeavePeriodDates } from '@/hooks/useLeavePeriodDates';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { confirmDialog } from '@/lib/confirm';
 import { mayOn } from '@/lib/access';
@@ -43,6 +44,7 @@ export function LeaveAllocationPanel() {
   const [loading, setLoading] = useState(true);
   const [year, setYear] = useState(new Date().getFullYear());
   const [month, setMonth] = useState(new Date().getMonth() + 1);
+  const periodDates = useLeavePeriodDates(year, month);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [bulkDialogOpen, setBulkDialogOpen] = useState(false);
   // HR tied to a branch only ever initializes (and sees) their own branch's employees.
@@ -168,6 +170,7 @@ export function LeaveAllocationPanel() {
         <div>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Leave Allocations</h2>
           <p className="text-muted-foreground text-sm mt-1.5">Manage sick, casual, earned & complementary leave per employee</p>
+          {periodDates && <p className="text-sm font-semibold text-[#256c1d] mt-1">Leave period: {periodDates}</p>}
         </div>
         <div className="flex gap-2 flex-wrap">
           <select
@@ -304,6 +307,7 @@ export function LeaveAllocationPanel() {
         <DialogContent className="wizard-form max-w-md rounded-[2rem] border-0 bg-white p-6 sm:p-8" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
           <DialogHeader>
             <DialogTitle className="text-xl font-semibold tracking-tight">Leave Allocation — {month}/{year}</DialogTitle>
+            {periodDates && <p className="text-sm text-muted-foreground">{periodDates}</p>}
           </DialogHeader>
           <div className="space-y-4 pt-2">
             {!allocations.find(a => a.userId === editingUserId) && (
@@ -349,6 +353,7 @@ export function LeaveAllocationPanel() {
         <DialogContent className="wizard-form max-w-md rounded-[2rem] border-0 bg-white p-6 sm:p-8" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
           <DialogHeader>
             <DialogTitle className="text-xl font-semibold tracking-tight">Bulk Initialize Leave — {month}/{year}</DialogTitle>
+            {periodDates && <p className="text-sm text-muted-foreground">{periodDates}</p>}
           </DialogHeader>
           <p className="text-sm text-muted-foreground">
             Sets default leave balances for all active employees{myBranchId ? ` in your branch${myBranchName ? ` (${myBranchName})` : ''}` : ''} who don't have an allocation yet for {month}/{year}.

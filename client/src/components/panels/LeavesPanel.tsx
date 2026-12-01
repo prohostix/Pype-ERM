@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import api from '@/lib/api';
+import { useLeavePeriodDates } from '@/hooks/useLeavePeriodDates';
 import { isGiven, mayOn } from '@/lib/access';
 
 interface LeaveRequest {
@@ -97,8 +98,9 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
   const mayApprove = mayOn(user, 'leave_requests', 'approve', true);
   const isEmployee = !given && !isDeptManager && !isHR && role !== 'superadmin' && role !== 'org_admin' && role !== 'ceo' && role !== 'general_manager' && role !== 'branch_manager';
 
-  const currentMonthStr = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
-  const [selectedMonth, setSelectedMonth] = useState(currentMonthStr);
+  // The salary cycle running today; balances are always for this period
+  const [period, setPeriod] = useState<{ year: number; month: number } | null>(null);
+  const periodDates = useLeavePeriodDates(period?.year ?? 0, period?.month ?? 0);
 
   const fetchLeaves = async () => {
     setLoading(true);
@@ -107,7 +109,7 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
       const res = await api.get(endpoint);
       setLeaves(res.data.data || []);
 
-      const balRes = await api.get(`/hr/leaves/balance?month=${selectedMonth}`);
+      const balRes = await api.get('/hr/leaves/balance');
       setBalances(balRes.data.data);
     } catch {
       toast.error('Failed to fetch leave requests');
@@ -116,12 +118,12 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
     }
   };
 
-  useEffect(() => { fetchLeaves(); }, [selectedMonth]);
+  useEffect(() => { fetchLeaves(); }, []);
 
   // Leave months follow the salary cycle, so today's may not be the calendar month
   useEffect(() => {
     api.get('/hr/leaves/period')
-      .then(res => setSelectedMonth(`${res.data.data.year}-${String(res.data.data.month).padStart(2, '0')}`))
+      .then(res => setPeriod(res.data.data))
       .catch(() => {});
   }, []);
 
@@ -249,13 +251,10 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
       {balances && user?.role !== 'ceo' && user?.role !== 'general_manager' && user?.role !== 'branch_manager' && (
         <div className="mb-6">
           <div className="flex justify-between items-center mb-3">
-            <h3 className="text-lg font-semibold tracking-tight">My Leave Balances</h3>
-            <Input
-              type="month"
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              className="w-48 h-10 rounded-full bg-white"
-            />
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight">My Leave Balances</h3>
+              {periodDates && <p className="text-sm text-muted-foreground">Leave period: {periodDates}</p>}
+            </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Sick Leave */}

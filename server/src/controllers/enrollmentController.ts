@@ -46,8 +46,34 @@ export const getEnrollablePrograms = asyncHandler(async (req: AuthRequest, res: 
   res.json({ success: true, count: programs.length, data: programs });
 });
 
+const parseDate = (value: unknown): Date | undefined => {
+  const date = typeof value === 'string' && value.trim() ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? date : undefined;
+};
+
+const cleanNumber = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+
+// Enrollment numbers are unique across all students and applications
+const enrollmentNumberTaken = async (number: string, own: { studentId?: string | null; enrollmentId?: string } = {}) => {
+  const same = { equals: number, mode: 'insensitive' as const };
+  const [student, enrollment] = await Promise.all([
+    prisma.student.findFirst({ where: { enrollmentNo: same, ...(own.studentId && { id: { not: own.studentId } }) }, select: { id: true } }),
+    prisma.enrollment.findFirst({
+      where: {
+        enrollmentNumber: same,
+        ...(own.enrollmentId && { id: { not: own.enrollmentId } }),
+        ...(own.studentId && { OR: [{ studentId: null }, { studentId: { not: own.studentId } }] }),
+      },
+      select: { id: true },
+    }),
+  ]);
+  return Boolean(student || enrollment);
+};
+
 export const createEnrollment = asyncHandler(async (req: PageRequest, res: Response) => {
-  const { studentId, feeMode, universityId, salesUserId: chosenSalesUserId, enteredBy: _ignoredEnteredBy, ...rest } = req.body;
+  const { studentId, feeMode, universityId, salesUserId: chosenSalesUserId, enteredBy: _ignoredEnteredBy, admissionDate, enrollmentNo, ...rest } = req.body;
+  // The date is kept on the student only; the number on both
+  const admittedOn = parseDate(admissionDate);
 
   // Data-entry staff enrol for a sales employee, who gets the credit
   let creditUserId: string = req.user.id;
@@ -169,6 +195,16 @@ export const createEnrollment = asyncHandler(async (req: PageRequest, res: Respo
   data.studentEmail = cleanEmail;
   data.studentPhone = cleanPhone;
 
+  // Only for a new student; checked before anything is created
+  const newNumber = currentStudentId ? '' : cleanNumber(enrollmentNo);
+  if (newNumber) {
+    if (await enrollmentNumberTaken(newNumber)) {
+      res.status(400).json({ success: false, message: 'This enrollment number is already in use', field: 'enrollmentNo' });
+      return;
+    }
+    data.enrollmentNumber = newNumber;
+  }
+
   if (!currentStudentId) {
     // Generate Admission Number for Provisional
     const org = await prisma.organization.findUnique({ where: { id: req.user.organizationId } });
@@ -227,6 +263,8 @@ export const createEnrollment = asyncHandler(async (req: PageRequest, res: Respo
         programId: rest.programId,
         sessionId: rest.sessionId,
         admissionNo: newAdmissionNo,
+        admissionDate: admittedOn,
+        enrollmentNo: newNumber || undefined,
         credentials: { email: cleanEmail, password: defaultPassword },
         enrolledBy: creditUserId,
         status: rest.isProvisional ? 'provisional' : 'document_review'
@@ -410,6 +448,12 @@ export const completeProvisionalEnrollment = asyncHandler(async (req: AuthReques
     return;
   }
 
+  const newNumber = cleanNumber(updateData.enrollmentNo);
+  if (newNumber && await enrollmentNumberTaken(newNumber, { studentId: enrollment.studentId, enrollmentId: enrollment.id })) {
+    res.status(400).json({ success: false, message: 'This enrollment number is already in use', field: 'enrollmentNo' });
+    return;
+  }
+
   // Find or create student user account for credentials
   const targetEmail = (email || enrollment.studentEmail || '').trim();
   let studentUser = targetEmail ? await prisma.user.findUnique({ where: { email: targetEmail } }) : null;
@@ -489,6 +533,10 @@ export const completeProvisionalEnrollment = asyncHandler(async (req: AuthReques
     organizationId: req.user.organizationId,
     enrolledBy: enrollment.salesUserId || req.user.id
   };
+  // A blank date keeps the one already on the student
+  const admittedOn = parseDate(updateData.admissionDate);
+  if (admittedOn) studentData.admissionDate = admittedOn;
+  if (newNumber) studentData.enrollmentNo = newNumber;
 
   let isPhotoUpdated = false;
   let student;
@@ -647,6 +695,8 @@ export const completeProvisionalEnrollment = asyncHandler(async (req: AuthReques
     data: {
       studentId: student.id,
       isProvisional: false,
+      // The number is unique, so only one of a student's applications can carry it
+      ...(newNumber && !enrollment.isUpgrade ? { enrollmentNumber: newNumber } : {}),
       status: nextStatus,
       studentName: student.name,
       studentEmail: student.email,

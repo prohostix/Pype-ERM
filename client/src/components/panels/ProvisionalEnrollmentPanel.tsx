@@ -18,7 +18,8 @@ import {
   IndianRupee, 
   AlertCircle,
   Sparkles,
-  User
+  User,
+  Hash
 } from 'lucide-react';
 import api from '@/lib/api';
 import { toast } from 'sonner';
@@ -40,6 +41,9 @@ function Section({ icon: Icon, title, tour, children }: { icon: React.ElementTyp
   </section>
   );
 }
+
+// yyyy-mm-dd in the user's own time zone, as a date input expects
+const today = () => new Date().toLocaleDateString('en-CA');
 
 export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: { id: string; name: string } } = {}) {
   const { user } = useAuth();
@@ -75,6 +79,8 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
     programId: '',
     specialisation: '',
     sessionId: '',
+    admissionDate: today(),
+    enrollmentNo: '',
     initialPaymentAmount: ''
   });
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
@@ -286,7 +292,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
       toast.error('Choose the sales employee first');
       return;
     }
-    if (!form.studentName || !form.studentPhone || !form.studentEmail || !form.programId || !form.initialPaymentAmount) {
+    if (!form.studentName || !form.studentPhone || !form.studentEmail || !form.programId || !form.admissionDate || !form.initialPaymentAmount) {
       toast.error('Please fill in all details including the initial payment amount');
       return;
     }
@@ -330,6 +336,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
         ...form,
         specialisation: form.specialisation || undefined,
         sessionId: form.sessionId || undefined,
+        enrollmentNo: form.enrollmentNo.trim() || undefined,
         initialPaymentAmount: Number(form.initialPaymentAmount),
         initialPaymentDate: new Date().toISOString(),
         isProvisional: true,
@@ -355,6 +362,8 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
         programId: '', 
         specialisation: '', 
         sessionId: '', 
+        admissionDate: today(),
+        enrollmentNo: '',
         initialPaymentAmount: '' 
       });
       setReceiptFile(null);
@@ -489,6 +498,20 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
                       ))}
                     </SelectContent>
                   </Select>
+                </div>
+
+                <div data-tour="prov-date" className="space-y-1.5">
+                  <Label htmlFor="provisional-admission-date" className="text-sm font-semibold flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#256c1d]" /> Admission date <span className="text-rose-500">*</span>
+                  </Label>
+                  <Input id="provisional-admission-date" type="date" className="h-11 rounded-xl bg-[#f4f6f3] border-transparent focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20 text-sm px-4" value={form.admissionDate} onChange={e => setForm(f => ({ ...f, admissionDate: e.target.value }))} />
+                </div>
+
+                <div data-tour="prov-enrollno" className="space-y-1.5">
+                  <Label htmlFor="provisional-enrollment-no" className="text-sm font-semibold flex items-center gap-1.5">
+                    <Hash className="w-3.5 h-3.5 text-[#256c1d]" /> Enrollment number <span className="text-xs text-muted-foreground font-normal">(optional)</span>
+                  </Label>
+                  <Input id="provisional-enrollment-no" className="h-11 rounded-xl bg-[#f4f6f3] border-transparent focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20 text-sm px-4" value={form.enrollmentNo} onChange={e => setForm(f => ({ ...f, enrollmentNo: e.target.value }))} placeholder="If already assigned" />
                 </div>
               </div>
             </Section>
