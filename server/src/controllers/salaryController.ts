@@ -6,6 +6,7 @@ import { getPayrollBranchId } from '../utils/payrollScope.js';
 import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { loadPayrollRules, calculatePay } from '../services/payrollCalculation.js';
 import { branchUserFilter, getScopedBranchId, isUserInScope, GLOBAL_ROLES as GLOBAL_ROLES_FOR_SCOPE } from '../utils/branchScope.js';
+import { currentLeaveMonthFor } from '../utils/orgLeaveCycle.js';
 
 // Only these fields can be written from a request. Identity and approval fields (id, userId,
 // organizationId, approvalStatus, approvedBy, ...) are never taken from the client.
@@ -125,8 +126,9 @@ export const deleteSalaryConfig = asyncHandler(async (req: PageRequest, res: Res
 });
 
 export const getLeaveAllocations = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const year = Number(req.query.year) || new Date().getFullYear();
-  const month = Number(req.query.month) || (new Date().getMonth() + 1);
+  const current = await currentLeaveMonthFor(req.user.organizationId);
+  const year = Number(req.query.year) || current.year;
+  const month = Number(req.query.month) || current.month;
   const allocations = await prisma.leaveAllocation.findMany({
     where: { organizationId: req.user.organizationId, year, month, ...branchUserFilter(req, { includeGeneralManager: true }) },
     include: { user: { select: { name: true, email: true, role: true, designation: true, employeeProfileDetail: { select: { joinDate: true, probationEndDate: true } } } } }
@@ -135,8 +137,9 @@ export const getLeaveAllocations = asyncHandler(async (req: AuthRequest, res: Re
 });
 
 export const getLeaveAllocation = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const year = Number(req.query.year) || new Date().getFullYear();
-  const month = Number(req.query.month) || (new Date().getMonth() + 1);
+  const current = await currentLeaveMonthFor(req.user.organizationId);
+  const year = Number(req.query.year) || current.year;
+  const month = Number(req.query.month) || current.month;
   if (!(await isUserInScope(req, req.params.userId, { includeGeneralManager: true }))) {
     res.status(404).json({ success: false, message: 'Employee not found' });
     return;
@@ -153,8 +156,9 @@ export const upsertLeaveAllocation = asyncHandler(async (req: PageRequest, res: 
     return;
   }
   if (refuseOwnRecord(req, res, req.params.userId, 'leave allocation')) return;
-  const year = Number(req.body?.year) || new Date().getFullYear();
-  const month = Number(req.body?.month) || (new Date().getMonth() + 1);
+  const current = await currentLeaveMonthFor(req.user.organizationId);
+  const year = Number(req.body?.year) || current.year;
+  const month = Number(req.body?.month) || current.month;
 
   const values: Record<string, number> = {};
   for (const field of LEAVE_ALLOCATION_FIELDS) {
@@ -176,8 +180,9 @@ export const upsertLeaveAllocation = asyncHandler(async (req: PageRequest, res: 
 });
 
 export const deleteLeaveAllocation = asyncHandler(async (req: PageRequest, res: Response) => {
-  const year = Number(req.query.year) || new Date().getFullYear();
-  const month = Number(req.query.month) || (new Date().getMonth() + 1);
+  const current = await currentLeaveMonthFor(req.user.organizationId);
+  const year = Number(req.query.year) || current.year;
+  const month = Number(req.query.month) || current.month;
 
   if (!(await isUserInScope(req, req.params.userId, { includeGeneralManager: true }))) {
     res.status(404).json({ success: false, message: 'Employee not found' });
@@ -200,8 +205,9 @@ export const deleteLeaveAllocation = asyncHandler(async (req: PageRequest, res: 
 
 export const bulkInitLeaveAllocations = asyncHandler(async (req: PageRequest, res: Response) => {
   const body = req.body || {};
-  const year = Number(body.year) || new Date().getFullYear();
-  const month = Number(body.month) || (new Date().getMonth() + 1);
+  const current = await currentLeaveMonthFor(req.user.organizationId);
+  const year = Number(body.year) || current.year;
+  const month = Number(body.month) || current.month;
   if (!Number.isInteger(month) || month < 1 || month > 12) {
     res.status(400).json({ success: false, message: 'month must be between 1 and 12' });
     return;

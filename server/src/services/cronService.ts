@@ -2,6 +2,7 @@ import cron from 'node-cron';
 import prisma from '../lib/prisma.js';
 import { startEscalationCron } from './escalationService.js';
 import { halfDayLeaveType } from '../utils/autoPunchOutLeave.js';
+import { dayCycleOf, isFirstDayOfLeaveMonth, leaveMonthOf, todayInIndia } from '../utils/leavePeriod.js';
 import { createAbsenceLeave } from '../utils/absenceLeave.js';
 import { absentRuleApplies } from '../utils/absentDays.js';
 
@@ -324,7 +325,7 @@ const startAutoAbsentCron = () => {
 
 
 
-export const runLeaveAllocationRollover = async (targetYear?: number, targetMonth?: number) => {
+export const runLeaveAllocationRollover = async (targetYear?: number, targetMonth?: number, organizationId?: string) => {
   const today = new Date();
   const currentMonth = targetMonth || (today.getMonth() + 1); // 1-12
   const currentYear = targetYear || today.getFullYear();
@@ -340,7 +341,8 @@ export const runLeaveAllocationRollover = async (targetYear?: number, targetMont
   const activeEmployees = await prisma.user.findMany({
     where: {
       role: { notIn: ['superadmin', 'student', 'center_admin'] },
-      status: 'active'
+      status: 'active',
+      ...(organizationId && { organizationId })
     },
     include: { employeeProfileDetail: true }
   });
@@ -421,15 +423,30 @@ export const runLeaveAllocationRollover = async (targetYear?: number, targetMont
   };
 };
 
-const startLeaveAllocationCron = () => {
-  // Run at 00:01 on the 1st of every month to rollover leaves to the new month
-  cron.schedule('1 0 1 * *', async () => {
-    console.log('🔄 Running monthly leave allocation rollover cron...');
+/** Rolls allocations over for each organisation whose leave month starts today. */
+export const rollOverLeaveMonthsStartingToday = async () => {
+  const today = todayInIndia();
+  const organizations = await prisma.organization.findMany({ select: { id: true, name: true, metadata: true } });
+  for (const org of organizations) {
+    const cycle = dayCycleOf((org.metadata as any)?.salaryCycle);
+    if (!isFirstDayOfLeaveMonth(cycle, today)) continue;
+    const { year, month } = leaveMonthOf(cycle, today);
     try {
-      const result = await runLeaveAllocationRollover();
-      console.log(`✅ Rolled over monthly leaves for ${result.allocatedCount} employees (Month ${result.month}/${result.year} from Month ${result.prevMonth}/${result.prevYear})`);
+      const result = await runLeaveAllocationRollover(year, month, org.id);
+      console.log(`✅ Rolled over leaves for ${result.allocatedCount} employees of ${org.name} (Month ${month}/${year})`);
     } catch (error) {
-      console.error('❌ Monthly leave allocation rollover error:', error);
+      console.error(`❌ Leave allocation rollover error for ${org.name}:`, error);
     }
-  });
+  }
+};
+
+const startLeaveAllocationCron = () => {
+  // Every day at 00:01 India time; a leave month starts on the 1st or on the salary cycle's first day
+  cron.schedule('1 0 * * *', async () => {
+    try {
+      await rollOverLeaveMonthsStartingToday();
+    } catch (error) {
+      console.error('❌ Leave allocation rollover error:', error);
+    }
+  }, { timezone: 'Asia/Kolkata' });
 };

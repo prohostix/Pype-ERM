@@ -67,6 +67,13 @@ export function LeaveAllocationPanel() {
 
   useEffect(() => { fetchAll(); }, [year, month]);
 
+  // Leave months follow the salary cycle, so today's may not be the calendar month
+  useEffect(() => {
+    api.get('/hr/leaves/period')
+      .then(res => { setYear(res.data.data.year); setMonth(res.data.data.month); })
+      .catch(() => {});
+  }, []);
+
   const fetchAll = async () => {
     setLoading(true);
     try {

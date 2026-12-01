@@ -1146,7 +1146,8 @@ export const createOrUpdateHRSettings = asyncHandler(async (req: AuthRequest, re
   const settings = await prisma.hRSettings.upsert({
     where: { organizationId: orgId },
     update: updateData,
-    create: { ...updateData, organizationId: orgId }
+    // A save may carry only one section, and Prisma checks `create` even when the record exists
+    create: { officeHours: {}, latePolicy: {}, location: {}, biometric: {}, ...updateData, organizationId: orgId }
   });
   const responseData = settings ? {
     ...settings,

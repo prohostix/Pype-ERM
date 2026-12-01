@@ -1,4 +1,11 @@
 import prisma from '../lib/prisma.js';
+import { leaveMonthOf, leaveWindows } from './leavePeriod.js';
+import { orgLeaveCycle } from './orgLeaveCycle.js';
+
+const cycleOfEmployee = async (employeeId: string) => {
+  const user = await prisma.user.findUnique({ where: { id: employeeId }, select: { organizationId: true } });
+  return orgLeaveCycle(user?.organizationId);
+};
 
 const daysOf = (leaves: { isHalfDay: boolean | null; startDate: Date; endDate: Date }[]) =>
   leaves.reduce((sum, l) => sum + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
@@ -8,20 +15,20 @@ const daysOf = (leaves: { isHalfDay: boolean | null; startDate: Date; endDate: D
  * Balances are counted from the leave records, as on the balance screen, so the allocation itself is not changed.
  */
 export const halfDayLeaveType = async (employeeId: string, date: Date): Promise<'casual' | 'sick' | 'earned' | 'unpaid'> => {
-  const year = date.getFullYear();
-  const month = date.getMonth(); // 0-11
-  const allocation = await prisma.leaveAllocation.findFirst({ where: { userId: employeeId, year, month: month + 1 } });
+  const cycle = await cycleOfEmployee(employeeId);
+  const { year, month } = leaveMonthOf(cycle, date);
+  const allocation = await prisma.leaveAllocation.findFirst({ where: { userId: employeeId, year, month } });
   if (!allocation) return 'unpaid';
+  const windows = leaveWindows(cycle, { year, month });
 
-  const used = async (type: 'casual' | 'sick' | 'earned', from: Date, to: Date) => daysOf(await prisma.leaveRequest.findMany({
-    where: { employeeId, type, status: { in: ['approved', 'dept_approved', 'pending'] }, startDate: { gte: from, lt: to } },
+  const used = async (type: 'casual' | 'sick' | 'earned', startDate: { gte: Date; lt: Date }) => daysOf(await prisma.leaveRequest.findMany({
+    where: { employeeId, type, status: { in: ['approved', 'dept_approved', 'pending'] }, startDate },
     select: { isHalfDay: true, startDate: true, endDate: true }
   }));
-  const nextMonth = new Date(year, month + 1, 1);
 
-  if (allocation.casualLeave * 3 - await used('casual', new Date(year, month - 2, 1), nextMonth) >= 0.5) return 'casual';
-  if (allocation.sickLeave - await used('sick', new Date(year, month, 1), nextMonth) >= 0.5) return 'sick';
-  if (allocation.earnedLeave * (month + 1) - await used('earned', new Date(year, 0, 1), new Date(year + 1, 0, 1)) >= 0.5) return 'earned';
+  if (allocation.casualLeave * 3 - await used('casual', windows.casual) >= 0.5) return 'casual';
+  if (allocation.sickLeave - await used('sick', windows.month) >= 0.5) return 'sick';
+  if (allocation.earnedLeave * month - await used('earned', windows.year) >= 0.5) return 'earned';
   return 'unpaid';
 };
 
@@ -40,9 +47,10 @@ export const cancelAutoPunchOutLeave = async (employeeId: string, date: Date): P
   // Older records also lowered the allocation, so that half day is given back
   const loweredAllocation = leave.reason?.includes('leave applied due to missing punch-out');
   const field = !loweredAllocation ? null : leave.type === 'casual' ? 'casualLeave' : leave.type === 'sick' ? 'sickLeave' : leave.type === 'earned' ? 'earnedLeave' : null;
+  const allocated = field ? leaveMonthOf(await cycleOfEmployee(employeeId), date) : null;
   await prisma.$transaction([
     ...(field ? [prisma.leaveAllocation.updateMany({
-      where: { userId: employeeId, year: date.getFullYear(), month: date.getMonth() + 1 },
+      where: { userId: employeeId, ...allocated! },
       data: { [field]: { increment: 0.5 } }
     })] : []),
     prisma.leaveRequest.delete({ where: { id: leave.id } })

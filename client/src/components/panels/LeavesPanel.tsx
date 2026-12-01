@@ -118,6 +118,13 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
 
   useEffect(() => { fetchLeaves(); }, [selectedMonth]);
 
+  // Leave months follow the salary cycle, so today's may not be the calendar month
+  useEffect(() => {
+    api.get('/hr/leaves/period')
+      .then(res => setSelectedMonth(`${res.data.data.year}-${String(res.data.data.month).padStart(2, '0')}`))
+      .catch(() => {});
+  }, []);
+
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);

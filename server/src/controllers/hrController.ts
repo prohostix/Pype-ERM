@@ -6,6 +6,8 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { leaveVisibilityWhere, hrAdminsFor, executivesFor, isGeneralManagerLeaveLocked } from '../utils/leaveScope.js';
 import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { cancelAbsenceLeaves } from '../utils/absenceLeave.js';
+import { currentLeaveMonthFor, orgLeaveCycle } from '../utils/orgLeaveCycle.js';
+import { leaveMonthOf, leaveWindows } from '../utils/leavePeriod.js';
 
 // --- Leave Requests ---
 export const getLeaveRequests = asyncHandler(async (req: PageRequest, res: Response) => {
@@ -39,11 +41,17 @@ export const getLeaveRequests = asyncHandler(async (req: PageRequest, res: Respo
   res.json({ success: true, count: leaves.length, data: leaves });
 });
 
+/** The leave month running today, which follows the salary cycle. */
+export const getCurrentLeavePeriod = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { year, month, from, to } = await currentLeaveMonthFor(req.user.organizationId);
+  res.json({ success: true, data: { year, month, from, to } });
+});
+
 export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { month } = req.query;
   
-  let currentYear = new Date().getFullYear();
-  let currentMonth = new Date().getMonth() + 1;
+  const cycle = await orgLeaveCycle(req.user.organizationId);
+  let { year: currentYear, month: currentMonth } = await currentLeaveMonthFor(req.user.organizationId);
 
   if (month && typeof month === 'string') {
     const parts = month.split('-');
@@ -56,6 +64,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
   const allocation = await prisma.leaveAllocation.findFirst({
     where: { userId: req.user.id, year: currentYear, month: currentMonth }
   });
+  const windows = leaveWindows(cycle, { year: currentYear, month: currentMonth });
 
   const defaultBalance = {
     sick: { yearlyLimit: 0, accrued: 0, used: 0, available: 0, carryForward: 0 },
@@ -75,7 +84,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     where: {
       employeeId: req.user.id, type: 'sick',
       status: { in: ['approved', 'dept_approved'] },
-      startDate: { gte: new Date(currentYear, currentMonth - 1, 1), lt: new Date(currentYear, currentMonth, 1) }
+      startDate: windows.month
     }
   });
   const usedSickThisMonth = usedSickThisMonthRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
@@ -86,7 +95,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     where: {
       employeeId: req.user.id, type: 'casual',
       status: { in: ['approved', 'dept_approved'] },
-      startDate: { gte: new Date(currentYear, currentMonth - 3, 1), lt: new Date(currentYear, currentMonth, 1) }
+      startDate: windows.casual
     }
   });
   const usedCasualRecent = usedCasualRecentRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
@@ -100,7 +109,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     where: {
       employeeId: req.user.id, type: 'earned',
       status: { in: ['approved', 'dept_approved'] },
-      startDate: { gte: new Date(currentYear, 0, 1), lt: new Date(currentYear + 1, 0, 1) }
+      startDate: windows.year
     }
   });
   const usedEarned = usedEarnedRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
@@ -110,7 +119,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     where: {
       employeeId: req.user.id, type: 'unpaid',
       status: { in: ['approved', 'dept_approved'] },
-      startDate: { gte: new Date(currentYear, 0, 1), lt: new Date(currentYear + 1, 0, 1) }
+      startDate: windows.year
     }
   });
   const unpaidTaken = unpaidRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
@@ -121,7 +130,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     where: {
       employeeId: req.user.id, type: 'wfh',
       status: { in: ['approved', 'dept_approved'] },
-      startDate: { gte: new Date(currentYear, currentMonth - 1, 1), lt: new Date(currentYear, currentMonth, 1) }
+      startDate: windows.month
     }
   });
   const usedWfhThisMonth = usedWfhRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
@@ -179,8 +188,9 @@ export const createLeaveRequest = asyncHandler(async (req: AuthRequest, res: Res
   const start = new Date(startDate);
   const end = isPermission ? new Date(startDate) : new Date(endDate);
   const requestedDays = isPermission ? 0 : (isHalfDay ? 0.5 : (end.getTime() - start.getTime()) / 86400000 + 1);
-  const currentYear = start.getFullYear();
-  const currentMonth = start.getMonth() + 1;
+  const cycle = await orgLeaveCycle(req.user.organizationId);
+  const { year: currentYear, month: currentMonth } = leaveMonthOf(cycle, start);
+  const windows = leaveWindows(cycle, { year: currentYear, month: currentMonth });
 
   let finalType = type;
   let formattedReason = reason || '';
@@ -201,19 +211,18 @@ export const createLeaveRequest = asyncHandler(async (req: AuthRequest, res: Res
           where: {
             employeeId: req.user.id, type: 'sick',
             status: { in: ['approved', 'dept_approved', 'pending'] },
-            startDate: { gte: new Date(currentYear, currentMonth - 1, 1), lt: new Date(currentYear, currentMonth, 1) }
+            startDate: windows.month
           }
         });
         return usedSickThisMonth.reduce((acc: number, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
       };
 
       const getUsedCasual = async () => {
-        const lookbackStart = new Date(currentYear, currentMonth - 3, 1);
         const usedCasualRecent = await prisma.leaveRequest.findMany({
           where: {
             employeeId: req.user.id, type: 'casual',
             status: { in: ['approved', 'dept_approved', 'pending'] },
-            startDate: { gte: lookbackStart, lt: new Date(currentYear, currentMonth, 1) }
+            startDate: windows.casual
           }
         });
         return usedCasualRecent.reduce((acc: number, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
