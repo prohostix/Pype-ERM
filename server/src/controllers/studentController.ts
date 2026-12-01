@@ -10,6 +10,7 @@ import { normalizeEmail, normalizePhone, checkStudentOrEnrollmentExists } from '
 import { findCurrency, getOrgCurrencyCode } from '../utils/currency.js';
 import { loadGapStatuses } from '../utils/videoGap.js';
 import { isOwnStudentAccount } from '../utils/userGuards.js';
+import { deleteStudentAndDisableLogin } from '../utils/studentDeletion.js';
 import type { StudentRequest } from '../access/studentGuard.js';
 import { restrictEnrollment, restrictStudent, studentBranchWhere } from '../access/studentRules.js';
 import { isEntryUser, salesPersonWhere } from '../access/salesEntry.js';
@@ -848,8 +849,7 @@ export const deleteStudent = asyncHandler(async (req: AuthRequest, res: Response
     res.status(404).json({ success: false, message: 'Student not found' });
     return;
   }
-  await prisma.enrollment.deleteMany({ where: { studentId: req.params.id } });
-  await prisma.student.delete({ where: { id: req.params.id } });
+  await deleteStudentAndDisableLogin(req.params.id, { withEnrollments: true });
   res.status(200).json({ success: true, data: {} });
 });
 

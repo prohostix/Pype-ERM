@@ -5,6 +5,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { createNotification } from './notificationController.js';
 import { NotificationType } from '../generated/client/index.js';
 import { resolveTargetName } from '../utils/resolveEntity.js';
+import { deleteStudentAndDisableLogin } from '../utils/studentDeletion.js';
 import { partnerBranchWhere, type PageRequest } from '../access/pageGuard.js';
 
 export const submitEditDeleteRequest = asyncHandler(async (req: PageRequest, res: Response) => {
@@ -229,7 +230,7 @@ async function executeApprovedDeletion(entityId: string, organizationId: string,
     }
 
     if (endpoint === 'students') {
-      await prisma.student.delete({ where: { id } });
+      await deleteStudentAndDisableLogin(id);
     } else if (endpoint === 'users') {
       await prisma.user.update({ where: { id }, data: { status: 'resigned' } });
     } else if (endpoint === 'departments') {
