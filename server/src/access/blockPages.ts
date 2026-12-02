@@ -68,6 +68,7 @@ export const BLOCK_PAGES: BlockPage[] = [
   { key: 'income_expense', label: 'Income & Expense', group: 'Reports', actions: ['view'], rules: [{ method: 'GET', path: '/finance/reports/income-expenditure', action: 'view' }] },
   { key: 'profit_loss', label: 'Profit & Loss', group: 'Reports', actions: ['view'], rules: [{ method: 'GET', path: '/finance/reports/income-expenditure', action: 'view' }] },
   { key: 'collection_report', label: 'Collection Report', group: 'Reports', actions: ['view'], rules: [{ method: 'GET', path: '/finance/reports/collections', action: 'view' }] },
+  { key: 'sales_team_attendance', label: 'Team Attendance', group: 'Sales and tasks', actions: ['view'], rules: [{ method: 'GET', path: '/sales/team-attendance', action: 'view' }] },
   { key: 'sales_team_report', label: 'Sales Team Reports', group: 'Reports', actions: ['view'], rules: [{ method: 'GET', path: '/sales/reports/team', action: 'view' }, { method: 'GET', path: '/sales/reports/team/:id/students', action: 'view' }] },
   { key: 'sales_admission_report', label: 'Sales Admission Reports', group: 'Reports', actions: ['view'], rules: [{ method: 'GET', path: '/sales/reports/admissions', action: 'view' }] },
   { key: 'counselor_report', label: 'Counselor Reports', group: 'Reports', actions: ['view'], rules: [{ method: 'GET', path: '/sales/reports/counselor', action: 'view' }] },

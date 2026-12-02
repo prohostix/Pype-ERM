@@ -15,6 +15,7 @@ import { StudyCentersPanel } from '@/components/panels/StudyCentersPanel';
 import { AnnouncementsPanel } from '@/components/panels/AnnouncementsPanel';
 import { TasksPanel } from '@/components/panels/TasksPanel';
 import { OpsProgramAllocationPanel } from '@/components/panels/OpsProgramAllocationPanel';
+import { SalesTeamAttendancePanel } from '@/components/panels/SalesTeamAttendancePanel';
 import TeamPermissionsPanel from '@/components/panels/TeamPermissionsPanel';
 import { DeptEnrollmentReviewPanel } from '@/components/panels/DeptEnrollmentReviewPanel';
 import { LeavesPanel } from '@/components/panels/LeavesPanel';
@@ -68,6 +69,7 @@ export function ModernOpsDashboard({ initialTab, onNavigate }: { initialTab?: st
     switch (activeTab) {
       case 'meetings': return <MeetingsPanel />;
       case 'team_permissions': return <TeamPermissionsPanel />;
+      case 'team_attendance': return <SalesTeamAttendancePanel />;
       case 'overview': return <div className="grid grid-cols-1 lg:grid-cols-3 gap-4"><div className="lg:col-span-3"><OverviewContent metrics={metrics} onNavigate={handleNavigate} /></div></div>;
 
       case 'students': return <StudentsPanel />;
@@ -127,6 +129,7 @@ export function getOpsNavItems(role?: string) {
   const items = [
     { id: '__dashboard', label: 'Dashboard', isSection: true },
     { id: 'overview', label: 'Overview' },
+    { id: 'team_attendance', label: 'Team Attendance' },
     { id: 'team_permissions', label: 'Team Permissions' },
 
 

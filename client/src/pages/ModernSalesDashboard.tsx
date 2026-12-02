@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { StudentsPanel } from '@/components/panels/StudentsPanel';
 import { TargetsPanel } from '@/components/panels/TargetsPanel';
 import { LeavesPanel } from '@/components/panels/LeavesPanel';
+import { SalesTeamAttendancePanel } from '@/components/panels/SalesTeamAttendancePanel';
 import { AttendancePanel } from '@/components/panels/AttendancePanel';
 import { TasksPanel } from '@/components/panels/TasksPanel';
 import { SalesInvitePanel } from '@/components/panels/SalesInvitePanel';
@@ -147,6 +148,7 @@ export function ModernSalesDashboard({ initialTab, isSubDeptManager, onNavigate 
 
       // Performance & Reports
       case 'team_reports': return <SalesTeamReportPanel />;
+      case 'team_attendance': return <SalesTeamAttendancePanel />;
       case 'counselor_reports':
       case 'performance_reports': return <SalesCounselorReportPanel />;
       case 'admission_reports':
@@ -218,6 +220,7 @@ export function getSalesNavItems(isSalesAdmin?: boolean) {
 
       { id: '__my_team', label: 'My Team', isSection: true },
       { id: 'team_members', label: 'Team Members' },
+      { id: 'team_attendance', label: 'Team Attendance' },
       { id: 'team_permissions', label: 'Team Permissions' },
 
       { id: '__tasks', label: 'Task Management', isSection: true },

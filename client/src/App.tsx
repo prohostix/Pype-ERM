@@ -132,6 +132,7 @@ const TABLE_TO_TAB: Record<string, string> = {
   admission_pipeline: 'admission_pipeline',
   student_status: 'student_status',
   team_members: 'team_members',
+  team_attendance: 'team_attendance',
   attendance_overview: 'attendance_overview',
   assign_tasks: 'assign_tasks',
   individual_target: 'individual_target',

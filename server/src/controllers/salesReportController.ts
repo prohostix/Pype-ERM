@@ -113,6 +113,74 @@ export const getReportMembers = asyncHandler(async (req: AuthRequest, res: Respo
   res.json({ success: true, data: members });
 });
 
+// ─── Team Attendance ─────────────────────────────────────────────────────────
+/** One day's attendance for everyone in the caller's team, one page of people at a time. */
+export const getTeamAttendance = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const page = Math.max(1, parseInt(String(req.query.page), 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit), 10) || 10));
+  const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
+  const statusFilter = typeof req.query.status === 'string' ? req.query.status : '';
+
+  const dateStr = typeof req.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.date)
+    ? req.query.date : new Date().toISOString().split('T')[0];
+  const start = new Date(dateStr); start.setHours(0, 0, 0, 0);
+  const end = new Date(dateStr); end.setHours(23, 59, 59, 999);
+
+  const where: any = { ...(await buildHierarchyClause(req)), role: { not: 'student' }, requiresAttendance: true };
+  if (search) {
+    where.AND = [{ OR: [
+      { name: { contains: search, mode: 'insensitive' } },
+      { email: { contains: search, mode: 'insensitive' } },
+    ] }];
+  }
+
+  const team = await prisma.user.findMany({
+    where,
+    select: { id: true, name: true, designation: true },
+    orderBy: [{ name: 'asc' }, { id: 'asc' }],
+  });
+  const ids = team.map((u) => u.id);
+
+  const [records, leaves] = ids.length === 0 ? [[], []] : await Promise.all([
+    prisma.attendance.findMany({
+      where: { employeeId: { in: ids }, date: { gte: start, lte: end } },
+      select: { employeeId: true, status: true, isLate: true, lateMinutes: true, checkIn: true, checkOut: true, workingHours: true },
+    }),
+    prisma.leaveRequest.findMany({
+      where: { employeeId: { in: ids }, status: 'approved', startDate: { lte: end }, endDate: { gte: start } },
+      select: { employeeId: true },
+    }),
+  ]);
+
+  const recordOf = new Map(records.map((r) => [r.employeeId, r]));
+  const onLeave = new Set(leaves.map((l) => l.employeeId));
+  const statusOf = (id: string): string => {
+    const r = recordOf.get(id);
+    if (r) return r.isLate && r.status === 'present' ? 'late' : r.status;
+    return onLeave.has(id) ? 'leave' : 'absent';
+  };
+
+  const summary: Record<string, number> = { total: team.length, present: 0, late: 0, absent: 0, leave: 0, half_day: 0, wfh: 0 };
+  team.forEach((u) => { const st = statusOf(u.id); summary[st] = (summary[st] || 0) + 1; });
+
+  const matching = statusFilter ? team.filter((u) => statusOf(u.id) === statusFilter) : team;
+  const rows = matching.slice((page - 1) * limit, page * limit).map((u) => {
+    const r = recordOf.get(u.id);
+    return {
+      id: u.id,
+      name: u.name,
+      designation: u.designation,
+      status: statusOf(u.id),
+      checkIn: r?.checkIn ?? null,
+      checkOut: r?.checkOut ?? null,
+      lateMinutes: r?.lateMinutes ?? 0,
+      workingHours: r?.workingHours ?? 0,
+    };
+  });
+
+  res.json({ success: true, data: rows, total: matching.length, page, limit, summary, date: dateStr });
+});
+
 // ─── Team Report ─────────────────────────────────────────────────────────────
 export const getTeamReport = asyncHandler(async (req: AuthRequest, res: Response) => {
   const userWhere = await buildHierarchyClause(req);

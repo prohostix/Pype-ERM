@@ -39,6 +39,7 @@ import {
 } from '../controllers/salesEnrollmentController.js';
 import {
   getTeamReport,
+  getTeamAttendance,
   getTeamMemberStudents,
   getReportMembers,
   getCounselorReport,
@@ -107,6 +108,7 @@ router.put('/student-applications/:id/sales-admin-reject', pageAction('admission
 
 // Sales Reports
 router.get('/reports/members', anyPageAction(['sales_team_report', 'sales_admission_report', 'conversion_report', 'counselor_report'], 'view', null), getReportMembers);
+router.get('/team-attendance', pageAction('sales_team_attendance', 'view', null), getTeamAttendance);
 router.get('/reports/team', pageAction('sales_team_report', 'view', null), getTeamReport);
 router.get('/reports/team/:memberId/students', pageAction('sales_team_report', 'view', null), getTeamMemberStudents);
 router.get('/reports/counselor', pageAction('counselor_report', 'view', null), getCounselorReport);

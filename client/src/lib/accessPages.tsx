@@ -7,6 +7,7 @@ import { StudentsPanel } from '@/components/panels/StudentsPanel';
 import { StudentFiltersPanel } from '@/components/panels/StudentFiltersPanel';
 import { DeptEnrollmentReviewPanel } from '@/components/panels/DeptEnrollmentReviewPanel';
 import { AdmissionSessionsPanel } from '@/components/panels/AdmissionSessionsPanel';
+import { SalesTeamAttendancePanel } from '@/components/panels/SalesTeamAttendancePanel';
 import { SalesInvitePanel } from '@/components/panels/SalesInvitePanel';
 import { SalesEntryEnrollPanel } from '@/components/panels/SalesEntryEnrollPanel';
 import { ProvisionalEnrollmentPanel } from '@/components/panels/ProvisionalEnrollmentPanel';
@@ -140,6 +141,7 @@ const PAGES: AccessPage[] = [
   { key: 'income_expense', label: 'Income & Expense', menuIds: ['income_expense'], render: () => <IncomeExpenditurePanel /> },
   { key: 'profit_loss', label: 'Profit & Loss', menuIds: ['profit_loss'], render: () => <ProfitLossPanel /> },
   { key: 'collection_report', label: 'Collection Report', menuIds: ['collection_report'], render: () => <CollectionReportPanel /> },
+  { key: 'sales_team_attendance', label: 'Team Attendance', menuIds: ['team_attendance'], render: () => <SalesTeamAttendancePanel /> },
   { key: 'sales_team_report', label: 'Sales Team Reports', menuIds: ['team_reports'], render: () => <SalesTeamReportPanel /> },
   { key: 'sales_admission_report', label: 'Sales Admission Reports', menuIds: ['admission_reports', 'counselor_admission_reports'], render: () => <SalesAdmissionReportPanel /> },
   { key: 'counselor_report', label: 'Counselor Reports', menuIds: ['counselor_reports', 'performance_reports'], render: () => <SalesCounselorReportPanel /> },

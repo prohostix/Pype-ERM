@@ -87,6 +87,7 @@ const HINTS: Record<string, string> = {
   university_report: 'A report broken down by university.',
   re_registration_report: 'A report on semester re-registrations.',
   team_reports: 'How your sales team is performing.',
+  team_attendance: 'Who in your team is in, late, on leave or absent.',
   admission_reports: 'Admissions brought in by the sales team.',
   conversion_report: 'How many leads turn into admissions.',
   counselor_reports: 'Reports on counselor performance.',

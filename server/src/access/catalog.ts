@@ -304,6 +304,7 @@ const CONNECTED: Record<string, (user: AccessUser) => Action[]> = {
   income_expense: forRoles([FINANCE_ADMINS, ['view']]),
   profit_loss: forRoles([FINANCE_ADMINS, ['view']]),
   collection_report: forRoles([[...FINANCE_ADMINS, 'finance'], ['view']]),
+  sales_team_attendance: (user) => (isSales(user) || OPERATIONS.includes(user.role) || user.role === 'superadmin' ? ['view'] : []),
   sales_team_report: (user) => (isSales(user) || user.role === 'superadmin' ? ['view'] : []),
   sales_admission_report: (user) => (isSales(user) || user.role === 'superadmin' ? ['view'] : []),
   counselor_report: (user) => (isSales(user) || user.role === 'superadmin' ? ['view'] : []),
