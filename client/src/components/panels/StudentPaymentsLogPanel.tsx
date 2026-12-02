@@ -1,3 +1,4 @@
+import { AccountSelect } from '@/components/finance/AccountSelect';
 import React, { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -34,7 +35,7 @@ export function StudentPaymentsLogPanel() {
   const [extraFeeDialogOpen, setExtraFeeDialogOpen] = useState(false);
   const [selectedStudentId, setSelectedStudentId] = useState('');
   const [selectedScheduleId, setSelectedScheduleId] = useState<string | null>(null);
-  const [formData, setFormData] = useState({ amount: '', method: 'Bank Transfer', referenceNo: '', date: new Date().toISOString().split('T')[0], notes: '' });
+  const [formData, setFormData] = useState({ amount: '', method: 'Bank Transfer', referenceNo: '', bankAccountId: '', date: new Date().toISOString().split('T')[0], notes: '' });
   const [extraFeeData, setExtraFeeData] = useState({ title: '', amount: '', dueDate: new Date().toISOString().split('T')[0], remarks: '' });
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export function StudentPaymentsLogPanel() {
         ...(selectedScheduleId ? { scheduleId: selectedScheduleId } : {})
       });
       setPaymentDialogOpen(false);
-      setFormData({ amount: '', method: 'Bank Transfer', referenceNo: '', date: new Date().toISOString().split('T')[0], notes: '' });
+      setFormData({ amount: '', method: 'Bank Transfer', referenceNo: '', bankAccountId: '', date: new Date().toISOString().split('T')[0], notes: '' });
       fetchLogs();
       toast.success('Payment recorded successfully');
     } catch (error: any) {
@@ -341,7 +342,7 @@ export function StudentPaymentsLogPanel() {
         </div>
       )}
 
-      <Dialog open={paymentDialogOpen} onOpenChange={(open) => { setPaymentDialogOpen(open); if (!open) setFormData({ amount: '', method: 'Bank Transfer', referenceNo: '', date: new Date().toISOString().split('T')[0], notes: '' }); }}>
+      <Dialog open={paymentDialogOpen} onOpenChange={(open) => { setPaymentDialogOpen(open); if (!open) setFormData({ amount: '', method: 'Bank Transfer', referenceNo: '', bankAccountId: '', date: new Date().toISOString().split('T')[0], notes: '' }); }}>
         <DialogContent className="wizard-form rounded-[2rem] border-0 bg-white p-6 sm:p-8" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
           <DialogHeader>
             <DialogTitle className="text-xl font-semibold tracking-tight">Record Receipt</DialogTitle>
@@ -367,6 +368,10 @@ export function StudentPaymentsLogPanel() {
             <div>
               <Label>Reference No.</Label>
               <Input value={formData.referenceNo} onChange={(e) => setFormData({ ...formData, referenceNo: e.target.value })} />
+            </div>
+            <div>
+              <AccountSelect text="Deposit to" value={formData.bankAccountId} method={formData.method}
+                onChange={(bankAccountId) => setFormData({ ...formData, bankAccountId })} />
             </div>
             <div>
               <Label>Date</Label>

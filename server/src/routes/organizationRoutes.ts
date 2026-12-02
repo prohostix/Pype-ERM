@@ -32,7 +32,7 @@ import {
   getOrgCommunicationLogs,
   resendOrgCommunicationLog,
 } from '../controllers/communicationSettingsController.js';
-import { getBankAccounts, createBankAccount, updateBankAccount, deleteBankAccount } from '../controllers/bankAccountController.js';
+import { getBankAccounts, createBankAccount, updateBankAccount, deleteBankAccount, getStatement, exportStatement, createManualEntry, createTransfer, reverseManualEntry } from '../controllers/bankAccountController.js';
 import { protect, authorize } from '../middleware/auth.js';
 import { auditLog } from '../middleware/auditLog.js';
 import { pageAction } from '../access/pageGuard.js';
@@ -80,6 +80,11 @@ router.put('/login-branding', authorize('org_admin', 'superadmin'), updateLoginB
 router.route('/bank-accounts')
   .get(authorize('org_admin'), getBankAccounts)
   .post(authorize('org_admin'), createBankAccount);
+router.post('/bank-accounts/transfer', authorize('org_admin'), createTransfer);
+router.get('/bank-accounts/:id/statement', authorize('org_admin'), getStatement);
+router.get('/bank-accounts/:id/statement/export', authorize('org_admin'), exportStatement);
+router.post('/bank-accounts/:id/entries', authorize('org_admin'), createManualEntry);
+router.post('/bank-accounts/:id/entries/:entryId/reverse', authorize('org_admin'), reverseManualEntry);
 router.route('/bank-accounts/:id')
   .put(authorize('org_admin'), updateBankAccount)
   .delete(authorize('org_admin'), deleteBankAccount);

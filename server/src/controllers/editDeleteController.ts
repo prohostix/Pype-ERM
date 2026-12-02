@@ -265,7 +265,13 @@ async function executeApprovedDeletion(entityId: string, organizationId: string,
       } else if (sub === 'fees') {
         await prisma.feeStructure.delete({ where: { id } });
       } else if (sub === 'payments') {
-        await prisma.paymentEntry.delete({ where: { id } });
+        await prisma.$transaction(async (tx) => {
+          await tx.bankLedgerEntry.updateMany({
+            where: { sourceType: 'payment', sourceId: id, reversedAt: null },
+            data: { reversedAt: new Date(), reverseReason: 'Payment deleted (approved delete request)' },
+          });
+          await tx.paymentEntry.delete({ where: { id } });
+        });
       }
     } else if (endpoint === 'operations') {
       if (sub === 'centers') {

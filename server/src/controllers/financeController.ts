@@ -2,6 +2,7 @@ import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { LedgerError, ensureDefaultAccounts, liveEntry, resolveAccount, reverseEntries, syncSourceEntry, money } from '../utils/bankLedger.js';
 import { hashPassword, generateUserId } from '../utils/authUtils.js';
 import { sendEmail, sendBrandedFeeReceipt } from '../utils/emailService.js';
 import { sendFeeReceiptWhatsApp } from '../utils/whatsappService.js';
@@ -257,6 +258,18 @@ export const createPayment = asyncHandler(async (req: PageRequest, res: Response
   let invoiceId = req.body.invoiceId;
   const scheduleId = req.body.scheduleId;
 
+  // Where the money goes: chosen account, cash in hand for cash, else the primary account
+  let depositAccount: { id: string } | null = null;
+  try {
+    depositAccount = await resolveAccount(prisma, req.user.organizationId, req.body.bankAccountId, req.body.method || 'cash');
+  } catch (err) {
+    if (err instanceof LedgerError) {
+      res.status(400).json({ success: false, message: err.message });
+      return;
+    }
+    throw err;
+  }
+
   // If a schedule is specified, try to find an existing invoice for it, or we will create one below
   if (!invoiceId && scheduleId) {
     const existingInvoice = await prisma.invoice.findFirst({ where: { scheduleId } });
@@ -377,17 +390,25 @@ export const createPayment = asyncHandler(async (req: PageRequest, res: Response
     }
   }
 
-  const payment = await prisma.paymentEntry.create({
-    data: {
-      amount: Number(req.body.amount),
-      method: req.body.method || 'cash',
-      referenceNo: req.body.referenceNo || null,
-      receivedAt: paymentDate,
-      notes: req.body.notes || null,
-      invoiceId,
-      organizationId: req.user.organizationId,
-      receivedBy: req.user.id
-    }
+  const payment = await prisma.$transaction(async (tx) => {
+    const created = await tx.paymentEntry.create({
+      data: {
+        amount: Number(req.body.amount),
+        method: req.body.method || 'cash',
+        referenceNo: req.body.referenceNo || null,
+        receivedAt: paymentDate,
+        notes: req.body.notes || null,
+        invoiceId,
+        organizationId: req.user.organizationId,
+        receivedBy: req.user.id
+      }
+    });
+    await syncSourceEntry(tx, {
+      organizationId: req.user.organizationId, accountId: depositAccount?.id ?? null, direction: 'in',
+      amount: created.amount, entryDate: paymentDate, description: `Fee payment ${created.method}`,
+      reference: created.referenceNo, sourceType: 'payment', sourceId: created.id, userId: req.user.id, reason: 'Payment recorded',
+    });
+    return created;
   });
 
   // Auto-update invoice status based on total payments received
@@ -490,8 +511,30 @@ export const updatePayment = asyncHandler(async (req: AuthRequest, res: Response
       if (!isNaN(parsed.getTime())) updateData.receivedAt = parsed;
     }
   }
-  const payment = await prisma.paymentEntry.update({ where: { id: req.params.id }, data: updateData });
-  res.json({ success: true, data: payment });
+  try {
+    const payment = await prisma.$transaction(async (tx) => {
+      const updated = await tx.paymentEntry.update({ where: { id: req.params.id }, data: updateData });
+      const current = await liveEntry(tx, req.user.organizationId, 'payment', updated.id);
+      const requested = req.body.bankAccountId;
+      // Keep the account already used unless a new one is chosen or the method changes to cash
+      const account = requested || method !== undefined && !current
+        ? await resolveAccount(tx, req.user.organizationId, requested, updated.method)
+        : current ? { id: current.accountId } : null;
+      await syncSourceEntry(tx, {
+        organizationId: req.user.organizationId, accountId: account?.id ?? null, direction: 'in',
+        amount: updated.amount, entryDate: updated.receivedAt, description: `Fee payment ${updated.method}`,
+        reference: updated.referenceNo, sourceType: 'payment', sourceId: updated.id, userId: req.user.id, reason: 'Payment edited',
+      });
+      return updated;
+    });
+    res.json({ success: true, data: payment });
+  } catch (err) {
+    if (err instanceof LedgerError) {
+      res.status(400).json({ success: false, message: err.message });
+      return;
+    }
+    throw err;
+  }
 });
 export const deletePayment = asyncHandler(async (req: AuthRequest, res: Response) => {
   const exists = await prisma.paymentEntry.findFirst({ where: { id: req.params.id, organizationId: req.user.organizationId } });
@@ -499,8 +542,23 @@ export const deletePayment = asyncHandler(async (req: AuthRequest, res: Response
     res.status(404).json({ success: false, message: 'Payment not found' });
     return;
   }
-  await prisma.paymentEntry.delete({ where: { id: req.params.id } });
+  await prisma.$transaction(async (tx) => {
+    await reverseEntries(tx, { organizationId: req.user.organizationId, sourceType: 'payment', sourceId: req.params.id }, req.user.id, 'Payment deleted');
+    await tx.paymentEntry.delete({ where: { id: req.params.id } });
+  });
   res.json({ success: true, data: {} });
+});
+
+/** Accounts a payment can be deposited to or an expense paid from. Cash in hand comes first. */
+export const getPostingAccounts = asyncHandler(async (req: AuthRequest, res: Response) => {
+  await ensureDefaultAccounts(prisma, req.user.organizationId);
+  const accounts = await prisma.orgBankAccount.findMany({
+    where: { organizationId: req.user.organizationId, isActive: true },
+    select: { id: true, accountName: true, bankName: true, accountNumber: true, kind: true, isPrimary: true },
+    orderBy: [{ kind: 'desc' }, { isPrimary: 'desc' }, { bankName: 'asc' }, { id: 'asc' }],
+    take: 100,
+  });
+  res.json({ success: true, data: accounts });
 });
 
 // Expenses
@@ -602,6 +660,15 @@ export const updateExpense = asyncHandler(async (req: PageRequest, res: Response
       return;
     }
   }
+  // Paid claims are locked; the payment has to be reversed first
+  if (exists.status === 'reimbursed' && (amount !== undefined || status !== undefined && status !== 'reimbursed')) {
+    res.status(409).json({ success: false, message: 'This expense is paid. Reverse the payment before changing the amount or status.' });
+    return;
+  }
+  if (status === 'reimbursed' && exists.status !== 'reimbursed') {
+    res.status(400).json({ success: false, message: 'Use Mark as paid to pay an expense' });
+    return;
+  }
   const updateData: any = {};
   if (description !== undefined) updateData.description = description;
   else if (title !== undefined) updateData.description = title;
@@ -627,7 +694,10 @@ export const deleteExpense = asyncHandler(async (req: AuthRequest, res: Response
     res.status(404).json({ success: false, message: 'Expense not found' });
     return;
   }
-  await prisma.expenseClaim.delete({ where: { id: req.params.id } });
+  await prisma.$transaction(async (tx) => {
+    await reverseEntries(tx, { organizationId: req.user.organizationId, sourceType: 'expense', sourceId: req.params.id }, req.user.id, 'Expense deleted');
+    await tx.expenseClaim.delete({ where: { id: req.params.id } });
+  });
   res.json({ success: true, data: {} });
 });
 export const approveExpense = asyncHandler(async (req: PageRequest, res: Response) => {
@@ -638,6 +708,10 @@ export const approveExpense = asyncHandler(async (req: PageRequest, res: Respons
   }
   if (req.ownBranchOnly && exists.employeeId === req.user.id) {
     res.status(403).json({ success: false, message: 'You cannot decide your own expense' });
+    return;
+  }
+  if (exists.status === 'reimbursed') {
+    res.status(409).json({ success: false, message: 'This expense is already paid. Reverse the payment first.' });
     return;
   }
   const { action, remarks } = req.body || {};
@@ -1409,4 +1483,68 @@ export const getCollectionReport = asyncHandler(async (req: PageRequest, res: Re
       ledger: payments
     }
   });
+});
+
+/** Marks an approved expense as paid and takes the money out of the chosen account. */
+export const payExpense = asyncHandler(async (req: PageRequest, res: Response) => {
+  const organizationId = req.user.organizationId;
+  const expense = await prisma.expenseClaim.findFirst({ where: { id: req.params.id, organizationId } });
+  if (!expense) {
+    res.status(404).json({ success: false, message: 'Expense not found' });
+    return;
+  }
+  if (expense.status !== 'approved') {
+    res.status(409).json({ success: false, message: expense.status === 'reimbursed' ? 'This expense is already paid' : 'Only an approved expense can be paid' });
+    return;
+  }
+  if (!req.body.bankAccountId) {
+    res.status(400).json({ success: false, message: 'Choose the account the money was paid from' });
+    return;
+  }
+  const rawDate = String(req.body.date || '').slice(0, 10);
+  const paidOn = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? new Date(`${rawDate}T12:00:00Z`) : new Date();
+  if (isNaN(paidOn.getTime()) || paidOn.getTime() > Date.now() + 86400000) {
+    res.status(400).json({ success: false, message: 'Payment date cannot be in the future' });
+    return;
+  }
+  try {
+    const updated = await prisma.$transaction(async (tx) => {
+      const account = await resolveAccount(tx, organizationId, req.body.bankAccountId);
+      // Claim only moves once, even when two people press pay together
+      const { count } = await tx.expenseClaim.updateMany({ where: { id: expense.id, status: 'approved' }, data: { status: 'reimbursed' } });
+      if (!count) throw new LedgerError('This expense was just updated by someone else');
+      await syncSourceEntry(tx, {
+        organizationId, accountId: account?.id ?? null, direction: 'out', amount: money(expense.amount), entryDate: paidOn,
+        description: `Expense: ${expense.description || expense.category}`.slice(0, 200), reference: req.body.reference || null,
+        sourceType: 'expense', sourceId: expense.id, userId: req.user.id, reason: 'Expense paid',
+      });
+      return tx.expenseClaim.findUnique({ where: { id: expense.id } });
+    });
+    res.json({ success: true, data: updated });
+  } catch (err) {
+    if (err instanceof LedgerError) {
+      res.status(err.message.includes('someone else') ? 409 : 400).json({ success: false, message: err.message });
+      return;
+    }
+    throw err;
+  }
+});
+
+/** Undoes a payment made by mistake: the money goes back to the account and the claim is approved again. */
+export const unpayExpense = asyncHandler(async (req: PageRequest, res: Response) => {
+  const organizationId = req.user.organizationId;
+  const expense = await prisma.expenseClaim.findFirst({ where: { id: req.params.id, organizationId } });
+  if (!expense) {
+    res.status(404).json({ success: false, message: 'Expense not found' });
+    return;
+  }
+  if (expense.status !== 'reimbursed') {
+    res.status(409).json({ success: false, message: 'This expense is not marked as paid' });
+    return;
+  }
+  await prisma.$transaction(async (tx) => {
+    await reverseEntries(tx, { organizationId, sourceType: 'expense', sourceId: expense.id }, req.user.id, String(req.body?.reason || 'Payment reversed').slice(0, 120));
+    await tx.expenseClaim.update({ where: { id: expense.id }, data: { status: 'approved' } });
+  });
+  res.json({ success: true });
 });

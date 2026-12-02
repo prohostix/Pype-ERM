@@ -17,6 +17,9 @@ import {
   updateExpense,
   deleteExpense,
   approveExpense,
+  payExpense,
+  unpayExpense,
+  getPostingAccounts,
   getTargets,
   getTarget,
   createTarget,
@@ -134,6 +137,9 @@ router.route('/expenses/:id')
   .get(pageAction('expenses', 'view', null, { inBranch: expenseInBranch }), getExpense)
   .put(pageAction('expenses', 'edit', null, { inBranch: expenseInBranch }), updateExpense)
   .delete(pageAction('expenses', 'delete', FINANCE_CHANGERS, { inBranch: expenseInBranch }), deleteExpense);
+router.get('/posting-accounts', pageAction('payments', 'view', null), getPostingAccounts);
+router.put('/expenses/:id/pay', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), payExpense);
+router.put('/expenses/:id/unpay', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), unpayExpense);
 router.put('/expenses/:id/approve', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), approveExpense);
 
 // Targets

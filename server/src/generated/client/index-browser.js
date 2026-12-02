@@ -1762,8 +1762,30 @@ exports.Prisma.OrgBankAccountScalarFieldEnum = {
   upiId: 'upiId',
   isPrimary: 'isPrimary',
   isActive: 'isActive',
+  kind: 'kind',
+  openingBalance: 'openingBalance',
+  openingDate: 'openingDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.BankLedgerEntryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  accountId: 'accountId',
+  direction: 'direction',
+  amount: 'amount',
+  entryDate: 'entryDate',
+  description: 'description',
+  reference: 'reference',
+  sourceType: 'sourceType',
+  sourceId: 'sourceId',
+  transferId: 'transferId',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  reversedAt: 'reversedAt',
+  reversedBy: 'reversedBy',
+  reverseReason: 'reverseReason'
 };
 
 exports.Prisma.SortOrder = {
@@ -2111,7 +2133,8 @@ exports.Prisma.ModelName = {
   StudentFilterHistory: 'StudentFilterHistory',
   UsageDay: 'UsageDay',
   UserAccessOverride: 'UserAccessOverride',
-  OrgBankAccount: 'OrgBankAccount'
+  OrgBankAccount: 'OrgBankAccount',
+  BankLedgerEntry: 'BankLedgerEntry'
 };
 
 /**

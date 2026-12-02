@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import api from '@/lib/api';
 import { promptDialog } from '@/lib/confirm';
+import { AccountSelect } from '@/components/finance/AccountSelect';
 import { toast } from 'sonner';
 
 import { CS, numLocale } from '@/lib/currency';
@@ -39,6 +40,7 @@ export function PaymentsPanel() {
     amount: '',
     method: 'cash',
     referenceNo: '',
+    bankAccountId: '',
     date: new Date().toISOString().split('T')[0]
   });
 
@@ -105,6 +107,7 @@ export function PaymentsPanel() {
       amount: payment.amount?.toString() || '',
       method: payment.method || 'cash',
       referenceNo: payment.referenceNo || '',
+      bankAccountId: '',
       date: payment.receivedAt ? new Date(payment.receivedAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
     });
     setDialogOpen(true);
@@ -135,7 +138,7 @@ export function PaymentsPanel() {
     setSelectedStudentId('');
     setStudentSearch('');
     setStudentDropdownOpen(false);
-    setFormData({ invoiceId: '', amount: '', method: 'cash', referenceNo: '', date: new Date().toISOString().split('T')[0] });
+    setFormData({ invoiceId: '', amount: '', method: 'cash', referenceNo: '', bankAccountId: '', date: new Date().toISOString().split('T')[0] });
   };
 
   const filteredStudents = students.filter((st) => {
@@ -291,6 +294,9 @@ export function PaymentsPanel() {
                   </Select>
                 </div>
               </div>
+
+              <AccountSelect text="Deposit to" value={formData.bankAccountId} method={formData.method} keepValue={!!editingId}
+                onChange={(bankAccountId) => setFormData({ ...formData, bankAccountId })} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>

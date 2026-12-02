@@ -7,6 +7,17 @@ import { enqueueNotification } from '../utils/notificationQueue.js';
 import { appendHistory } from '../utils/statusHistory.js';
 import { enrollmentBranchWhere, withoutPasswords, type PageRequest } from '../access/pageGuard.js';
 import { notifySalesAndEnterer } from '../access/salesEntry.js';
+import { enrollmentAccount, postPaymentLedger, LedgerError } from '../utils/bankLedger.js';
+
+/** The account chosen on the verify dialog; a bad choice answers 400 before anything is saved. */
+const pickAccount = async (req: AuthRequest, res: Response) => {
+  try {
+    return await enrollmentAccount(req.user.organizationId, req.body?.bankAccountId);
+  } catch (err) {
+    if (err instanceof LedgerError) res.status(400);
+    throw err;
+  }
+};
 
 export const getAllEnrollments = asyncHandler(async (req: PageRequest, res: Response) => {
   const { status, search } = req.query as Record<string, string>;
@@ -154,6 +165,7 @@ export const approveFinanceEnrollment = asyncHandler(async (req: AuthRequest, re
   }
 
   let createdInvoice: any = null;
+  const depositAccount = await pickAccount(req, res);
 
   // If receipt hasn't been verified yet, but there is an initial payment amount, generate the invoice
   if (!existingEnrollment.receiptVerified && existingEnrollment.initialPaymentAmount && existingEnrollment.initialPaymentAmount > 0) {
@@ -202,6 +214,8 @@ export const approveFinanceEnrollment = asyncHandler(async (req: AuthRequest, re
       include: { payments: true }
     });
     
+    await postPaymentLedger(prisma, existingEnrollment.organizationId, createdInvoice.payments?.[0]?.id, depositAccount?.id, req.user.id, 'Enrollment approved');
+
     // Mark receipt as verified since we processed the payment
     await prisma.enrollment.update({
       where: { id: existingEnrollment.id },
@@ -413,6 +427,8 @@ export const verifyReceipt = asyncHandler(async (req: AuthRequest, res: Response
     }
   }
 
+  const depositAccount = await pickAccount(req, res);
+
   // Create payment record
   await prisma.enrollmentPayment.create({
     data: {
@@ -457,6 +473,7 @@ export const verifyReceipt = asyncHandler(async (req: AuthRequest, res: Response
       },
       include: { payments: true }
     });
+    await postPaymentLedger(prisma, enrollment.organizationId, createdInvoice.payments?.[0]?.id, depositAccount?.id, req.user.id, 'Receipt verified');
   }
 
   const now = new Date();
@@ -611,6 +628,7 @@ export const verifyProvisionalReceipt = asyncHandler(async (req: AuthRequest, re
 
   const enrollment = await loadPendingProvisional(req, res);
   if (!enrollment) return;
+  const depositAccount = await pickAccount(req, res);
 
   const historyEntry = {
     status: 'provisional_finance_verified',
@@ -642,7 +660,7 @@ export const verifyProvisionalReceipt = asyncHandler(async (req: AuthRequest, re
     if (moved.count === 0) return null;
 
     const invNo = `INV-PROV-${Date.now()}-${Math.floor(Math.random() * 9999)}`;
-    await tx.invoice.create({
+    const provisionalInvoice = await tx.invoice.create({
       data: {
         organizationId: enrollment.organizationId,
         studentId: enrollment.studentId || undefined,
@@ -667,8 +685,10 @@ export const verifyProvisionalReceipt = asyncHandler(async (req: AuthRequest, re
             notes: 'Auto-generated during provisional receipt verification'
           }
         }
-      }
+      },
+      include: { payments: true }
     });
+    await postPaymentLedger(tx, enrollment.organizationId, provisionalInvoice.payments?.[0]?.id, depositAccount?.id, req.user.id, 'Provisional receipt verified');
 
     await tx.enrollmentPayment.create({
       data: {

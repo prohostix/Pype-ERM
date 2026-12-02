@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import api from '@/lib/api';
+import { AccountSelect } from '@/components/finance/AccountSelect';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 
@@ -41,6 +42,7 @@ export function ProvisionalFinancePanel() {
   const [mode, setMode] = useState<Mode>('view');
   const [amount, setAmount] = useState('');
   const [remarks, setRemarks] = useState('');
+  const [bankAccountId, setBankAccountId] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -80,7 +82,7 @@ export function ProvisionalFinancePanel() {
     }
     setSubmitting(true);
     try {
-      await api.post(`/finance/enrollments/${active.id}/provisional-verify`, { amount: value });
+      await api.post(`/finance/enrollments/${active.id}/provisional-verify`, { amount: value, bankAccountId });
       toast.success('Provisional receipt verified and invoice generated.');
       setActive(null);
       fetchEnrollments();
@@ -293,6 +295,7 @@ export function ProvisionalFinancePanel() {
                     <p className="text-xs text-amber-600">This differs from the amount Sales entered.</p>
                   )}
                 </div>
+                <AccountSelect text="Deposit to" value={bankAccountId} method="online" onChange={setBankAccountId} />
               </div>
               <DialogFooter>
                 <Button variant="outline" className="h-11 rounded-full px-6" onClick={() => setMode('view')} disabled={submitting}>Back to receipt</Button>

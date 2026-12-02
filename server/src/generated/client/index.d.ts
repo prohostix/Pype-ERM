@@ -523,6 +523,11 @@ export type UserAccessOverride = $Result.DefaultSelection<Prisma.$UserAccessOver
  * 
  */
 export type OrgBankAccount = $Result.DefaultSelection<Prisma.$OrgBankAccountPayload>
+/**
+ * Model BankLedgerEntry
+ * One money movement in or out of an account. Never edited: a change reverses the old line and adds a new one.
+ */
+export type BankLedgerEntry = $Result.DefaultSelection<Prisma.$BankLedgerEntryPayload>
 
 /**
  * Enums
@@ -2065,6 +2070,16 @@ export class PrismaClient<
     * ```
     */
   get orgBankAccount(): Prisma.OrgBankAccountDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bankLedgerEntry`: Exposes CRUD operations for the **BankLedgerEntry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BankLedgerEntries
+    * const bankLedgerEntries = await prisma.bankLedgerEntry.findMany()
+    * ```
+    */
+  get bankLedgerEntry(): Prisma.BankLedgerEntryDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -2600,7 +2615,8 @@ export namespace Prisma {
     StudentFilterHistory: 'StudentFilterHistory',
     UsageDay: 'UsageDay',
     UserAccessOverride: 'UserAccessOverride',
-    OrgBankAccount: 'OrgBankAccount'
+    OrgBankAccount: 'OrgBankAccount',
+    BankLedgerEntry: 'BankLedgerEntry'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2616,7 +2632,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount"
+      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -10168,6 +10184,80 @@ export namespace Prisma {
           }
         }
       }
+      BankLedgerEntry: {
+        payload: Prisma.$BankLedgerEntryPayload<ExtArgs>
+        fields: Prisma.BankLedgerEntryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BankLedgerEntryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BankLedgerEntryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>
+          }
+          findFirst: {
+            args: Prisma.BankLedgerEntryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BankLedgerEntryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>
+          }
+          findMany: {
+            args: Prisma.BankLedgerEntryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>[]
+          }
+          create: {
+            args: Prisma.BankLedgerEntryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>
+          }
+          createMany: {
+            args: Prisma.BankLedgerEntryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BankLedgerEntryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>[]
+          }
+          delete: {
+            args: Prisma.BankLedgerEntryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>
+          }
+          update: {
+            args: Prisma.BankLedgerEntryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>
+          }
+          deleteMany: {
+            args: Prisma.BankLedgerEntryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BankLedgerEntryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BankLedgerEntryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>[]
+          }
+          upsert: {
+            args: Prisma.BankLedgerEntryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankLedgerEntryPayload>
+          }
+          aggregate: {
+            args: Prisma.BankLedgerEntryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBankLedgerEntry>
+          }
+          groupBy: {
+            args: Prisma.BankLedgerEntryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BankLedgerEntryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BankLedgerEntryCountArgs<ExtArgs>
+            result: $Utils.Optional<BankLedgerEntryCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -10378,6 +10468,7 @@ export namespace Prisma {
     usageDay?: UsageDayOmit
     userAccessOverride?: UserAccessOverrideOmit
     orgBankAccount?: OrgBankAccountOmit
+    bankLedgerEntry?: BankLedgerEntryOmit
   }
 
   /* Types for Logging */
@@ -10524,6 +10615,7 @@ export namespace Prisma {
     universityPayments: number
     users: number
     bankAccounts: number
+    bankLedgerEntries: number
     vacancies: number
     walletTopUps: number
     biometricDevices: number
@@ -10612,6 +10704,7 @@ export namespace Prisma {
     universityPayments?: boolean | OrganizationCountOutputTypeCountUniversityPaymentsArgs
     users?: boolean | OrganizationCountOutputTypeCountUsersArgs
     bankAccounts?: boolean | OrganizationCountOutputTypeCountBankAccountsArgs
+    bankLedgerEntries?: boolean | OrganizationCountOutputTypeCountBankLedgerEntriesArgs
     vacancies?: boolean | OrganizationCountOutputTypeCountVacanciesArgs
     walletTopUps?: boolean | OrganizationCountOutputTypeCountWalletTopUpsArgs
     biometricDevices?: boolean | OrganizationCountOutputTypeCountBiometricDevicesArgs
@@ -11104,6 +11197,13 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountBankAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrgBankAccountWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountBankLedgerEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankLedgerEntryWhereInput
   }
 
   /**
@@ -13782,6 +13882,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type OrgBankAccountCountOutputType
+   */
+
+  export type OrgBankAccountCountOutputType = {
+    entries: number
+  }
+
+  export type OrgBankAccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    entries?: boolean | OrgBankAccountCountOutputTypeCountEntriesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OrgBankAccountCountOutputType without action
+   */
+  export type OrgBankAccountCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgBankAccountCountOutputType
+     */
+    select?: OrgBankAccountCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OrgBankAccountCountOutputType without action
+   */
+  export type OrgBankAccountCountOutputTypeCountEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankLedgerEntryWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -14081,6 +14212,7 @@ export namespace Prisma {
     universityPayments?: boolean | Organization$universityPaymentsArgs<ExtArgs>
     users?: boolean | Organization$usersArgs<ExtArgs>
     bankAccounts?: boolean | Organization$bankAccountsArgs<ExtArgs>
+    bankLedgerEntries?: boolean | Organization$bankLedgerEntriesArgs<ExtArgs>
     vacancies?: boolean | Organization$vacanciesArgs<ExtArgs>
     walletTopUps?: boolean | Organization$walletTopUpsArgs<ExtArgs>
     biometricDevices?: boolean | Organization$biometricDevicesArgs<ExtArgs>
@@ -14226,6 +14358,7 @@ export namespace Prisma {
     universityPayments?: boolean | Organization$universityPaymentsArgs<ExtArgs>
     users?: boolean | Organization$usersArgs<ExtArgs>
     bankAccounts?: boolean | Organization$bankAccountsArgs<ExtArgs>
+    bankLedgerEntries?: boolean | Organization$bankLedgerEntriesArgs<ExtArgs>
     vacancies?: boolean | Organization$vacanciesArgs<ExtArgs>
     walletTopUps?: boolean | Organization$walletTopUpsArgs<ExtArgs>
     biometricDevices?: boolean | Organization$biometricDevicesArgs<ExtArgs>
@@ -14325,6 +14458,7 @@ export namespace Prisma {
       universityPayments: Prisma.$UniversityPaymentPayload<ExtArgs>[]
       users: Prisma.$UserPayload<ExtArgs>[]
       bankAccounts: Prisma.$OrgBankAccountPayload<ExtArgs>[]
+      bankLedgerEntries: Prisma.$BankLedgerEntryPayload<ExtArgs>[]
       vacancies: Prisma.$VacancyPayload<ExtArgs>[]
       walletTopUps: Prisma.$WalletTopUpPayload<ExtArgs>[]
       biometricDevices: Prisma.$BiometricDevicePayload<ExtArgs>[]
@@ -14822,6 +14956,7 @@ export namespace Prisma {
     universityPayments<T extends Organization$universityPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$universityPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UniversityPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     users<T extends Organization$usersArgs<ExtArgs> = {}>(args?: Subset<T, Organization$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bankAccounts<T extends Organization$bankAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgBankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bankLedgerEntries<T extends Organization$bankLedgerEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$bankLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     vacancies<T extends Organization$vacanciesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$vacanciesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VacancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     walletTopUps<T extends Organization$walletTopUpsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$walletTopUpsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WalletTopUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     biometricDevices<T extends Organization$biometricDevicesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$biometricDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BiometricDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -16904,6 +17039,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrgBankAccountScalarFieldEnum | OrgBankAccountScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.bankLedgerEntries
+   */
+  export type Organization$bankLedgerEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    where?: BankLedgerEntryWhereInput
+    orderBy?: BankLedgerEntryOrderByWithRelationInput | BankLedgerEntryOrderByWithRelationInput[]
+    cursor?: BankLedgerEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BankLedgerEntryScalarFieldEnum | BankLedgerEntryScalarFieldEnum[]
   }
 
   /**
@@ -145462,8 +145621,18 @@ export namespace Prisma {
 
   export type AggregateOrgBankAccount = {
     _count: OrgBankAccountCountAggregateOutputType | null
+    _avg: OrgBankAccountAvgAggregateOutputType | null
+    _sum: OrgBankAccountSumAggregateOutputType | null
     _min: OrgBankAccountMinAggregateOutputType | null
     _max: OrgBankAccountMaxAggregateOutputType | null
+  }
+
+  export type OrgBankAccountAvgAggregateOutputType = {
+    openingBalance: number | null
+  }
+
+  export type OrgBankAccountSumAggregateOutputType = {
+    openingBalance: number | null
   }
 
   export type OrgBankAccountMinAggregateOutputType = {
@@ -145478,6 +145647,9 @@ export namespace Prisma {
     upiId: string | null
     isPrimary: boolean | null
     isActive: boolean | null
+    kind: string | null
+    openingBalance: number | null
+    openingDate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -145494,6 +145666,9 @@ export namespace Prisma {
     upiId: string | null
     isPrimary: boolean | null
     isActive: boolean | null
+    kind: string | null
+    openingBalance: number | null
+    openingDate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -145510,11 +145685,22 @@ export namespace Prisma {
     upiId: number
     isPrimary: number
     isActive: number
+    kind: number
+    openingBalance: number
+    openingDate: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type OrgBankAccountAvgAggregateInputType = {
+    openingBalance?: true
+  }
+
+  export type OrgBankAccountSumAggregateInputType = {
+    openingBalance?: true
+  }
 
   export type OrgBankAccountMinAggregateInputType = {
     id?: true
@@ -145528,6 +145714,9 @@ export namespace Prisma {
     upiId?: true
     isPrimary?: true
     isActive?: true
+    kind?: true
+    openingBalance?: true
+    openingDate?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -145544,6 +145733,9 @@ export namespace Prisma {
     upiId?: true
     isPrimary?: true
     isActive?: true
+    kind?: true
+    openingBalance?: true
+    openingDate?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -145560,6 +145752,9 @@ export namespace Prisma {
     upiId?: true
     isPrimary?: true
     isActive?: true
+    kind?: true
+    openingBalance?: true
+    openingDate?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -145603,6 +145798,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: OrgBankAccountAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OrgBankAccountSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: OrgBankAccountMinAggregateInputType
@@ -145633,6 +145840,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: OrgBankAccountCountAggregateInputType | true
+    _avg?: OrgBankAccountAvgAggregateInputType
+    _sum?: OrgBankAccountSumAggregateInputType
     _min?: OrgBankAccountMinAggregateInputType
     _max?: OrgBankAccountMaxAggregateInputType
   }
@@ -145649,9 +145858,14 @@ export namespace Prisma {
     upiId: string | null
     isPrimary: boolean
     isActive: boolean
+    kind: string
+    openingBalance: number
+    openingDate: Date | null
     createdAt: Date
     updatedAt: Date
     _count: OrgBankAccountCountAggregateOutputType | null
+    _avg: OrgBankAccountAvgAggregateOutputType | null
+    _sum: OrgBankAccountSumAggregateOutputType | null
     _min: OrgBankAccountMinAggregateOutputType | null
     _max: OrgBankAccountMaxAggregateOutputType | null
   }
@@ -145682,9 +145896,14 @@ export namespace Prisma {
     upiId?: boolean
     isPrimary?: boolean
     isActive?: boolean
+    kind?: boolean
+    openingBalance?: boolean
+    openingDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    entries?: boolean | OrgBankAccount$entriesArgs<ExtArgs>
+    _count?: boolean | OrgBankAccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["orgBankAccount"]>
 
   export type OrgBankAccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -145699,6 +145918,9 @@ export namespace Prisma {
     upiId?: boolean
     isPrimary?: boolean
     isActive?: boolean
+    kind?: boolean
+    openingBalance?: boolean
+    openingDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -145716,6 +145938,9 @@ export namespace Prisma {
     upiId?: boolean
     isPrimary?: boolean
     isActive?: boolean
+    kind?: boolean
+    openingBalance?: boolean
+    openingDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -145733,13 +145958,18 @@ export namespace Prisma {
     upiId?: boolean
     isPrimary?: boolean
     isActive?: boolean
+    kind?: boolean
+    openingBalance?: boolean
+    openingDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type OrgBankAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "accountName" | "bankName" | "accountNumber" | "ifscCode" | "branchName" | "accountType" | "upiId" | "isPrimary" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["orgBankAccount"]>
+  export type OrgBankAccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "accountName" | "bankName" | "accountNumber" | "ifscCode" | "branchName" | "accountType" | "upiId" | "isPrimary" | "isActive" | "kind" | "openingBalance" | "openingDate" | "createdAt" | "updatedAt", ExtArgs["result"]["orgBankAccount"]>
   export type OrgBankAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    entries?: boolean | OrgBankAccount$entriesArgs<ExtArgs>
+    _count?: boolean | OrgBankAccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrgBankAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -145752,6 +145982,7 @@ export namespace Prisma {
     name: "OrgBankAccount"
     objects: {
       organization: Prisma.$OrganizationPayload<ExtArgs>
+      entries: Prisma.$BankLedgerEntryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -145765,6 +145996,9 @@ export namespace Prisma {
       upiId: string | null
       isPrimary: boolean
       isActive: boolean
+      kind: string
+      openingBalance: number
+      openingDate: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["orgBankAccount"]>
@@ -146162,6 +146396,7 @@ export namespace Prisma {
   export interface Prisma__OrgBankAccountClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    entries<T extends OrgBankAccount$entriesArgs<ExtArgs> = {}>(args?: Subset<T, OrgBankAccount$entriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -146202,6 +146437,9 @@ export namespace Prisma {
     readonly upiId: FieldRef<"OrgBankAccount", 'String'>
     readonly isPrimary: FieldRef<"OrgBankAccount", 'Boolean'>
     readonly isActive: FieldRef<"OrgBankAccount", 'Boolean'>
+    readonly kind: FieldRef<"OrgBankAccount", 'String'>
+    readonly openingBalance: FieldRef<"OrgBankAccount", 'Float'>
+    readonly openingDate: FieldRef<"OrgBankAccount", 'DateTime'>
     readonly createdAt: FieldRef<"OrgBankAccount", 'DateTime'>
     readonly updatedAt: FieldRef<"OrgBankAccount", 'DateTime'>
   }
@@ -146605,6 +146843,30 @@ export namespace Prisma {
   }
 
   /**
+   * OrgBankAccount.entries
+   */
+  export type OrgBankAccount$entriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    where?: BankLedgerEntryWhereInput
+    orderBy?: BankLedgerEntryOrderByWithRelationInput | BankLedgerEntryOrderByWithRelationInput[]
+    cursor?: BankLedgerEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BankLedgerEntryScalarFieldEnum | BankLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
    * OrgBankAccount without action
    */
   export type OrgBankAccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -146620,6 +146882,1254 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: OrgBankAccountInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BankLedgerEntry
+   */
+
+  export type AggregateBankLedgerEntry = {
+    _count: BankLedgerEntryCountAggregateOutputType | null
+    _avg: BankLedgerEntryAvgAggregateOutputType | null
+    _sum: BankLedgerEntrySumAggregateOutputType | null
+    _min: BankLedgerEntryMinAggregateOutputType | null
+    _max: BankLedgerEntryMaxAggregateOutputType | null
+  }
+
+  export type BankLedgerEntryAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type BankLedgerEntrySumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type BankLedgerEntryMinAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    accountId: string | null
+    direction: string | null
+    amount: number | null
+    entryDate: Date | null
+    description: string | null
+    reference: string | null
+    sourceType: string | null
+    sourceId: string | null
+    transferId: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    reversedAt: Date | null
+    reversedBy: string | null
+    reverseReason: string | null
+  }
+
+  export type BankLedgerEntryMaxAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    accountId: string | null
+    direction: string | null
+    amount: number | null
+    entryDate: Date | null
+    description: string | null
+    reference: string | null
+    sourceType: string | null
+    sourceId: string | null
+    transferId: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    reversedAt: Date | null
+    reversedBy: string | null
+    reverseReason: string | null
+  }
+
+  export type BankLedgerEntryCountAggregateOutputType = {
+    id: number
+    organizationId: number
+    accountId: number
+    direction: number
+    amount: number
+    entryDate: number
+    description: number
+    reference: number
+    sourceType: number
+    sourceId: number
+    transferId: number
+    createdBy: number
+    createdAt: number
+    reversedAt: number
+    reversedBy: number
+    reverseReason: number
+    _all: number
+  }
+
+
+  export type BankLedgerEntryAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type BankLedgerEntrySumAggregateInputType = {
+    amount?: true
+  }
+
+  export type BankLedgerEntryMinAggregateInputType = {
+    id?: true
+    organizationId?: true
+    accountId?: true
+    direction?: true
+    amount?: true
+    entryDate?: true
+    description?: true
+    reference?: true
+    sourceType?: true
+    sourceId?: true
+    transferId?: true
+    createdBy?: true
+    createdAt?: true
+    reversedAt?: true
+    reversedBy?: true
+    reverseReason?: true
+  }
+
+  export type BankLedgerEntryMaxAggregateInputType = {
+    id?: true
+    organizationId?: true
+    accountId?: true
+    direction?: true
+    amount?: true
+    entryDate?: true
+    description?: true
+    reference?: true
+    sourceType?: true
+    sourceId?: true
+    transferId?: true
+    createdBy?: true
+    createdAt?: true
+    reversedAt?: true
+    reversedBy?: true
+    reverseReason?: true
+  }
+
+  export type BankLedgerEntryCountAggregateInputType = {
+    id?: true
+    organizationId?: true
+    accountId?: true
+    direction?: true
+    amount?: true
+    entryDate?: true
+    description?: true
+    reference?: true
+    sourceType?: true
+    sourceId?: true
+    transferId?: true
+    createdBy?: true
+    createdAt?: true
+    reversedAt?: true
+    reversedBy?: true
+    reverseReason?: true
+    _all?: true
+  }
+
+  export type BankLedgerEntryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankLedgerEntry to aggregate.
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankLedgerEntries to fetch.
+     */
+    orderBy?: BankLedgerEntryOrderByWithRelationInput | BankLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BankLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BankLedgerEntries
+    **/
+    _count?: true | BankLedgerEntryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BankLedgerEntryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BankLedgerEntrySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BankLedgerEntryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BankLedgerEntryMaxAggregateInputType
+  }
+
+  export type GetBankLedgerEntryAggregateType<T extends BankLedgerEntryAggregateArgs> = {
+        [P in keyof T & keyof AggregateBankLedgerEntry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBankLedgerEntry[P]>
+      : GetScalarType<T[P], AggregateBankLedgerEntry[P]>
+  }
+
+
+
+
+  export type BankLedgerEntryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankLedgerEntryWhereInput
+    orderBy?: BankLedgerEntryOrderByWithAggregationInput | BankLedgerEntryOrderByWithAggregationInput[]
+    by: BankLedgerEntryScalarFieldEnum[] | BankLedgerEntryScalarFieldEnum
+    having?: BankLedgerEntryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BankLedgerEntryCountAggregateInputType | true
+    _avg?: BankLedgerEntryAvgAggregateInputType
+    _sum?: BankLedgerEntrySumAggregateInputType
+    _min?: BankLedgerEntryMinAggregateInputType
+    _max?: BankLedgerEntryMaxAggregateInputType
+  }
+
+  export type BankLedgerEntryGroupByOutputType = {
+    id: string
+    organizationId: string
+    accountId: string
+    direction: string
+    amount: number
+    entryDate: Date
+    description: string
+    reference: string | null
+    sourceType: string
+    sourceId: string | null
+    transferId: string | null
+    createdBy: string
+    createdAt: Date
+    reversedAt: Date | null
+    reversedBy: string | null
+    reverseReason: string | null
+    _count: BankLedgerEntryCountAggregateOutputType | null
+    _avg: BankLedgerEntryAvgAggregateOutputType | null
+    _sum: BankLedgerEntrySumAggregateOutputType | null
+    _min: BankLedgerEntryMinAggregateOutputType | null
+    _max: BankLedgerEntryMaxAggregateOutputType | null
+  }
+
+  type GetBankLedgerEntryGroupByPayload<T extends BankLedgerEntryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BankLedgerEntryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BankLedgerEntryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BankLedgerEntryGroupByOutputType[P]>
+            : GetScalarType<T[P], BankLedgerEntryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BankLedgerEntrySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    accountId?: boolean
+    direction?: boolean
+    amount?: boolean
+    entryDate?: boolean
+    description?: boolean
+    reference?: boolean
+    sourceType?: boolean
+    sourceId?: boolean
+    transferId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    reversedAt?: boolean
+    reversedBy?: boolean
+    reverseReason?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    account?: boolean | OrgBankAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankLedgerEntry"]>
+
+  export type BankLedgerEntrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    accountId?: boolean
+    direction?: boolean
+    amount?: boolean
+    entryDate?: boolean
+    description?: boolean
+    reference?: boolean
+    sourceType?: boolean
+    sourceId?: boolean
+    transferId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    reversedAt?: boolean
+    reversedBy?: boolean
+    reverseReason?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    account?: boolean | OrgBankAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankLedgerEntry"]>
+
+  export type BankLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    accountId?: boolean
+    direction?: boolean
+    amount?: boolean
+    entryDate?: boolean
+    description?: boolean
+    reference?: boolean
+    sourceType?: boolean
+    sourceId?: boolean
+    transferId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    reversedAt?: boolean
+    reversedBy?: boolean
+    reverseReason?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    account?: boolean | OrgBankAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankLedgerEntry"]>
+
+  export type BankLedgerEntrySelectScalar = {
+    id?: boolean
+    organizationId?: boolean
+    accountId?: boolean
+    direction?: boolean
+    amount?: boolean
+    entryDate?: boolean
+    description?: boolean
+    reference?: boolean
+    sourceType?: boolean
+    sourceId?: boolean
+    transferId?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    reversedAt?: boolean
+    reversedBy?: boolean
+    reverseReason?: boolean
+  }
+
+  export type BankLedgerEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "accountId" | "direction" | "amount" | "entryDate" | "description" | "reference" | "sourceType" | "sourceId" | "transferId" | "createdBy" | "createdAt" | "reversedAt" | "reversedBy" | "reverseReason", ExtArgs["result"]["bankLedgerEntry"]>
+  export type BankLedgerEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    account?: boolean | OrgBankAccountDefaultArgs<ExtArgs>
+  }
+  export type BankLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    account?: boolean | OrgBankAccountDefaultArgs<ExtArgs>
+  }
+  export type BankLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    account?: boolean | OrgBankAccountDefaultArgs<ExtArgs>
+  }
+
+  export type $BankLedgerEntryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BankLedgerEntry"
+    objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs>
+      account: Prisma.$OrgBankAccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationId: string
+      accountId: string
+      direction: string
+      amount: number
+      entryDate: Date
+      description: string
+      reference: string | null
+      sourceType: string
+      sourceId: string | null
+      transferId: string | null
+      createdBy: string
+      createdAt: Date
+      reversedAt: Date | null
+      reversedBy: string | null
+      reverseReason: string | null
+    }, ExtArgs["result"]["bankLedgerEntry"]>
+    composites: {}
+  }
+
+  type BankLedgerEntryGetPayload<S extends boolean | null | undefined | BankLedgerEntryDefaultArgs> = $Result.GetResult<Prisma.$BankLedgerEntryPayload, S>
+
+  type BankLedgerEntryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BankLedgerEntryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BankLedgerEntryCountAggregateInputType | true
+    }
+
+  export interface BankLedgerEntryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BankLedgerEntry'], meta: { name: 'BankLedgerEntry' } }
+    /**
+     * Find zero or one BankLedgerEntry that matches the filter.
+     * @param {BankLedgerEntryFindUniqueArgs} args - Arguments to find a BankLedgerEntry
+     * @example
+     * // Get one BankLedgerEntry
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BankLedgerEntryFindUniqueArgs>(args: SelectSubset<T, BankLedgerEntryFindUniqueArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BankLedgerEntry that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BankLedgerEntryFindUniqueOrThrowArgs} args - Arguments to find a BankLedgerEntry
+     * @example
+     * // Get one BankLedgerEntry
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BankLedgerEntryFindUniqueOrThrowArgs>(args: SelectSubset<T, BankLedgerEntryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankLedgerEntry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryFindFirstArgs} args - Arguments to find a BankLedgerEntry
+     * @example
+     * // Get one BankLedgerEntry
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BankLedgerEntryFindFirstArgs>(args?: SelectSubset<T, BankLedgerEntryFindFirstArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankLedgerEntry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryFindFirstOrThrowArgs} args - Arguments to find a BankLedgerEntry
+     * @example
+     * // Get one BankLedgerEntry
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BankLedgerEntryFindFirstOrThrowArgs>(args?: SelectSubset<T, BankLedgerEntryFindFirstOrThrowArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BankLedgerEntries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BankLedgerEntries
+     * const bankLedgerEntries = await prisma.bankLedgerEntry.findMany()
+     * 
+     * // Get first 10 BankLedgerEntries
+     * const bankLedgerEntries = await prisma.bankLedgerEntry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bankLedgerEntryWithIdOnly = await prisma.bankLedgerEntry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BankLedgerEntryFindManyArgs>(args?: SelectSubset<T, BankLedgerEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BankLedgerEntry.
+     * @param {BankLedgerEntryCreateArgs} args - Arguments to create a BankLedgerEntry.
+     * @example
+     * // Create one BankLedgerEntry
+     * const BankLedgerEntry = await prisma.bankLedgerEntry.create({
+     *   data: {
+     *     // ... data to create a BankLedgerEntry
+     *   }
+     * })
+     * 
+     */
+    create<T extends BankLedgerEntryCreateArgs>(args: SelectSubset<T, BankLedgerEntryCreateArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BankLedgerEntries.
+     * @param {BankLedgerEntryCreateManyArgs} args - Arguments to create many BankLedgerEntries.
+     * @example
+     * // Create many BankLedgerEntries
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BankLedgerEntryCreateManyArgs>(args?: SelectSubset<T, BankLedgerEntryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BankLedgerEntries and returns the data saved in the database.
+     * @param {BankLedgerEntryCreateManyAndReturnArgs} args - Arguments to create many BankLedgerEntries.
+     * @example
+     * // Create many BankLedgerEntries
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BankLedgerEntries and only return the `id`
+     * const bankLedgerEntryWithIdOnly = await prisma.bankLedgerEntry.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BankLedgerEntryCreateManyAndReturnArgs>(args?: SelectSubset<T, BankLedgerEntryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BankLedgerEntry.
+     * @param {BankLedgerEntryDeleteArgs} args - Arguments to delete one BankLedgerEntry.
+     * @example
+     * // Delete one BankLedgerEntry
+     * const BankLedgerEntry = await prisma.bankLedgerEntry.delete({
+     *   where: {
+     *     // ... filter to delete one BankLedgerEntry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BankLedgerEntryDeleteArgs>(args: SelectSubset<T, BankLedgerEntryDeleteArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BankLedgerEntry.
+     * @param {BankLedgerEntryUpdateArgs} args - Arguments to update one BankLedgerEntry.
+     * @example
+     * // Update one BankLedgerEntry
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BankLedgerEntryUpdateArgs>(args: SelectSubset<T, BankLedgerEntryUpdateArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BankLedgerEntries.
+     * @param {BankLedgerEntryDeleteManyArgs} args - Arguments to filter BankLedgerEntries to delete.
+     * @example
+     * // Delete a few BankLedgerEntries
+     * const { count } = await prisma.bankLedgerEntry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BankLedgerEntryDeleteManyArgs>(args?: SelectSubset<T, BankLedgerEntryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankLedgerEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BankLedgerEntries
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BankLedgerEntryUpdateManyArgs>(args: SelectSubset<T, BankLedgerEntryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankLedgerEntries and returns the data updated in the database.
+     * @param {BankLedgerEntryUpdateManyAndReturnArgs} args - Arguments to update many BankLedgerEntries.
+     * @example
+     * // Update many BankLedgerEntries
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BankLedgerEntries and only return the `id`
+     * const bankLedgerEntryWithIdOnly = await prisma.bankLedgerEntry.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BankLedgerEntryUpdateManyAndReturnArgs>(args: SelectSubset<T, BankLedgerEntryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BankLedgerEntry.
+     * @param {BankLedgerEntryUpsertArgs} args - Arguments to update or create a BankLedgerEntry.
+     * @example
+     * // Update or create a BankLedgerEntry
+     * const bankLedgerEntry = await prisma.bankLedgerEntry.upsert({
+     *   create: {
+     *     // ... data to create a BankLedgerEntry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BankLedgerEntry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BankLedgerEntryUpsertArgs>(args: SelectSubset<T, BankLedgerEntryUpsertArgs<ExtArgs>>): Prisma__BankLedgerEntryClient<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BankLedgerEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryCountArgs} args - Arguments to filter BankLedgerEntries to count.
+     * @example
+     * // Count the number of BankLedgerEntries
+     * const count = await prisma.bankLedgerEntry.count({
+     *   where: {
+     *     // ... the filter for the BankLedgerEntries we want to count
+     *   }
+     * })
+    **/
+    count<T extends BankLedgerEntryCountArgs>(
+      args?: Subset<T, BankLedgerEntryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BankLedgerEntryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BankLedgerEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BankLedgerEntryAggregateArgs>(args: Subset<T, BankLedgerEntryAggregateArgs>): Prisma.PrismaPromise<GetBankLedgerEntryAggregateType<T>>
+
+    /**
+     * Group by BankLedgerEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankLedgerEntryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BankLedgerEntryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BankLedgerEntryGroupByArgs['orderBy'] }
+        : { orderBy?: BankLedgerEntryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BankLedgerEntryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBankLedgerEntryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BankLedgerEntry model
+   */
+  readonly fields: BankLedgerEntryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BankLedgerEntry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BankLedgerEntryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    account<T extends OrgBankAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrgBankAccountDefaultArgs<ExtArgs>>): Prisma__OrgBankAccountClient<$Result.GetResult<Prisma.$OrgBankAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BankLedgerEntry model
+   */
+  interface BankLedgerEntryFieldRefs {
+    readonly id: FieldRef<"BankLedgerEntry", 'String'>
+    readonly organizationId: FieldRef<"BankLedgerEntry", 'String'>
+    readonly accountId: FieldRef<"BankLedgerEntry", 'String'>
+    readonly direction: FieldRef<"BankLedgerEntry", 'String'>
+    readonly amount: FieldRef<"BankLedgerEntry", 'Float'>
+    readonly entryDate: FieldRef<"BankLedgerEntry", 'DateTime'>
+    readonly description: FieldRef<"BankLedgerEntry", 'String'>
+    readonly reference: FieldRef<"BankLedgerEntry", 'String'>
+    readonly sourceType: FieldRef<"BankLedgerEntry", 'String'>
+    readonly sourceId: FieldRef<"BankLedgerEntry", 'String'>
+    readonly transferId: FieldRef<"BankLedgerEntry", 'String'>
+    readonly createdBy: FieldRef<"BankLedgerEntry", 'String'>
+    readonly createdAt: FieldRef<"BankLedgerEntry", 'DateTime'>
+    readonly reversedAt: FieldRef<"BankLedgerEntry", 'DateTime'>
+    readonly reversedBy: FieldRef<"BankLedgerEntry", 'String'>
+    readonly reverseReason: FieldRef<"BankLedgerEntry", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BankLedgerEntry findUnique
+   */
+  export type BankLedgerEntryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which BankLedgerEntry to fetch.
+     */
+    where: BankLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * BankLedgerEntry findUniqueOrThrow
+   */
+  export type BankLedgerEntryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which BankLedgerEntry to fetch.
+     */
+    where: BankLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * BankLedgerEntry findFirst
+   */
+  export type BankLedgerEntryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which BankLedgerEntry to fetch.
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankLedgerEntries to fetch.
+     */
+    orderBy?: BankLedgerEntryOrderByWithRelationInput | BankLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankLedgerEntries.
+     */
+    cursor?: BankLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankLedgerEntries.
+     */
+    distinct?: BankLedgerEntryScalarFieldEnum | BankLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * BankLedgerEntry findFirstOrThrow
+   */
+  export type BankLedgerEntryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which BankLedgerEntry to fetch.
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankLedgerEntries to fetch.
+     */
+    orderBy?: BankLedgerEntryOrderByWithRelationInput | BankLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankLedgerEntries.
+     */
+    cursor?: BankLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankLedgerEntries.
+     */
+    distinct?: BankLedgerEntryScalarFieldEnum | BankLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * BankLedgerEntry findMany
+   */
+  export type BankLedgerEntryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which BankLedgerEntries to fetch.
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankLedgerEntries to fetch.
+     */
+    orderBy?: BankLedgerEntryOrderByWithRelationInput | BankLedgerEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BankLedgerEntries.
+     */
+    cursor?: BankLedgerEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankLedgerEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankLedgerEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankLedgerEntries.
+     */
+    distinct?: BankLedgerEntryScalarFieldEnum | BankLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * BankLedgerEntry create
+   */
+  export type BankLedgerEntryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BankLedgerEntry.
+     */
+    data: XOR<BankLedgerEntryCreateInput, BankLedgerEntryUncheckedCreateInput>
+  }
+
+  /**
+   * BankLedgerEntry createMany
+   */
+  export type BankLedgerEntryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BankLedgerEntries.
+     */
+    data: BankLedgerEntryCreateManyInput | BankLedgerEntryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BankLedgerEntry createManyAndReturn
+   */
+  export type BankLedgerEntryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * The data used to create many BankLedgerEntries.
+     */
+    data: BankLedgerEntryCreateManyInput | BankLedgerEntryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BankLedgerEntry update
+   */
+  export type BankLedgerEntryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BankLedgerEntry.
+     */
+    data: XOR<BankLedgerEntryUpdateInput, BankLedgerEntryUncheckedUpdateInput>
+    /**
+     * Choose, which BankLedgerEntry to update.
+     */
+    where: BankLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * BankLedgerEntry updateMany
+   */
+  export type BankLedgerEntryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BankLedgerEntries.
+     */
+    data: XOR<BankLedgerEntryUpdateManyMutationInput, BankLedgerEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which BankLedgerEntries to update
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * Limit how many BankLedgerEntries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankLedgerEntry updateManyAndReturn
+   */
+  export type BankLedgerEntryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * The data used to update BankLedgerEntries.
+     */
+    data: XOR<BankLedgerEntryUpdateManyMutationInput, BankLedgerEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which BankLedgerEntries to update
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * Limit how many BankLedgerEntries to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BankLedgerEntry upsert
+   */
+  export type BankLedgerEntryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BankLedgerEntry to update in case it exists.
+     */
+    where: BankLedgerEntryWhereUniqueInput
+    /**
+     * In case the BankLedgerEntry found by the `where` argument doesn't exist, create a new BankLedgerEntry with this data.
+     */
+    create: XOR<BankLedgerEntryCreateInput, BankLedgerEntryUncheckedCreateInput>
+    /**
+     * In case the BankLedgerEntry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BankLedgerEntryUpdateInput, BankLedgerEntryUncheckedUpdateInput>
+  }
+
+  /**
+   * BankLedgerEntry delete
+   */
+  export type BankLedgerEntryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
+    /**
+     * Filter which BankLedgerEntry to delete.
+     */
+    where: BankLedgerEntryWhereUniqueInput
+  }
+
+  /**
+   * BankLedgerEntry deleteMany
+   */
+  export type BankLedgerEntryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankLedgerEntries to delete
+     */
+    where?: BankLedgerEntryWhereInput
+    /**
+     * Limit how many BankLedgerEntries to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankLedgerEntry without action
+   */
+  export type BankLedgerEntryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankLedgerEntry
+     */
+    select?: BankLedgerEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankLedgerEntry
+     */
+    omit?: BankLedgerEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankLedgerEntryInclude<ExtArgs> | null
   }
 
 
@@ -148582,11 +150092,36 @@ export namespace Prisma {
     upiId: 'upiId',
     isPrimary: 'isPrimary',
     isActive: 'isActive',
+    kind: 'kind',
+    openingBalance: 'openingBalance',
+    openingDate: 'openingDate',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type OrgBankAccountScalarFieldEnum = (typeof OrgBankAccountScalarFieldEnum)[keyof typeof OrgBankAccountScalarFieldEnum]
+
+
+  export const BankLedgerEntryScalarFieldEnum: {
+    id: 'id',
+    organizationId: 'organizationId',
+    accountId: 'accountId',
+    direction: 'direction',
+    amount: 'amount',
+    entryDate: 'entryDate',
+    description: 'description',
+    reference: 'reference',
+    sourceType: 'sourceType',
+    sourceId: 'sourceId',
+    transferId: 'transferId',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    reversedAt: 'reversedAt',
+    reversedBy: 'reversedBy',
+    reverseReason: 'reverseReason'
+  };
+
+  export type BankLedgerEntryScalarFieldEnum = (typeof BankLedgerEntryScalarFieldEnum)[keyof typeof BankLedgerEntryScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -149172,6 +150707,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentListRelationFilter
     users?: UserListRelationFilter
     bankAccounts?: OrgBankAccountListRelationFilter
+    bankLedgerEntries?: BankLedgerEntryListRelationFilter
     vacancies?: VacancyListRelationFilter
     walletTopUps?: WalletTopUpListRelationFilter
     biometricDevices?: BiometricDeviceListRelationFilter
@@ -149276,6 +150812,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentOrderByRelationAggregateInput
     users?: UserOrderByRelationAggregateInput
     bankAccounts?: OrgBankAccountOrderByRelationAggregateInput
+    bankLedgerEntries?: BankLedgerEntryOrderByRelationAggregateInput
     vacancies?: VacancyOrderByRelationAggregateInput
     walletTopUps?: WalletTopUpOrderByRelationAggregateInput
     biometricDevices?: BiometricDeviceOrderByRelationAggregateInput
@@ -149383,6 +150920,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentListRelationFilter
     users?: UserListRelationFilter
     bankAccounts?: OrgBankAccountListRelationFilter
+    bankLedgerEntries?: BankLedgerEntryListRelationFilter
     vacancies?: VacancyListRelationFilter
     walletTopUps?: WalletTopUpListRelationFilter
     biometricDevices?: BiometricDeviceListRelationFilter
@@ -160382,9 +161920,13 @@ export namespace Prisma {
     upiId?: StringNullableFilter<"OrgBankAccount"> | string | null
     isPrimary?: BoolFilter<"OrgBankAccount"> | boolean
     isActive?: BoolFilter<"OrgBankAccount"> | boolean
+    kind?: StringFilter<"OrgBankAccount"> | string
+    openingBalance?: FloatFilter<"OrgBankAccount"> | number
+    openingDate?: DateTimeNullableFilter<"OrgBankAccount"> | Date | string | null
     createdAt?: DateTimeFilter<"OrgBankAccount"> | Date | string
     updatedAt?: DateTimeFilter<"OrgBankAccount"> | Date | string
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    entries?: BankLedgerEntryListRelationFilter
   }
 
   export type OrgBankAccountOrderByWithRelationInput = {
@@ -160399,9 +161941,13 @@ export namespace Prisma {
     upiId?: SortOrderInput | SortOrder
     isPrimary?: SortOrder
     isActive?: SortOrder
+    kind?: SortOrder
+    openingBalance?: SortOrder
+    openingDate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     organization?: OrganizationOrderByWithRelationInput
+    entries?: BankLedgerEntryOrderByRelationAggregateInput
   }
 
   export type OrgBankAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -160420,9 +161966,13 @@ export namespace Prisma {
     upiId?: StringNullableFilter<"OrgBankAccount"> | string | null
     isPrimary?: BoolFilter<"OrgBankAccount"> | boolean
     isActive?: BoolFilter<"OrgBankAccount"> | boolean
+    kind?: StringFilter<"OrgBankAccount"> | string
+    openingBalance?: FloatFilter<"OrgBankAccount"> | number
+    openingDate?: DateTimeNullableFilter<"OrgBankAccount"> | Date | string | null
     createdAt?: DateTimeFilter<"OrgBankAccount"> | Date | string
     updatedAt?: DateTimeFilter<"OrgBankAccount"> | Date | string
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    entries?: BankLedgerEntryListRelationFilter
   }, "id" | "organizationId_accountNumber">
 
   export type OrgBankAccountOrderByWithAggregationInput = {
@@ -160437,11 +161987,16 @@ export namespace Prisma {
     upiId?: SortOrderInput | SortOrder
     isPrimary?: SortOrder
     isActive?: SortOrder
+    kind?: SortOrder
+    openingBalance?: SortOrder
+    openingDate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: OrgBankAccountCountOrderByAggregateInput
+    _avg?: OrgBankAccountAvgOrderByAggregateInput
     _max?: OrgBankAccountMaxOrderByAggregateInput
     _min?: OrgBankAccountMinOrderByAggregateInput
+    _sum?: OrgBankAccountSumOrderByAggregateInput
   }
 
   export type OrgBankAccountScalarWhereWithAggregatesInput = {
@@ -160459,8 +162014,126 @@ export namespace Prisma {
     upiId?: StringNullableWithAggregatesFilter<"OrgBankAccount"> | string | null
     isPrimary?: BoolWithAggregatesFilter<"OrgBankAccount"> | boolean
     isActive?: BoolWithAggregatesFilter<"OrgBankAccount"> | boolean
+    kind?: StringWithAggregatesFilter<"OrgBankAccount"> | string
+    openingBalance?: FloatWithAggregatesFilter<"OrgBankAccount"> | number
+    openingDate?: DateTimeNullableWithAggregatesFilter<"OrgBankAccount"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"OrgBankAccount"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"OrgBankAccount"> | Date | string
+  }
+
+  export type BankLedgerEntryWhereInput = {
+    AND?: BankLedgerEntryWhereInput | BankLedgerEntryWhereInput[]
+    OR?: BankLedgerEntryWhereInput[]
+    NOT?: BankLedgerEntryWhereInput | BankLedgerEntryWhereInput[]
+    id?: StringFilter<"BankLedgerEntry"> | string
+    organizationId?: StringFilter<"BankLedgerEntry"> | string
+    accountId?: StringFilter<"BankLedgerEntry"> | string
+    direction?: StringFilter<"BankLedgerEntry"> | string
+    amount?: FloatFilter<"BankLedgerEntry"> | number
+    entryDate?: DateTimeFilter<"BankLedgerEntry"> | Date | string
+    description?: StringFilter<"BankLedgerEntry"> | string
+    reference?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    sourceType?: StringFilter<"BankLedgerEntry"> | string
+    sourceId?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    transferId?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    createdBy?: StringFilter<"BankLedgerEntry"> | string
+    createdAt?: DateTimeFilter<"BankLedgerEntry"> | Date | string
+    reversedAt?: DateTimeNullableFilter<"BankLedgerEntry"> | Date | string | null
+    reversedBy?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    reverseReason?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    account?: XOR<OrgBankAccountScalarRelationFilter, OrgBankAccountWhereInput>
+  }
+
+  export type BankLedgerEntryOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    accountId?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    entryDate?: SortOrder
+    description?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    sourceType?: SortOrder
+    sourceId?: SortOrderInput | SortOrder
+    transferId?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    reversedAt?: SortOrderInput | SortOrder
+    reversedBy?: SortOrderInput | SortOrder
+    reverseReason?: SortOrderInput | SortOrder
+    organization?: OrganizationOrderByWithRelationInput
+    account?: OrgBankAccountOrderByWithRelationInput
+  }
+
+  export type BankLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BankLedgerEntryWhereInput | BankLedgerEntryWhereInput[]
+    OR?: BankLedgerEntryWhereInput[]
+    NOT?: BankLedgerEntryWhereInput | BankLedgerEntryWhereInput[]
+    organizationId?: StringFilter<"BankLedgerEntry"> | string
+    accountId?: StringFilter<"BankLedgerEntry"> | string
+    direction?: StringFilter<"BankLedgerEntry"> | string
+    amount?: FloatFilter<"BankLedgerEntry"> | number
+    entryDate?: DateTimeFilter<"BankLedgerEntry"> | Date | string
+    description?: StringFilter<"BankLedgerEntry"> | string
+    reference?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    sourceType?: StringFilter<"BankLedgerEntry"> | string
+    sourceId?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    transferId?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    createdBy?: StringFilter<"BankLedgerEntry"> | string
+    createdAt?: DateTimeFilter<"BankLedgerEntry"> | Date | string
+    reversedAt?: DateTimeNullableFilter<"BankLedgerEntry"> | Date | string | null
+    reversedBy?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    reverseReason?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    account?: XOR<OrgBankAccountScalarRelationFilter, OrgBankAccountWhereInput>
+  }, "id">
+
+  export type BankLedgerEntryOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    accountId?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    entryDate?: SortOrder
+    description?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    sourceType?: SortOrder
+    sourceId?: SortOrderInput | SortOrder
+    transferId?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    reversedAt?: SortOrderInput | SortOrder
+    reversedBy?: SortOrderInput | SortOrder
+    reverseReason?: SortOrderInput | SortOrder
+    _count?: BankLedgerEntryCountOrderByAggregateInput
+    _avg?: BankLedgerEntryAvgOrderByAggregateInput
+    _max?: BankLedgerEntryMaxOrderByAggregateInput
+    _min?: BankLedgerEntryMinOrderByAggregateInput
+    _sum?: BankLedgerEntrySumOrderByAggregateInput
+  }
+
+  export type BankLedgerEntryScalarWhereWithAggregatesInput = {
+    AND?: BankLedgerEntryScalarWhereWithAggregatesInput | BankLedgerEntryScalarWhereWithAggregatesInput[]
+    OR?: BankLedgerEntryScalarWhereWithAggregatesInput[]
+    NOT?: BankLedgerEntryScalarWhereWithAggregatesInput | BankLedgerEntryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    organizationId?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    accountId?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    direction?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    amount?: FloatWithAggregatesFilter<"BankLedgerEntry"> | number
+    entryDate?: DateTimeWithAggregatesFilter<"BankLedgerEntry"> | Date | string
+    description?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    reference?: StringNullableWithAggregatesFilter<"BankLedgerEntry"> | string | null
+    sourceType?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    sourceId?: StringNullableWithAggregatesFilter<"BankLedgerEntry"> | string | null
+    transferId?: StringNullableWithAggregatesFilter<"BankLedgerEntry"> | string | null
+    createdBy?: StringWithAggregatesFilter<"BankLedgerEntry"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"BankLedgerEntry"> | Date | string
+    reversedAt?: DateTimeNullableWithAggregatesFilter<"BankLedgerEntry"> | Date | string | null
+    reversedBy?: StringNullableWithAggregatesFilter<"BankLedgerEntry"> | string | null
+    reverseReason?: StringNullableWithAggregatesFilter<"BankLedgerEntry"> | string | null
   }
 
   export type OrganizationCreateInput = {
@@ -160545,6 +162218,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -160648,6 +162322,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -160751,6 +162426,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -160854,6 +162530,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -172825,9 +174502,13 @@ export namespace Prisma {
     upiId?: string | null
     isPrimary?: boolean
     isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutBankAccountsInput
+    entries?: BankLedgerEntryCreateNestedManyWithoutAccountInput
   }
 
   export type OrgBankAccountUncheckedCreateInput = {
@@ -172842,8 +174523,12 @@ export namespace Prisma {
     upiId?: string | null
     isPrimary?: boolean
     isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    entries?: BankLedgerEntryUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type OrgBankAccountUpdateInput = {
@@ -172857,9 +174542,13 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutBankAccountsNestedInput
+    entries?: BankLedgerEntryUpdateManyWithoutAccountNestedInput
   }
 
   export type OrgBankAccountUncheckedUpdateInput = {
@@ -172874,8 +174563,12 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entries?: BankLedgerEntryUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type OrgBankAccountCreateManyInput = {
@@ -172890,6 +174583,9 @@ export namespace Prisma {
     upiId?: string | null
     isPrimary?: boolean
     isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -172905,6 +174601,9 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -172921,8 +174620,142 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankLedgerEntryCreateInput = {
+    id?: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+    organization: OrganizationCreateNestedOneWithoutBankLedgerEntriesInput
+    account: OrgBankAccountCreateNestedOneWithoutEntriesInput
+  }
+
+  export type BankLedgerEntryUncheckedCreateInput = {
+    id?: string
+    organizationId: string
+    accountId: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+  }
+
+  export type BankLedgerEntryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+    organization?: OrganizationUpdateOneRequiredWithoutBankLedgerEntriesNestedInput
+    account?: OrgBankAccountUpdateOneRequiredWithoutEntriesNestedInput
+  }
+
+  export type BankLedgerEntryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BankLedgerEntryCreateManyInput = {
+    id?: string
+    organizationId: string
+    accountId: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+  }
+
+  export type BankLedgerEntryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BankLedgerEntryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -173413,6 +175246,12 @@ export namespace Prisma {
     none?: OrgBankAccountWhereInput
   }
 
+  export type BankLedgerEntryListRelationFilter = {
+    every?: BankLedgerEntryWhereInput
+    some?: BankLedgerEntryWhereInput
+    none?: BankLedgerEntryWhereInput
+  }
+
   export type VacancyListRelationFilter = {
     every?: VacancyWhereInput
     some?: VacancyWhereInput
@@ -173793,6 +175632,10 @@ export namespace Prisma {
   }
 
   export type OrgBankAccountOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BankLedgerEntryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -180249,8 +182092,15 @@ export namespace Prisma {
     upiId?: SortOrder
     isPrimary?: SortOrder
     isActive?: SortOrder
+    kind?: SortOrder
+    openingBalance?: SortOrder
+    openingDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type OrgBankAccountAvgOrderByAggregateInput = {
+    openingBalance?: SortOrder
   }
 
   export type OrgBankAccountMaxOrderByAggregateInput = {
@@ -180265,6 +182115,9 @@ export namespace Prisma {
     upiId?: SortOrder
     isPrimary?: SortOrder
     isActive?: SortOrder
+    kind?: SortOrder
+    openingBalance?: SortOrder
+    openingDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -180281,8 +182134,85 @@ export namespace Prisma {
     upiId?: SortOrder
     isPrimary?: SortOrder
     isActive?: SortOrder
+    kind?: SortOrder
+    openingBalance?: SortOrder
+    openingDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type OrgBankAccountSumOrderByAggregateInput = {
+    openingBalance?: SortOrder
+  }
+
+  export type OrgBankAccountScalarRelationFilter = {
+    is?: OrgBankAccountWhereInput
+    isNot?: OrgBankAccountWhereInput
+  }
+
+  export type BankLedgerEntryCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    accountId?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    entryDate?: SortOrder
+    description?: SortOrder
+    reference?: SortOrder
+    sourceType?: SortOrder
+    sourceId?: SortOrder
+    transferId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    reversedAt?: SortOrder
+    reversedBy?: SortOrder
+    reverseReason?: SortOrder
+  }
+
+  export type BankLedgerEntryAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type BankLedgerEntryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    accountId?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    entryDate?: SortOrder
+    description?: SortOrder
+    reference?: SortOrder
+    sourceType?: SortOrder
+    sourceId?: SortOrder
+    transferId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    reversedAt?: SortOrder
+    reversedBy?: SortOrder
+    reverseReason?: SortOrder
+  }
+
+  export type BankLedgerEntryMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    accountId?: SortOrder
+    direction?: SortOrder
+    amount?: SortOrder
+    entryDate?: SortOrder
+    description?: SortOrder
+    reference?: SortOrder
+    sourceType?: SortOrder
+    sourceId?: SortOrder
+    transferId?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    reversedAt?: SortOrder
+    reversedBy?: SortOrder
+    reverseReason?: SortOrder
+  }
+
+  export type BankLedgerEntrySumOrderByAggregateInput = {
+    amount?: SortOrder
   }
 
   export type AcademicSessionCreateNestedManyWithoutOrganizationInput = {
@@ -180757,6 +182687,13 @@ export namespace Prisma {
     connectOrCreate?: OrgBankAccountCreateOrConnectWithoutOrganizationInput | OrgBankAccountCreateOrConnectWithoutOrganizationInput[]
     createMany?: OrgBankAccountCreateManyOrganizationInputEnvelope
     connect?: OrgBankAccountWhereUniqueInput | OrgBankAccountWhereUniqueInput[]
+  }
+
+  export type BankLedgerEntryCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutOrganizationInput, BankLedgerEntryUncheckedCreateWithoutOrganizationInput> | BankLedgerEntryCreateWithoutOrganizationInput[] | BankLedgerEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutOrganizationInput | BankLedgerEntryCreateOrConnectWithoutOrganizationInput[]
+    createMany?: BankLedgerEntryCreateManyOrganizationInputEnvelope
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
   }
 
   export type VacancyCreateNestedManyWithoutOrganizationInput = {
@@ -181358,6 +183295,13 @@ export namespace Prisma {
     connectOrCreate?: OrgBankAccountCreateOrConnectWithoutOrganizationInput | OrgBankAccountCreateOrConnectWithoutOrganizationInput[]
     createMany?: OrgBankAccountCreateManyOrganizationInputEnvelope
     connect?: OrgBankAccountWhereUniqueInput | OrgBankAccountWhereUniqueInput[]
+  }
+
+  export type BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutOrganizationInput, BankLedgerEntryUncheckedCreateWithoutOrganizationInput> | BankLedgerEntryCreateWithoutOrganizationInput[] | BankLedgerEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutOrganizationInput | BankLedgerEntryCreateOrConnectWithoutOrganizationInput[]
+    createMany?: BankLedgerEntryCreateManyOrganizationInputEnvelope
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
   }
 
   export type VacancyUncheckedCreateNestedManyWithoutOrganizationInput = {
@@ -182455,6 +184399,20 @@ export namespace Prisma {
     update?: OrgBankAccountUpdateWithWhereUniqueWithoutOrganizationInput | OrgBankAccountUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: OrgBankAccountUpdateManyWithWhereWithoutOrganizationInput | OrgBankAccountUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: OrgBankAccountScalarWhereInput | OrgBankAccountScalarWhereInput[]
+  }
+
+  export type BankLedgerEntryUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutOrganizationInput, BankLedgerEntryUncheckedCreateWithoutOrganizationInput> | BankLedgerEntryCreateWithoutOrganizationInput[] | BankLedgerEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutOrganizationInput | BankLedgerEntryCreateOrConnectWithoutOrganizationInput[]
+    upsert?: BankLedgerEntryUpsertWithWhereUniqueWithoutOrganizationInput | BankLedgerEntryUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: BankLedgerEntryCreateManyOrganizationInputEnvelope
+    set?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    disconnect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    delete?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    update?: BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput | BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput | BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
   }
 
   export type VacancyUpdateManyWithoutOrganizationNestedInput = {
@@ -183655,6 +185613,20 @@ export namespace Prisma {
     update?: OrgBankAccountUpdateWithWhereUniqueWithoutOrganizationInput | OrgBankAccountUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: OrgBankAccountUpdateManyWithWhereWithoutOrganizationInput | OrgBankAccountUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: OrgBankAccountScalarWhereInput | OrgBankAccountScalarWhereInput[]
+  }
+
+  export type BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutOrganizationInput, BankLedgerEntryUncheckedCreateWithoutOrganizationInput> | BankLedgerEntryCreateWithoutOrganizationInput[] | BankLedgerEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutOrganizationInput | BankLedgerEntryCreateOrConnectWithoutOrganizationInput[]
+    upsert?: BankLedgerEntryUpsertWithWhereUniqueWithoutOrganizationInput | BankLedgerEntryUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: BankLedgerEntryCreateManyOrganizationInputEnvelope
+    set?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    disconnect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    delete?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    update?: BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput | BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput | BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
   }
 
   export type VacancyUncheckedUpdateManyWithoutOrganizationNestedInput = {
@@ -197597,12 +199569,82 @@ export namespace Prisma {
     connect?: OrganizationWhereUniqueInput
   }
 
+  export type BankLedgerEntryCreateNestedManyWithoutAccountInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutAccountInput, BankLedgerEntryUncheckedCreateWithoutAccountInput> | BankLedgerEntryCreateWithoutAccountInput[] | BankLedgerEntryUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutAccountInput | BankLedgerEntryCreateOrConnectWithoutAccountInput[]
+    createMany?: BankLedgerEntryCreateManyAccountInputEnvelope
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+  }
+
+  export type BankLedgerEntryUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutAccountInput, BankLedgerEntryUncheckedCreateWithoutAccountInput> | BankLedgerEntryCreateWithoutAccountInput[] | BankLedgerEntryUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutAccountInput | BankLedgerEntryCreateOrConnectWithoutAccountInput[]
+    createMany?: BankLedgerEntryCreateManyAccountInputEnvelope
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+  }
+
   export type OrganizationUpdateOneRequiredWithoutBankAccountsNestedInput = {
     create?: XOR<OrganizationCreateWithoutBankAccountsInput, OrganizationUncheckedCreateWithoutBankAccountsInput>
     connectOrCreate?: OrganizationCreateOrConnectWithoutBankAccountsInput
     upsert?: OrganizationUpsertWithoutBankAccountsInput
     connect?: OrganizationWhereUniqueInput
     update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutBankAccountsInput, OrganizationUpdateWithoutBankAccountsInput>, OrganizationUncheckedUpdateWithoutBankAccountsInput>
+  }
+
+  export type BankLedgerEntryUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutAccountInput, BankLedgerEntryUncheckedCreateWithoutAccountInput> | BankLedgerEntryCreateWithoutAccountInput[] | BankLedgerEntryUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutAccountInput | BankLedgerEntryCreateOrConnectWithoutAccountInput[]
+    upsert?: BankLedgerEntryUpsertWithWhereUniqueWithoutAccountInput | BankLedgerEntryUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: BankLedgerEntryCreateManyAccountInputEnvelope
+    set?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    disconnect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    delete?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    update?: BankLedgerEntryUpdateWithWhereUniqueWithoutAccountInput | BankLedgerEntryUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: BankLedgerEntryUpdateManyWithWhereWithoutAccountInput | BankLedgerEntryUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
+  }
+
+  export type BankLedgerEntryUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<BankLedgerEntryCreateWithoutAccountInput, BankLedgerEntryUncheckedCreateWithoutAccountInput> | BankLedgerEntryCreateWithoutAccountInput[] | BankLedgerEntryUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutAccountInput | BankLedgerEntryCreateOrConnectWithoutAccountInput[]
+    upsert?: BankLedgerEntryUpsertWithWhereUniqueWithoutAccountInput | BankLedgerEntryUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: BankLedgerEntryCreateManyAccountInputEnvelope
+    set?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    disconnect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    delete?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+    update?: BankLedgerEntryUpdateWithWhereUniqueWithoutAccountInput | BankLedgerEntryUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: BankLedgerEntryUpdateManyWithWhereWithoutAccountInput | BankLedgerEntryUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
+  }
+
+  export type OrganizationCreateNestedOneWithoutBankLedgerEntriesInput = {
+    create?: XOR<OrganizationCreateWithoutBankLedgerEntriesInput, OrganizationUncheckedCreateWithoutBankLedgerEntriesInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutBankLedgerEntriesInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
+  export type OrgBankAccountCreateNestedOneWithoutEntriesInput = {
+    create?: XOR<OrgBankAccountCreateWithoutEntriesInput, OrgBankAccountUncheckedCreateWithoutEntriesInput>
+    connectOrCreate?: OrgBankAccountCreateOrConnectWithoutEntriesInput
+    connect?: OrgBankAccountWhereUniqueInput
+  }
+
+  export type OrganizationUpdateOneRequiredWithoutBankLedgerEntriesNestedInput = {
+    create?: XOR<OrganizationCreateWithoutBankLedgerEntriesInput, OrganizationUncheckedCreateWithoutBankLedgerEntriesInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutBankLedgerEntriesInput
+    upsert?: OrganizationUpsertWithoutBankLedgerEntriesInput
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutBankLedgerEntriesInput, OrganizationUpdateWithoutBankLedgerEntriesInput>, OrganizationUncheckedUpdateWithoutBankLedgerEntriesInput>
+  }
+
+  export type OrgBankAccountUpdateOneRequiredWithoutEntriesNestedInput = {
+    create?: XOR<OrgBankAccountCreateWithoutEntriesInput, OrgBankAccountUncheckedCreateWithoutEntriesInput>
+    connectOrCreate?: OrgBankAccountCreateOrConnectWithoutEntriesInput
+    upsert?: OrgBankAccountUpsertWithoutEntriesInput
+    connect?: OrgBankAccountWhereUniqueInput
+    update?: XOR<XOR<OrgBankAccountUpdateToOneWithWhereWithoutEntriesInput, OrgBankAccountUpdateWithoutEntriesInput>, OrgBankAccountUncheckedUpdateWithoutEntriesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -201639,8 +203681,12 @@ export namespace Prisma {
     upiId?: string | null
     isPrimary?: boolean
     isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    entries?: BankLedgerEntryCreateNestedManyWithoutAccountInput
   }
 
   export type OrgBankAccountUncheckedCreateWithoutOrganizationInput = {
@@ -201654,8 +203700,12 @@ export namespace Prisma {
     upiId?: string | null
     isPrimary?: boolean
     isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    entries?: BankLedgerEntryUncheckedCreateNestedManyWithoutAccountInput
   }
 
   export type OrgBankAccountCreateOrConnectWithoutOrganizationInput = {
@@ -201665,6 +203715,52 @@ export namespace Prisma {
 
   export type OrgBankAccountCreateManyOrganizationInputEnvelope = {
     data: OrgBankAccountCreateManyOrganizationInput | OrgBankAccountCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BankLedgerEntryCreateWithoutOrganizationInput = {
+    id?: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+    account: OrgBankAccountCreateNestedOneWithoutEntriesInput
+  }
+
+  export type BankLedgerEntryUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    accountId: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+  }
+
+  export type BankLedgerEntryCreateOrConnectWithoutOrganizationInput = {
+    where: BankLedgerEntryWhereUniqueInput
+    create: XOR<BankLedgerEntryCreateWithoutOrganizationInput, BankLedgerEntryUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type BankLedgerEntryCreateManyOrganizationInputEnvelope = {
+    data: BankLedgerEntryCreateManyOrganizationInput | BankLedgerEntryCreateManyOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -204881,8 +206977,49 @@ export namespace Prisma {
     upiId?: StringNullableFilter<"OrgBankAccount"> | string | null
     isPrimary?: BoolFilter<"OrgBankAccount"> | boolean
     isActive?: BoolFilter<"OrgBankAccount"> | boolean
+    kind?: StringFilter<"OrgBankAccount"> | string
+    openingBalance?: FloatFilter<"OrgBankAccount"> | number
+    openingDate?: DateTimeNullableFilter<"OrgBankAccount"> | Date | string | null
     createdAt?: DateTimeFilter<"OrgBankAccount"> | Date | string
     updatedAt?: DateTimeFilter<"OrgBankAccount"> | Date | string
+  }
+
+  export type BankLedgerEntryUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: BankLedgerEntryWhereUniqueInput
+    update: XOR<BankLedgerEntryUpdateWithoutOrganizationInput, BankLedgerEntryUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<BankLedgerEntryCreateWithoutOrganizationInput, BankLedgerEntryUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: BankLedgerEntryWhereUniqueInput
+    data: XOR<BankLedgerEntryUpdateWithoutOrganizationInput, BankLedgerEntryUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput = {
+    where: BankLedgerEntryScalarWhereInput
+    data: XOR<BankLedgerEntryUpdateManyMutationInput, BankLedgerEntryUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type BankLedgerEntryScalarWhereInput = {
+    AND?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
+    OR?: BankLedgerEntryScalarWhereInput[]
+    NOT?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
+    id?: StringFilter<"BankLedgerEntry"> | string
+    organizationId?: StringFilter<"BankLedgerEntry"> | string
+    accountId?: StringFilter<"BankLedgerEntry"> | string
+    direction?: StringFilter<"BankLedgerEntry"> | string
+    amount?: FloatFilter<"BankLedgerEntry"> | number
+    entryDate?: DateTimeFilter<"BankLedgerEntry"> | Date | string
+    description?: StringFilter<"BankLedgerEntry"> | string
+    reference?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    sourceType?: StringFilter<"BankLedgerEntry"> | string
+    sourceId?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    transferId?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    createdBy?: StringFilter<"BankLedgerEntry"> | string
+    createdAt?: DateTimeFilter<"BankLedgerEntry"> | Date | string
+    reversedAt?: DateTimeNullableFilter<"BankLedgerEntry"> | Date | string | null
+    reversedBy?: StringNullableFilter<"BankLedgerEntry"> | string | null
+    reverseReason?: StringNullableFilter<"BankLedgerEntry"> | string | null
   }
 
   export type VacancyUpsertWithWhereUniqueWithoutOrganizationInput = {
@@ -205575,6 +207712,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -205677,6 +207815,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -206204,6 +208343,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -206306,6 +208446,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -207681,6 +209822,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -207783,6 +209925,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -212573,6 +214716,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -212675,6 +214819,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -215743,6 +217888,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -215845,6 +217991,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -216642,6 +218789,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -216744,6 +218892,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -217105,6 +219254,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -217207,6 +219357,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -218396,6 +220547,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -218498,6 +220650,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -219442,6 +221595,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -219544,6 +221698,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -219889,6 +222044,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -219991,6 +222147,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -220358,6 +222515,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -220460,6 +222618,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -220894,6 +223053,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -220996,6 +223156,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -221703,6 +223864,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -221805,6 +223967,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -222279,6 +224442,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -222381,6 +224545,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -222984,6 +225149,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -223086,6 +225252,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -224120,6 +226287,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -224222,6 +226390,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -225719,6 +227888,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -225821,6 +227991,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -227675,6 +229846,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -227777,6 +229949,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -229418,6 +231591,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -229520,6 +231694,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -230325,6 +232500,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -230427,6 +232603,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -230866,6 +233043,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -230968,6 +233146,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -231286,6 +233465,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -231388,6 +233568,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -231749,6 +233930,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -231851,6 +234033,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -232445,6 +234628,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -232547,6 +234731,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -232914,6 +235099,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -233016,6 +235202,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -233118,6 +235305,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -233220,6 +235408,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -233581,6 +235770,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -233683,6 +235873,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -234034,6 +236225,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -234136,6 +236328,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -234497,6 +236690,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -234599,6 +236793,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -235007,6 +237202,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -235109,6 +237305,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -235533,6 +237730,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -235635,6 +237833,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -235986,6 +238185,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -236088,6 +238288,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -236206,6 +238407,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -236308,6 +238510,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -237196,6 +239399,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -237298,6 +239502,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -238226,6 +240431,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -238328,6 +240534,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -238916,6 +241123,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -239018,6 +241226,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -239877,6 +242086,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -239979,6 +242189,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -241059,6 +243270,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -241161,6 +243373,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -242512,6 +244725,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -242614,6 +244828,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -243514,6 +245729,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -243616,6 +245832,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -244684,6 +246901,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -244786,6 +247004,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -245392,6 +247611,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -245494,6 +247714,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -246397,6 +248618,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -246499,6 +248721,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -246834,6 +249057,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -246936,6 +249160,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -247543,6 +249768,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -247645,6 +249871,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -248116,6 +250343,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -248218,6 +250446,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -248585,6 +250814,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -248687,6 +250917,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -248789,6 +251020,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -248891,6 +251123,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -249009,6 +251242,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -249111,6 +251345,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -249271,6 +251506,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
@@ -249373,6 +251609,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -249554,6 +251791,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
@@ -249656,6 +251894,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -250243,6 +252482,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -250345,6 +252585,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -251559,6 +253800,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -251661,6 +253903,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -252561,6 +254804,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -252663,6 +254907,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -254620,6 +256865,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -254722,6 +256968,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -256705,6 +258952,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -256807,6 +259055,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -257423,6 +259672,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -257525,6 +259775,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -257657,6 +259908,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -257759,6 +260011,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -257984,6 +260237,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -258086,6 +260340,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -258286,6 +260541,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
@@ -258388,6 +260644,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -258840,6 +261097,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
@@ -258942,6 +261200,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -259432,6 +261691,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -259534,6 +261794,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -259944,6 +262205,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -260046,6 +262308,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -260640,6 +262903,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -260742,6 +263006,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -261109,6 +263374,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -261211,6 +263477,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -261313,6 +263580,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -261415,6 +263683,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -261776,6 +264045,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -261878,6 +264148,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -262229,6 +264500,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -262331,6 +264603,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -262449,6 +264722,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -262551,6 +264825,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -262653,6 +264928,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -262755,6 +265031,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -263116,6 +265393,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -263218,6 +265496,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -263569,6 +265848,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -263671,6 +265951,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -264275,6 +266556,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -264377,6 +266659,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -264977,6 +267260,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -265079,6 +267363,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -265738,6 +268023,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -265840,6 +268126,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -267230,6 +269517,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -267332,6 +269620,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -268517,6 +270806,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -268619,6 +270909,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -269090,6 +271381,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -269192,6 +271484,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -269363,6 +271656,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -269465,6 +271759,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -269810,6 +272105,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -269912,6 +272208,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -270519,6 +272816,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -270621,6 +272919,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -271218,6 +273517,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -271320,6 +273620,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -271930,6 +274231,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -272032,6 +274334,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -272626,6 +274929,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -272728,6 +275032,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -273581,6 +275886,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -273683,6 +275989,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -274526,6 +276833,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -274628,6 +276936,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -274995,6 +277304,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -275097,6 +277407,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -275776,6 +278087,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -275878,6 +278190,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -276644,6 +278957,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -276746,6 +279060,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -276907,6 +279222,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -277009,6 +279325,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -277370,6 +279687,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -277472,6 +279790,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -277823,6 +280142,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -277925,6 +280245,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -278096,6 +280417,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -278198,6 +280520,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -278693,6 +281016,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -278795,6 +281119,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -279502,6 +281827,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -279604,6 +281930,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -280004,6 +282331,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -280106,6 +282434,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -280765,6 +283094,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -280867,6 +283197,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -281858,6 +284189,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -281960,6 +284292,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -282487,6 +284820,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -282589,6 +284923,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -282934,6 +285269,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -283036,6 +285372,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -283458,6 +285795,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -283560,6 +285898,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -283966,6 +286305,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -284068,6 +286408,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -284594,6 +286935,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -284696,6 +287038,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -284975,6 +287318,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -285077,6 +287421,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -285399,6 +287744,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -285501,6 +287847,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -286821,6 +289168,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -286923,6 +289271,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -287539,6 +289888,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -287641,6 +289991,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -287743,6 +290094,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -287845,6 +290197,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -288259,6 +290612,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -288361,6 +290715,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -288861,6 +291216,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -288963,6 +291319,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -289262,6 +291619,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -289364,6 +291722,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -289864,6 +292223,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -289966,6 +292326,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -290521,6 +292882,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -290623,6 +292985,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -290925,6 +293288,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -291027,6 +293391,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -291388,6 +293753,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -291490,6 +293856,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -291841,6 +294208,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -291943,6 +294311,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -292265,6 +294634,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -292367,6 +294737,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -293974,6 +296345,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
@@ -294076,6 +296448,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -294243,6 +296616,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
@@ -294345,6 +296719,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -294502,6 +296877,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -294604,6 +296980,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -294871,6 +297248,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -294973,6 +297351,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -295230,6 +297609,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -295332,6 +297712,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -295693,6 +298074,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -295795,6 +298177,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -296638,6 +299021,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -296740,6 +299124,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -297312,6 +299697,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -297414,6 +299800,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -297707,6 +300094,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -297809,6 +300197,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -297971,6 +300360,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -298073,6 +300463,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -298309,6 +300700,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -298411,6 +300803,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -298803,6 +301196,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -298905,6 +301299,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -299111,6 +301506,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -299213,6 +301609,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -299376,6 +301773,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -299478,6 +301876,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -299619,6 +302018,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -299721,6 +302121,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -300018,6 +302419,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -300120,6 +302522,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -300301,6 +302704,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -300403,6 +302807,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -300610,6 +303015,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -300712,6 +303118,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -300943,6 +303350,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -301045,6 +303453,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -301569,6 +303978,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -301671,6 +304081,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -302742,6 +305153,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -302844,6 +305256,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -303170,6 +305583,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -303272,6 +305686,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -303570,6 +305985,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -303672,6 +306088,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304026,6 +306443,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -304128,6 +306546,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -304477,6 +306896,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -304579,6 +306999,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304946,6 +307367,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -305048,6 +307470,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -305346,6 +307769,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -305448,6 +307872,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -305774,6 +308199,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -305876,6 +308302,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -306190,6 +308617,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -306292,6 +308720,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -306646,6 +309075,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -306748,6 +309178,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -306952,6 +309383,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -307054,6 +309486,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -307286,6 +309719,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -307388,6 +309822,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -307596,6 +310031,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -307698,6 +310134,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -308125,6 +310562,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -308227,6 +310665,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -309683,6 +312122,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -309785,6 +312225,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -310062,6 +312503,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -310164,6 +312606,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -310531,6 +312974,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -310633,6 +313077,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -311087,6 +313532,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -311189,6 +313635,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -311501,6 +313948,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -311603,6 +314051,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -311927,6 +314376,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -312029,6 +314479,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -312131,6 +314582,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -312233,6 +314685,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -312931,6 +315384,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -313033,6 +315487,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -313665,6 +316120,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -313767,6 +316223,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -313966,6 +316423,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -314068,6 +316526,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -314239,6 +316698,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -314341,6 +316801,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314459,6 +316920,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -314561,6 +317023,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -314663,6 +317126,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -314765,6 +317229,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314985,6 +317450,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -315087,6 +317553,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -315303,6 +317770,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -315405,6 +317873,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -315523,6 +317992,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -315625,6 +318095,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -315728,6 +318199,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -315830,6 +318302,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -316006,6 +318479,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -316108,6 +318582,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -317094,6 +319569,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -317196,6 +319672,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -317557,6 +320034,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -317659,6 +320137,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -318009,6 +320488,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -318111,6 +320591,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -318135,6 +320616,52 @@ export namespace Prisma {
   export type OrganizationCreateOrConnectWithoutBankAccountsInput = {
     where: OrganizationWhereUniqueInput
     create: XOR<OrganizationCreateWithoutBankAccountsInput, OrganizationUncheckedCreateWithoutBankAccountsInput>
+  }
+
+  export type BankLedgerEntryCreateWithoutAccountInput = {
+    id?: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+    organization: OrganizationCreateNestedOneWithoutBankLedgerEntriesInput
+  }
+
+  export type BankLedgerEntryUncheckedCreateWithoutAccountInput = {
+    id?: string
+    organizationId: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+  }
+
+  export type BankLedgerEntryCreateOrConnectWithoutAccountInput = {
+    where: BankLedgerEntryWhereUniqueInput
+    create: XOR<BankLedgerEntryCreateWithoutAccountInput, BankLedgerEntryUncheckedCreateWithoutAccountInput>
+  }
+
+  export type BankLedgerEntryCreateManyAccountInputEnvelope = {
+    data: BankLedgerEntryCreateManyAccountInput | BankLedgerEntryCreateManyAccountInput[]
+    skipDuplicates?: boolean
   }
 
   export type OrganizationUpsertWithoutBankAccountsInput = {
@@ -318229,6 +320756,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -318331,6 +320859,7 @@ export namespace Prisma {
     commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -318350,6 +320879,542 @@ export namespace Prisma {
     studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
     studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
     usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type BankLedgerEntryUpsertWithWhereUniqueWithoutAccountInput = {
+    where: BankLedgerEntryWhereUniqueInput
+    update: XOR<BankLedgerEntryUpdateWithoutAccountInput, BankLedgerEntryUncheckedUpdateWithoutAccountInput>
+    create: XOR<BankLedgerEntryCreateWithoutAccountInput, BankLedgerEntryUncheckedCreateWithoutAccountInput>
+  }
+
+  export type BankLedgerEntryUpdateWithWhereUniqueWithoutAccountInput = {
+    where: BankLedgerEntryWhereUniqueInput
+    data: XOR<BankLedgerEntryUpdateWithoutAccountInput, BankLedgerEntryUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type BankLedgerEntryUpdateManyWithWhereWithoutAccountInput = {
+    where: BankLedgerEntryScalarWhereInput
+    data: XOR<BankLedgerEntryUpdateManyMutationInput, BankLedgerEntryUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type OrganizationCreateWithoutBankLedgerEntriesInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrganizationInput
+    branches?: BranchCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
+    leads?: LeadCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationCreateNestedManyWithoutOrganizationInput
+    license?: LicenseCreateNestedOneWithoutOrganizationsInput
+    payments?: PaymentEntryCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionCreateNestedManyWithoutOrganizationInput
+    countries?: CountryCreateNestedManyWithoutOrganizationInput
+    polls?: PollCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestCreateNestedManyWithoutOrganizationInput
+    students?: StudentCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentCreateNestedManyWithoutOrganizationInput
+    targets?: TargetCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
+    users?: UserCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutBankLedgerEntriesInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseId?: string | null
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+    branches?: BranchUncheckedCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelUncheckedCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerUncheckedCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintUncheckedCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationUncheckedCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeUncheckedCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileUncheckedCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationUncheckedCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingUncheckedCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayUncheckedCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+    leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+    payments?: PaymentEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleUncheckedCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    countries?: CountryUncheckedCreateNestedManyWithoutOrganizationInput
+    polls?: PollUncheckedCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramUncheckedCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleUncheckedCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigUncheckedCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    students?: StudentUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletUncheckedCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    targets?: TargetUncheckedCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityUncheckedCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeUncheckedCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+    users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyUncheckedCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogUncheckedCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeUncheckedCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutBankLedgerEntriesInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutBankLedgerEntriesInput, OrganizationUncheckedCreateWithoutBankLedgerEntriesInput>
+  }
+
+  export type OrgBankAccountCreateWithoutEntriesInput = {
+    id?: string
+    accountName: string
+    bankName: string
+    accountNumber: string
+    ifscCode?: string | null
+    branchName?: string | null
+    accountType?: string
+    upiId?: string | null
+    isPrimary?: boolean
+    isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutBankAccountsInput
+  }
+
+  export type OrgBankAccountUncheckedCreateWithoutEntriesInput = {
+    id?: string
+    organizationId: string
+    accountName: string
+    bankName: string
+    accountNumber: string
+    ifscCode?: string | null
+    branchName?: string | null
+    accountType?: string
+    upiId?: string | null
+    isPrimary?: boolean
+    isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrgBankAccountCreateOrConnectWithoutEntriesInput = {
+    where: OrgBankAccountWhereUniqueInput
+    create: XOR<OrgBankAccountCreateWithoutEntriesInput, OrgBankAccountUncheckedCreateWithoutEntriesInput>
+  }
+
+  export type OrganizationUpsertWithoutBankLedgerEntriesInput = {
+    update: XOR<OrganizationUpdateWithoutBankLedgerEntriesInput, OrganizationUncheckedUpdateWithoutBankLedgerEntriesInput>
+    create: XOR<OrganizationCreateWithoutBankLedgerEntriesInput, OrganizationUncheckedCreateWithoutBankLedgerEntriesInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutBankLedgerEntriesInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutBankLedgerEntriesInput, OrganizationUncheckedUpdateWithoutBankLedgerEntriesInput>
+  }
+
+  export type OrganizationUpdateWithoutBankLedgerEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
+    license?: LicenseUpdateOneWithoutOrganizationsNestedInput
+    payments?: PaymentEntryUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
+    users?: UserUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutBankLedgerEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseId?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUncheckedUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUncheckedUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUncheckedUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUncheckedUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUncheckedUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUncheckedUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+    payments?: PaymentEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUncheckedUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUncheckedUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUncheckedUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUncheckedUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUncheckedUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+    users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUncheckedUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrgBankAccountUpsertWithoutEntriesInput = {
+    update: XOR<OrgBankAccountUpdateWithoutEntriesInput, OrgBankAccountUncheckedUpdateWithoutEntriesInput>
+    create: XOR<OrgBankAccountCreateWithoutEntriesInput, OrgBankAccountUncheckedCreateWithoutEntriesInput>
+    where?: OrgBankAccountWhereInput
+  }
+
+  export type OrgBankAccountUpdateToOneWithWhereWithoutEntriesInput = {
+    where?: OrgBankAccountWhereInput
+    data: XOR<OrgBankAccountUpdateWithoutEntriesInput, OrgBankAccountUncheckedUpdateWithoutEntriesInput>
+  }
+
+  export type OrgBankAccountUpdateWithoutEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountName?: StringFieldUpdateOperationsInput | string
+    bankName?: StringFieldUpdateOperationsInput | string
+    accountNumber?: StringFieldUpdateOperationsInput | string
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    branchName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutBankAccountsNestedInput
+  }
+
+  export type OrgBankAccountUncheckedUpdateWithoutEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    accountName?: StringFieldUpdateOperationsInput | string
+    bankName?: StringFieldUpdateOperationsInput | string
+    accountNumber?: StringFieldUpdateOperationsInput | string
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    branchName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountType?: StringFieldUpdateOperationsInput | string
+    upiId?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AcademicSessionCreateManyOrganizationInput = {
@@ -319465,8 +322530,29 @@ export namespace Prisma {
     upiId?: string | null
     isPrimary?: boolean
     isActive?: boolean
+    kind?: string
+    openingBalance?: number
+    openingDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type BankLedgerEntryCreateManyOrganizationInput = {
+    id?: string
+    accountId: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
   }
 
   export type VacancyCreateManyOrganizationInput = {
@@ -323397,8 +326483,12 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entries?: BankLedgerEntryUpdateManyWithoutAccountNestedInput
   }
 
   export type OrgBankAccountUncheckedUpdateWithoutOrganizationInput = {
@@ -323412,8 +326502,12 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    entries?: BankLedgerEntryUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type OrgBankAccountUncheckedUpdateManyWithoutOrganizationInput = {
@@ -323427,8 +326521,65 @@ export namespace Prisma {
     upiId?: NullableStringFieldUpdateOperationsInput | string | null
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    kind?: StringFieldUpdateOperationsInput | string
+    openingBalance?: FloatFieldUpdateOperationsInput | number
+    openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankLedgerEntryUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+    account?: OrgBankAccountUpdateOneRequiredWithoutEntriesNestedInput
+  }
+
+  export type BankLedgerEntryUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BankLedgerEntryUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type VacancyUpdateWithoutOrganizationInput = {
@@ -324269,6 +327420,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -324371,6 +327523,7 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -343066,6 +346219,78 @@ export namespace Prisma {
     filterTypeId?: StringFieldUpdateOperationsInput | string
     updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankLedgerEntryCreateManyAccountInput = {
+    id?: string
+    organizationId: string
+    direction: string
+    amount: number
+    entryDate: Date | string
+    description: string
+    reference?: string | null
+    sourceType: string
+    sourceId?: string | null
+    transferId?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    reversedAt?: Date | string | null
+    reversedBy?: string | null
+    reverseReason?: string | null
+  }
+
+  export type BankLedgerEntryUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+    organization?: OrganizationUpdateOneRequiredWithoutBankLedgerEntriesNestedInput
+  }
+
+  export type BankLedgerEntryUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type BankLedgerEntryUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    entryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceType?: StringFieldUpdateOperationsInput | string
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    transferId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 

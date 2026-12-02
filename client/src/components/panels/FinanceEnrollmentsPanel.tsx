@@ -13,6 +13,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { CS } from '@/lib/currency';
 import { mayOn } from '@/lib/access';
 import { Allowed } from '@/components/ui/allowed';
+import { AccountSelect } from '@/components/finance/AccountSelect';
 const getDocUrl = (url: string) => {
   return api.getFileUrl(url);
 };
@@ -84,6 +85,9 @@ export function FinanceEnrollmentsPanel() {
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [depositFor, setDepositFor] = useState<{ id: string; kind: 'approve' | 'verify' } | null>(null);
+  const [depositAccountId, setDepositAccountId] = useState('');
+  const [depositing, setDepositing] = useState(false);
   const [rejectDialog, setRejectDialog] = useState<{ open: boolean; id: string }>({ open: false, id: '' });
   const [remarks, setRemarks] = useState('');
   const [viewStudent, setViewStudent] = useState<Enrollment | null>(null);
@@ -177,9 +181,26 @@ export function FinanceEnrollmentsPanel() {
     fetchData(statusFilter, search);
   };
 
-  const handleApprove = async (id: string) => {
+  // The money is confirmed here, so ask which account it landed in
+  const handleApprove = (id: string) => { setDepositAccountId(''); setDepositFor({ id, kind: 'approve' }); };
+  const handleVerifyReceipt = (id: string) => { setDepositAccountId(''); setDepositFor({ id, kind: 'verify' }); };
+
+  const confirmDeposit = async () => {
+    if (!depositFor) return;
+    if (!depositAccountId) { toast.error('Choose the account the money was deposited to'); return; }
+    setDepositing(true);
     try {
-      await api.put(`/finance/enrollments/${id}/approve`);
+      if (depositFor.kind === 'approve') await submitApprove(depositFor.id, depositAccountId);
+      else await submitVerifyReceipt(depositFor.id, depositAccountId);
+      setDepositFor(null);
+    } finally {
+      setDepositing(false);
+    }
+  };
+
+  const submitApprove = async (id: string, bankAccountId: string) => {
+    try {
+      await api.put(`/finance/enrollments/${id}/approve`, { bankAccountId });
       toast.success('Student enrolled successfully');
       if (viewStudent?.id === id) {
         setViewStudent(null);
@@ -205,9 +226,9 @@ export function FinanceEnrollmentsPanel() {
     }
   };
 
-  const handleVerifyReceipt = async (id: string) => {
+  const submitVerifyReceipt = async (id: string, bankAccountId: string) => {
     try {
-      await api.post(`/finance/enrollments/${id}/verify-receipt`);
+      await api.post(`/finance/enrollments/${id}/verify-receipt`, { bankAccountId });
       toast.success('Receipt verified and student enrolled successfully');
       setViewStudent(null);
       fetchData();
@@ -413,6 +434,19 @@ export function FinanceEnrollmentsPanel() {
           </div>
         );
       })()}
+
+      <Dialog open={!!depositFor} onOpenChange={(o) => { if (!o && !depositing) setDepositFor(null); }}>
+        <DialogContent className="w-[96vw] sm:max-w-md rounded-[2rem] border-0 bg-white">
+          <DialogHeader><DialogTitle>Where was the money deposited?</DialogTitle></DialogHeader>
+          <AccountSelect text="Deposit to" value={depositAccountId} method="online" onChange={setDepositAccountId} />
+          <DialogFooter className="gap-2">
+            <Button variant="outline" className="rounded-full" disabled={depositing} onClick={() => setDepositFor(null)}>Cancel</Button>
+            <Button className="rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold" disabled={depositing} onClick={confirmDeposit}>
+              {depositing ? 'Saving...' : depositFor?.kind === 'approve' ? 'Approve & enroll' : 'Verify & enroll'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Reject Dialog */}
       <Dialog open={rejectDialog.open} onOpenChange={o => setRejectDialog(d => ({ ...d, open: o }))}>

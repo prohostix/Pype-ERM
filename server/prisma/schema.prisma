@@ -91,6 +91,7 @@ model Organization {
   universityPayments         UniversityPayment[]
   users                      User[]
   bankAccounts               OrgBankAccount[]
+  bankLedgerEntries          BankLedgerEntry[]
   vacancies                  Vacancy[]
   walletTopUps               WalletTopUp[]
   biometricDevices           BiometricDevice[]
@@ -2769,9 +2770,43 @@ model OrgBankAccount {
   upiId          String?
   isPrimary      Boolean      @default(false)
   isActive       Boolean      @default(true)
+  // bank | cash. The cash-in-hand account is created automatically, once per organization
+  kind           String       @default("bank")
+  openingBalance Float        @default(0)
+  // Money moved before this date is not part of the balance
+  openingDate    DateTime?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  entries        BankLedgerEntry[]
 
   @@unique([organizationId, accountNumber])
+}
+
+/// One money movement in or out of an account. Never edited: a change reverses the old line and adds a new one.
+model BankLedgerEntry {
+  id             String         @id @default(uuid())
+  organizationId String
+  accountId      String
+  // in | out
+  direction      String
+  amount         Float
+  entryDate      DateTime
+  description    String
+  reference      String?
+  // payment | expense | manual | transfer
+  sourceType     String
+  sourceId       String?
+  // Links the two lines of a transfer
+  transferId     String?
+  createdBy      String
+  createdAt      DateTime       @default(now())
+  reversedAt     DateTime?
+  reversedBy     String?
+  reverseReason  String?
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  account        OrgBankAccount @relation(fields: [accountId], references: [id])
+
+  @@index([accountId, entryDate, id])
+  @@index([organizationId, sourceType, sourceId])
 }

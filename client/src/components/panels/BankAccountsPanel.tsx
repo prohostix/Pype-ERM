@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Pencil, Trash2, Search } from 'lucide-react';
+import { Plus, Pencil, Trash2, Search, FileText, ArrowLeftRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -10,6 +10,8 @@ import { confirmDialog } from '@/lib/confirm';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import api from '@/lib/api';
+import { CS } from '@/lib/currency';
+import { BankStatementDialog, TransferDialog } from '@/components/finance/BankStatementDialog';
 
 interface BankAccount {
   id: string;
@@ -22,11 +24,15 @@ interface BankAccount {
   upiId: string | null;
   isPrimary: boolean;
   isActive: boolean;
+  kind: string;
+  openingBalance: number;
+  openingDate: string | null;
+  balance: number;
 }
 
 const emptyForm = {
   accountName: '', bankName: '', accountNumber: '', ifscCode: '', branchName: '',
-  accountType: 'current', upiId: '', isPrimary: false, isActive: true,
+  accountType: 'current', upiId: '', isPrimary: false, isActive: true, openingBalance: '', openingDate: '',
 };
 
 export function BankAccountsPanel() {
@@ -43,6 +49,9 @@ export function BankAccountsPanel() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [editingKind, setEditingKind] = useState('bank');
+  const [statementOf, setStatementOf] = useState<BankAccount | null>(null);
+  const [transferOpen, setTransferOpen] = useState(false);
 
   // Wait for typing to pause before searching
   useEffect(() => {
@@ -95,7 +104,10 @@ export function BankAccountsPanel() {
       upiId: account.upiId || '',
       isPrimary: account.isPrimary,
       isActive: account.isActive,
+      openingBalance: account.openingBalance ? String(account.openingBalance) : '',
+      openingDate: account.openingDate ? account.openingDate.slice(0, 10) : '',
     } : emptyForm);
+    setEditingKind(account?.kind ?? 'bank');
     setOpen(true);
   };
 
@@ -103,7 +115,8 @@ export function BankAccountsPanel() {
     e.preventDefault();
     setSaving(true);
     try {
-      if (editingId) await api.put(`/organizations/bank-accounts/${editingId}`, form);
+      const body = editingKind === 'cash' ? { ...form, accountName: 'Cash in hand', bankName: 'Cash in hand', accountNumber: 'CASHINHAND' } : form;
+      if (editingId) await api.put(`/organizations/bank-accounts/${editingId}`, body);
       else await api.post('/organizations/bank-accounts', form);
       toast.success(editingId ? 'Bank account updated' : 'Bank account added');
       setOpen(false);
@@ -147,9 +160,14 @@ export function BankAccountsPanel() {
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Bank Accounts</h2>
           <p className="text-muted-foreground text-sm mt-1.5">Add and manage the organization's bank accounts</p>
         </div>
-        <Button onClick={() => openForm()} className="h-11 px-5 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">
-          <Plus className="w-4 h-4 mr-1.5" />Add Bank Account
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setTransferOpen(true)} className="h-11 px-5 rounded-full bg-white border-slate-200">
+            <ArrowLeftRight className="w-4 h-4 mr-1.5" />Transfer
+          </Button>
+          <Button onClick={() => openForm()} className="h-11 px-5 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">
+            <Plus className="w-4 h-4 mr-1.5" />Add Bank Account
+          </Button>
+        </div>
       </div>
 
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
@@ -175,7 +193,7 @@ export function BankAccountsPanel() {
                   <thead>
                     <tr className="text-left text-xs text-slate-500">
                       <th className="pb-3 pr-3 font-medium">Bank</th><th className="pb-3 pr-3 font-medium">Account holder</th><th className="pb-3 pr-3 font-medium">Account number</th>
-                      <th className="pb-3 pr-3 font-medium">IFSC / SWIFT</th><th className="pb-3 pr-3 font-medium">UPI ID</th><th className="pb-3 pr-3 font-medium">Status</th>
+                      <th className="pb-3 pr-3 font-medium">IFSC / SWIFT</th><th className="pb-3 pr-3 font-medium text-right">Balance</th><th className="pb-3 pr-3 font-medium">Status</th>
                       <th className="pb-3 font-medium text-right">Actions</th>
                     </tr>
                   </thead>
@@ -183,17 +201,18 @@ export function BankAccountsPanel() {
                     {accounts.map((a) => (
                       <tr key={a.id} className="hover:bg-[#f7faf6] transition-colors">
                         <td className="py-3 pr-3"><p className="font-semibold text-slate-900">{a.bankName}</p><p className="text-xs text-muted-foreground">{a.branchName || ''}</p></td>
-                        <td className="py-3 pr-3"><p className="text-slate-700">{a.accountName}</p><p className="text-xs text-muted-foreground capitalize">{a.accountType}</p></td>
-                        <td className="py-3 pr-3 font-mono text-slate-700">{a.accountNumber}</td>
+                        <td className="py-3 pr-3"><p className="text-slate-700">{a.accountName}</p><p className="text-xs text-muted-foreground capitalize">{a.kind === 'cash' ? 'Cash' : a.accountType}</p></td>
+                        <td className="py-3 pr-3 font-mono text-slate-700">{a.kind === 'cash' ? '—' : a.accountNumber}</td>
                         <td className="py-3 pr-3 font-mono text-slate-700">{a.ifscCode || '—'}</td>
-                        <td className="py-3 pr-3 text-slate-700">{a.upiId || '—'}</td>
+                        <td className={cn('py-3 pr-3 text-right font-semibold tabular-nums', a.balance < 0 ? 'text-red-600' : 'text-slate-900')}>{CS()}{a.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
                         <td className="py-3 pr-3 whitespace-nowrap">
                           <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', a.isActive ? 'bg-[#dff3da] text-[#256c1d]' : 'bg-slate-100 text-slate-600')}>{a.isActive ? 'Active' : 'Inactive'}</span>
                           {a.isPrimary && <span className="ml-1.5 rounded-full bg-[#0b1d14] px-3 py-1 text-xs font-semibold text-white">Primary</span>}
                         </td>
                         <td className="py-3 text-right whitespace-nowrap">
+                          <Button variant="ghost" size="icon" onClick={() => setStatementOf(a)} aria-label="Statement" title="Statement"><FileText className="w-4 h-4" /></Button>
                           <Button variant="ghost" size="icon" onClick={() => openForm(a)} aria-label="Edit bank account"><Pencil className="w-4 h-4" /></Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDelete(a)} aria-label="Delete bank account" className="text-red-600 hover:text-red-700"><Trash2 className="w-4 h-4" /></Button>
+                          {a.kind !== 'cash' && <Button variant="ghost" size="icon" onClick={() => handleDelete(a)} aria-label="Delete bank account" className="text-red-600 hover:text-red-700"><Trash2 className="w-4 h-4" /></Button>}
                         </td>
                       </tr>
                     ))}
@@ -206,14 +225,18 @@ export function BankAccountsPanel() {
         </div>
       </div>
 
+      {statementOf && <BankStatementDialog account={statementOf} onClose={() => setStatementOf(null)} onChanged={reload} />}
+      {transferOpen && <TransferDialog onClose={() => setTransferOpen(false)} onDone={() => { setTransferOpen(false); reload(); }} />}
+
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem] border-0 bg-white">
           <DialogHeader>
-            <DialogTitle>{editingId ? 'Edit Bank Account' : 'Add Bank Account'}</DialogTitle>
+            <DialogTitle>{editingKind === 'cash' ? 'Cash in hand' : editingId ? 'Edit Bank Account' : 'Add Bank Account'}</DialogTitle>
             <DialogDescription>Fields marked * are required.</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-5 wizard-form">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {editingKind !== 'cash' && <>
               {field('accountName', 'Account holder name', true)}
               {field('bankName', 'Bank name', true)}
               {field('accountNumber', 'Account number', true)}
@@ -231,8 +254,17 @@ export function BankAccountsPanel() {
                 </Select>
               </div>
               {field('upiId', 'UPI ID')}
+              </>}
+              <div className="space-y-1.5">
+                <Label htmlFor="openingBalance">Opening balance</Label>
+                <Input id="openingBalance" type="number" step="0.01" value={form.openingBalance} onChange={(e) => setForm({ ...form, openingBalance: e.target.value })} />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="openingDate">Opening date{form.openingBalance ? ' *' : ''}</Label>
+                <Input id="openingDate" type="date" required={!!Number(form.openingBalance)} value={form.openingDate} onChange={(e) => setForm({ ...form, openingDate: e.target.value })} />
+              </div>
             </div>
-            <div className="flex flex-wrap gap-6 text-sm">
+            {editingKind !== 'cash' && <div className="flex flex-wrap gap-6 text-sm">
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked, isPrimary: e.target.checked && form.isPrimary })} />
                 Active
@@ -241,7 +273,7 @@ export function BankAccountsPanel() {
                 <input type="checkbox" checked={form.isPrimary} disabled={!form.isActive} onChange={(e) => setForm({ ...form, isPrimary: e.target.checked })} />
                 Primary account
               </label>
-            </div>
+            </div>}
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" onClick={() => setOpen(false)} className="h-11 px-5 rounded-full bg-white border-slate-200">Cancel</Button>
               <Button type="submit" disabled={saving} className="h-11 px-5 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">{saving ? 'Saving...' : 'Save'}</Button>

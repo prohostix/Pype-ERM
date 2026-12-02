@@ -15,6 +15,7 @@ import { ListPagination } from '@/components/ui/list-pagination';
 import { confirmDialog, promptDialog } from '@/lib/confirm';
 import { useAuth } from '@/hooks/useAuth';
 import { mayOn } from '@/lib/access';
+import { AccountSelect } from '@/components/finance/AccountSelect';
 export function ExpensesPanel() {
   const { user } = useAuth();
   // The role decides unless an Org Admin has set something for this user (the server enforces it)
@@ -28,6 +29,9 @@ export function ExpensesPanel() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
+  const [payTarget, setPayTarget] = useState<any>(null);
+  const [payForm, setPayForm] = useState({ bankAccountId: '', date: '', reference: '' });
+  const [paying, setPaying] = useState(false);
   // Local date as YYYY-MM-DD, the format the date picker uses
   const toDateInput = (d: Date = new Date()) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -116,6 +120,42 @@ export function ExpensesPanel() {
     } catch (error) {
       console.error(`Failed to ${action} expense:`, error);
       toast.error((error as any).response?.data?.message || `Failed to ${action} expense`);
+    }
+  };
+
+  const openPay = (expense: any) => {
+    setPayForm({ bankAccountId: '', date: toDateInput(), reference: '' });
+    setPayTarget(expense);
+  };
+
+  const submitPay = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!payForm.bankAccountId) { toast.error('Choose the account the money was paid from'); return; }
+    setPaying(true);
+    try {
+      await api.put(`/finance/expenses/${payTarget.id || payTarget._id}/pay`, payForm);
+      toast.success('Expense marked as paid');
+      setPayTarget(null);
+      fetchExpenses();
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to mark expense as paid');
+    } finally {
+      setPaying(false);
+    }
+  };
+
+  const handleUnpay = async (id: string) => {
+    const reason = await promptDialog({
+      title: 'Reverse payment?',
+      message: 'The money goes back to the account and the expense becomes approved again.',
+      inputLabel: 'Reason', placeholder: 'Why is this being reversed?', confirmText: 'Reverse', tone: 'danger',
+    });
+    if (reason === null) return;
+    try {
+      await api.put(`/finance/expenses/${id}/unpay`, { reason });
+      fetchExpenses();
+    } catch (error: any) {
+      toast.error(error.response?.data?.message || 'Failed to reverse payment');
     }
   };
 
@@ -222,7 +262,13 @@ export function ExpensesPanel() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className={cn('rounded-full px-3 py-1 text-[11px] font-semibold capitalize', expense.status === 'approved' ? 'bg-[#dff3da] text-[#256c1d]' : expense.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700')}>{expense.status}</span>
+                      <span className={cn('rounded-full px-3 py-1 text-[11px] font-semibold capitalize', expense.status === 'approved' || expense.status === 'reimbursed' ? 'bg-[#dff3da] text-[#256c1d]' : expense.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700')}>{expense.status === 'reimbursed' ? 'paid' : expense.status}</span>
+      {expense.status === 'approved' && mayApprove && (
+        <Button variant="outline" size="sm" className="rounded-full h-8 bg-white" onClick={() => openPay(expense)}>Mark as paid</Button>
+      )}
+      {expense.status === 'reimbursed' && mayApprove && (
+        <Button variant="ghost" size="sm" className="rounded-full h-8 text-red-600" onClick={() => handleUnpay(expenseId)}>Reverse</Button>
+      )}
                       {expense.status === 'pending' && (
                         <>
                           {mayApprove && (
@@ -257,6 +303,28 @@ export function ExpensesPanel() {
           })()}
         </div>
       </div>
+
+      <Dialog open={!!payTarget} onOpenChange={(open) => { if (!open) setPayTarget(null); }}>
+        <DialogContent className="sm:max-w-md rounded-[2rem] border-0 bg-white">
+          <DialogHeader><DialogTitle>Mark expense as paid</DialogTitle></DialogHeader>
+          <form onSubmit={submitPay} className="space-y-4">
+            <p className="text-sm text-slate-600">{CS()}{payTarget?.amount} · {payTarget?.description}</p>
+            <AccountSelect text="Paid from" value={payForm.bankAccountId} onChange={(bankAccountId) => setPayForm({ ...payForm, bankAccountId })} />
+            <div>
+              <Label>Payment date</Label>
+              <Input type="date" required max={toDateInput()} value={payForm.date} onChange={(e) => setPayForm({ ...payForm, date: e.target.value })} />
+            </div>
+            <div>
+              <Label>Reference (optional)</Label>
+              <Input maxLength={120} value={payForm.reference} onChange={(e) => setPayForm({ ...payForm, reference: e.target.value })} />
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="outline" onClick={() => setPayTarget(null)} className="rounded-full bg-white">Cancel</Button>
+              <Button type="submit" disabled={paying} className="rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">{paying ? 'Saving...' : 'Mark as paid'}</Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

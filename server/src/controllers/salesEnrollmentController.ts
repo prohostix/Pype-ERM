@@ -15,6 +15,7 @@ import { enrollmentBranchWhere, type PageRequest } from '../access/pageGuard.js'
 import { restrictEnrollment, restrictStudent } from '../access/studentRules.js';
 import { notifySalesAndEnterer } from '../access/salesEntry.js';
 import { isEntryUser, entryMayActFor } from '../access/salesEntry.js';
+import { enrollmentAccount, postPaymentLedger, LedgerError } from '../utils/bankLedger.js';
 
 // ─── Public: Validate invite token and get form data ─────────────────────────
 
@@ -527,6 +528,17 @@ export const approveSalesEnrollmentFinance = asyncHandler(async (req: AuthReques
     return;
   }
 
+  let depositAccount: { id: string } | null = null;
+  try {
+    depositAccount = await enrollmentAccount(req.user.organizationId, req.body?.bankAccountId);
+  } catch (err) {
+    if (err instanceof LedgerError) {
+      res.status(400).json({ success: false, message: err.message });
+      return;
+    }
+    throw err;
+  }
+
   let generatedUid = '';
   let generatedPassword = '';
   let studentRecordId = null;
@@ -705,6 +717,7 @@ export const approveSalesEnrollmentFinance = asyncHandler(async (req: AuthReques
           },
           include: { payments: true }
         });
+        await postPaymentLedger(prisma, enrollment.organizationId, invoiceToUse.payments?.[0]?.id, depositAccount?.id, req.user.id, 'Enrollment finance approved');
       }
 
       // Enqueue official fee receipt & invoice notification with PDF attachment
