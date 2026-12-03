@@ -180,9 +180,20 @@ const prepareFormConfig = async (
   if (universityId) {
     for (const prev of previous) {
       if (keptKeys.has(prev.key)) continue;
-      const rows: any[] = await prisma.$queryRaw`
-        SELECT 1 FROM "Student" WHERE "universityId" = ${universityId} AND jsonb_exists("customFields", ${prev.key}) LIMIT 1`;
-      if (rows.length) keysWithAnswers.add(prev.key);
+      // Anyone who answered it: students of the university (set on the student or through their program),
+      // and applications that are still enrollments
+      const students: any[] = await prisma.$queryRaw`
+        SELECT 1 FROM "Student" s
+        WHERE jsonb_exists(s."customFields", ${prev.key})
+          AND (s."universityId" = ${universityId}
+               OR s."programId" IN (SELECT p."id" FROM "Program" p WHERE p."universityId" = ${universityId}))
+        LIMIT 1`;
+      const enrollments: any[] = students.length ? [] : await prisma.$queryRaw`
+        SELECT 1 FROM "Enrollment" e
+        WHERE jsonb_exists(e."customFields", ${prev.key})
+          AND e."programId" IN (SELECT p."id" FROM "Program" p WHERE p."universityId" = ${universityId})
+        LIMIT 1`;
+      if (students.length || enrollments.length) keysWithAnswers.add(prev.key);
     }
   }
   const { fields, errors } = sanitizeCustomFieldDefinitions(config.customFields, previous, keysWithAnswers);
