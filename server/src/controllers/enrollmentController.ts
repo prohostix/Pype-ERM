@@ -1,3 +1,4 @@
+import { mergeCustomFieldAnswers, loadUniversityCustomFields } from '../utils/customFields.js';
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
@@ -71,7 +72,7 @@ const enrollmentNumberTaken = async (number: string, own: { studentId?: string |
 };
 
 export const createEnrollment = asyncHandler(async (req: PageRequest, res: Response) => {
-  const { studentId, feeMode, universityId, salesUserId: chosenSalesUserId, enteredBy: _ignoredEnteredBy, admissionDate, enrollmentNo, ...rest } = req.body;
+  const { customFields: _ignoredCustomFields, studentId, feeMode, universityId, salesUserId: chosenSalesUserId, enteredBy: _ignoredEnteredBy, admissionDate, enrollmentNo, ...rest } = req.body;
   // The date is kept on the student only; the number on both
   const admittedOn = parseDate(admissionDate);
 
@@ -423,6 +424,7 @@ export const completeProvisionalEnrollment = asyncHandler(async (req: AuthReques
     religion, caste, altPhone, pinCode, photo, documents,
     gender, category, maritalStatus, employmentStatus,
     guardianName, familyPhone, specialisation, sessionId: requestedSessionId,
+    customFields: givenCustomFields,
     ...updateData
   } = req.body;
 
@@ -501,7 +503,20 @@ export const completeProvisionalEnrollment = asyncHandler(async (req: AuthReques
     sessionId = session.id;
   }
 
+  // The university's own extra questions. Required is not enforced here: this form completes an application that
+  // may have been started before a field was made mandatory.
+  const customDefs = await loadUniversityCustomFields(prisma, enrollment.program?.universityId, enrollment.organizationId);
+  const existingAnswers = enrollment.studentId
+    ? (await prisma.student.findUnique({ where: { id: enrollment.studentId }, select: { customFields: true } }))?.customFields
+    : (enrollment as any).customFields;
+  const customMerged = mergeCustomFieldAnswers(customDefs, existingAnswers, givenCustomFields);
+  if (customMerged.errors.length) {
+    res.status(400).json({ success: false, message: customMerged.errors[0], errors: customMerged.errors, field: 'customFields' });
+    return;
+  }
+
   const studentData: any = {
+    customFields: customMerged.answers,
     name: name || enrollment.studentName,
     email: email || enrollment.studentEmail,
     phone: phone || enrollment.studentPhone,

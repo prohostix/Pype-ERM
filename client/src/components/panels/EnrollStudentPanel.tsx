@@ -13,6 +13,8 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { uploadFormFile } from '@/lib/uploadFile';
+import { readCustomFields, customAnswerProblems, type CustomAnswers } from '@/lib/customFields';
+import { CustomFieldsSection } from '../forms/CustomFieldsSection';
 import api from '@/lib/api';
 import { visibleDocTypes } from '@/lib/enrollmentDocs';
 
@@ -67,6 +69,8 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
     initialPaymentAmount: '', initialPaymentDate: '', receiptUrl: '',
     sessionId: '', enrollmentNo: '', admissionDate: '', isPrevious: false
   });
+  const [customAnswers, setCustomAnswers] = useState<CustomAnswers>({});
+  const [showCustomErrors, setShowCustomErrors] = useState(false);
   const [sessions, setSessions] = useState<any[]>([]);
   const [currentStep, setCurrentStep] = useState(1);
   const [customOtherName, setCustomOtherName] = useState<string>('');
@@ -639,6 +643,14 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
     return opts[0].totalAmount;
   };
 
+  // The university's own extra questions; what was typed belongs to one university, so it resets when that changes
+  const customFieldDefs = useMemo(
+    () => readCustomFields(selectedProgram?.university?.enrollmentFormConfig).filter(f => f.active !== false),
+    [selectedProgram?.university?.enrollmentFormConfig]
+  );
+  const customUniversityId = selectedProgram?.university?.id;
+  useEffect(() => { setCustomAnswers({}); setShowCustomErrors(false); }, [customUniversityId]);
+
   const getEnrollmentConfig = () => {
     const defaultConf = { requiredFields: ['email', 'dob', 'address', 'pinCode', 'fatherName', 'photo'], requiredDocuments: ['Aadhaar Card', 'SSLC Certificate', 'Plus Two Certificate'] };
     let reqDocs = [...defaultConf.requiredDocuments];
@@ -718,6 +730,14 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
       return;
     }
 
+    const customProblems = customAnswerProblems(customFieldDefs, customAnswers);
+    if (Object.keys(customProblems).length > 0) {
+      setShowCustomErrors(true);
+      setCurrentStep(5);
+      toast.error(Object.values(customProblems)[0]);
+      return;
+    }
+
     const requiredDocs = getEnrollmentConfig().requiredDocuments;
     const uploadedDocTypes = form.documents.map((d: any) => d.type.toLowerCase());
     const missingDocs = requiredDocs.filter((req: string) => {
@@ -741,7 +761,7 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
     setSubmitting(true);
     try {
       const isUpgrade = Boolean(upgradeCheck?.canUpgrade || upgradeCheck?.isCompleted);
-      const payload = {
+      const payload: any = {
         name: form.studentName,
         email: form.studentEmail,
         phone: form.studentPhone,
@@ -774,6 +794,8 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
         existingStudentId: upgradeCheck?.studentData?.id
       };
 
+      if (!completingEnrollment) payload.customFields = customAnswers;
+
       if (completingEnrollment) {
         await api.put(`/enrollment/${completingEnrollment.id}/provisional-complete`, payload);
         toast.success('Enrollment details updated successfully');
@@ -793,6 +815,8 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
       });
       setSelectedProgram(null);
       setSelectedFeeModeId('');
+      setCustomAnswers({});
+      setShowCustomErrors(false);
       setCurrentStep(1);
       setCustomOtherName('');
       setUpgradeCheck(null);
@@ -1803,6 +1827,17 @@ export function EnrollStudentPanel({ triggerOpen, onOpenChange, completingEnroll
                   </div>
                 </div>
               </div>
+
+              {!completingEnrollment && customFieldDefs.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+                  <CustomFieldsSection
+                    defs={customFieldDefs}
+                    answers={customAnswers}
+                    onChange={setCustomAnswers}
+                    showErrors={showCustomErrors}
+                  />
+                </div>
+              )}
 
               <div className="sticky bottom-0 bg-card pt-4 pb-2 border-t mt-8 flex items-center justify-between gap-4 z-10">
                 {!completingEnrollment && (

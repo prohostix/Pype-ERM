@@ -29,6 +29,15 @@ import { CS } from '@/lib/currency';
 import type { AccessAction } from '@/lib/access';
 import { confirmDialog } from '@/lib/confirm';
 import { mayOn } from '@/lib/access';
+import { CustomFieldsSection } from '../forms/CustomFieldsSection';
+import { readCustomFields, customAnswerProblems } from '@/lib/customFields';
+
+/** Stored answers ({ key: { value } }) as the text the form fields hold */
+const customAnswersToText = (stored: any): Record<string, string> => {
+  const out: Record<string, string> = {};
+  if (stored && typeof stored === 'object') for (const [k, v] of Object.entries<any>(stored)) if (v && v.value !== undefined && v.value !== null) out[k] = String(v.value);
+  return out;
+};
 interface MultiSelectFilterOption {
   value: string;
   label: string;
@@ -1081,7 +1090,10 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
     }
   };
 
+  const [showCustomErrors, setShowCustomErrors] = useState(false);
   const [formData, setFormData] = useState<any>({
+    // The university's own extra questions, by field key
+    customFields: {} as Record<string, string>,
     // Admission
     isPrevious: false,
     branchId: '',
@@ -1434,7 +1446,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
       } else if (hasRejectedPhoto) {
         setFormStep(1);
       }
-      setFormData(prev => ({
+      setFormData((prev: any) => ({
         ...prev,
         name: completingEnrollment.studentName || student.name || '',
         email: completingEnrollment.studentEmail || student.email || '',
@@ -1450,6 +1462,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
         paymentPlan: completingEnrollment.paymentPlan || (student.admissionProgress as any)?.paymentPlan || 'full',
         documents: (student.documents?.length ? student.documents : completingEnrollment.documents) || [],
         photo: student.photo || completingEnrollment.photo || '',
+        customFields: customAnswersToText(student.customFields && Object.keys(student.customFields).length ? student.customFields : completingEnrollment.customFields),
         address: completingEnrollment.studentAddress !== 'To be filled' && completingEnrollment.studentAddress ? completingEnrollment.studentAddress : (student.address || ''),
         dob: student.dob ? new Date(student.dob).toISOString().split('T')[0] : '',
         altPhone: student.altPhone || '',
@@ -1535,6 +1548,12 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
       requiredDocuments: conf.requiredDocuments || defaultConf.requiredDocuments
     };
   };
+
+  // The selected program's university decides which extra questions are asked
+  const customFieldDefs = readCustomFields(
+    (filteredPrograms.find((p: any) => p.id === formData.programId) || completingEnrollment?.program)?.university?.enrollmentFormConfig
+      || completingEnrollment?.university?.enrollmentFormConfig
+  ).filter(f => f.active !== false);
 
   const isFieldReq = (f: string) => {
     if (['name', 'phone'].includes(f)) return true;
@@ -1763,6 +1782,17 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
       redirectToStep('personal');
       return;
     }
+    // Editing keeps students saved before a field became mandatory; the server applies the same rule
+    const customProblems = customAnswerProblems(
+      editingId ? customFieldDefs.map(f => ({ ...f, required: false })) : customFieldDefs,
+      formData.customFields || {}
+    );
+    if (Object.keys(customProblems).length > 0) {
+      setShowCustomErrors(true);
+      toast.error(Object.values(customProblems)[0]);
+      redirectToStep('documents');
+      return;
+    }
     const requiredDocs = getEnrollmentConfig().requiredDocuments;
     const missingDocs = requiredDocs.filter((docType: string) => {
       const doc = (formData.documents || []).find((d: any) =>
@@ -1895,6 +1925,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
     setEditingId(studentId);
     setFormStep(0);
     setFormData({
+      customFields: customAnswersToText(student.customFields),
       isPrevious: student.isPrevious || false,
       branchId: branchId?.toString() || '',
       universityId: universityId?.toString() || '',
@@ -1955,6 +1986,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
     setVerifyingStudentCheck(false);
     setCustomOtherName('');
     setFormData({
+      customFields: {},
       isPrevious: false,
       branchId: '',
       universityId: '',
@@ -3506,7 +3538,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                     </div>
                     <div data-tour="form-university">
                       <Label className="font-medium">University *</Label>
-                      <Select value={formData.universityId} onValueChange={(v) => setFormData({ ...formData, universityId: v, programId: '' })}>
+                      <Select value={formData.universityId} onValueChange={(v) => setFormData({ ...formData, universityId: v, programId: '', customFields: {} })}>
                         <SelectTrigger><SelectValue placeholder="Select university..." /></SelectTrigger>
                         <SelectContent>
                           {universities.filter((u: any) => u && u.id).map((u: any) => (
@@ -3519,7 +3551,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                 ) : (
                   <div data-tour="form-university" className="col-span-2">
                     <Label className="font-medium">University *</Label>
-                    <Select value={formData.universityId} onValueChange={(v) => setFormData({ ...formData, universityId: v, programId: '' })}>
+                    <Select value={formData.universityId} onValueChange={(v) => setFormData({ ...formData, universityId: v, programId: '', customFields: {} })}>
                       <SelectTrigger><SelectValue placeholder="Select university..." /></SelectTrigger>
                       <SelectContent>
                         {universities.filter((u: any) => u && u.id).map((u: any) => (
@@ -4044,6 +4076,17 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                   </div>
                 );
               })}
+
+              {customFieldDefs.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <CustomFieldsSection
+                    defs={customFieldDefs}
+                    answers={formData.customFields || {}}
+                    onChange={customFields => setFormData((prev: any) => ({ ...prev, customFields }))}
+                    showErrors={showCustomErrors}
+                  />
+                </div>
+              )}
             </div>
           )}
 

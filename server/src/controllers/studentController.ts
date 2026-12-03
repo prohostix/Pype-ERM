@@ -1,3 +1,4 @@
+import { readCustomFieldDefinitions, validateCustomFieldAnswers, mergeCustomFieldAnswers, loadUniversityCustomFields } from '../utils/customFields.js';
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
@@ -398,6 +399,17 @@ export const createStudent = asyncHandler(async (req: AuthRequest, res: Response
     }
   }
 
+  // The university's own extra questions (checked before any account is created)
+  const formUniversityId = (programExists as any).universityId || (typeof universityId === 'string' && universityId.trim() ? universityId : null);
+  const formUniversity = formUniversityId
+    ? await prisma.university.findFirst({ where: { id: formUniversityId, organizationId: req.user.organizationId }, select: { enrollmentFormConfig: true } })
+    : null;
+  const customCheck = validateCustomFieldAnswers(readCustomFieldDefinitions(formUniversity?.enrollmentFormConfig), req.body.customFields);
+  if (customCheck.errors.length) {
+    res.status(400).json({ success: false, message: customCheck.errors[0], errors: customCheck.errors, field: 'customFields' });
+    return;
+  }
+
   let studentUser = await prisma.user.findFirst({
     where: { email: { equals: cleanEmail, mode: 'insensitive' } }
   });
@@ -458,6 +470,7 @@ export const createStudent = asyncHandler(async (req: AuthRequest, res: Response
         familyPhone: familyPhone || existing.familyPhone,
         photo: photo || existing.photo,
         documents: documents || existing.documents,
+        customFields: { ...((existing as any).customFields || {}), ...customCheck.answers } as any,
       }
     });
   } else {
@@ -481,6 +494,7 @@ export const createStudent = asyncHandler(async (req: AuthRequest, res: Response
         pinCode: pinCode || null,
         photo: photo || null,
         documents: documents || [],
+        customFields: customCheck.answers as any,
         isPrevious: Boolean(isPrevious),
         gender: gender || null,
         category: category || null,
@@ -708,6 +722,20 @@ export const updateStudent = asyncHandler(async (req: AuthRequest, res: Response
   const folded = new Set(['paymentPlan', 'initialPaymentAmount', 'initialPaymentDate', 'receiptUrl']);
   for (const key of Object.keys(dataToUpdate)) {
     if (!studentColumns.has(key) && !folded.has(key)) delete dataToUpdate[key];
+  }
+
+  // Custom form answers are never taken as sent: they are checked against the university's fields and merged
+  delete dataToUpdate.customFields;
+  if (req.body.customFields !== undefined) {
+    const uniId = studentExists.universityId
+      || (studentExists.programId ? (await prisma.program.findUnique({ where: { id: studentExists.programId }, select: { universityId: true } }))?.universityId : null);
+    const defs = await loadUniversityCustomFields(prisma, uniId, studentExists.organizationId);
+    const merged = mergeCustomFieldAnswers(defs, (studentExists as any).customFields, req.body.customFields);
+    if (merged.errors.length) {
+      res.status(400).json({ success: false, message: merged.errors[0], errors: merged.errors, field: 'customFields' });
+      return;
+    }
+    dataToUpdate.customFields = merged.answers;
   }
 
   if (dataToUpdate.phone) {

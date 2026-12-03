@@ -1,3 +1,4 @@
+import { validateCustomFieldAnswers, loadUniversityCustomFields } from '../utils/customFields.js';
 import { Prisma } from '../generated/client/index.js';
 import { Request, Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
@@ -151,7 +152,8 @@ export const submitStudentApplication = asyncHandler(async (req: Request, res: R
     guardianName,
     familyPhone,
     photo,
-    specialisation
+    specialisation,
+    customFields: givenCustomFields
   } = req.body;
 
   // Validate required fields
@@ -191,6 +193,16 @@ export const submitStudentApplication = asyncHandler(async (req: Request, res: R
 
   if (!program) {
     res.status(400).json({ success: false, message: 'Invalid program selection' });
+    return;
+  }
+
+  // The university's own extra questions (this form is public, so the server decides what is accepted)
+  const customCheck = validateCustomFieldAnswers(
+    await loadUniversityCustomFields(prisma, program.universityId, orgId),
+    givenCustomFields,
+  );
+  if (customCheck.errors.length) {
+    res.status(400).json({ success: false, message: customCheck.errors[0], errors: customCheck.errors, field: 'customFields' });
     return;
   }
 
@@ -264,6 +276,7 @@ export const submitStudentApplication = asyncHandler(async (req: Request, res: R
       familyPhone,
       photo,
       documents: documents || [],
+      customFields: customCheck.answers,
       programId,
       specialisation: specialisation || null,
       studyCenterId: studyCenter?.id || null,
@@ -623,6 +636,7 @@ export const approveSalesEnrollmentFinance = asyncHandler(async (req: AuthReques
           familyPhone: enrollment.familyPhone,
           photo: enrollment.photo,
           documents: enrollment.documents ? enrollment.documents : undefined,
+          customFields: ((enrollment as any).customFields || {}) as any,
           programId: enrollment.programId,
           specialisation: (enrollment as any).specialisation || null,
           sessionId: enrollment.sessionId,
@@ -641,7 +655,8 @@ export const approveSalesEnrollmentFinance = asyncHandler(async (req: AuthReques
           status: 'active',
           admissionNo: studentRecord.admissionNo || newAdmissionNo,
           admissionDate: studentRecord.admissionDate || enrollment.createdAt || new Date(),
-          branchId: studentRecord.branchId || salesUserBranchId || undefined
+          branchId: studentRecord.branchId || salesUserBranchId || undefined,
+          customFields: { ...((studentRecord as any).customFields || {}), ...((enrollment as any).customFields || {}) } as any
         }
       });
     }

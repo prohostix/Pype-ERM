@@ -1,3 +1,5 @@
+import { customAnswerValue } from '../forms/CustomAnswerValue';
+import { customAnswerRows } from '@/lib/customFields';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -240,6 +242,7 @@ export function SalesAdminReviewPanel() {
                   <DetailRow label="Category" value={e.category} />
                   <DetailRow label="Religion" value={e.religion} />
                   <DetailRow label="Caste" value={e.caste} />
+                  {customAnswerRows(e.customFields).map(r => <DetailRow key={r.key} label={r.label} value={customAnswerValue(r)} />)}
                   <DetailRow label="Marital Status" value={e.maritalStatus} />
                   <DetailRow label="Employment Status" value={e.employmentStatus} />
                   <DetailRow label="Address" value={e.address} />

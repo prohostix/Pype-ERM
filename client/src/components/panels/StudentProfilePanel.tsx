@@ -1,4 +1,5 @@
 
+import { customAnswerRows } from '@/lib/customFields';
 import { useState, useEffect } from 'react';
 import { 
   ArrowLeft,
@@ -149,6 +150,15 @@ export function StudentProfilePanel({ student: initialStudent, onBack, autoTour 
     : undefined;
 
   const latestEnrollment = enrollments && enrollments.length > 0 ? enrollments[0] : null;
+  // Uploaded documents, then the files the university's own custom fields asked for (shown under the field's name)
+  const allDocuments: any[] = [
+    ...(Array.isArray(student.documents) ? student.documents : []),
+    ...customAnswerRows(student.customFields).filter(r => r.type === 'file').map(r => ({
+      name: decodeURIComponent(r.value.split('/').pop() || 'File'),
+      type: r.label,
+      url: r.value,
+    })),
+  ];
   const universityName = latestEnrollment?.program?.university?.name || student.university?.name || student.universityId?.name || 'Not Assigned';
   const programName = latestEnrollment?.program?.name || student.program?.name || student.programId?.name || 'Not Assigned';
   const branchName = student.branch?.name || student.branchId?.name || 'Not assigned';
@@ -353,6 +363,11 @@ export function StudentProfilePanel({ student: initialStudent, onBack, autoTour 
                     <Field label="Pin Code" value={student.pinCode} />
                     <Field label="Address" value={student.address} wide />
                   </Section>
+                  {customAnswerRows(student.customFields).some(r => r.type !== 'file') && (
+                    <Section title="Additional Information">
+                      {customAnswerRows(student.customFields).filter(r => r.type !== 'file').map(r => <Field key={r.key} label={r.label} value={r.value} />)}
+                    </Section>
+                  )}
                 </TabsContent>
 
                 {/* University Details Tab */}
@@ -377,9 +392,9 @@ export function StudentProfilePanel({ student: initialStudent, onBack, autoTour 
                 {/* Documents Tab */}
                 <TabsContent data-tour="panel-documents" value="documents" className="mt-0">
                   <div className="space-y-4">
-                    {student.documents && Array.isArray(student.documents) && student.documents.length > 0 ? (
+                    {allDocuments.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {student.documents.map((doc: any, index: number) => (
+                        {allDocuments.map((doc: any, index: number) => (
                           <div key={index} className="flex items-center gap-3 p-4 rounded-2xl bg-[#f4f6f3] dark:bg-muted/30">
                             <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0"><FileText className="w-5 h-5 text-[#256c1d]" /></div>
                             <div className="overflow-hidden">

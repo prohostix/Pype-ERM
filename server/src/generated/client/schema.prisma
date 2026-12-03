@@ -519,6 +519,7 @@ model Student {
   fatherName            String?
   pinCode               String?
   documents             Json?                       @default("[]")
+  customFields          Json?                       @default("{}")
   admissionDate         DateTime?
   admissionNo           String?
   branchId              String?
@@ -1054,6 +1055,7 @@ model Enrollment {
   familyPhone           String?
   photo                 String?
   documents             Json?              @default("[]")
+  customFields          Json?              @default("{}")
   admissionProgress     Json?              @default("{}")
   academicProgress      Json?              @default("[]")
   photoStatus           String?

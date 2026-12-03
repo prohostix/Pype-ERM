@@ -32918,6 +32918,7 @@ export namespace Prisma {
     fatherName: number
     pinCode: number
     documents: number
+    customFields: number
     admissionDate: number
     admissionNo: number
     branchId: number
@@ -33083,6 +33084,7 @@ export namespace Prisma {
     fatherName?: true
     pinCode?: true
     documents?: true
+    customFields?: true
     admissionDate?: true
     admissionNo?: true
     branchId?: true
@@ -33225,6 +33227,7 @@ export namespace Prisma {
     fatherName: string | null
     pinCode: string | null
     documents: JsonValue | null
+    customFields: JsonValue | null
     admissionDate: Date | null
     admissionNo: string | null
     branchId: string | null
@@ -33299,6 +33302,7 @@ export namespace Prisma {
     fatherName?: boolean
     pinCode?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionDate?: boolean
     admissionNo?: boolean
     branchId?: boolean
@@ -33383,6 +33387,7 @@ export namespace Prisma {
     fatherName?: boolean
     pinCode?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionDate?: boolean
     admissionNo?: boolean
     branchId?: boolean
@@ -33448,6 +33453,7 @@ export namespace Prisma {
     fatherName?: boolean
     pinCode?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionDate?: boolean
     admissionNo?: boolean
     branchId?: boolean
@@ -33513,6 +33519,7 @@ export namespace Prisma {
     fatherName?: boolean
     pinCode?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionDate?: boolean
     admissionNo?: boolean
     branchId?: boolean
@@ -33537,7 +33544,7 @@ export namespace Prisma {
     discountReason?: boolean
   }
 
-  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "centerId" | "organizationId" | "enrollmentNo" | "videoBlocked" | "videoBlockReason" | "videoBlockedAt" | "videoBlockedBy" | "name" | "email" | "phone" | "address" | "programId" | "specialisation" | "sessionId" | "status" | "joinDate" | "enrolledAt" | "reregStatus" | "academicBatchId" | "createdAt" | "updatedAt" | "referredBy" | "isPrevious" | "credentials" | "altPhone" | "dob" | "fatherName" | "pinCode" | "documents" | "admissionDate" | "admissionNo" | "branchId" | "caste" | "fatherPhone" | "motherName" | "motherPhone" | "photo" | "religion" | "gender" | "category" | "maritalStatus" | "employmentStatus" | "guardianName" | "familyPhone" | "universityId" | "enrolledBy" | "source" | "academicProgress" | "admissionProgress" | "discountAmount" | "discountReason", ExtArgs["result"]["student"]>
+  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "centerId" | "organizationId" | "enrollmentNo" | "videoBlocked" | "videoBlockReason" | "videoBlockedAt" | "videoBlockedBy" | "name" | "email" | "phone" | "address" | "programId" | "specialisation" | "sessionId" | "status" | "joinDate" | "enrolledAt" | "reregStatus" | "academicBatchId" | "createdAt" | "updatedAt" | "referredBy" | "isPrevious" | "credentials" | "altPhone" | "dob" | "fatherName" | "pinCode" | "documents" | "customFields" | "admissionDate" | "admissionNo" | "branchId" | "caste" | "fatherPhone" | "motherName" | "motherPhone" | "photo" | "religion" | "gender" | "category" | "maritalStatus" | "employmentStatus" | "guardianName" | "familyPhone" | "universityId" | "enrolledBy" | "source" | "academicProgress" | "admissionProgress" | "discountAmount" | "discountReason", ExtArgs["result"]["student"]>
   export type StudentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     studentBatchTransfers?: boolean | Student$studentBatchTransfersArgs<ExtArgs>
     academicBatch?: boolean | Student$academicBatchArgs<ExtArgs>
@@ -33657,6 +33664,7 @@ export namespace Prisma {
       fatherName: string | null
       pinCode: string | null
       documents: Prisma.JsonValue | null
+      customFields: Prisma.JsonValue | null
       admissionDate: Date | null
       admissionNo: string | null
       branchId: string | null
@@ -34160,6 +34168,7 @@ export namespace Prisma {
     readonly fatherName: FieldRef<"Student", 'String'>
     readonly pinCode: FieldRef<"Student", 'String'>
     readonly documents: FieldRef<"Student", 'Json'>
+    readonly customFields: FieldRef<"Student", 'Json'>
     readonly admissionDate: FieldRef<"Student", 'DateTime'>
     readonly admissionNo: FieldRef<"Student", 'String'>
     readonly branchId: FieldRef<"Student", 'String'>
@@ -57268,6 +57277,7 @@ export namespace Prisma {
     familyPhone: number
     photo: number
     documents: number
+    customFields: number
     admissionProgress: number
     academicProgress: number
     photoStatus: number
@@ -57467,6 +57477,7 @@ export namespace Prisma {
     familyPhone?: true
     photo?: true
     documents?: true
+    customFields?: true
     admissionProgress?: true
     academicProgress?: true
     photoStatus?: true
@@ -57619,6 +57630,7 @@ export namespace Prisma {
     familyPhone: string | null
     photo: string | null
     documents: JsonValue | null
+    customFields: JsonValue | null
     admissionProgress: JsonValue | null
     academicProgress: JsonValue | null
     photoStatus: string | null
@@ -57703,6 +57715,7 @@ export namespace Prisma {
     familyPhone?: boolean
     photo?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionProgress?: boolean
     academicProgress?: boolean
     photoStatus?: boolean
@@ -57780,6 +57793,7 @@ export namespace Prisma {
     familyPhone?: boolean
     photo?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionProgress?: boolean
     academicProgress?: boolean
     photoStatus?: boolean
@@ -57856,6 +57870,7 @@ export namespace Prisma {
     familyPhone?: boolean
     photo?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionProgress?: boolean
     academicProgress?: boolean
     photoStatus?: boolean
@@ -57932,6 +57947,7 @@ export namespace Prisma {
     familyPhone?: boolean
     photo?: boolean
     documents?: boolean
+    customFields?: boolean
     admissionProgress?: boolean
     academicProgress?: boolean
     photoStatus?: boolean
@@ -57947,7 +57963,7 @@ export namespace Prisma {
     serviceFee?: boolean
   }
 
-  export type EnrollmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "studentId" | "programId" | "specialisation" | "studyCenterId" | "sessionId" | "enrollmentNumber" | "studentName" | "studentEmail" | "studentPhone" | "studentAddress" | "status" | "departmentRemarks" | "financeRemarks" | "departmentReviewedBy" | "departmentReviewedAt" | "financeReviewedBy" | "financeReviewedAt" | "enrolledAt" | "statusHistory" | "createdAt" | "updatedAt" | "universityRemarks" | "universityReviewedAt" | "universityReviewedBy" | "salesUserId" | "enteredBy" | "altPhone" | "dob" | "fatherName" | "isProvisional" | "isUpgrade" | "previousProgramId" | "provisionalReceiptUrl" | "pinCode" | "gender" | "category" | "religion" | "maritalStatus" | "employmentStatus" | "caste" | "motherName" | "motherPhone" | "fatherPhone" | "guardianName" | "familyPhone" | "photo" | "documents" | "admissionProgress" | "academicProgress" | "photoStatus" | "receiptUrl" | "receiptVerified" | "receiptVerifiedAt" | "receiptVerifiedBy" | "initialPaymentAmount" | "initialPaymentDate" | "paymentPlan" | "source" | "studyAbroadPartnerId" | "serviceFee", ExtArgs["result"]["enrollment"]>
+  export type EnrollmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "studentId" | "programId" | "specialisation" | "studyCenterId" | "sessionId" | "enrollmentNumber" | "studentName" | "studentEmail" | "studentPhone" | "studentAddress" | "status" | "departmentRemarks" | "financeRemarks" | "departmentReviewedBy" | "departmentReviewedAt" | "financeReviewedBy" | "financeReviewedAt" | "enrolledAt" | "statusHistory" | "createdAt" | "updatedAt" | "universityRemarks" | "universityReviewedAt" | "universityReviewedBy" | "salesUserId" | "enteredBy" | "altPhone" | "dob" | "fatherName" | "isProvisional" | "isUpgrade" | "previousProgramId" | "provisionalReceiptUrl" | "pinCode" | "gender" | "category" | "religion" | "maritalStatus" | "employmentStatus" | "caste" | "motherName" | "motherPhone" | "fatherPhone" | "guardianName" | "familyPhone" | "photo" | "documents" | "customFields" | "admissionProgress" | "academicProgress" | "photoStatus" | "receiptUrl" | "receiptVerified" | "receiptVerifiedAt" | "receiptVerifiedBy" | "initialPaymentAmount" | "initialPaymentDate" | "paymentPlan" | "source" | "studyAbroadPartnerId" | "serviceFee", ExtArgs["result"]["enrollment"]>
   export type EnrollmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     departmentReviewer?: boolean | Enrollment$departmentReviewerArgs<ExtArgs>
     financeReviewer?: boolean | Enrollment$financeReviewerArgs<ExtArgs>
@@ -58058,6 +58074,7 @@ export namespace Prisma {
       familyPhone: string | null
       photo: string | null
       documents: Prisma.JsonValue | null
+      customFields: Prisma.JsonValue | null
       admissionProgress: Prisma.JsonValue | null
       academicProgress: Prisma.JsonValue | null
       photoStatus: string | null
@@ -58555,6 +58572,7 @@ export namespace Prisma {
     readonly familyPhone: FieldRef<"Enrollment", 'String'>
     readonly photo: FieldRef<"Enrollment", 'String'>
     readonly documents: FieldRef<"Enrollment", 'Json'>
+    readonly customFields: FieldRef<"Enrollment", 'Json'>
     readonly admissionProgress: FieldRef<"Enrollment", 'Json'>
     readonly academicProgress: FieldRef<"Enrollment", 'Json'>
     readonly photoStatus: FieldRef<"Enrollment", 'String'>
@@ -148406,6 +148424,7 @@ export namespace Prisma {
     fatherName: 'fatherName',
     pinCode: 'pinCode',
     documents: 'documents',
+    customFields: 'customFields',
     admissionDate: 'admissionDate',
     admissionNo: 'admissionNo',
     branchId: 'branchId',
@@ -148837,6 +148856,7 @@ export namespace Prisma {
     familyPhone: 'familyPhone',
     photo: 'photo',
     documents: 'documents',
+    customFields: 'customFields',
     admissionProgress: 'admissionProgress',
     academicProgress: 'academicProgress',
     photoStatus: 'photoStatus',
@@ -152526,6 +152546,7 @@ export namespace Prisma {
     fatherName?: StringNullableFilter<"Student"> | string | null
     pinCode?: StringNullableFilter<"Student"> | string | null
     documents?: JsonNullableFilter<"Student">
+    customFields?: JsonNullableFilter<"Student">
     admissionDate?: DateTimeNullableFilter<"Student"> | Date | string | null
     admissionNo?: StringNullableFilter<"Student"> | string | null
     branchId?: StringNullableFilter<"Student"> | string | null
@@ -152609,6 +152630,7 @@ export namespace Prisma {
     fatherName?: SortOrderInput | SortOrder
     pinCode?: SortOrderInput | SortOrder
     documents?: SortOrderInput | SortOrder
+    customFields?: SortOrderInput | SortOrder
     admissionDate?: SortOrderInput | SortOrder
     admissionNo?: SortOrderInput | SortOrder
     branchId?: SortOrderInput | SortOrder
@@ -152695,6 +152717,7 @@ export namespace Prisma {
     fatherName?: StringNullableFilter<"Student"> | string | null
     pinCode?: StringNullableFilter<"Student"> | string | null
     documents?: JsonNullableFilter<"Student">
+    customFields?: JsonNullableFilter<"Student">
     admissionDate?: DateTimeNullableFilter<"Student"> | Date | string | null
     admissionNo?: StringNullableFilter<"Student"> | string | null
     branchId?: StringNullableFilter<"Student"> | string | null
@@ -152778,6 +152801,7 @@ export namespace Prisma {
     fatherName?: SortOrderInput | SortOrder
     pinCode?: SortOrderInput | SortOrder
     documents?: SortOrderInput | SortOrder
+    customFields?: SortOrderInput | SortOrder
     admissionDate?: SortOrderInput | SortOrder
     admissionNo?: SortOrderInput | SortOrder
     branchId?: SortOrderInput | SortOrder
@@ -152841,6 +152865,7 @@ export namespace Prisma {
     fatherName?: StringNullableWithAggregatesFilter<"Student"> | string | null
     pinCode?: StringNullableWithAggregatesFilter<"Student"> | string | null
     documents?: JsonNullableWithAggregatesFilter<"Student">
+    customFields?: JsonNullableWithAggregatesFilter<"Student">
     admissionDate?: DateTimeNullableWithAggregatesFilter<"Student"> | Date | string | null
     admissionNo?: StringNullableWithAggregatesFilter<"Student"> | string | null
     branchId?: StringNullableWithAggregatesFilter<"Student"> | string | null
@@ -154876,6 +154901,7 @@ export namespace Prisma {
     familyPhone?: StringNullableFilter<"Enrollment"> | string | null
     photo?: StringNullableFilter<"Enrollment"> | string | null
     documents?: JsonNullableFilter<"Enrollment">
+    customFields?: JsonNullableFilter<"Enrollment">
     admissionProgress?: JsonNullableFilter<"Enrollment">
     academicProgress?: JsonNullableFilter<"Enrollment">
     photoStatus?: StringNullableFilter<"Enrollment"> | string | null
@@ -154953,6 +154979,7 @@ export namespace Prisma {
     familyPhone?: SortOrderInput | SortOrder
     photo?: SortOrderInput | SortOrder
     documents?: SortOrderInput | SortOrder
+    customFields?: SortOrderInput | SortOrder
     admissionProgress?: SortOrderInput | SortOrder
     academicProgress?: SortOrderInput | SortOrder
     photoStatus?: SortOrderInput | SortOrder
@@ -155034,6 +155061,7 @@ export namespace Prisma {
     familyPhone?: StringNullableFilter<"Enrollment"> | string | null
     photo?: StringNullableFilter<"Enrollment"> | string | null
     documents?: JsonNullableFilter<"Enrollment">
+    customFields?: JsonNullableFilter<"Enrollment">
     admissionProgress?: JsonNullableFilter<"Enrollment">
     academicProgress?: JsonNullableFilter<"Enrollment">
     photoStatus?: StringNullableFilter<"Enrollment"> | string | null
@@ -155111,6 +155139,7 @@ export namespace Prisma {
     familyPhone?: SortOrderInput | SortOrder
     photo?: SortOrderInput | SortOrder
     documents?: SortOrderInput | SortOrder
+    customFields?: SortOrderInput | SortOrder
     admissionProgress?: SortOrderInput | SortOrder
     academicProgress?: SortOrderInput | SortOrder
     photoStatus?: SortOrderInput | SortOrder
@@ -155184,6 +155213,7 @@ export namespace Prisma {
     familyPhone?: StringNullableWithAggregatesFilter<"Enrollment"> | string | null
     photo?: StringNullableWithAggregatesFilter<"Enrollment"> | string | null
     documents?: JsonNullableWithAggregatesFilter<"Enrollment">
+    customFields?: JsonNullableWithAggregatesFilter<"Enrollment">
     admissionProgress?: JsonNullableWithAggregatesFilter<"Enrollment">
     academicProgress?: JsonNullableWithAggregatesFilter<"Enrollment">
     photoStatus?: StringNullableWithAggregatesFilter<"Enrollment"> | string | null
@@ -164411,6 +164441,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -164491,6 +164522,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -164557,6 +164589,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -164637,6 +164670,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -164710,6 +164744,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -164758,6 +164793,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -164810,6 +164846,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -167012,6 +167049,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -167088,6 +167126,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -167144,6 +167183,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -167220,6 +167260,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -167286,6 +167327,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -167341,6 +167383,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -167405,6 +167448,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -176956,6 +177000,7 @@ export namespace Prisma {
     fatherName?: SortOrder
     pinCode?: SortOrder
     documents?: SortOrder
+    customFields?: SortOrder
     admissionDate?: SortOrder
     admissionNo?: SortOrder
     branchId?: SortOrder
@@ -178326,6 +178371,7 @@ export namespace Prisma {
     familyPhone?: SortOrder
     photo?: SortOrder
     documents?: SortOrder
+    customFields?: SortOrder
     admissionProgress?: SortOrder
     academicProgress?: SortOrder
     photoStatus?: SortOrder
@@ -201262,6 +201308,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -201336,6 +201383,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -202824,6 +202872,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -202902,6 +202951,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -205212,6 +205262,7 @@ export namespace Prisma {
     familyPhone?: StringNullableFilter<"Enrollment"> | string | null
     photo?: StringNullableFilter<"Enrollment"> | string | null
     documents?: JsonNullableFilter<"Enrollment">
+    customFields?: JsonNullableFilter<"Enrollment">
     admissionProgress?: JsonNullableFilter<"Enrollment">
     academicProgress?: JsonNullableFilter<"Enrollment">
     photoStatus?: StringNullableFilter<"Enrollment"> | string | null
@@ -206520,6 +206571,7 @@ export namespace Prisma {
     fatherName?: StringNullableFilter<"Student"> | string | null
     pinCode?: StringNullableFilter<"Student"> | string | null
     documents?: JsonNullableFilter<"Student">
+    customFields?: JsonNullableFilter<"Student">
     admissionDate?: DateTimeNullableFilter<"Student"> | Date | string | null
     admissionNo?: StringNullableFilter<"Student"> | string | null
     branchId?: StringNullableFilter<"Student"> | string | null
@@ -211032,6 +211084,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211106,6 +211159,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211172,6 +211226,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211246,6 +211301,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211312,6 +211368,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211387,6 +211444,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211452,6 +211510,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211526,6 +211585,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211592,6 +211652,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -211666,6 +211727,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -213480,6 +213542,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -213558,6 +213621,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -213629,6 +213693,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -213708,6 +213773,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -213783,6 +213849,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -213861,6 +213928,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -215951,6 +216019,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -216025,6 +216094,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -217366,6 +217436,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -217444,6 +217515,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -222842,6 +222914,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -222921,6 +222994,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -224197,6 +224271,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -224271,6 +224346,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -224747,6 +224823,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -224825,6 +224902,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -225527,6 +225605,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -225601,6 +225680,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -225833,6 +225913,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -225911,6 +225992,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -228827,6 +228909,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -228901,6 +228984,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -232693,6 +232777,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -232772,6 +232857,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -233248,6 +233334,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -233327,6 +233414,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -245986,6 +246074,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -246065,6 +246154,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -252892,6 +252982,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -252966,6 +253057,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -253080,6 +253172,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -253158,6 +253251,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -255791,6 +255885,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -255870,6 +255965,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -257888,6 +257984,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -257967,6 +258064,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -272259,6 +272357,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -272338,6 +272437,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -272976,6 +273076,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -273055,6 +273156,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287472,6 +287574,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -287551,6 +287654,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -287904,6 +288008,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -287983,6 +288088,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288125,6 +288231,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -288200,6 +288307,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -288385,6 +288493,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -288460,6 +288569,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291370,6 +291480,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -291449,6 +291560,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -291779,6 +291891,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -291858,6 +291971,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -292416,6 +292530,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -292495,6 +292610,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -293087,6 +293203,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -293166,6 +293283,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294362,6 +294480,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -294441,6 +294560,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -294794,6 +294914,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -294873,6 +294994,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -295734,6 +295856,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -295813,6 +295936,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -296143,6 +296267,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -296222,6 +296347,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297030,6 +297156,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -297109,6 +297236,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -297407,6 +297535,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -297486,6 +297615,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304562,6 +304692,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -304641,6 +304772,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -304755,6 +304887,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304834,6 +304967,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -304899,6 +305033,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -304978,6 +305113,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -305317,6 +305453,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305396,6 +305533,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -305778,6 +305916,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -305857,6 +305996,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -306230,6 +306370,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306309,6 +306450,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -306634,6 +306776,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -306713,6 +306856,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -307093,6 +307237,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307172,6 +307317,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -307562,6 +307708,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -307641,6 +307788,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -307986,6 +308134,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -308065,6 +308214,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -310235,6 +310385,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -310313,6 +310464,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -310759,6 +310911,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -310838,6 +310991,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -311334,6 +311488,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -311413,6 +311568,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -313742,6 +313898,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -313821,6 +313978,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -314164,6 +314322,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -314243,6 +314402,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -318779,6 +318939,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -318858,6 +319019,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -318995,6 +319157,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319074,6 +319237,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319207,6 +319371,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -319286,6 +319451,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -319367,6 +319533,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -319446,6 +319613,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -321763,6 +321931,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -322313,6 +322482,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -323785,6 +323955,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323859,6 +324030,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -323924,6 +324096,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325510,6 +325683,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325588,6 +325762,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -325660,6 +325835,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -328962,6 +329138,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -329026,6 +329203,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -329091,6 +329269,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -329154,6 +329333,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -329218,6 +329398,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -329928,6 +330109,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -329981,6 +330163,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -330379,6 +330562,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -331198,6 +331382,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331272,6 +331457,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331337,6 +331523,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331392,6 +331579,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331466,6 +331654,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331531,6 +331720,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331586,6 +331776,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331661,6 +331852,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331726,6 +331918,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331780,6 +331973,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331854,6 +332048,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331919,6 +332114,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -331974,6 +332170,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332048,6 +332245,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -332113,6 +332311,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334152,6 +334351,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334231,6 +334431,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334303,6 +334504,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334350,6 +334552,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334428,6 +334631,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -334500,6 +334704,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -335945,6 +336150,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336019,6 +336225,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336084,6 +336291,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336325,6 +336533,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -336647,6 +336856,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336726,6 +336936,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -336798,6 +337009,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337484,6 +337696,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -337589,6 +337802,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -337719,6 +337933,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337793,6 +338008,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -337858,6 +338074,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338077,6 +338294,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338155,6 +338373,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338227,6 +338446,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338484,6 +338704,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -338594,6 +338815,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -338787,6 +339009,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338861,6 +339084,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -338926,6 +339150,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339162,6 +339387,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339240,6 +339466,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339312,6 +339539,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -339967,6 +340195,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -340318,6 +340547,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340392,6 +340622,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -340457,6 +340688,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341098,6 +341330,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     caste?: string | null
@@ -341258,6 +341491,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341337,6 +341571,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -341409,6 +341644,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -342942,6 +343178,7 @@ export namespace Prisma {
     familyPhone?: string | null
     photo?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: string | null
@@ -343014,6 +343251,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -343078,6 +343316,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343152,6 +343391,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343217,6 +343457,7 @@ export namespace Prisma {
     familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
     photo?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionProgress?: NullableJsonNullValueInput | InputJsonValue
     academicProgress?: NullableJsonNullValueInput | InputJsonValue
     photoStatus?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343337,6 +343578,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343415,6 +343657,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -343487,6 +343730,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -345484,6 +345728,7 @@ export namespace Prisma {
     fatherName?: string | null
     pinCode?: string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: Date | string | null
     admissionNo?: string | null
     branchId?: string | null
@@ -345672,6 +345917,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     caste?: NullableStringFieldUpdateOperationsInput | string | null
@@ -345750,6 +345996,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -345822,6 +346069,7 @@ export namespace Prisma {
     fatherName?: NullableStringFieldUpdateOperationsInput | string | null
     pinCode?: NullableStringFieldUpdateOperationsInput | string | null
     documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
     admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
     branchId?: NullableStringFieldUpdateOperationsInput | string | null

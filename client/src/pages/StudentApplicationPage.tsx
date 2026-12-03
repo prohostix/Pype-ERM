@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { UploadCloud, Upload, Trash2, CheckCircle, GraduationCap, AlertCircle, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,6 +8,9 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import axios from 'axios';
+import { shrinkImage, TARGET_MAX_BYTES } from '@/lib/uploadFile';
+import { CustomFieldsSection } from '@/components/forms/CustomFieldsSection';
+import { readCustomFields, customAnswerProblems, type CustomAnswers } from '@/lib/customFields';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:6478/api/v1';
 
@@ -230,7 +233,7 @@ interface Program {
   name: string;
   code: string;
   courseType: string;
-  university: { name: string; code: string; logo?: string | null; enrollmentFormConfig?: any };
+  university: { id?: string; name: string; code: string; logo?: string | null; enrollmentFormConfig?: any };
   feeStructures?: { allowInitialFee: boolean }[];
   specialisations?: string[];
 }
@@ -296,7 +299,10 @@ export default function StudentApplicationPage() {
     paymentPlan: '',
     photo: '',
     documents: [] as any[],
+    // Answers to the university's own questions, kept with the form so the saved draft holds them too
+    customFields: {} as CustomAnswers,
   });
+  const [showCustomErrors, setShowCustomErrors] = useState(false);
   const [consentChecked, setConsentChecked] = useState(false);
 
   // A half-filled application is kept in this browser for two weeks, so data entry can stop and carry on
@@ -361,6 +367,21 @@ export default function StudentApplicationPage() {
     }
   }, [form.programId, inviteData]);
 
+  const customFieldDefs = useMemo(
+    () => readCustomFields(inviteData?.programs.find(p => p.id === form.programId)?.university?.enrollmentFormConfig).filter(f => f.active !== false),
+    [inviteData, form.programId]
+  );
+  // Answers belong to one university: when the chosen program moves to another one, start them afresh
+  const customUniversityId = inviteData?.programs.find(p => p.id === form.programId)?.university?.id;
+  const lastUniversityId = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (lastUniversityId.current && customUniversityId !== lastUniversityId.current) {
+      setForm(f => ({ ...f, customFields: {} }));
+      setShowCustomErrors(false);
+    }
+    lastUniversityId.current = customUniversityId;
+  }, [customUniversityId]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.programId) { setError('Please select a program'); return; }
@@ -380,6 +401,13 @@ export default function StudentApplicationPage() {
       return;
     }
 
+
+    const customProblems = customAnswerProblems(customFieldDefs, form.customFields);
+    if (Object.keys(customProblems).length > 0) {
+      setShowCustomErrors(true);
+      setError(Object.values(customProblems)[0]);
+      return;
+    }
 
     // Consent validation
     if (inviteData?.enrollmentLinkConfig?.requireConsent && !consentChecked) {
@@ -922,6 +950,32 @@ export default function StudentApplicationPage() {
                   </div>
                 )}
 
+
+                {customFieldDefs.length > 0 && (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pl-0 sm:pl-14">
+                      <CustomFieldsSection
+                        defs={customFieldDefs}
+                        answers={form.customFields}
+                        onChange={customFields => setForm(f => ({ ...f, customFields }))}
+                        showErrors={showCustomErrors}
+                        fileUrl={getFileUrl}
+                        upload={async (original) => {
+                          const ext = (original.name.split('.').pop() || '').toLowerCase();
+                          if (!['pdf', 'jpg', 'jpeg', 'png'].includes(ext)) throw new Error('Please upload a PDF, JPG or PNG file.');
+                          const file = await shrinkImage(original, TARGET_MAX_BYTES);
+                          if (file.size > TARGET_MAX_BYTES) throw new Error('This file is larger than 2 MB. Please upload a smaller file.');
+                          const data = new FormData();
+                          data.append('file', file);
+                          const res = await axios.post(`${API_BASE}/public/upload`, data, { timeout: 90000 });
+                          const url = res.data?.url || res.data?.fileUrl;
+                          if (!url) throw new Error('The server did not return the uploaded file. Please try again.');
+                          return url;
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
 
                 {error && (
                   <div className="p-4 bg-red-50 border border-red-200 text-red-700 text-sm font-medium rounded-xl flex items-center gap-3">

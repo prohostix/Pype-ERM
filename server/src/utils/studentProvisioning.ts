@@ -120,6 +120,7 @@ export async function provisionStudentAfterApproval(enrollmentId: string) {
           universityId: enrollment.program?.universityId || null,
           photo: enrollment.photo,
           documents: enrollment.documents ? enrollment.documents : undefined,
+          customFields: ((enrollment as any).customFields || {}) as any,
           status: 'active',
           referredBy: enrollment.salesUserId,
           enrolledBy: enrollment.salesUserId,
@@ -133,6 +134,7 @@ export async function provisionStudentAfterApproval(enrollmentId: string) {
         data: {
           status: 'active',
           admissionNo: studentRecord.admissionNo || newAdmissionNo,
+          customFields: { ...((studentRecord as any).customFields || {}), ...((enrollment as any).customFields || {}) } as any,
           branchId: studentRecord.branchId || salesUserBranchId || undefined,
           centerId: studentRecord.centerId || enrollment.studyCenterId,
           programId: studentRecord.programId || enrollment.programId,

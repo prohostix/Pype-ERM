@@ -1,3 +1,5 @@
+import { customAnswerValue } from '../forms/CustomAnswerValue';
+import { customAnswerRows } from '@/lib/customFields';
 import { useState, useEffect } from 'react';
 import { RefreshCw, CheckCircle, XCircle, Eye, FileText, User, Search, Download, School, GraduationCap, X, ChevronDown, Building2, CalendarDays } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -672,6 +674,8 @@ export function DeptEnrollmentReviewPanel() {
                   <InfoField label="Family Phone" value={val(viewStudent, 'familyPhone', 'familyPhone')} />
                   <InfoField label="Address" value={val(viewStudent, 'studentAddress', 'address')} />
                   <InfoField label="Pin Code" value={val(viewStudent, 'pinCode', 'pinCode')} />
+                  {customAnswerRows((viewStudent as any).student?.customFields && Object.keys((viewStudent as any).student.customFields).length ? (viewStudent as any).student.customFields : (viewStudent as any).customFields)
+                    .map(r => <InfoField key={r.key} label={r.label} value={customAnswerValue(r)} />)}
                 </div>
               </div>
 

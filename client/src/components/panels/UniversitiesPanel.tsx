@@ -17,6 +17,8 @@ import { toast } from 'sonner';
 import { uploadFormFile } from '@/lib/uploadFile';
 import { confirmDialog } from '@/lib/confirm';
 import { mayOn } from '@/lib/access';
+import { CustomFieldsEditor, customFieldListProblem, type EditableCustomField } from '../forms/CustomFieldsEditor';
+import { readCustomFields } from '@/lib/customFields';
 
 interface Branch { id: string; name: string; code: string; }
 interface University {
@@ -47,7 +49,8 @@ export function UniversitiesPanel() {
     enrollmentFormConfig: {
       requiredFields: ['email', 'dob', 'address', 'pinCode', 'fatherName', 'photo'] as string[],
       requiredDocuments: ['Aadhaar Card', 'SSLC Certificate', 'Plus Two Certificate'] as string[],
-      visibleDocuments: [...DEFAULT_REQUIRED_DOCUMENTS] as string[]
+      visibleDocuments: [...DEFAULT_REQUIRED_DOCUMENTS] as string[],
+      customFields: [] as EditableCustomField[]
     }
   });
   const [selectedBranchIds, setSelectedBranchIds] = useState<string[]>([]);
@@ -122,9 +125,20 @@ export function UniversitiesPanel() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const customProblem = customFieldListProblem(formData.enrollmentFormConfig.customFields);
+    if (customProblem) {
+      setDialogTab('form');
+      toast.error(customProblem);
+      return;
+    }
     try {
       const payload = {
         ...formData,
+        enrollmentFormConfig: {
+          ...formData.enrollmentFormConfig,
+          // The temporary ids of new rows are only for the screen
+          customFields: formData.enrollmentFormConfig.customFields.map(({ _id, ...f }) => f),
+        },
         // A country typed but not yet "Add"ed is still saved (the server adds it to the list).
         country: addingCountry && newCountry.trim() ? newCountry.trim() : formData.country,
         allowedBranchIds: selectedBranchIds,
@@ -161,7 +175,8 @@ export function UniversitiesPanel() {
       enrollmentFormConfig: {
         requiredFields: conf.requiredFields || defaultConf.requiredFields,
         requiredDocuments: conf.requiredDocuments || defaultConf.requiredDocuments,
-        visibleDocuments: conf.visibleDocuments || conf.requiredDocuments || defaultConf.requiredDocuments
+        visibleDocuments: conf.visibleDocuments || conf.requiredDocuments || defaultConf.requiredDocuments,
+        customFields: readCustomFields(conf)
       }
     });
     const ids = (u.allowedBranchIds || []).map(b => b.id);
@@ -193,7 +208,8 @@ export function UniversitiesPanel() {
       enrollmentFormConfig: {
         requiredFields: ['email', 'dob', 'address', 'pinCode', 'fatherName', 'photo'],
         requiredDocuments: ['Aadhaar Card', 'SSLC Certificate', 'Plus Two Certificate'],
-        visibleDocuments: [...DEFAULT_REQUIRED_DOCUMENTS]
+        visibleDocuments: [...DEFAULT_REQUIRED_DOCUMENTS],
+        customFields: []
       }
     });
     setSelectedBranchIds([]);
@@ -428,6 +444,11 @@ export function UniversitiesPanel() {
                       ))}
                     </div>
                   </div>
+
+                  <CustomFieldsEditor
+                    fields={formData.enrollmentFormConfig.customFields}
+                    onChange={customFields => setFormData(prev => ({ ...prev, enrollmentFormConfig: { ...prev.enrollmentFormConfig, customFields } }))}
+                  />
                 </div>
               )}
 

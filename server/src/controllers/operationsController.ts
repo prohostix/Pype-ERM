@@ -9,6 +9,7 @@ import { can } from '../access/resolve.js';
 import type { PageRequest } from '../access/pageGuard.js';
 import { withoutPortalLogins } from '../access/partnerSecrets.js';
 import { getOrgPortalUrl } from '../utils/portalUrl.js';
+import { sanitizeCustomFieldDefinitions, readCustomFieldDefinitions } from '../utils/customFields.js';
 
 // Universities
 export const getUniversities = asyncHandler(async (req: AuthRequest, res: Response) => {
@@ -154,8 +155,46 @@ export const createCountry = asyncHandler(async (req: AuthRequest, res: Response
   res.status(before ? 200 : 201).json({ success: true, data: { name: canonical, existed: !!before } });
 });
 
+
+/**
+ * Validates the custom fields inside an enrollment form config before a university is saved.
+ * A config sent without `customFields` keeps the ones already stored. Returns an error message, or null.
+ */
+const prepareFormConfig = async (
+  rest: any,
+  previousConfig: unknown,
+  universityId?: string,
+): Promise<string | null> => {
+  if (rest.enrollmentFormConfig === undefined) return null;
+  let config = rest.enrollmentFormConfig;
+  if (typeof config === 'string') { try { config = JSON.parse(config); } catch { return 'Enrollment form settings are invalid'; } }
+  if (!config || typeof config !== 'object' || Array.isArray(config)) return 'Enrollment form settings are invalid';
+
+  const previous = readCustomFieldDefinitions(previousConfig);
+  if (config.customFields === undefined) {
+    rest.enrollmentFormConfig = { ...config, customFields: previous };
+    return null;
+  }
+  const keptKeys = new Set<string>(Array.isArray(config.customFields) ? config.customFields.map((f: any) => f?.key) : []);
+  const keysWithAnswers = new Set<string>();
+  if (universityId) {
+    for (const prev of previous) {
+      if (keptKeys.has(prev.key)) continue;
+      const rows: any[] = await prisma.$queryRaw`
+        SELECT 1 FROM "Student" WHERE "universityId" = ${universityId} AND jsonb_exists("customFields", ${prev.key}) LIMIT 1`;
+      if (rows.length) keysWithAnswers.add(prev.key);
+    }
+  }
+  const { fields, errors } = sanitizeCustomFieldDefinitions(config.customFields, previous, keysWithAnswers);
+  if (errors.length) return errors[0];
+  rest.enrollmentFormConfig = { ...config, customFields: fields };
+  return null;
+};
+
 export const createUniversity = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { allowedBranchIds, country, ...rest } = req.body;
+  const formError = await prepareFormConfig(rest, null);
+  if (formError) { res.status(400).json({ success: false, message: formError }); return; }
   const university = await prisma.university.create({
     data: {
       ...rest,
@@ -176,9 +215,11 @@ export const updateUniversity = asyncHandler(async (req: AuthRequest, res: Respo
     // A university can only be edited from its own organization (Superadmin excepted).
     const owner = await prisma.university.findFirst({
       where: { id: req.params.id, ...(req.user.role === 'superadmin' ? {} : { organizationId: req.user.organizationId }) },
-      select: { organizationId: true },
+      select: { organizationId: true, enrollmentFormConfig: true },
     });
     if (!owner) { res.status(404).json({ success: false, message: 'University not found' }); return; }
+    const formError = await prepareFormConfig(rest, owner.enrollmentFormConfig, req.params.id);
+    if (formError) { res.status(400).json({ success: false, message: formError }); return; }
     let countryUpdate: { country: string | null } | {} = {};
     if (country !== undefined) countryUpdate = { country: await resolveCountry(owner.organizationId, country) };
     const university = await prisma.university.update({
