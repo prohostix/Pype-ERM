@@ -101,10 +101,6 @@ export const enrollmentNumberUpdate = (legacyRoles: string[]) => {
 /** Fields a university-work page saves on a student, and the page that allows it. */
 const SINGLE_FIELD: Record<string, { page: string; change: (current: any, sent: any) => object }> = {
   admissionProgress: { page: 'university_submission', change: (current, sent) => ({ ...current, universitySubmitted: Boolean(sent?.universitySubmitted) }) },
-  reregStatus: {
-    page: 're_registration',
-    change: (current, sent) => ({ ...current, completed: Boolean(sent?.completed), ...(sent?.completed && { completedAt: new Date().toISOString() }) }),
-  },
 };
 
 /**
@@ -120,7 +116,7 @@ export const studentUpdate = (legacyRoles: string[]) => {
       if (single && isGrantedPage(req.access!, single.page) && req.access![single.page]?.edit?.allowed) {
         const student = await prisma.student.findFirst({
           where: { id: req.params.id, organizationId: req.user.organizationId, ...studentBranchWhere(req.user.branchId) },
-          select: { admissionProgress: true, reregStatus: true },
+          select: { admissionProgress: true },
         });
         if (!student) {
           res.status(404).json({ success: false, message: 'Student not found' });

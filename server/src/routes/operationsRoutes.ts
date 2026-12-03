@@ -151,6 +151,8 @@ import {
   getReRegistrationReport
 } from '../controllers/opsReportController.js';
 import { pageAction } from '../access/pageGuard.js';
+import { listReregistrations, completeReregistration } from '../controllers/reregistrationController.js';
+
 import type { Response, NextFunction } from 'express';
 import { ownedBy, partnerInBranch, type PageRequest } from '../access/pageGuard.js';
 import { staffAndPartnersOnly, partnerContext } from '../access/partnerSecrets.js';
@@ -158,4 +160,7 @@ import { staffAndPartnersOnly, partnerContext } from '../access/partnerSecrets.j
 router.get('/reports/admissions', pageAction('admission_report', 'view', ['ops_admin', 'ops_sub_admin', 'org_admin', 'superadmin']), getAdmissionReport);
 router.get('/reports/enrollments', pageAction('enrollment_report', 'view', ['ops_admin', 'ops_sub_admin', 'org_admin', 'superadmin']), getEnrollmentReport);
 router.get('/reports/universities', pageAction('university_report', 'view', ['ops_admin', 'ops_sub_admin', 'org_admin', 'superadmin']), getUniversityReport);
+const REREG_ROLES = ['ops_admin', 'ops_sub_admin', 'employee', 'org_admin', 'superadmin'];
+router.get('/reregistrations', pageAction('re_registration', 'view', REREG_ROLES), listReregistrations);
+router.post('/reregistrations', pageAction('re_registration', 'edit', REREG_ROLES), completeReregistration);
 router.get('/reports/reregistrations', pageAction('rereg_report', 'view', ['ops_admin', 'ops_sub_admin', 'org_admin', 'superadmin']), getReRegistrationReport);

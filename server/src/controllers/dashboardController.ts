@@ -5,6 +5,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { findCurrency, getOrgCurrencyCode } from '../utils/currency.js';
 import { OPS_PENDING_STATUSES, deptReviewWhere } from './enrollmentReviewController.js';
 import { applyStudentScope } from './studentController.js';
+import { reregEligibleIds } from './reregistrationController.js';
 
 const isOpsRole = (role: string) => role === 'ops_admin' || role === 'ops_sub_admin';
 
@@ -220,7 +221,7 @@ export const getDashboardMetrics = asyncHandler(async (req: AuthRequest, res: Re
 
     const studentsStatus = await prisma.student.findMany({
       where: studentWhere,
-      select: { id: true, name: true, status: true, isPrevious: true, photo: true, enrollmentNo: true, admissionProgress: true, reregStatus: true, documents: true }
+      select: { id: true, name: true, status: true, isPrevious: true, photo: true, enrollmentNo: true, admissionProgress: true, documents: true }
     });
     
     // Only approved, ongoing students without a number are waiting on university submission and numbering
@@ -234,12 +235,9 @@ export const getDashboardMetrics = asyncHandler(async (req: AuthRequest, res: Re
     metrics.documentsMissing = studentsStatus.filter(s => !CLOSED_STUDENT_STATUSES.includes(s.status) && documentsOf(s).length === 0).length;
     metrics.documentsPending = pendingDocumentStudents(studentsStatus);
     
-    // Only admitted, ongoing students can be due to re-register (same rule as the Re-registration page)
-    metrics.reRegistrationPending = studentsStatus.filter(s => {
-      if (s.status !== 'active' || s.isPrevious) return false;
-      const rereg = s.reregStatus as any;
-      return !rereg || !rereg.completed;
-    }).length;
+    // Active, ongoing students with a semester still to re-register into (same rule as the Re-registration page)
+    const reregDue = new Set(await reregEligibleIds(req.user.organizationId));
+    metrics.reRegistrationPending = studentsStatus.filter(s => reregDue.has(s.id)).length;
     
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);

@@ -566,6 +566,7 @@ model Student {
   lessonDoubtReplies    LessonDoubtReply[]
   lessonNotes           LessonNote[]
   filterValues          StudentFilterValue[]
+  reregistrations       StudentReregistration[]
   filterHistory         StudentFilterHistory[]
 
   @@index([organizationId, status])
@@ -2811,4 +2812,18 @@ model BankLedgerEntry {
 
   @@index([accountId, entryDate, id])
   @@index([organizationId, sourceType, sourceId])
+}
+
+/// One row per semester a student has re-registered into (semester 1 is the admission itself).
+model StudentReregistration {
+  id             String   @id @default(uuid())
+  organizationId String
+  studentId      String
+  semester       Int
+  completedAt    DateTime @default(now())
+  completedBy    String?
+  student        Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, semester])
+  @@index([organizationId, completedAt])
 }

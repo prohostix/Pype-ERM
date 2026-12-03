@@ -104,15 +104,6 @@ export const getStudents = asyncHandler(async (req: StudentRequest, res: Respons
     where.enrollmentNo = { not: null };
   }
   
-  if (req.query.reregCompleted === 'true') {
-    where.reregStatus = { path: ['completed'], equals: true };
-  } else if (req.query.reregCompleted === 'false') {
-    where.OR = [
-      { reregStatus: { equals: Prisma.AnyNull } },
-      { reregStatus: { path: ['completed'], equals: false } }
-    ];
-  }
-
   if (req.query.centerId) {
     const cId = req.query.centerId as string;
     delete where.branchId;

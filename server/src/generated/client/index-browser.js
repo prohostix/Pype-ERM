@@ -1790,6 +1790,15 @@ exports.Prisma.BankLedgerEntryScalarFieldEnum = {
   reverseReason: 'reverseReason'
 };
 
+exports.Prisma.StudentReregistrationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  studentId: 'studentId',
+  semester: 'semester',
+  completedAt: 'completedAt',
+  completedBy: 'completedBy'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2136,7 +2145,8 @@ exports.Prisma.ModelName = {
   UsageDay: 'UsageDay',
   UserAccessOverride: 'UserAccessOverride',
   OrgBankAccount: 'OrgBankAccount',
-  BankLedgerEntry: 'BankLedgerEntry'
+  BankLedgerEntry: 'BankLedgerEntry',
+  StudentReregistration: 'StudentReregistration'
 };
 
 /**

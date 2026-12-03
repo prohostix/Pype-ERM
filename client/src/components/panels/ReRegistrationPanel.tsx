@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react';
-import { awaitsReRegistration } from '@/lib/opsPending';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
@@ -14,71 +13,79 @@ import { mayOn } from '@/lib/access';
 export function ReRegistrationPanel() {
   const { user } = useAuth();
   const mayEdit = mayOn(user, 're_registration', 'edit', true);
-  const [students, setStudents] = useState<any[]>([]);
-  const [completedStudents, setCompletedStudents] = useState<any[]>([]);
+  const [rows, setRows] = useState<any[]>([]);
+  const [total, setTotal] = useState(0);
+  const [counts, setCounts] = useState({ pending: 0, completed: 0 });
+  const [options, setOptions] = useState<{ centers: any[]; programs: any[] }>({ centers: [], programs: [] });
   const [loading, setLoading] = useState(true);
   const [selectedStudent, setSelectedStudent] = useState<any>(null);
+  const [semester, setSemester] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState('pending');
+  const [searchInput, setSearchInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [centerFilter, setCenterFilter] = useState('all');
   const [programFilter, setProgramFilter] = useState('all');
-
-  // Pagination State
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
+  const latest = useRef(0);
 
+  // Search waits for a pause in typing
   useEffect(() => {
-    setCurrentPage(1);
-  }, [activeTab, searchQuery, centerFilter, programFilter]);
+    const t = setTimeout(() => setSearchQuery(searchInput.trim()), 350);
+    return () => clearTimeout(t);
+  }, [searchInput]);
 
-  useEffect(() => {
-    fetchStudents();
-  }, []);
+  // A new tab, search or filter starts again from page 1
+  useEffect(() => { setCurrentPage(1); }, [activeTab, searchQuery, centerFilter, programFilter, itemsPerPage]);
 
-  const fetchStudents = async () => {
+  const fetchRows = async () => {
+    const id = ++latest.current;
     setLoading(true);
     try {
-      const [pendingRes, completedRes] = await Promise.all([
-        api.get('/students?reregCompleted=false'),
-        api.get('/students?reregCompleted=true')
-      ]);
-      setStudents((pendingRes.data.data || []).filter(awaitsReRegistration));
-      setCompletedStudents(completedRes.data.data || []);
+      const res = await api.get('/operations/reregistrations', {
+        params: {
+          tab: activeTab, page: currentPage, limit: itemsPerPage, search: searchQuery || undefined,
+          centerId: centerFilter === 'all' ? undefined : centerFilter,
+          programId: programFilter === 'all' ? undefined : programFilter,
+        },
+      });
+      if (id !== latest.current) return; // a newer request is on its way
+      setRows(res.data.data || []);
+      setTotal(res.data.total || 0);
+      setCounts(res.data.counts || { pending: 0, completed: 0 });
+      setOptions(res.data.filters || { centers: [], programs: [] });
     } catch (e) {
+      if (id !== latest.current) return;
       console.error(e);
       toast.error('Failed to fetch re-registrations');
     } finally {
-      setLoading(false);
+      if (id === latest.current) setLoading(false);
     }
   };
 
-  const allStudents = [...students, ...completedStudents];
-  const centers = Array.from(new Set(allStudents.map(s => s.center?.name).filter(Boolean))).sort() as string[];
-  const programs = Array.from(new Set(allStudents.map(s => s.program?.name).filter(Boolean))).sort() as string[];
-  const applyFilters = (s: any) => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch = s.name?.toLowerCase().includes(q) ||
-                          s.email?.toLowerCase().includes(q) ||
-                          s.enrollmentNo?.toLowerCase().includes(q) ||
-                          s.program?.name?.toLowerCase().includes(q);
-    const matchesCenter = centerFilter === 'all' || s.center?.name === centerFilter;
-    const matchesProgram = programFilter === 'all' || s.program?.name === programFilter;
-    return matchesSearch && matchesCenter && matchesProgram;
+  useEffect(() => { fetchRows(); }, [activeTab, currentPage, itemsPerPage, searchQuery, centerFilter, programFilter]);
+
+  const openStudent = (row: any) => { setSelectedStudent(row); setSemester(row.nextSemester ?? null); };
+  const dueSemesters: number[] = selectedStudent && activeTab === 'pending'
+    ? Array.from({ length: Math.max(0, selectedStudent.totalSemesters - 1) }, (_, i) => i + 2).filter(n => !selectedStudent.registered.includes(n))
+    : [];
+
+  const complete = async () => {
+    if (!selectedStudent || !semester || saving) return;
+    setSaving(true);
+    try {
+      await api.post('/operations/reregistrations', { studentId: selectedStudent.id, semester });
+      toast.success(`Re-registered into Semester ${semester}`);
+      setSelectedStudent(null);
+      fetchRows();
+    } catch (e: any) {
+      toast.error(e.response?.data?.message || 'Failed to save re-registration');
+    } finally {
+      setSaving(false);
+    }
   };
-  const filteredPending = students.filter(applyFilters);
-  const filteredCompleted = completedStudents.filter(applyFilters);
-  const activeList = activeTab === 'pending' ? filteredPending : filteredCompleted;
-  const pageCount = Math.max(1, Math.ceil(activeList.length / itemsPerPage));
-  const safePage = Math.min(currentPage, pageCount);
-  const pageRows = activeList.slice((safePage - 1) * itemsPerPage, safePage * itemsPerPage);
-  const grouped = pageRows.reduce((acc: Record<string, any[]>, student) => {
-    const uniName = student.university?.name || student.program?.university?.name || 'Unknown University';
-    const progName = student.program?.name || 'Unknown Program';
-    const groupKey = `${uniName} - ${progName}`;
-    if (!acc[groupKey]) acc[groupKey] = [];
-    acc[groupKey].push(student);
-    return acc;
-  }, {});
+
   const sel = 'h-11 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 outline-none focus:border-[#54b947]';
 
   return (
@@ -88,17 +95,17 @@ export function ReRegistrationPanel() {
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Re-registration</h2>
           <p className="text-muted-foreground text-sm mt-1.5">Manage upcoming semester re-registrations</p>
         </div>
-        <Button variant="outline" onClick={fetchStudents} disabled={loading} className="h-11 px-5 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6]">
+        <Button variant="outline" onClick={fetchRows} disabled={loading} className="h-11 px-5 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6]">
           <RefreshCw className={`w-4 h-4 mr-2 ${loading ? 'animate-spin' : ''}`} />
           Refresh
         </Button>
       </div>
 
       <div className="rounded-3xl bg-white border border-slate-100 p-4 space-y-4">
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); setRows([]); }}>
           <TabsList className="h-auto bg-[#f4f6f3] p-1.5 rounded-full gap-1 w-fit max-w-full">
-            <TabsTrigger value="pending" className="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 data-[state=active]:bg-[#8ae47e] data-[state=active]:text-[#0b1d14] data-[state=active]:shadow-none">Pending ({students.length})</TabsTrigger>
-            <TabsTrigger value="completed" className="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 data-[state=active]:bg-[#8ae47e] data-[state=active]:text-[#0b1d14] data-[state=active]:shadow-none">Completed ({completedStudents.length})</TabsTrigger>
+            <TabsTrigger value="pending" className="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 data-[state=active]:bg-[#8ae47e] data-[state=active]:text-[#0b1d14] data-[state=active]:shadow-none">Pending ({counts.pending})</TabsTrigger>
+            <TabsTrigger value="completed" className="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 data-[state=active]:bg-[#8ae47e] data-[state=active]:text-[#0b1d14] data-[state=active]:shadow-none">Completed ({counts.completed})</TabsTrigger>
           </TabsList>
         </Tabs>
         <div className="flex flex-col lg:flex-row gap-3">
@@ -108,69 +115,64 @@ export function ReRegistrationPanel() {
               type="search"
               placeholder="Search students..."
               className="pl-11 h-11 rounded-full bg-[#f4f6f3] border-transparent"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
             />
           </div>
           <select className={sel + (centerFilter !== 'all' ? ' !bg-[#8ae47e] !border-[#8ae47e] !text-[#0b1d14]' : '')} value={centerFilter} onChange={e => setCenterFilter(e.target.value)}>
             <option value="all">All Centers</option>
-            {centers.map(c => (<option key={c} value={c}>{c}</option>))}
+            {options.centers.map((c: any) => (<option key={c.id} value={c.id}>{c.name}</option>))}
           </select>
           <select className={sel + (programFilter !== 'all' ? ' !bg-[#8ae47e] !border-[#8ae47e] !text-[#0b1d14]' : '')} value={programFilter} onChange={e => setProgramFilter(e.target.value)}>
             <option value="all">All Programs</option>
-            {programs.map(p => (<option key={p} value={p}>{p}</option>))}
+            {options.programs.map((p: any) => (<option key={p.id} value={p.id}>{p.name}</option>))}
           </select>
         </div>
       </div>
 
-      {loading ? (
+      {loading && rows.length === 0 ? (
         <div className="space-y-3">{[1, 2, 3].map(i => <div key={i} className="h-24 bg-slate-100 rounded-3xl animate-pulse" />)}</div>
-      ) : activeList.length === 0 ? (
+      ) : total === 0 ? (
         <div className="rounded-3xl bg-white border border-slate-100 py-16 text-center text-sm text-muted-foreground">
           {activeTab === 'pending'
             ? (searchQuery ? 'No pending re-registrations found matching your search.' : 'No pending re-registrations!')
             : (searchQuery ? 'No completed re-registrations found matching your search.' : 'No completed re-registrations yet.')}
         </div>
       ) : (
-        <div className="space-y-4">
-          {Object.entries(grouped).map(([groupKey, group]) => (
-            <div key={groupKey} className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-                <h3 className="font-semibold tracking-tight text-slate-900">{groupKey}</h3>
-                <span className="rounded-full bg-[#eaf6e6] text-[#256c1d] text-xs font-semibold px-3 py-1">{group.length}</span>
+        <div className={`rounded-3xl bg-white border border-slate-100 overflow-hidden ${loading ? 'opacity-60' : ''}`}>
+          <div className="p-4 sm:p-5 space-y-3">
+            {rows.map((row) => (
+              <div key={row.id} className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 rounded-2xl bg-[#f4f6f3] hover:bg-[#eef5ec] transition-colors">
+                <div className="min-w-0">
+                  <div className="font-semibold text-slate-900">{row.name}</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">{row.enrollmentNo || 'N/A'} · {row.program || 'Unknown Program'}{row.university ? ` · ${row.university}` : ''}</div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 md:justify-end">
+                  {activeTab === 'pending' ? (
+                    <>
+                      <span className="text-sm text-slate-600">Semester {row.currentSemester} → <span className="font-semibold text-slate-900">Semester {row.nextSemester}</span></span>
+                      <span className="rounded-full bg-amber-100 text-amber-700 text-[11px] font-semibold px-3 py-1">Pending</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-sm text-slate-600">Registered for <span className="font-semibold text-slate-900">Semester {row.semester}</span> on {new Date(row.completedAt).toLocaleDateString()}</span>
+                      <span className="rounded-full bg-[#dff3da] text-[#256c1d] text-[11px] font-semibold px-3 py-1">Completed</span>
+                    </>
+                  )}
+                  {activeTab === 'pending' && (
+                    <Button variant="outline" className="h-10 rounded-full px-5 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold" onClick={() => openStudent(row)}>View Details</Button>
+                  )}
+                </div>
               </div>
-              <div className="p-4 sm:p-5 space-y-3">
-                {group.map((student) => {
-                  const currentSem = student.reregStatus?.currentSemester || student.academicProgress?.length || 1;
-                  const nextSem = student.reregStatus?.nextSemester || (currentSem + 1);
-                  return (
-                    <div key={student.id} className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 rounded-2xl bg-[#f4f6f3] hover:bg-[#eef5ec] transition-colors">
-                      <div className="min-w-0">
-                        <div className="font-semibold text-slate-900">{student.name}</div>
-                        <div className="text-xs text-muted-foreground mt-0.5">{student.enrollmentNo || 'N/A'}</div>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-3 md:justify-end">
-                        <span className="text-sm text-slate-600">Semester {currentSem} → <span className="font-semibold text-slate-900">Semester {nextSem}</span></span>
-                        {activeTab === 'pending' ? (
-                          <span className="rounded-full bg-amber-100 text-amber-700 text-[11px] font-semibold px-3 py-1">Pending Fee</span>
-                        ) : (
-                          <span className="rounded-full bg-[#dff3da] text-[#256c1d] text-[11px] font-semibold px-3 py-1">Completed</span>
-                        )}
-                        <Button variant="outline" className="h-10 rounded-full px-5 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold" onClick={() => setSelectedStudent(student)}>View Details</Button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-          <div className="rounded-3xl bg-white border border-slate-100 px-5 pb-5">
+            ))}
+          </div>
+          <div className="px-5 pb-5">
             <ListPagination
-              total={activeList.length}
-              page={safePage}
+              total={total}
+              page={currentPage}
               pageSize={itemsPerPage}
               onPageChange={setCurrentPage}
-              onPageSizeChange={(n) => { setItemsPerPage(n); setCurrentPage(1); }}
+              onPageSizeChange={setItemsPerPage}
             />
           </div>
         </div>
@@ -189,9 +191,9 @@ export function ReRegistrationPanel() {
               {[
                 ['Student Name', selectedStudent.name],
                 ['Enrollment No', selectedStudent.enrollmentNo || 'N/A'],
-                ['Program', selectedStudent.program?.name || 'N/A'],
-                ['Current Sem', 'Semester 1'],
-                ['Next Sem', 'Semester 2'],
+                ['Program', selectedStudent.program || 'N/A'],
+                ['Semesters in program', String(selectedStudent.totalSemesters)],
+                ['Already registered', selectedStudent.registered.length ? selectedStudent.registered.map((n: number) => `Sem ${n}`).join(', ') : 'None yet'],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-4 text-sm">
                   <span className="text-slate-500">{k}</span>
@@ -199,25 +201,18 @@ export function ReRegistrationPanel() {
                 </div>
               ))}
               <div className="flex items-center justify-between gap-4 text-sm">
-                <span className="text-slate-500">Status</span>
-                <span className="rounded-full bg-amber-100 text-amber-700 text-[11px] font-semibold px-3 py-1">Pending Fee</span>
+                <span className="text-slate-500">Register for</span>
+                <select className="h-9 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold" value={semester ?? ''} onChange={e => setSemester(Number(e.target.value))}>
+                  {dueSemesters.map(n => (<option key={n} value={n}>Semester {n}</option>))}
+                </select>
               </div>
             </div>
             <DialogFooter>
               <Button variant="outline" className="h-11 px-6 rounded-full" onClick={() => setSelectedStudent(null)}>Cancel</Button>
-              {mayEdit && activeTab === 'pending' && (
-                <Button className="h-11 px-6 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold" onClick={async () => {
-                  try {
-                    await api.put(`/students/${selectedStudent.id}`, {
-                      reregStatus: { ...selectedStudent.reregStatus, completed: true, completedAt: new Date().toISOString() },
-                    });
-                    toast.success('Re-registration marked as completed!');
-                    setSelectedStudent(null);
-                    fetchStudents();
-                  } catch (e: any) {
-                    toast.error(e.response?.data?.message || 'Failed to update student');
-                  }
-                }}>Mark Completed</Button>
+              {mayEdit && (
+                <Button disabled={saving || !semester} className="h-11 px-6 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold" onClick={complete}>
+                  {saving ? 'Saving...' : 'Mark Completed'}
+                </Button>
               )}
             </DialogFooter>
           </DialogContent>

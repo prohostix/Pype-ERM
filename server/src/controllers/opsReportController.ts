@@ -2,6 +2,7 @@ import { Response } from 'express';
 import prisma from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { AuthRequest } from '../middleware/auth.js';
+import { totalSemesters } from './reregistrationController.js';
 import { enrollmentBranchWhere, type PageRequest } from '../access/pageGuard.js';
 
 /** Someone given a report sees their own branch, or every branch if they have none */
@@ -13,13 +14,12 @@ const tally = (items: string[]) => {
   return Object.keys(m).map(k => ({ name: k, value: m[k] })).sort((a, b) => b.value - a.value);
 };
 const titleCase = (v: string) => v.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+/** completed: every semester re-registered; pending: some done, more to go; notStarted: none yet. */
 const reregState = (s: any): 'pending' | 'completed' | 'notStarted' => {
-  if (s.reregStatus && typeof s.reregStatus === 'object') {
-    const statuses = Object.values(s.reregStatus);
-    if (statuses.includes('pending')) return 'pending';
-    if (statuses.includes('completed')) return 'completed';
-  }
-  return 'notStarted';
+  const total = totalSemesters(s.program);
+  const done = new Set<number>((s.reregistrations || []).map((r: any) => r.semester).filter((n: number) => n >= 2));
+  if (total > 1 && done.size >= total - 1) return 'completed';
+  return done.size > 0 ? 'pending' : 'notStarted';
 };
 const monthKey = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const lastSixMonths = () => {
@@ -306,8 +306,8 @@ export const getReRegistrationReport = asyncHandler(async (req: PageRequest, res
   if (givenBranch(req)) studentWhere.branchId = givenBranch(req);
 
   const students = await prisma.student.findMany({
-    where: studentWhere,
-    select: { id: true, reregStatus: true, programId: true, branchId: true, status: true }
+    where: { ...studentWhere, status: 'active', isPrevious: false, program: { hasSemesters: true } },
+    select: { id: true, programId: true, branchId: true, status: true, program: { select: { hasSemesters: true, semesters: true } }, reregistrations: { select: { semester: true } } }
   });
   const rrProgIds = Array.from(new Set(students.map(s => s.programId).filter(Boolean))) as string[];
   const rrBranchIds = Array.from(new Set(students.map(s => s.branchId).filter(Boolean))) as string[];
@@ -331,21 +331,7 @@ export const getReRegistrationReport = asyncHandler(async (req: PageRequest, res
   let completed = 0;
   let notStarted = 0;
 
-  students.forEach(s => {
-    if (s.reregStatus && typeof s.reregStatus === 'object') {
-      const statusObj: any = s.reregStatus;
-      const statuses = Object.values(statusObj);
-      if (statuses.includes('pending')) {
-        pending++;
-      } else if (statuses.includes('completed')) {
-        completed++;
-      } else {
-        notStarted++;
-      }
-    } else {
-      notStarted++;
-    }
-  });
+  students.forEach(s => { const st = reregState(s); if (st === 'pending') pending++; else if (st === 'completed') completed++; else notStarted++; });
 
   res.json({
     success: true,

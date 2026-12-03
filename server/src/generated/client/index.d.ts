@@ -528,6 +528,11 @@ export type OrgBankAccount = $Result.DefaultSelection<Prisma.$OrgBankAccountPayl
  * One money movement in or out of an account. Never edited: a change reverses the old line and adds a new one.
  */
 export type BankLedgerEntry = $Result.DefaultSelection<Prisma.$BankLedgerEntryPayload>
+/**
+ * Model StudentReregistration
+ * One row per semester a student has re-registered into (semester 1 is the admission itself).
+ */
+export type StudentReregistration = $Result.DefaultSelection<Prisma.$StudentReregistrationPayload>
 
 /**
  * Enums
@@ -2080,6 +2085,16 @@ export class PrismaClient<
     * ```
     */
   get bankLedgerEntry(): Prisma.BankLedgerEntryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.studentReregistration`: Exposes CRUD operations for the **StudentReregistration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StudentReregistrations
+    * const studentReregistrations = await prisma.studentReregistration.findMany()
+    * ```
+    */
+  get studentReregistration(): Prisma.StudentReregistrationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -2616,7 +2631,8 @@ export namespace Prisma {
     UsageDay: 'UsageDay',
     UserAccessOverride: 'UserAccessOverride',
     OrgBankAccount: 'OrgBankAccount',
-    BankLedgerEntry: 'BankLedgerEntry'
+    BankLedgerEntry: 'BankLedgerEntry',
+    StudentReregistration: 'StudentReregistration'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2632,7 +2648,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry"
+      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -10258,6 +10274,80 @@ export namespace Prisma {
           }
         }
       }
+      StudentReregistration: {
+        payload: Prisma.$StudentReregistrationPayload<ExtArgs>
+        fields: Prisma.StudentReregistrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StudentReregistrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StudentReregistrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>
+          }
+          findFirst: {
+            args: Prisma.StudentReregistrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StudentReregistrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>
+          }
+          findMany: {
+            args: Prisma.StudentReregistrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>[]
+          }
+          create: {
+            args: Prisma.StudentReregistrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>
+          }
+          createMany: {
+            args: Prisma.StudentReregistrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StudentReregistrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>[]
+          }
+          delete: {
+            args: Prisma.StudentReregistrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>
+          }
+          update: {
+            args: Prisma.StudentReregistrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.StudentReregistrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StudentReregistrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StudentReregistrationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>[]
+          }
+          upsert: {
+            args: Prisma.StudentReregistrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentReregistrationPayload>
+          }
+          aggregate: {
+            args: Prisma.StudentReregistrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStudentReregistration>
+          }
+          groupBy: {
+            args: Prisma.StudentReregistrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StudentReregistrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StudentReregistrationCountArgs<ExtArgs>
+            result: $Utils.Optional<StudentReregistrationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -10469,6 +10559,7 @@ export namespace Prisma {
     userAccessOverride?: UserAccessOverrideOmit
     orgBankAccount?: OrgBankAccountOmit
     bankLedgerEntry?: BankLedgerEntryOmit
+    studentReregistration?: StudentReregistrationOmit
   }
 
   /* Types for Logging */
@@ -12641,6 +12732,7 @@ export namespace Prisma {
     lessonDoubtReplies: number
     lessonNotes: number
     filterValues: number
+    reregistrations: number
     filterHistory: number
   }
 
@@ -12662,6 +12754,7 @@ export namespace Prisma {
     lessonDoubtReplies?: boolean | StudentCountOutputTypeCountLessonDoubtRepliesArgs
     lessonNotes?: boolean | StudentCountOutputTypeCountLessonNotesArgs
     filterValues?: boolean | StudentCountOutputTypeCountFilterValuesArgs
+    reregistrations?: boolean | StudentCountOutputTypeCountReregistrationsArgs
     filterHistory?: boolean | StudentCountOutputTypeCountFilterHistoryArgs
   }
 
@@ -12793,6 +12886,13 @@ export namespace Prisma {
    */
   export type StudentCountOutputTypeCountFilterValuesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StudentFilterValueWhereInput
+  }
+
+  /**
+   * StudentCountOutputType without action
+   */
+  export type StudentCountOutputTypeCountReregistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentReregistrationWhereInput
   }
 
   /**
@@ -33352,6 +33452,7 @@ export namespace Prisma {
     lessonDoubtReplies?: boolean | Student$lessonDoubtRepliesArgs<ExtArgs>
     lessonNotes?: boolean | Student$lessonNotesArgs<ExtArgs>
     filterValues?: boolean | Student$filterValuesArgs<ExtArgs>
+    reregistrations?: boolean | Student$reregistrationsArgs<ExtArgs>
     filterHistory?: boolean | Student$filterHistoryArgs<ExtArgs>
     _count?: boolean | StudentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["student"]>
@@ -33573,6 +33674,7 @@ export namespace Prisma {
     lessonDoubtReplies?: boolean | Student$lessonDoubtRepliesArgs<ExtArgs>
     lessonNotes?: boolean | Student$lessonNotesArgs<ExtArgs>
     filterValues?: boolean | Student$filterValuesArgs<ExtArgs>
+    reregistrations?: boolean | Student$reregistrationsArgs<ExtArgs>
     filterHistory?: boolean | Student$filterHistoryArgs<ExtArgs>
     _count?: boolean | StudentCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -33631,6 +33733,7 @@ export namespace Prisma {
       lessonDoubtReplies: Prisma.$LessonDoubtReplyPayload<ExtArgs>[]
       lessonNotes: Prisma.$LessonNotePayload<ExtArgs>[]
       filterValues: Prisma.$StudentFilterValuePayload<ExtArgs>[]
+      reregistrations: Prisma.$StudentReregistrationPayload<ExtArgs>[]
       filterHistory: Prisma.$StudentFilterHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -34108,6 +34211,7 @@ export namespace Prisma {
     lessonDoubtReplies<T extends Student$lessonDoubtRepliesArgs<ExtArgs> = {}>(args?: Subset<T, Student$lessonDoubtRepliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LessonDoubtReplyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     lessonNotes<T extends Student$lessonNotesArgs<ExtArgs> = {}>(args?: Subset<T, Student$lessonNotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LessonNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     filterValues<T extends Student$filterValuesArgs<ExtArgs> = {}>(args?: Subset<T, Student$filterValuesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentFilterValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reregistrations<T extends Student$reregistrationsArgs<ExtArgs> = {}>(args?: Subset<T, Student$reregistrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     filterHistory<T extends Student$filterHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Student$filterHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentFilterHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -35130,6 +35234,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StudentFilterValueScalarFieldEnum | StudentFilterValueScalarFieldEnum[]
+  }
+
+  /**
+   * Student.reregistrations
+   */
+  export type Student$reregistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    where?: StudentReregistrationWhereInput
+    orderBy?: StudentReregistrationOrderByWithRelationInput | StudentReregistrationOrderByWithRelationInput[]
+    cursor?: StudentReregistrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentReregistrationScalarFieldEnum | StudentReregistrationScalarFieldEnum[]
   }
 
   /**
@@ -148152,6 +148280,1116 @@ export namespace Prisma {
 
 
   /**
+   * Model StudentReregistration
+   */
+
+  export type AggregateStudentReregistration = {
+    _count: StudentReregistrationCountAggregateOutputType | null
+    _avg: StudentReregistrationAvgAggregateOutputType | null
+    _sum: StudentReregistrationSumAggregateOutputType | null
+    _min: StudentReregistrationMinAggregateOutputType | null
+    _max: StudentReregistrationMaxAggregateOutputType | null
+  }
+
+  export type StudentReregistrationAvgAggregateOutputType = {
+    semester: number | null
+  }
+
+  export type StudentReregistrationSumAggregateOutputType = {
+    semester: number | null
+  }
+
+  export type StudentReregistrationMinAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    studentId: string | null
+    semester: number | null
+    completedAt: Date | null
+    completedBy: string | null
+  }
+
+  export type StudentReregistrationMaxAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    studentId: string | null
+    semester: number | null
+    completedAt: Date | null
+    completedBy: string | null
+  }
+
+  export type StudentReregistrationCountAggregateOutputType = {
+    id: number
+    organizationId: number
+    studentId: number
+    semester: number
+    completedAt: number
+    completedBy: number
+    _all: number
+  }
+
+
+  export type StudentReregistrationAvgAggregateInputType = {
+    semester?: true
+  }
+
+  export type StudentReregistrationSumAggregateInputType = {
+    semester?: true
+  }
+
+  export type StudentReregistrationMinAggregateInputType = {
+    id?: true
+    organizationId?: true
+    studentId?: true
+    semester?: true
+    completedAt?: true
+    completedBy?: true
+  }
+
+  export type StudentReregistrationMaxAggregateInputType = {
+    id?: true
+    organizationId?: true
+    studentId?: true
+    semester?: true
+    completedAt?: true
+    completedBy?: true
+  }
+
+  export type StudentReregistrationCountAggregateInputType = {
+    id?: true
+    organizationId?: true
+    studentId?: true
+    semester?: true
+    completedAt?: true
+    completedBy?: true
+    _all?: true
+  }
+
+  export type StudentReregistrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentReregistration to aggregate.
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentReregistrations to fetch.
+     */
+    orderBy?: StudentReregistrationOrderByWithRelationInput | StudentReregistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StudentReregistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentReregistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentReregistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StudentReregistrations
+    **/
+    _count?: true | StudentReregistrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StudentReregistrationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StudentReregistrationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StudentReregistrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StudentReregistrationMaxAggregateInputType
+  }
+
+  export type GetStudentReregistrationAggregateType<T extends StudentReregistrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateStudentReregistration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStudentReregistration[P]>
+      : GetScalarType<T[P], AggregateStudentReregistration[P]>
+  }
+
+
+
+
+  export type StudentReregistrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentReregistrationWhereInput
+    orderBy?: StudentReregistrationOrderByWithAggregationInput | StudentReregistrationOrderByWithAggregationInput[]
+    by: StudentReregistrationScalarFieldEnum[] | StudentReregistrationScalarFieldEnum
+    having?: StudentReregistrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StudentReregistrationCountAggregateInputType | true
+    _avg?: StudentReregistrationAvgAggregateInputType
+    _sum?: StudentReregistrationSumAggregateInputType
+    _min?: StudentReregistrationMinAggregateInputType
+    _max?: StudentReregistrationMaxAggregateInputType
+  }
+
+  export type StudentReregistrationGroupByOutputType = {
+    id: string
+    organizationId: string
+    studentId: string
+    semester: number
+    completedAt: Date
+    completedBy: string | null
+    _count: StudentReregistrationCountAggregateOutputType | null
+    _avg: StudentReregistrationAvgAggregateOutputType | null
+    _sum: StudentReregistrationSumAggregateOutputType | null
+    _min: StudentReregistrationMinAggregateOutputType | null
+    _max: StudentReregistrationMaxAggregateOutputType | null
+  }
+
+  type GetStudentReregistrationGroupByPayload<T extends StudentReregistrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StudentReregistrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StudentReregistrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StudentReregistrationGroupByOutputType[P]>
+            : GetScalarType<T[P], StudentReregistrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StudentReregistrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    studentId?: boolean
+    semester?: boolean
+    completedAt?: boolean
+    completedBy?: boolean
+    student?: boolean | StudentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentReregistration"]>
+
+  export type StudentReregistrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    studentId?: boolean
+    semester?: boolean
+    completedAt?: boolean
+    completedBy?: boolean
+    student?: boolean | StudentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentReregistration"]>
+
+  export type StudentReregistrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    studentId?: boolean
+    semester?: boolean
+    completedAt?: boolean
+    completedBy?: boolean
+    student?: boolean | StudentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentReregistration"]>
+
+  export type StudentReregistrationSelectScalar = {
+    id?: boolean
+    organizationId?: boolean
+    studentId?: boolean
+    semester?: boolean
+    completedAt?: boolean
+    completedBy?: boolean
+  }
+
+  export type StudentReregistrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "studentId" | "semester" | "completedAt" | "completedBy", ExtArgs["result"]["studentReregistration"]>
+  export type StudentReregistrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    student?: boolean | StudentDefaultArgs<ExtArgs>
+  }
+  export type StudentReregistrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    student?: boolean | StudentDefaultArgs<ExtArgs>
+  }
+  export type StudentReregistrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    student?: boolean | StudentDefaultArgs<ExtArgs>
+  }
+
+  export type $StudentReregistrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StudentReregistration"
+    objects: {
+      student: Prisma.$StudentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationId: string
+      studentId: string
+      semester: number
+      completedAt: Date
+      completedBy: string | null
+    }, ExtArgs["result"]["studentReregistration"]>
+    composites: {}
+  }
+
+  type StudentReregistrationGetPayload<S extends boolean | null | undefined | StudentReregistrationDefaultArgs> = $Result.GetResult<Prisma.$StudentReregistrationPayload, S>
+
+  type StudentReregistrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StudentReregistrationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StudentReregistrationCountAggregateInputType | true
+    }
+
+  export interface StudentReregistrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StudentReregistration'], meta: { name: 'StudentReregistration' } }
+    /**
+     * Find zero or one StudentReregistration that matches the filter.
+     * @param {StudentReregistrationFindUniqueArgs} args - Arguments to find a StudentReregistration
+     * @example
+     * // Get one StudentReregistration
+     * const studentReregistration = await prisma.studentReregistration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StudentReregistrationFindUniqueArgs>(args: SelectSubset<T, StudentReregistrationFindUniqueArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StudentReregistration that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StudentReregistrationFindUniqueOrThrowArgs} args - Arguments to find a StudentReregistration
+     * @example
+     * // Get one StudentReregistration
+     * const studentReregistration = await prisma.studentReregistration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StudentReregistrationFindUniqueOrThrowArgs>(args: SelectSubset<T, StudentReregistrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentReregistration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationFindFirstArgs} args - Arguments to find a StudentReregistration
+     * @example
+     * // Get one StudentReregistration
+     * const studentReregistration = await prisma.studentReregistration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StudentReregistrationFindFirstArgs>(args?: SelectSubset<T, StudentReregistrationFindFirstArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentReregistration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationFindFirstOrThrowArgs} args - Arguments to find a StudentReregistration
+     * @example
+     * // Get one StudentReregistration
+     * const studentReregistration = await prisma.studentReregistration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StudentReregistrationFindFirstOrThrowArgs>(args?: SelectSubset<T, StudentReregistrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StudentReregistrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StudentReregistrations
+     * const studentReregistrations = await prisma.studentReregistration.findMany()
+     * 
+     * // Get first 10 StudentReregistrations
+     * const studentReregistrations = await prisma.studentReregistration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const studentReregistrationWithIdOnly = await prisma.studentReregistration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StudentReregistrationFindManyArgs>(args?: SelectSubset<T, StudentReregistrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StudentReregistration.
+     * @param {StudentReregistrationCreateArgs} args - Arguments to create a StudentReregistration.
+     * @example
+     * // Create one StudentReregistration
+     * const StudentReregistration = await prisma.studentReregistration.create({
+     *   data: {
+     *     // ... data to create a StudentReregistration
+     *   }
+     * })
+     * 
+     */
+    create<T extends StudentReregistrationCreateArgs>(args: SelectSubset<T, StudentReregistrationCreateArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StudentReregistrations.
+     * @param {StudentReregistrationCreateManyArgs} args - Arguments to create many StudentReregistrations.
+     * @example
+     * // Create many StudentReregistrations
+     * const studentReregistration = await prisma.studentReregistration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StudentReregistrationCreateManyArgs>(args?: SelectSubset<T, StudentReregistrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StudentReregistrations and returns the data saved in the database.
+     * @param {StudentReregistrationCreateManyAndReturnArgs} args - Arguments to create many StudentReregistrations.
+     * @example
+     * // Create many StudentReregistrations
+     * const studentReregistration = await prisma.studentReregistration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StudentReregistrations and only return the `id`
+     * const studentReregistrationWithIdOnly = await prisma.studentReregistration.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StudentReregistrationCreateManyAndReturnArgs>(args?: SelectSubset<T, StudentReregistrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StudentReregistration.
+     * @param {StudentReregistrationDeleteArgs} args - Arguments to delete one StudentReregistration.
+     * @example
+     * // Delete one StudentReregistration
+     * const StudentReregistration = await prisma.studentReregistration.delete({
+     *   where: {
+     *     // ... filter to delete one StudentReregistration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StudentReregistrationDeleteArgs>(args: SelectSubset<T, StudentReregistrationDeleteArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StudentReregistration.
+     * @param {StudentReregistrationUpdateArgs} args - Arguments to update one StudentReregistration.
+     * @example
+     * // Update one StudentReregistration
+     * const studentReregistration = await prisma.studentReregistration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StudentReregistrationUpdateArgs>(args: SelectSubset<T, StudentReregistrationUpdateArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StudentReregistrations.
+     * @param {StudentReregistrationDeleteManyArgs} args - Arguments to filter StudentReregistrations to delete.
+     * @example
+     * // Delete a few StudentReregistrations
+     * const { count } = await prisma.studentReregistration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StudentReregistrationDeleteManyArgs>(args?: SelectSubset<T, StudentReregistrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentReregistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StudentReregistrations
+     * const studentReregistration = await prisma.studentReregistration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StudentReregistrationUpdateManyArgs>(args: SelectSubset<T, StudentReregistrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentReregistrations and returns the data updated in the database.
+     * @param {StudentReregistrationUpdateManyAndReturnArgs} args - Arguments to update many StudentReregistrations.
+     * @example
+     * // Update many StudentReregistrations
+     * const studentReregistration = await prisma.studentReregistration.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StudentReregistrations and only return the `id`
+     * const studentReregistrationWithIdOnly = await prisma.studentReregistration.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StudentReregistrationUpdateManyAndReturnArgs>(args: SelectSubset<T, StudentReregistrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StudentReregistration.
+     * @param {StudentReregistrationUpsertArgs} args - Arguments to update or create a StudentReregistration.
+     * @example
+     * // Update or create a StudentReregistration
+     * const studentReregistration = await prisma.studentReregistration.upsert({
+     *   create: {
+     *     // ... data to create a StudentReregistration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StudentReregistration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StudentReregistrationUpsertArgs>(args: SelectSubset<T, StudentReregistrationUpsertArgs<ExtArgs>>): Prisma__StudentReregistrationClient<$Result.GetResult<Prisma.$StudentReregistrationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StudentReregistrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationCountArgs} args - Arguments to filter StudentReregistrations to count.
+     * @example
+     * // Count the number of StudentReregistrations
+     * const count = await prisma.studentReregistration.count({
+     *   where: {
+     *     // ... the filter for the StudentReregistrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends StudentReregistrationCountArgs>(
+      args?: Subset<T, StudentReregistrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StudentReregistrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StudentReregistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StudentReregistrationAggregateArgs>(args: Subset<T, StudentReregistrationAggregateArgs>): Prisma.PrismaPromise<GetStudentReregistrationAggregateType<T>>
+
+    /**
+     * Group by StudentReregistration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentReregistrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StudentReregistrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StudentReregistrationGroupByArgs['orderBy'] }
+        : { orderBy?: StudentReregistrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StudentReregistrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentReregistrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StudentReregistration model
+   */
+  readonly fields: StudentReregistrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StudentReregistration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StudentReregistrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    student<T extends StudentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StudentDefaultArgs<ExtArgs>>): Prisma__StudentClient<$Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StudentReregistration model
+   */
+  interface StudentReregistrationFieldRefs {
+    readonly id: FieldRef<"StudentReregistration", 'String'>
+    readonly organizationId: FieldRef<"StudentReregistration", 'String'>
+    readonly studentId: FieldRef<"StudentReregistration", 'String'>
+    readonly semester: FieldRef<"StudentReregistration", 'Int'>
+    readonly completedAt: FieldRef<"StudentReregistration", 'DateTime'>
+    readonly completedBy: FieldRef<"StudentReregistration", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StudentReregistration findUnique
+   */
+  export type StudentReregistrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentReregistration to fetch.
+     */
+    where: StudentReregistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentReregistration findUniqueOrThrow
+   */
+  export type StudentReregistrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentReregistration to fetch.
+     */
+    where: StudentReregistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentReregistration findFirst
+   */
+  export type StudentReregistrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentReregistration to fetch.
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentReregistrations to fetch.
+     */
+    orderBy?: StudentReregistrationOrderByWithRelationInput | StudentReregistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentReregistrations.
+     */
+    cursor?: StudentReregistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentReregistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentReregistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentReregistrations.
+     */
+    distinct?: StudentReregistrationScalarFieldEnum | StudentReregistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentReregistration findFirstOrThrow
+   */
+  export type StudentReregistrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentReregistration to fetch.
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentReregistrations to fetch.
+     */
+    orderBy?: StudentReregistrationOrderByWithRelationInput | StudentReregistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentReregistrations.
+     */
+    cursor?: StudentReregistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentReregistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentReregistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentReregistrations.
+     */
+    distinct?: StudentReregistrationScalarFieldEnum | StudentReregistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentReregistration findMany
+   */
+  export type StudentReregistrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentReregistrations to fetch.
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentReregistrations to fetch.
+     */
+    orderBy?: StudentReregistrationOrderByWithRelationInput | StudentReregistrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StudentReregistrations.
+     */
+    cursor?: StudentReregistrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentReregistrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentReregistrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentReregistrations.
+     */
+    distinct?: StudentReregistrationScalarFieldEnum | StudentReregistrationScalarFieldEnum[]
+  }
+
+  /**
+   * StudentReregistration create
+   */
+  export type StudentReregistrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StudentReregistration.
+     */
+    data: XOR<StudentReregistrationCreateInput, StudentReregistrationUncheckedCreateInput>
+  }
+
+  /**
+   * StudentReregistration createMany
+   */
+  export type StudentReregistrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StudentReregistrations.
+     */
+    data: StudentReregistrationCreateManyInput | StudentReregistrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StudentReregistration createManyAndReturn
+   */
+  export type StudentReregistrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * The data used to create many StudentReregistrations.
+     */
+    data: StudentReregistrationCreateManyInput | StudentReregistrationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentReregistration update
+   */
+  export type StudentReregistrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StudentReregistration.
+     */
+    data: XOR<StudentReregistrationUpdateInput, StudentReregistrationUncheckedUpdateInput>
+    /**
+     * Choose, which StudentReregistration to update.
+     */
+    where: StudentReregistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentReregistration updateMany
+   */
+  export type StudentReregistrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StudentReregistrations.
+     */
+    data: XOR<StudentReregistrationUpdateManyMutationInput, StudentReregistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentReregistrations to update
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * Limit how many StudentReregistrations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentReregistration updateManyAndReturn
+   */
+  export type StudentReregistrationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * The data used to update StudentReregistrations.
+     */
+    data: XOR<StudentReregistrationUpdateManyMutationInput, StudentReregistrationUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentReregistrations to update
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * Limit how many StudentReregistrations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentReregistration upsert
+   */
+  export type StudentReregistrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StudentReregistration to update in case it exists.
+     */
+    where: StudentReregistrationWhereUniqueInput
+    /**
+     * In case the StudentReregistration found by the `where` argument doesn't exist, create a new StudentReregistration with this data.
+     */
+    create: XOR<StudentReregistrationCreateInput, StudentReregistrationUncheckedCreateInput>
+    /**
+     * In case the StudentReregistration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StudentReregistrationUpdateInput, StudentReregistrationUncheckedUpdateInput>
+  }
+
+  /**
+   * StudentReregistration delete
+   */
+  export type StudentReregistrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+    /**
+     * Filter which StudentReregistration to delete.
+     */
+    where: StudentReregistrationWhereUniqueInput
+  }
+
+  /**
+   * StudentReregistration deleteMany
+   */
+  export type StudentReregistrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentReregistrations to delete
+     */
+    where?: StudentReregistrationWhereInput
+    /**
+     * Limit how many StudentReregistrations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentReregistration without action
+   */
+  export type StudentReregistrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentReregistration
+     */
+    select?: StudentReregistrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentReregistration
+     */
+    omit?: StudentReregistrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentReregistrationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -150142,6 +151380,18 @@ export namespace Prisma {
   };
 
   export type BankLedgerEntryScalarFieldEnum = (typeof BankLedgerEntryScalarFieldEnum)[keyof typeof BankLedgerEntryScalarFieldEnum]
+
+
+  export const StudentReregistrationScalarFieldEnum: {
+    id: 'id',
+    organizationId: 'organizationId',
+    studentId: 'studentId',
+    semester: 'semester',
+    completedAt: 'completedAt',
+    completedBy: 'completedBy'
+  };
+
+  export type StudentReregistrationScalarFieldEnum = (typeof StudentReregistrationScalarFieldEnum)[keyof typeof StudentReregistrationScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -152596,6 +153846,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyListRelationFilter
     lessonNotes?: LessonNoteListRelationFilter
     filterValues?: StudentFilterValueListRelationFilter
+    reregistrations?: StudentReregistrationListRelationFilter
     filterHistory?: StudentFilterHistoryListRelationFilter
   }
 
@@ -152680,6 +153931,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyOrderByRelationAggregateInput
     lessonNotes?: LessonNoteOrderByRelationAggregateInput
     filterValues?: StudentFilterValueOrderByRelationAggregateInput
+    reregistrations?: StudentReregistrationOrderByRelationAggregateInput
     filterHistory?: StudentFilterHistoryOrderByRelationAggregateInput
   }
 
@@ -152767,6 +154019,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyListRelationFilter
     lessonNotes?: LessonNoteListRelationFilter
     filterValues?: StudentFilterValueListRelationFilter
+    reregistrations?: StudentReregistrationListRelationFilter
     filterHistory?: StudentFilterHistoryListRelationFilter
   }, "id" | "enrollmentNo" | "email">
 
@@ -162166,6 +163419,69 @@ export namespace Prisma {
     reverseReason?: StringNullableWithAggregatesFilter<"BankLedgerEntry"> | string | null
   }
 
+  export type StudentReregistrationWhereInput = {
+    AND?: StudentReregistrationWhereInput | StudentReregistrationWhereInput[]
+    OR?: StudentReregistrationWhereInput[]
+    NOT?: StudentReregistrationWhereInput | StudentReregistrationWhereInput[]
+    id?: StringFilter<"StudentReregistration"> | string
+    organizationId?: StringFilter<"StudentReregistration"> | string
+    studentId?: StringFilter<"StudentReregistration"> | string
+    semester?: IntFilter<"StudentReregistration"> | number
+    completedAt?: DateTimeFilter<"StudentReregistration"> | Date | string
+    completedBy?: StringNullableFilter<"StudentReregistration"> | string | null
+    student?: XOR<StudentScalarRelationFilter, StudentWhereInput>
+  }
+
+  export type StudentReregistrationOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    studentId?: SortOrder
+    semester?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrderInput | SortOrder
+    student?: StudentOrderByWithRelationInput
+  }
+
+  export type StudentReregistrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    studentId_semester?: StudentReregistrationStudentIdSemesterCompoundUniqueInput
+    AND?: StudentReregistrationWhereInput | StudentReregistrationWhereInput[]
+    OR?: StudentReregistrationWhereInput[]
+    NOT?: StudentReregistrationWhereInput | StudentReregistrationWhereInput[]
+    organizationId?: StringFilter<"StudentReregistration"> | string
+    studentId?: StringFilter<"StudentReregistration"> | string
+    semester?: IntFilter<"StudentReregistration"> | number
+    completedAt?: DateTimeFilter<"StudentReregistration"> | Date | string
+    completedBy?: StringNullableFilter<"StudentReregistration"> | string | null
+    student?: XOR<StudentScalarRelationFilter, StudentWhereInput>
+  }, "id" | "studentId_semester">
+
+  export type StudentReregistrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    studentId?: SortOrder
+    semester?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrderInput | SortOrder
+    _count?: StudentReregistrationCountOrderByAggregateInput
+    _avg?: StudentReregistrationAvgOrderByAggregateInput
+    _max?: StudentReregistrationMaxOrderByAggregateInput
+    _min?: StudentReregistrationMinOrderByAggregateInput
+    _sum?: StudentReregistrationSumOrderByAggregateInput
+  }
+
+  export type StudentReregistrationScalarWhereWithAggregatesInput = {
+    AND?: StudentReregistrationScalarWhereWithAggregatesInput | StudentReregistrationScalarWhereWithAggregatesInput[]
+    OR?: StudentReregistrationScalarWhereWithAggregatesInput[]
+    NOT?: StudentReregistrationScalarWhereWithAggregatesInput | StudentReregistrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StudentReregistration"> | string
+    organizationId?: StringWithAggregatesFilter<"StudentReregistration"> | string
+    studentId?: StringWithAggregatesFilter<"StudentReregistration"> | string
+    semester?: IntWithAggregatesFilter<"StudentReregistration"> | number
+    completedAt?: DateTimeWithAggregatesFilter<"StudentReregistration"> | Date | string
+    completedBy?: StringNullableWithAggregatesFilter<"StudentReregistration"> | string | null
+  }
+
   export type OrganizationCreateInput = {
     id?: string
     name: string
@@ -164488,6 +165804,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -164562,6 +165879,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -164636,6 +165954,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -164710,6 +166029,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -174802,6 +176122,68 @@ export namespace Prisma {
     reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type StudentReregistrationCreateInput = {
+    id?: string
+    organizationId: string
+    semester: number
+    completedAt?: Date | string
+    completedBy?: string | null
+    student: StudentCreateNestedOneWithoutReregistrationsInput
+  }
+
+  export type StudentReregistrationUncheckedCreateInput = {
+    id?: string
+    organizationId: string
+    studentId: string
+    semester: number
+    completedAt?: Date | string
+    completedBy?: string | null
+  }
+
+  export type StudentReregistrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    student?: StudentUpdateOneRequiredWithoutReregistrationsNestedInput
+  }
+
+  export type StudentReregistrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StudentReregistrationCreateManyInput = {
+    id?: string
+    organizationId: string
+    studentId: string
+    semester: number
+    completedAt?: Date | string
+    completedBy?: string | null
+  }
+
+  export type StudentReregistrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StudentReregistrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    studentId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -176951,6 +178333,12 @@ export namespace Prisma {
     none?: StudentFilterValueWhereInput
   }
 
+  export type StudentReregistrationListRelationFilter = {
+    every?: StudentReregistrationWhereInput
+    some?: StudentReregistrationWhereInput
+    none?: StudentReregistrationWhereInput
+  }
+
   export type StudentFilterHistoryListRelationFilter = {
     every?: StudentFilterHistoryWhereInput
     some?: StudentFilterHistoryWhereInput
@@ -176962,6 +178350,10 @@ export namespace Prisma {
   }
 
   export type StudentFilterValueOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StudentReregistrationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -182259,6 +183651,46 @@ export namespace Prisma {
 
   export type BankLedgerEntrySumOrderByAggregateInput = {
     amount?: SortOrder
+  }
+
+  export type StudentReregistrationStudentIdSemesterCompoundUniqueInput = {
+    studentId: string
+    semester: number
+  }
+
+  export type StudentReregistrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    studentId?: SortOrder
+    semester?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrder
+  }
+
+  export type StudentReregistrationAvgOrderByAggregateInput = {
+    semester?: SortOrder
+  }
+
+  export type StudentReregistrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    studentId?: SortOrder
+    semester?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrder
+  }
+
+  export type StudentReregistrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    studentId?: SortOrder
+    semester?: SortOrder
+    completedAt?: SortOrder
+    completedBy?: SortOrder
+  }
+
+  export type StudentReregistrationSumOrderByAggregateInput = {
+    semester?: SortOrder
   }
 
   export type AcademicSessionCreateNestedManyWithoutOrganizationInput = {
@@ -192161,6 +193593,13 @@ export namespace Prisma {
     connect?: StudentFilterValueWhereUniqueInput | StudentFilterValueWhereUniqueInput[]
   }
 
+  export type StudentReregistrationCreateNestedManyWithoutStudentInput = {
+    create?: XOR<StudentReregistrationCreateWithoutStudentInput, StudentReregistrationUncheckedCreateWithoutStudentInput> | StudentReregistrationCreateWithoutStudentInput[] | StudentReregistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentReregistrationCreateOrConnectWithoutStudentInput | StudentReregistrationCreateOrConnectWithoutStudentInput[]
+    createMany?: StudentReregistrationCreateManyStudentInputEnvelope
+    connect?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+  }
+
   export type StudentFilterHistoryCreateNestedManyWithoutStudentInput = {
     create?: XOR<StudentFilterHistoryCreateWithoutStudentInput, StudentFilterHistoryUncheckedCreateWithoutStudentInput> | StudentFilterHistoryCreateWithoutStudentInput[] | StudentFilterHistoryUncheckedCreateWithoutStudentInput[]
     connectOrCreate?: StudentFilterHistoryCreateOrConnectWithoutStudentInput | StudentFilterHistoryCreateOrConnectWithoutStudentInput[]
@@ -192285,6 +193724,13 @@ export namespace Prisma {
     connectOrCreate?: StudentFilterValueCreateOrConnectWithoutStudentInput | StudentFilterValueCreateOrConnectWithoutStudentInput[]
     createMany?: StudentFilterValueCreateManyStudentInputEnvelope
     connect?: StudentFilterValueWhereUniqueInput | StudentFilterValueWhereUniqueInput[]
+  }
+
+  export type StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput = {
+    create?: XOR<StudentReregistrationCreateWithoutStudentInput, StudentReregistrationUncheckedCreateWithoutStudentInput> | StudentReregistrationCreateWithoutStudentInput[] | StudentReregistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentReregistrationCreateOrConnectWithoutStudentInput | StudentReregistrationCreateOrConnectWithoutStudentInput[]
+    createMany?: StudentReregistrationCreateManyStudentInputEnvelope
+    connect?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
   }
 
   export type StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput = {
@@ -192626,6 +194072,20 @@ export namespace Prisma {
     deleteMany?: StudentFilterValueScalarWhereInput | StudentFilterValueScalarWhereInput[]
   }
 
+  export type StudentReregistrationUpdateManyWithoutStudentNestedInput = {
+    create?: XOR<StudentReregistrationCreateWithoutStudentInput, StudentReregistrationUncheckedCreateWithoutStudentInput> | StudentReregistrationCreateWithoutStudentInput[] | StudentReregistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentReregistrationCreateOrConnectWithoutStudentInput | StudentReregistrationCreateOrConnectWithoutStudentInput[]
+    upsert?: StudentReregistrationUpsertWithWhereUniqueWithoutStudentInput | StudentReregistrationUpsertWithWhereUniqueWithoutStudentInput[]
+    createMany?: StudentReregistrationCreateManyStudentInputEnvelope
+    set?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    disconnect?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    delete?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    connect?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    update?: StudentReregistrationUpdateWithWhereUniqueWithoutStudentInput | StudentReregistrationUpdateWithWhereUniqueWithoutStudentInput[]
+    updateMany?: StudentReregistrationUpdateManyWithWhereWithoutStudentInput | StudentReregistrationUpdateManyWithWhereWithoutStudentInput[]
+    deleteMany?: StudentReregistrationScalarWhereInput | StudentReregistrationScalarWhereInput[]
+  }
+
   export type StudentFilterHistoryUpdateManyWithoutStudentNestedInput = {
     create?: XOR<StudentFilterHistoryCreateWithoutStudentInput, StudentFilterHistoryUncheckedCreateWithoutStudentInput> | StudentFilterHistoryCreateWithoutStudentInput[] | StudentFilterHistoryUncheckedCreateWithoutStudentInput[]
     connectOrCreate?: StudentFilterHistoryCreateOrConnectWithoutStudentInput | StudentFilterHistoryCreateOrConnectWithoutStudentInput[]
@@ -192876,6 +194336,20 @@ export namespace Prisma {
     update?: StudentFilterValueUpdateWithWhereUniqueWithoutStudentInput | StudentFilterValueUpdateWithWhereUniqueWithoutStudentInput[]
     updateMany?: StudentFilterValueUpdateManyWithWhereWithoutStudentInput | StudentFilterValueUpdateManyWithWhereWithoutStudentInput[]
     deleteMany?: StudentFilterValueScalarWhereInput | StudentFilterValueScalarWhereInput[]
+  }
+
+  export type StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput = {
+    create?: XOR<StudentReregistrationCreateWithoutStudentInput, StudentReregistrationUncheckedCreateWithoutStudentInput> | StudentReregistrationCreateWithoutStudentInput[] | StudentReregistrationUncheckedCreateWithoutStudentInput[]
+    connectOrCreate?: StudentReregistrationCreateOrConnectWithoutStudentInput | StudentReregistrationCreateOrConnectWithoutStudentInput[]
+    upsert?: StudentReregistrationUpsertWithWhereUniqueWithoutStudentInput | StudentReregistrationUpsertWithWhereUniqueWithoutStudentInput[]
+    createMany?: StudentReregistrationCreateManyStudentInputEnvelope
+    set?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    disconnect?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    delete?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    connect?: StudentReregistrationWhereUniqueInput | StudentReregistrationWhereUniqueInput[]
+    update?: StudentReregistrationUpdateWithWhereUniqueWithoutStudentInput | StudentReregistrationUpdateWithWhereUniqueWithoutStudentInput[]
+    updateMany?: StudentReregistrationUpdateManyWithWhereWithoutStudentInput | StudentReregistrationUpdateManyWithWhereWithoutStudentInput[]
+    deleteMany?: StudentReregistrationScalarWhereInput | StudentReregistrationScalarWhereInput[]
   }
 
   export type StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput = {
@@ -199693,6 +201167,20 @@ export namespace Prisma {
     update?: XOR<XOR<OrgBankAccountUpdateToOneWithWhereWithoutEntriesInput, OrgBankAccountUpdateWithoutEntriesInput>, OrgBankAccountUncheckedUpdateWithoutEntriesInput>
   }
 
+  export type StudentCreateNestedOneWithoutReregistrationsInput = {
+    create?: XOR<StudentCreateWithoutReregistrationsInput, StudentUncheckedCreateWithoutReregistrationsInput>
+    connectOrCreate?: StudentCreateOrConnectWithoutReregistrationsInput
+    connect?: StudentWhereUniqueInput
+  }
+
+  export type StudentUpdateOneRequiredWithoutReregistrationsNestedInput = {
+    create?: XOR<StudentCreateWithoutReregistrationsInput, StudentUncheckedCreateWithoutReregistrationsInput>
+    connectOrCreate?: StudentCreateOrConnectWithoutReregistrationsInput
+    upsert?: StudentUpsertWithoutReregistrationsInput
+    connect?: StudentWhereUniqueInput
+    update?: XOR<XOR<StudentUpdateToOneWithWhereWithoutReregistrationsInput, StudentUpdateWithoutReregistrationsInput>, StudentUncheckedUpdateWithoutReregistrationsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -202918,6 +204406,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -202991,6 +204480,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -213588,6 +215078,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -213661,6 +215152,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -213739,6 +215231,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -213812,6 +215305,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -213895,6 +215389,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -213968,6 +215463,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -217482,6 +218978,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -217555,6 +219052,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -222960,6 +224458,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -223033,6 +224532,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -224869,6 +226369,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -224942,6 +226443,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -225959,6 +227461,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -226032,6 +227535,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -230708,6 +232212,32 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type StudentReregistrationCreateWithoutStudentInput = {
+    id?: string
+    organizationId: string
+    semester: number
+    completedAt?: Date | string
+    completedBy?: string | null
+  }
+
+  export type StudentReregistrationUncheckedCreateWithoutStudentInput = {
+    id?: string
+    organizationId: string
+    semester: number
+    completedAt?: Date | string
+    completedBy?: string | null
+  }
+
+  export type StudentReregistrationCreateOrConnectWithoutStudentInput = {
+    where: StudentReregistrationWhereUniqueInput
+    create: XOR<StudentReregistrationCreateWithoutStudentInput, StudentReregistrationUncheckedCreateWithoutStudentInput>
+  }
+
+  export type StudentReregistrationCreateManyStudentInputEnvelope = {
+    data: StudentReregistrationCreateManyStudentInput | StudentReregistrationCreateManyStudentInput[]
+    skipDuplicates?: boolean
+  }
+
   export type StudentFilterHistoryCreateWithoutStudentInput = {
     id?: string
     organizationId: string
@@ -232379,6 +233909,34 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"StudentFilterValue"> | Date | string
   }
 
+  export type StudentReregistrationUpsertWithWhereUniqueWithoutStudentInput = {
+    where: StudentReregistrationWhereUniqueInput
+    update: XOR<StudentReregistrationUpdateWithoutStudentInput, StudentReregistrationUncheckedUpdateWithoutStudentInput>
+    create: XOR<StudentReregistrationCreateWithoutStudentInput, StudentReregistrationUncheckedCreateWithoutStudentInput>
+  }
+
+  export type StudentReregistrationUpdateWithWhereUniqueWithoutStudentInput = {
+    where: StudentReregistrationWhereUniqueInput
+    data: XOR<StudentReregistrationUpdateWithoutStudentInput, StudentReregistrationUncheckedUpdateWithoutStudentInput>
+  }
+
+  export type StudentReregistrationUpdateManyWithWhereWithoutStudentInput = {
+    where: StudentReregistrationScalarWhereInput
+    data: XOR<StudentReregistrationUpdateManyMutationInput, StudentReregistrationUncheckedUpdateManyWithoutStudentInput>
+  }
+
+  export type StudentReregistrationScalarWhereInput = {
+    AND?: StudentReregistrationScalarWhereInput | StudentReregistrationScalarWhereInput[]
+    OR?: StudentReregistrationScalarWhereInput[]
+    NOT?: StudentReregistrationScalarWhereInput | StudentReregistrationScalarWhereInput[]
+    id?: StringFilter<"StudentReregistration"> | string
+    organizationId?: StringFilter<"StudentReregistration"> | string
+    studentId?: StringFilter<"StudentReregistration"> | string
+    semester?: IntFilter<"StudentReregistration"> | number
+    completedAt?: DateTimeFilter<"StudentReregistration"> | Date | string
+    completedBy?: StringNullableFilter<"StudentReregistration"> | string | null
+  }
+
   export type StudentFilterHistoryUpsertWithWhereUniqueWithoutStudentInput = {
     where: StudentFilterHistoryWhereUniqueInput
     update: XOR<StudentFilterHistoryUpdateWithoutStudentInput, StudentFilterHistoryUncheckedUpdateWithoutStudentInput>
@@ -232823,6 +234381,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -232896,6 +234455,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -233380,6 +234940,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -233453,6 +235014,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -246120,6 +247682,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -246193,6 +247756,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -253218,6 +254782,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -253291,6 +254856,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -255931,6 +257497,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -256004,6 +257571,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -258030,6 +259598,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -258103,6 +259672,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -272403,6 +273973,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -272476,6 +274047,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -273122,6 +274694,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -273195,6 +274768,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -287620,6 +289194,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -287693,6 +289268,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -288054,6 +289630,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -288127,6 +289704,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -291526,6 +293104,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -291599,6 +293178,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -291937,6 +293517,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -292010,6 +293591,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -292576,6 +294158,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -292649,6 +294232,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -293249,6 +294833,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -293322,6 +294907,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -294526,6 +296112,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -294599,6 +296186,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -294960,6 +296548,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -295033,6 +296622,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -295902,6 +297492,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -295975,6 +297566,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -296313,6 +297905,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -296386,6 +297979,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -297202,6 +298796,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -297275,6 +298870,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -297581,6 +299177,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -297654,6 +299251,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -304738,6 +306336,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -304811,6 +306410,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -304933,6 +306533,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -305006,6 +306607,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -305079,6 +306681,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -305152,6 +306755,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -305499,6 +307103,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -305572,6 +307177,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -305962,6 +307568,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -306035,6 +307642,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -306416,6 +308024,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -306489,6 +308098,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -306822,6 +308432,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -306895,6 +308506,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -307283,6 +308895,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -307356,6 +308969,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -307754,6 +309368,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtCreateNestedManyWithoutStudentInput
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -307827,6 +309442,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutStudentInput
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -308180,6 +309796,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUpdateManyWithoutStudentNestedInput
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -308253,6 +309870,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutStudentNestedInput
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -310431,6 +312049,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -310504,6 +312123,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -310957,6 +312577,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -311030,6 +312651,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -311534,6 +313156,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -311607,6 +313230,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -313944,6 +315568,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -314017,6 +315642,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -314368,6 +315994,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -314441,6 +316068,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -318985,6 +320613,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtCreateNestedManyWithoutStudentInput
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
   }
 
@@ -319058,6 +320687,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutStudentInput
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
     filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
   }
 
@@ -319203,6 +320833,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUpdateManyWithoutStudentNestedInput
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -319276,6 +320907,7 @@ export namespace Prisma {
     lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutStudentNestedInput
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -319418,6 +321050,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationCreateNestedManyWithoutStudentInput
   }
 
   export type StudentUncheckedCreateWithoutFilterHistoryInput = {
@@ -319491,6 +321124,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
     lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
     filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    reregistrations?: StudentReregistrationUncheckedCreateNestedManyWithoutStudentInput
   }
 
   export type StudentCreateOrConnectWithoutFilterHistoryInput = {
@@ -319580,6 +321214,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
   }
 
   export type StudentUncheckedUpdateWithoutFilterHistoryInput = {
@@ -319653,6 +321288,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
   }
 
   export type OrganizationCreateWithoutUsageDaysInput = {
@@ -321583,6 +323219,318 @@ export namespace Prisma {
     openingDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentCreateWithoutReregistrationsInput = {
+    id?: string
+    enrollmentNo?: string | null
+    videoBlocked?: boolean
+    videoBlockReason?: string | null
+    videoBlockedAt?: Date | string | null
+    videoBlockedBy?: string | null
+    name: string
+    phone: string
+    address: string
+    specialisation?: string | null
+    status?: string
+    joinDate?: Date | string
+    enrolledAt?: Date | string | null
+    reregStatus?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isPrevious?: boolean
+    credentials?: NullableJsonNullValueInput | InputJsonValue
+    altPhone?: string | null
+    dob?: Date | string | null
+    fatherName?: string | null
+    pinCode?: string | null
+    documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
+    admissionDate?: Date | string | null
+    admissionNo?: string | null
+    caste?: string | null
+    fatherPhone?: string | null
+    motherName?: string | null
+    motherPhone?: string | null
+    photo?: string | null
+    religion?: string | null
+    gender?: string | null
+    category?: string | null
+    maritalStatus?: string | null
+    employmentStatus?: string | null
+    guardianName?: string | null
+    familyPhone?: string | null
+    source?: string | null
+    academicProgress?: NullableJsonNullValueInput | InputJsonValue
+    admissionProgress?: NullableJsonNullValueInput | InputJsonValue
+    discountAmount?: number
+    discountReason?: string | null
+    studentBatchTransfers?: StudentBatchTransferCreateNestedManyWithoutStudentInput
+    academicBatch?: AcademicBatchCreateNestedOneWithoutStudentsInput
+    academicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutStudentInput
+    documentLogs?: DocumentLogCreateNestedManyWithoutStudentInput
+    enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
+    internalMarks?: InternalMarkCreateNestedManyWithoutStudentInput
+    invoices?: InvoiceCreateNestedManyWithoutStudentInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutStudentInput
+    paymentSchedules?: PaymentScheduleCreateNestedManyWithoutStudentInput
+    videoLogs?: StudentVideoLogCreateNestedManyWithoutStudentInput
+    branch?: BranchCreateNestedOneWithoutStudentsInput
+    center?: StudyCenterCreateNestedOneWithoutStudentsInput
+    user: UserCreateNestedOneWithoutStudentProfileInput
+    enrolledByUser?: UserCreateNestedOneWithoutEnrolledStudentsInput
+    organization: OrganizationCreateNestedOneWithoutStudentsInput
+    program: ProgramCreateNestedOneWithoutStudentsInput
+    referrer?: UserCreateNestedOneWithoutReferredStudentsInput
+    session?: AdmissionSessionCreateNestedOneWithoutStudentsInput
+    university?: UniversityCreateNestedOneWithoutStudentsInput
+    commissions?: UniversityCommissionCreateNestedManyWithoutStudentInput
+    universityPayments?: UniversityPaymentCreateNestedManyWithoutStudentInput
+    examRegistrations?: ExamRegistrationCreateNestedManyWithoutStudentInput
+    assessmentAttempts?: StudentAssessmentAttemptCreateNestedManyWithoutStudentInput
+    lessonDoubts?: LessonDoubtCreateNestedManyWithoutStudentInput
+    lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutStudentInput
+    lessonNotes?: LessonNoteCreateNestedManyWithoutStudentInput
+    filterValues?: StudentFilterValueCreateNestedManyWithoutStudentInput
+    filterHistory?: StudentFilterHistoryCreateNestedManyWithoutStudentInput
+  }
+
+  export type StudentUncheckedCreateWithoutReregistrationsInput = {
+    id?: string
+    centerId?: string | null
+    organizationId: string
+    enrollmentNo?: string | null
+    videoBlocked?: boolean
+    videoBlockReason?: string | null
+    videoBlockedAt?: Date | string | null
+    videoBlockedBy?: string | null
+    name: string
+    email: string
+    phone: string
+    address: string
+    programId: string
+    specialisation?: string | null
+    sessionId?: string | null
+    status?: string
+    joinDate?: Date | string
+    enrolledAt?: Date | string | null
+    reregStatus?: NullableJsonNullValueInput | InputJsonValue
+    academicBatchId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referredBy?: string | null
+    isPrevious?: boolean
+    credentials?: NullableJsonNullValueInput | InputJsonValue
+    altPhone?: string | null
+    dob?: Date | string | null
+    fatherName?: string | null
+    pinCode?: string | null
+    documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
+    admissionDate?: Date | string | null
+    admissionNo?: string | null
+    branchId?: string | null
+    caste?: string | null
+    fatherPhone?: string | null
+    motherName?: string | null
+    motherPhone?: string | null
+    photo?: string | null
+    religion?: string | null
+    gender?: string | null
+    category?: string | null
+    maritalStatus?: string | null
+    employmentStatus?: string | null
+    guardianName?: string | null
+    familyPhone?: string | null
+    universityId?: string | null
+    enrolledBy?: string | null
+    source?: string | null
+    academicProgress?: NullableJsonNullValueInput | InputJsonValue
+    admissionProgress?: NullableJsonNullValueInput | InputJsonValue
+    discountAmount?: number
+    discountReason?: string | null
+    studentBatchTransfers?: StudentBatchTransferUncheckedCreateNestedManyWithoutStudentInput
+    academicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutStudentInput
+    documentLogs?: DocumentLogUncheckedCreateNestedManyWithoutStudentInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+    internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutStudentInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutStudentInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutStudentInput
+    paymentSchedules?: PaymentScheduleUncheckedCreateNestedManyWithoutStudentInput
+    videoLogs?: StudentVideoLogUncheckedCreateNestedManyWithoutStudentInput
+    commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutStudentInput
+    universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutStudentInput
+    examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutStudentInput
+    assessmentAttempts?: StudentAssessmentAttemptUncheckedCreateNestedManyWithoutStudentInput
+    lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutStudentInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutStudentInput
+    lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutStudentInput
+    filterValues?: StudentFilterValueUncheckedCreateNestedManyWithoutStudentInput
+    filterHistory?: StudentFilterHistoryUncheckedCreateNestedManyWithoutStudentInput
+  }
+
+  export type StudentCreateOrConnectWithoutReregistrationsInput = {
+    where: StudentWhereUniqueInput
+    create: XOR<StudentCreateWithoutReregistrationsInput, StudentUncheckedCreateWithoutReregistrationsInput>
+  }
+
+  export type StudentUpsertWithoutReregistrationsInput = {
+    update: XOR<StudentUpdateWithoutReregistrationsInput, StudentUncheckedUpdateWithoutReregistrationsInput>
+    create: XOR<StudentCreateWithoutReregistrationsInput, StudentUncheckedCreateWithoutReregistrationsInput>
+    where?: StudentWhereInput
+  }
+
+  export type StudentUpdateToOneWithWhereWithoutReregistrationsInput = {
+    where?: StudentWhereInput
+    data: XOR<StudentUpdateWithoutReregistrationsInput, StudentUncheckedUpdateWithoutReregistrationsInput>
+  }
+
+  export type StudentUpdateWithoutReregistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enrollmentNo?: NullableStringFieldUpdateOperationsInput | string | null
+    videoBlocked?: BoolFieldUpdateOperationsInput | boolean
+    videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    specialisation?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    joinDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    enrolledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reregStatus?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isPrevious?: BoolFieldUpdateOperationsInput | boolean
+    credentials?: NullableJsonNullValueInput | InputJsonValue
+    altPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fatherName?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCode?: NullableStringFieldUpdateOperationsInput | string | null
+    documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
+    admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
+    caste?: NullableStringFieldUpdateOperationsInput | string | null
+    fatherPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    motherName?: NullableStringFieldUpdateOperationsInput | string | null
+    motherPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    religion?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    employmentStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
+    familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    academicProgress?: NullableJsonNullValueInput | InputJsonValue
+    admissionProgress?: NullableJsonNullValueInput | InputJsonValue
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountReason?: NullableStringFieldUpdateOperationsInput | string | null
+    studentBatchTransfers?: StudentBatchTransferUpdateManyWithoutStudentNestedInput
+    academicBatch?: AcademicBatchUpdateOneWithoutStudentsNestedInput
+    academicAttendances?: StudentAcademicAttendanceUpdateManyWithoutStudentNestedInput
+    documentLogs?: DocumentLogUpdateManyWithoutStudentNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
+    internalMarks?: InternalMarkUpdateManyWithoutStudentNestedInput
+    invoices?: InvoiceUpdateManyWithoutStudentNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutStudentNestedInput
+    paymentSchedules?: PaymentScheduleUpdateManyWithoutStudentNestedInput
+    videoLogs?: StudentVideoLogUpdateManyWithoutStudentNestedInput
+    branch?: BranchUpdateOneWithoutStudentsNestedInput
+    center?: StudyCenterUpdateOneWithoutStudentsNestedInput
+    user?: UserUpdateOneRequiredWithoutStudentProfileNestedInput
+    enrolledByUser?: UserUpdateOneWithoutEnrolledStudentsNestedInput
+    organization?: OrganizationUpdateOneRequiredWithoutStudentsNestedInput
+    program?: ProgramUpdateOneRequiredWithoutStudentsNestedInput
+    referrer?: UserUpdateOneWithoutReferredStudentsNestedInput
+    session?: AdmissionSessionUpdateOneWithoutStudentsNestedInput
+    university?: UniversityUpdateOneWithoutStudentsNestedInput
+    commissions?: UniversityCommissionUpdateManyWithoutStudentNestedInput
+    universityPayments?: UniversityPaymentUpdateManyWithoutStudentNestedInput
+    examRegistrations?: ExamRegistrationUpdateManyWithoutStudentNestedInput
+    assessmentAttempts?: StudentAssessmentAttemptUpdateManyWithoutStudentNestedInput
+    lessonDoubts?: LessonDoubtUpdateManyWithoutStudentNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
+    lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
+    filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
+  }
+
+  export type StudentUncheckedUpdateWithoutReregistrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    centerId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: StringFieldUpdateOperationsInput | string
+    enrollmentNo?: NullableStringFieldUpdateOperationsInput | string | null
+    videoBlocked?: BoolFieldUpdateOperationsInput | boolean
+    videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
+    videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    programId?: StringFieldUpdateOperationsInput | string
+    specialisation?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    joinDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    enrolledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reregStatus?: NullableJsonNullValueInput | InputJsonValue
+    academicBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referredBy?: NullableStringFieldUpdateOperationsInput | string | null
+    isPrevious?: BoolFieldUpdateOperationsInput | boolean
+    credentials?: NullableJsonNullValueInput | InputJsonValue
+    altPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fatherName?: NullableStringFieldUpdateOperationsInput | string | null
+    pinCode?: NullableStringFieldUpdateOperationsInput | string | null
+    documents?: NullableJsonNullValueInput | InputJsonValue
+    customFields?: NullableJsonNullValueInput | InputJsonValue
+    admissionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    admissionNo?: NullableStringFieldUpdateOperationsInput | string | null
+    branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    caste?: NullableStringFieldUpdateOperationsInput | string | null
+    fatherPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    motherName?: NullableStringFieldUpdateOperationsInput | string | null
+    motherPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    religion?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    employmentStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
+    familyPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    universityId?: NullableStringFieldUpdateOperationsInput | string | null
+    enrolledBy?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    academicProgress?: NullableJsonNullValueInput | InputJsonValue
+    admissionProgress?: NullableJsonNullValueInput | InputJsonValue
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    discountReason?: NullableStringFieldUpdateOperationsInput | string | null
+    studentBatchTransfers?: StudentBatchTransferUncheckedUpdateManyWithoutStudentNestedInput
+    academicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutStudentNestedInput
+    documentLogs?: DocumentLogUncheckedUpdateManyWithoutStudentNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+    internalMarks?: InternalMarkUncheckedUpdateManyWithoutStudentNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutStudentNestedInput
+    paymentSchedules?: PaymentScheduleUncheckedUpdateManyWithoutStudentNestedInput
+    videoLogs?: StudentVideoLogUncheckedUpdateManyWithoutStudentNestedInput
+    commissions?: UniversityCommissionUncheckedUpdateManyWithoutStudentNestedInput
+    universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutStudentNestedInput
+    examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutStudentNestedInput
+    assessmentAttempts?: StudentAssessmentAttemptUncheckedUpdateManyWithoutStudentNestedInput
+    lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutStudentNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
+    lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
+    filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
   export type AcademicSessionCreateManyOrganizationInput = {
@@ -325729,6 +327677,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -325802,6 +327751,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -334397,6 +336347,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -334470,6 +336421,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -334598,6 +336550,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -334671,6 +336624,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -336902,6 +338856,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -336975,6 +338930,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -338340,6 +340296,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -338413,6 +340370,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -339433,6 +341391,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -339506,6 +341465,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -340371,6 +342331,14 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type StudentReregistrationCreateManyStudentInput = {
+    id?: string
+    organizationId: string
+    semester: number
+    completedAt?: Date | string
+    completedBy?: string | null
+  }
+
   export type StudentFilterHistoryCreateManyStudentInput = {
     id?: string
     organizationId: string
@@ -341192,6 +343160,30 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type StudentReregistrationUpdateWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StudentReregistrationUncheckedUpdateWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StudentReregistrationUncheckedUpdateManyWithoutStudentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    semester?: IntFieldUpdateOperationsInput | number
+    completedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type StudentFilterHistoryUpdateWithoutStudentInput = {
     id?: StringFieldUpdateOperationsInput | string
     organizationId?: StringFieldUpdateOperationsInput | string
@@ -341537,6 +343529,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -341610,6 +343603,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -343624,6 +345618,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -343697,6 +345692,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
@@ -345963,6 +347959,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUpdateManyWithoutStudentNestedInput
   }
 
@@ -346036,6 +348033,7 @@ export namespace Prisma {
     lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutStudentNestedInput
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
+    reregistrations?: StudentReregistrationUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
   }
 
