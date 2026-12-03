@@ -54,3 +54,25 @@ export const upload = multer({
   fileFilter,
 });
 
+
+// Bills and invoices attached to expense claims. Kept private: the "expensebill-" prefix is blocked on the public
+// /uploads route, and the files are only served to people who may see the claim.
+const BILL_EXTENSIONS = new Set(['.jpeg', '.jpg', '.png', '.webp', '.pdf']);
+
+export const billUpload = multer({
+  storage: multerS3({
+    s3,
+    bucket: process.env.AWS_S3_BUCKET_NAME || 'my-bucket',
+    contentDisposition: 'inline',
+    key: (_req: Request, file: Express.Multer.File, cb: (error: any, key?: string) => void) => {
+      const ext = path.extname(file.originalname || '').toLowerCase();
+      cb(null, `expensebill-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+    },
+  }),
+  limits: { fileSize: 10 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (BILL_EXTENSIONS.has(ext)) return cb(null, true);
+    cb(new Error('A bill must be a JPG, PNG, WebP or PDF file'));
+  },
+});

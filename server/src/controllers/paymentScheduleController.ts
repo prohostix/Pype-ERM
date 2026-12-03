@@ -75,8 +75,11 @@ export const updatePaymentSchedule = asyncHandler(async (req: AuthRequest, res: 
     updateData.status = status;
     if (status === 'paid') {
       updateData.paidAt = paidAt ? new Date(paidAt) : new Date();
+      // Keep the first person who marked it, so editing later does not take the credit away
+      if (exists.status !== 'paid') updateData.paidMarkedBy = req.user.id;
     } else {
       updateData.paidAt = null;
+      updateData.paidMarkedBy = null;
     }
   }
   if (remarks !== undefined) updateData.remarks = remarks;

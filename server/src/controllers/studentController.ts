@@ -1,3 +1,4 @@
+import { recordCommunicationAudit } from '../utils/communicationAudit.js';
 import { readCustomFieldDefinitions, validateCustomFieldAnswers, mergeCustomFieldAnswers, loadUniversityCustomFields } from '../utils/customFields.js';
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
@@ -1135,6 +1136,13 @@ export const notifyStudent = asyncHandler(async (req: AuthRequest, res: Response
       priority: req.body.priority || 'medium'
     }
   });
+  // A fee reminder sent from Collections is logged against the sender, so their follow-up work can be counted
+  if (req.body.type === 'fee_reminder') {
+    await recordCommunicationAudit({
+      organizationId: req.user.organizationId, type: 'system', recipient: student.email, recipientName: student.name,
+      subject: req.body.title || 'Fee reminder', category: 'PAYMENT_REMINDER', content: req.body.message, status: 'sent', sentBy: req.user.id,
+    });
+  }
   res.status(201).json({ success: true, data: notification });
 });
 

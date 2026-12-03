@@ -117,6 +117,11 @@ const s3 = new S3Client({
 const s3ProxyRoute = async (req: express.Request, res: express.Response) => {
   try {
     const key = req.params.key;
+    // Expense bills are private; they are served by the expense bill route to people who may see the claim
+    if (key.startsWith('expensebill-')) {
+      res.status(404).send('Not Found');
+      return;
+    }
     const downloadName = req.query.downloadName as string;
 
     const command = new GetObjectCommand({

@@ -11,46 +11,15 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import html2pdf from 'html2pdf.js';
 
-import { CS, numLocale } from '@/lib/currency';
+import { CS, numLocale, moneyFull, amountInWords } from '@/lib/currency';
 import { ListPagination } from '@/components/ui/list-pagination';
-function numberToWords(amount: number): string {
-  if (amount === 0) return 'Zero Rs. Only';
-  
-  const single = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
-  const double = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
-  const tens = ['', 'Ten', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-  const format = (n: number): string => {
-    if (n < 10) return single[n];
-    if (n < 20) return double[n - 10];
-    const t = Math.floor(n / 10);
-    const s = n % 10;
-    return tens[t] + (s > 0 ? ' ' + single[s] : '');
-  };
-  
-  let words = '';
-  let n = Math.floor(amount);
-  
-  if (n >= 10000000) {
-    words += format(Math.floor(n / 10000000)) + ' Crore ';
-    n %= 10000000;
-  }
-  if (n >= 100000) {
-    words += format(Math.floor(n / 100000)) + ' Lakh ';
-    n %= 100000;
-  }
-  if (n >= 1000) {
-    words += format(Math.floor(n / 1000)) + ' Thousand ';
-    n %= 1000;
-  }
-  if (n >= 100) {
-    words += format(Math.floor(n / 100)) + ' Hundred ';
-    n %= 100;
-  }
-  if (n > 0) {
-    words += format(n) + ' ';
-  }
-  
-  return words.trim() + ' Rs. Only';
+function FeeRow({ label, value, color }: { label: string; value: string; color: string }) {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', paddingBottom: '8px', borderBottom: '1px dashed #fdba74' }}>
+      <span style={{ fontSize: '13px', color: '#475569', fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: '14px', color, fontWeight: 700, textAlign: 'right' }}>{value}</span>
+    </div>
+  );
 }
 
 function ReceiptDocument({ receipt, orgName }: { receipt: any; orgName: string }) {
@@ -66,6 +35,9 @@ function ReceiptDocument({ receipt, orgName }: { receipt: any; orgName: string }
     ? receipt.paymentHistory.reduce((sum: number, p: any) => sum + (Number(p.amount) || 0), 0)
     : (receipt.overallPaid ?? totalPaid);
   const balanceFeeAmount = Math.max(0, totalFeeAmount - totalRemittedAmount);
+  // The server works out the discount and balance; older responses without it fall back to the plain figures
+  const balanceNow = receipt.summary ? receipt.summary.balance : balanceFeeAmount;
+  const signatureUrl = api.getFileUrl(receipt.signature?.url);
 
   const hasPartnerStudents = Array.isArray(receipt.items) && receipt.items.some((it: any) => it.studentName || it.studentId);
   const isPartnerInvoice = Boolean(
@@ -129,20 +101,15 @@ function ReceiptDocument({ receipt, orgName }: { receipt: any; orgName: string }
             <div style={{ fontSize: '13px', color: '#64748b', fontWeight: 500, marginTop: '2px' }}>
               {isPartnerInvoice ? 'Academic Partner Bill Receipt' : 'Cash Receipt'}
             </div>
+            {receipt.organization?.address && (
+              <div style={{ whiteSpace: 'pre-wrap', fontSize: '12px', color: '#475569', lineHeight: '1.5', marginTop: '8px', maxWidth: '380px' }}>{receipt.organization.address}</div>
+            )}
+            {(receipt.organization?.phone || receipt.organization?.email) && (
+              <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
+                {[receipt.organization.phone && `Mob: ${receipt.organization.phone}`, receipt.organization.email && `Email: ${receipt.organization.email}`].filter(Boolean).join('   ')}
+              </div>
+            )}
           </div>
-        </div>
-        <div style={{ textAlign: 'left', fontSize: '13px', color: '#475569', lineHeight: '1.6', maxWidth: '340px' }}>
-          {receipt.organization?.address ? (
-            <div style={{ whiteSpace: 'pre-wrap', textAlign: 'left' }}>{receipt.organization.address}</div>
-          ) : (
-            <>
-              <div style={{ fontWeight: 600, color: '#0f172a' }}>2nd Floor Al Madeena Tower, Calicut</div>
-              <div>Road Edappal, Malappuram</div>
-              <div>Kerala - 679576</div>
-              <div>Mob: 9526387777</div>
-              <div>Email: info@timseducation.com</div>
-            </>
-          )}
         </div>
       </div>
 
@@ -341,7 +308,7 @@ function ReceiptDocument({ receipt, orgName }: { receipt: any; orgName: string }
         <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start', marginBottom: '16px' }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: '13px', color: '#475569', lineHeight: '1.8' }}>
-              <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Amount in Words:</span> <span>{numberToWords(receipt.total || 0)}</span></div>
+              <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Amount in Words:</span> <span>{amountInWords(receipt.total || 0)}</span></div>
               <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Academic Partner:</span> <span>{receipt.centerDetails?.name || receipt.center || 'Academic Partner'}</span></div>
               <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Payment Mode:</span> <span>{paymentMethod.toUpperCase()}</span></div>
               <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Paid At:</span> <span>{payAt.toUpperCase()}</span></div>
@@ -377,24 +344,31 @@ function ReceiptDocument({ receipt, orgName }: { receipt: any; orgName: string }
         <div style={{ display: 'flex', gap: '20px', alignItems: 'flex-start', marginBottom: '16px' }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: '13px', color: '#475569', lineHeight: '1.8' }}>
-              <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Amount in Words:</span> <span>{numberToWords(receipt.total || 0)}</span></div>
+              <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Amount in Words:</span> <span>{amountInWords(receipt.total || 0)}</span></div>
               <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Payment Mode:</span> <span>{paymentMethod.toUpperCase()}</span></div>
               <div style={{ display: 'flex', gap: '8px' }}><span style={{ fontWeight: 600, color: '#0f172a' }}>Paid At:</span> <span>{payAt.toUpperCase()}</span></div>
             </div>
           </div>
 
           <div style={{ width: '320px', background: '#fdf8f6', padding: '16px', borderRadius: '8px', border: '1px solid #fed7aa' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px', paddingBottom: '10px', borderBottom: '1px dashed #fdba74' }}>
-              <span style={{ fontSize: '13px', color: '#c2410c', fontWeight: 600 }}>Total Fee</span>
-              <span style={{ fontSize: '14px', color: '#9a3412', fontWeight: 700 }}>{receipt.feeStructureMissing ? 'Fee not set up' : `${CS()}${totalFeeAmount.toLocaleString(numLocale(), { minimumFractionDigits: 2 })}`}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '10px', borderBottom: '1px dashed #fdba74' }}>
-              <span style={{ fontSize: '13px', color: '#16a34a', fontWeight: 600 }}>Total Remitted Fee</span>
-              <span style={{ fontSize: '14px', color: '#16a34a', fontWeight: 700 }}>{CS()}{totalRemittedAmount.toLocaleString(numLocale(), { minimumFractionDigits: 2 })}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            {receipt.feeStructureMissing || !receipt.summary ? (
+              <>
+                <FeeRow label="Total Fee" value={receipt.feeStructureMissing ? 'Fee not set up' : moneyFull(totalFeeAmount)} color="#9a3412" />
+                <FeeRow label="Total Remitted Fee" value={moneyFull(totalRemittedAmount)} color="#16a34a" />
+              </>
+            ) : (
+              <>
+                <FeeRow label="Original Total Fee" value={moneyFull(receipt.summary.originalFee)} color="#9a3412" />
+                {receipt.summary.discount > 0 && <FeeRow label="Discount" value={`- ${moneyFull(receipt.summary.discount)}`} color="#16a34a" />}
+                <FeeRow label="Net Fee After Discount" value={moneyFull(receipt.summary.netFee)} color="#9a3412" />
+                <FeeRow label="Initial Payment Received" value={moneyFull(receipt.summary.initialPayment)} color="#334155" />
+                {receipt.summary.additionalPaid > 0 && <FeeRow label="Additional Payments" value={moneyFull(receipt.summary.additionalPaid)} color="#334155" />}
+                <FeeRow label="Total Amount Paid" value={moneyFull(receipt.summary.totalPaid)} color="#16a34a" />
+              </>
+            )}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '2px' }}>
               <span style={{ fontSize: '13px', color: '#0f172a', fontWeight: 800, textTransform: 'uppercase' }}>Balance Fee</span>
-              <span style={{ fontSize: '17px', color: balanceFeeAmount <= 0 ? '#16a34a' : '#ef4444', fontWeight: 900 }}>{receipt.feeStructureMissing ? '—' : `${CS()}${balanceFeeAmount.toLocaleString(numLocale(), { minimumFractionDigits: 2 })}`}</span>
+              <span style={{ fontSize: '17px', color: balanceNow <= 0 ? '#16a34a' : '#ef4444', fontWeight: 900 }}>{receipt.feeStructureMissing ? '—' : moneyFull(balanceNow)}</span>
             </div>
           </div>
         </div>
@@ -404,11 +378,12 @@ function ReceiptDocument({ receipt, orgName }: { receipt: any; orgName: string }
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', paddingTop: '12px', borderTop: '2px dashed #e2e8f0', fontSize: '12px', color: '#475569' }}>
         <div>
           <div style={{ fontWeight: 600, color: '#0f172a', marginBottom: '2px' }}>NB: Fee is not refundable.</div>
-          <div style={{ fontSize: '11px' }}>This is a computer-generated receipt and does not require a physical signature.</div>
+          <div style={{ fontSize: '11px' }}>{signatureUrl ? 'This is a computer-generated receipt and carries the authorized signature.' : 'This is a computer-generated receipt and does not require a physical signature.'}</div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>Received / Authorized by:</div>
-          <div style={{ fontStyle: 'italic' }}>Finance Officer / Accountant</div>
+          {signatureUrl && <img src={signatureUrl} alt="Authorized signature" style={{ height: '44px', maxWidth: '160px', objectFit: 'contain', marginLeft: 'auto', marginBottom: '2px' }} />}
+          <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>Authorized Signatory</div>
+          <div style={{ fontStyle: 'italic' }}>{receipt.signature?.name || 'Finance Officer / Accountant'}</div>
         </div>
       </div>
     </div>

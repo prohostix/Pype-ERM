@@ -271,7 +271,7 @@ function App() {
 
   // Check if standard user is designated collections overseer
   useEffect(() => {
-    if (user && !['superadmin', 'ceo', 'org_admin', 'finance_admin', 'finance_sub_admin', 'sales_admin', 'sales_sub_admin', 'academic_counselor', 'center_student', 'student', 'center_teacher', 'teacher'].includes(user.role)) {
+    if (user && !['superadmin', 'ceo', 'org_admin', 'finance_admin', 'finance_sub_admin', 'academic_counselor', 'center_student', 'student', 'center_teacher', 'teacher'].includes(user.role)) {
       api.get('/collections/metrics')
         .then(res => {
           if (res.data.success && res.data.data?.currentUserOversight?.isOverseer) {
@@ -348,7 +348,12 @@ function App() {
 
   const tables = useMemo(() => {
     // Pages blocked or added for this person are applied on top of the role menu
-    const items = withMyProfile(applyAccessToMenu(user, withAIReports(getAvailableTables())));
+    // An appointed Collection Agent gets the Collections page whatever their role menu (most role menus return early)
+    const withCollections = (list: TableItem[]): TableItem[] =>
+      isCollectionsOverseer && !list.some((t) => t.id === 'collections' || t.id === 'student_collections')
+        ? [...list, { id: 'collections', label: 'Collections' }]
+        : list;
+    const items = withMyProfile(applyAccessToMenu(user, withAIReports(withCollections(getAvailableTables()))));
     const orgFeatures = getOrgFeatures(user);
     const isSuper = user?.role === 'superadmin';
     // Feature not granted to this organization: drop the menu entry (and its now-empty section header).

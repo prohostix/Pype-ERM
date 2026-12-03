@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import api from '@/lib/api';
 import { promptDialog } from '@/lib/confirm';
 import { AccountSelect } from '@/components/finance/AccountSelect';
+import { CollectedBySelect } from '@/components/finance/CollectedBySelect';
 import { toast } from 'sonner';
 
 import { CS, numLocale } from '@/lib/currency';
@@ -41,6 +42,7 @@ export function PaymentsPanel() {
     method: 'cash',
     referenceNo: '',
     bankAccountId: '',
+    collectedBy: '',
     date: new Date().toISOString().split('T')[0]
   });
 
@@ -108,6 +110,7 @@ export function PaymentsPanel() {
       method: payment.method || 'cash',
       referenceNo: payment.referenceNo || '',
       bankAccountId: '',
+      collectedBy: payment.collectedBy || '',
       date: payment.receivedAt ? new Date(payment.receivedAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
     });
     setDialogOpen(true);
@@ -138,7 +141,7 @@ export function PaymentsPanel() {
     setSelectedStudentId('');
     setStudentSearch('');
     setStudentDropdownOpen(false);
-    setFormData({ invoiceId: '', amount: '', method: 'cash', referenceNo: '', bankAccountId: '', date: new Date().toISOString().split('T')[0] });
+    setFormData({ invoiceId: '', amount: '', method: 'cash', referenceNo: '', bankAccountId: '', collectedBy: '', date: new Date().toISOString().split('T')[0] });
   };
 
   const filteredStudents = students.filter((st) => {
@@ -290,6 +293,7 @@ export function PaymentsPanel() {
                       <SelectItem value="bank_transfer">Bank Transfer</SelectItem>
                       <SelectItem value="upi">UPI</SelectItem>
                       <SelectItem value="card">Card</SelectItem>
+                      <SelectItem value="emi">EMI</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -297,6 +301,7 @@ export function PaymentsPanel() {
 
               <AccountSelect text="Deposit to" value={formData.bankAccountId} method={formData.method} keepValue={!!editingId}
                 onChange={(bankAccountId) => setFormData({ ...formData, bankAccountId })} />
+              <CollectedBySelect value={formData.collectedBy} onChange={(collectedBy) => setFormData({ ...formData, collectedBy })} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>

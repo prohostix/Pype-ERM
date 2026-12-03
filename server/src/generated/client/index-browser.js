@@ -749,6 +749,7 @@ exports.Prisma.ExpenseClaimScalarFieldEnum = {
   employeeId: 'employeeId',
   amount: 'amount',
   category: 'category',
+  expenseType: 'expenseType',
   description: 'description',
   receipts: 'receipts',
   status: 'status',
@@ -793,6 +794,7 @@ exports.Prisma.PaymentEntryScalarFieldEnum = {
   method: 'method',
   referenceNo: 'referenceNo',
   receivedBy: 'receivedBy',
+  collectedBy: 'collectedBy',
   receivedAt: 'receivedAt',
   notes: 'notes',
   createdAt: 'createdAt',
@@ -1182,6 +1184,7 @@ exports.Prisma.PaymentScheduleScalarFieldEnum = {
   dueDate: 'dueDate',
   status: 'status',
   paidAt: 'paidAt',
+  paidMarkedBy: 'paidMarkedBy',
   remarks: 'remarks',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1234,6 +1237,9 @@ exports.Prisma.UniversityPaymentScalarFieldEnum = {
   datePaid: 'datePaid',
   status: 'status',
   notes: 'notes',
+  paymentMode: 'paymentMode',
+  referenceNo: 'referenceNo',
+  recordedBy: 'recordedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

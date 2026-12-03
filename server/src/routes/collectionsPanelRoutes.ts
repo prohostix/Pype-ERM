@@ -9,6 +9,7 @@ import {
   getCollectionMetrics,
   getCollectionFollowUps
 } from '../controllers/collectionsPanelController.js';
+import { getCollectionAgents } from '../controllers/collectionAgentsController.js';
 import { loadAccess } from '../access/load.js';
 
 const router = express.Router();
@@ -50,6 +51,7 @@ router.use(protect);
 // Metrics endpoint (accessible by Admins or Overseers)
 router.get('/metrics', checkCollectionOversightAccess, getCollectionMetrics);
 router.get('/follow-ups', checkCollectionOversightAccess, getCollectionFollowUps);
+router.get('/agents', checkCollectionOversightAccess, getCollectionAgents);
 
 // Overseer management endpoints (Restricted to organization admins)
 router.route('/overseers')

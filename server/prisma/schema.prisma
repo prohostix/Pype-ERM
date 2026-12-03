@@ -1096,7 +1096,10 @@ model ExpenseClaim {
   employeeId     String
   amount         Float
   category       String
+  // Direct Expenses | Indirect Expenses | Deposits/Advances. Empty on claims filed before this existed
+  expenseType    String?
   description    String
+  // Bill or invoice files: private storage keys (expensebill-...), or older receipt URLs
   receipts       Json          @default("[]")
   status         ExpenseStatus @default(pending)
   approvedBy     String?
@@ -1155,6 +1158,8 @@ model PaymentEntry {
   method         String
   referenceNo    String?
   receivedBy     String
+  // The collection agent who followed the student up, when that is not the person who recorded the money
+  collectedBy    String?
   receivedAt     DateTime     @default(now())
   notes          String?
   createdAt      DateTime     @default(now())
@@ -1165,6 +1170,7 @@ model PaymentEntry {
 
   @@index([organizationId])
   @@index([invoiceId])
+  @@index([organizationId, receivedAt])
 }
 
 model GSTSetting {
@@ -1659,6 +1665,8 @@ model PaymentSchedule {
   dueDate        DateTime
   status         String        @default("pending")
   paidAt         DateTime?
+  // Who marked this schedule paid
+  paidMarkedBy   String?
   remarks        String?
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
@@ -1732,11 +1740,19 @@ model UniversityPayment {
   datePaid       DateTime     @default(now())
   status         String       @default("paid")
   notes          String?
+  // cash | bank_transfer | upi | cheque | card | demand_draft | other. Empty on payments logged before this was recorded
+  paymentMode    String?
+  // UTR, cheque number or similar
+  referenceNo    String?
+  recordedBy     String?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   student        Student      @relation(fields: [studentId], references: [id])
   university     University   @relation(fields: [universityId], references: [id])
+
+  @@index([organizationId, datePaid])
+  @@index([studentId])
 }
 
 model Asset {

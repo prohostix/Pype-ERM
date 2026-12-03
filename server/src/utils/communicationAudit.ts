@@ -11,7 +11,7 @@ import {
 
 export interface RecordAuditParams {
   organizationId: string;
-  type: 'email' | 'whatsapp' | 'sms';
+  type: 'email' | 'whatsapp' | 'sms' | 'system';
   recipient?: string;
   recipientName?: string;
   subject?: string;

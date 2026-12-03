@@ -36,6 +36,7 @@ import { bulkSetStudentFilterValue, setStudentFilterValue, getStudentFilterData 
 import { protect, authorize, type AuthRequest } from '../middleware/auth.js';
 import { upload } from '../middleware/upload.js';
 import { getPortalAccessList, sendPortalCredentials } from '../controllers/studentPortalAccessController.js';
+import { forOverseers } from '../access/collectionsOverseer.js';
 import { studentAction, studentContext, studentNotify, studentRead, studentUpdate, type StudentRequest, enrollmentNumberUpdate } from '../access/studentGuard.js';
 import { pageAction } from '../access/pageGuard.js';
 
@@ -79,7 +80,8 @@ router.post('/filters/bulk', studentAction('edit', [...FILTER_EDITORS]), bulkSet
 // Anyone given the Students page may read a student's filter values
 router.get('/:id/filters', studentRead, (req: StudentRequest, res, next) => (req.studentLimits ? next() : authorize(...FILTER_EDITORS, 'ceo', 'general_manager', 'branch_manager', 'finance_admin', 'finance_sub_admin')(req, res, next)), getStudentFilterData);
 router.put('/:id/filters/:typeId', studentAction('edit', [...FILTER_EDITORS]), setStudentFilterValue);
-router.post('/:id/notify', studentNotify(['org_admin', 'superadmin', 'ops_admin', 'finance_admin', 'finance_sub_admin', 'employee']), notifyStudent);
+// Collection Agents of any role may send a reminder from the Collections page
+router.post('/:id/notify', forOverseers(studentNotify, ['org_admin', 'superadmin', 'ops_admin', 'finance_admin', 'finance_sub_admin', 'employee']), notifyStudent);
 router.post('/:id/documents', studentAction('edit', ['org_admin', 'superadmin', 'center_admin', 'sales_admin', 'sales_sub_admin', 'employee']), upload.single('file'), uploadStudentDocument);
 router.put('/:id/documents/:docIndex/status', studentAction('edit', ['org_admin', 'superadmin', 'ops_admin', 'ops_sub_admin', 'employee']), updateDocumentStatus);
 router.put('/:id/photo/status', studentAction('edit', ['org_admin', 'superadmin', 'ops_admin', 'ops_sub_admin', 'employee']), updatePhotoStatus);

@@ -41,10 +41,10 @@ export const formatAmount = (n: number, code?: string | null, opts?: Intl.Number
 export const formatMoney = (n: number, code?: string | null, opts?: Intl.NumberFormatOptions) =>
   `${findCurrency(code).symbol}${formatAmount(n, code, opts)}`;
 
-// The built-in PDF font cannot draw every symbol; keep ₹ as the receipts already did, use the code otherwise.
+// The built-in PDF font cannot draw ₹ or € (it printed a stray superscript 1), so INR uses "Rs." and the rest the code.
 export const pdfSymbol = (code?: string | null) => {
   const c = findCurrency(code);
-  return ['INR', 'USD', 'EUR', 'GBP'].includes(c.code) ? c.symbol : `${c.code} `;
+  return c.code === 'INR' ? 'Rs. ' : ['USD', 'GBP'].includes(c.code) ? c.symbol : `${c.code} `;
 };
 
 const cache = new Map<string, { code: string; at: number }>();

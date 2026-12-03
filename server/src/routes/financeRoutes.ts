@@ -1,3 +1,10 @@
+import { getUniversityCommissions, getUniversityPayments, recordUniversityPayment, recordUniversityCommission } from '../controllers/universityLedgerController.js';
+import { uploadBill, getExpenseBill } from '../controllers/expenseBillController.js';
+import { billUpload } from '../middleware/upload.js';
+import { getCollectionAgentOptions } from '../controllers/financeController.js';
+import { getExpenseCategories, getManagedCategories, addExpenseCategory, updateExpenseCategory } from '../controllers/expenseCategoryController.js';
+const CATEGORY_MANAGERS = ['finance_admin', 'finance_sub_admin', 'org_admin', 'superadmin'] as const;
+import { setBankBalance } from '../controllers/bankAccountController.js';
 import express from 'express';
 import {
   getInvoices,
@@ -38,10 +45,6 @@ import {
   createStudyCenter,
   getIncomeExpenditureReport,
   getFinanceSalesUsers,
-  getUniversityCommissions,
-  getUniversityPayments,
-  recordUniversityPayment,
-  recordUniversityCommission,
   getCollectionReport,
 } from '../controllers/financeController.js';
 import {
@@ -130,6 +133,11 @@ router.route('/payments/:id')
   .delete(pageAction('payments', 'delete', FINANCE_CHANGERS, { inBranch: paymentInBranch }), deletePayment);
 
 // Expenses: anyone may claim one; only approvers change its status
+router.get('/expense-categories', pageAction('expenses', 'view', null), getExpenseCategories);
+router.get('/expense-categories/manage', authorize(...CATEGORY_MANAGERS), getManagedCategories);
+router.route('/expense-categories').post(authorize(...CATEGORY_MANAGERS), addExpenseCategory).put(authorize(...CATEGORY_MANAGERS), updateExpenseCategory);
+router.post('/expenses/bill', pageAction('expenses', 'create', null), billUpload.single('file'), uploadBill);
+router.get('/expenses/:id/bills/:index', pageAction('expenses', 'view', null, { inBranch: expenseInBranch }), getExpenseBill);
 router.route('/expenses')
   .get(pageAction('expenses', 'view', null), getExpenses)
   .post(pageAction('expenses', 'create', null), createExpense);
@@ -137,6 +145,8 @@ router.route('/expenses/:id')
   .get(pageAction('expenses', 'view', null, { inBranch: expenseInBranch }), getExpense)
   .put(pageAction('expenses', 'edit', null, { inBranch: expenseInBranch }), updateExpense)
   .delete(pageAction('expenses', 'delete', FINANCE_CHANGERS, { inBranch: expenseInBranch }), deleteExpense);
+router.post('/bank-accounts/:id/balance', authorize('finance_admin', 'org_admin', 'superadmin'), setBankBalance);
+router.get('/collection-agents', pageAction('payments', 'view', null, { alsoAllows: ['student_payment_log', 'view'] }), getCollectionAgentOptions);
 router.get('/posting-accounts', pageAction('payments', 'view', null), getPostingAccounts);
 router.put('/expenses/:id/pay', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), payExpense);
 router.put('/expenses/:id/unpay', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), unpayExpense);

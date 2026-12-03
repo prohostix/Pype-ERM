@@ -238,16 +238,19 @@ export const createOrganization = asyncHandler(async (req: AuthRequest, res: Res
 });
 
 export const updateOrganization = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const { enrollmentApprovalFlow, admissionPrefix, ...restData } = req.body;
+  const { enrollmentApprovalFlow, admissionPrefix, signatureUrl, signatoryName, ...restData } = req.body;
   
   let updateData: any = { ...restData };
 
-  if (enrollmentApprovalFlow !== undefined || admissionPrefix !== undefined) {
+  if (enrollmentApprovalFlow !== undefined || admissionPrefix !== undefined || signatureUrl !== undefined || signatoryName !== undefined) {
     const existingOrg = await prisma.organization.findUnique({ where: { id: req.params.id } });
     const currentMetadata = (existingOrg?.metadata as any) || {};
     
     if (enrollmentApprovalFlow !== undefined) currentMetadata.enrollmentApprovalFlow = enrollmentApprovalFlow;
     if (admissionPrefix !== undefined) currentMetadata.admissionPrefix = admissionPrefix;
+    // Authorized signature printed on receipts
+    if (signatureUrl !== undefined) currentMetadata.signatureUrl = String(signatureUrl || '').slice(0, 500);
+    if (signatoryName !== undefined) currentMetadata.signatoryName = String(signatoryName || '').trim().slice(0, 80);
 
     updateData.metadata = currentMetadata;
   }

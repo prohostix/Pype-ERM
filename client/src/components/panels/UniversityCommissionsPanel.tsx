@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { CheckCircle2, AlertCircle, Landmark } from 'lucide-react';
+import { useState } from 'react';
+import { CheckCircle2, AlertCircle, Landmark, Search, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -7,191 +7,94 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import api from '@/lib/api';
 import { toast } from 'sonner';
-
-import { CS, numLocale } from '@/lib/currency';
+import { CS, moneyFull, amountInWords } from '@/lib/currency';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { useAuth } from '@/hooks/useAuth';
+import { useServerList } from '@/hooks/useServerList';
 import { mayOn } from '@/lib/access';
 import { Allowed } from '@/components/ui/allowed';
+import { cn } from '@/lib/utils';
+
 interface CommissionRecord {
   id: string;
   amountReceived: number;
   dateReceived: string;
   status: string;
-  notes: string;
+  notes: string | null;
 }
 
-interface StudentWithCommissions {
+interface StudentRow {
   id: string;
   name: string;
   email: string;
-  phone: string | null;
-  status: string;
-  createdAt: string;
-  program: {
-    name: string;
-    university: {
-      id: string;
-      name: string;
-      isAcademicPartnerOnly?: boolean;
-    };
-    feeStructures: Array<{
-      id: string;
-      universityFee: number;
-      commissionRate: number;
-      yearlyFees: any;
-      billingCycle: string;
-    }>;
-  };
+  enrollmentNo: string | null;
+  program: string | null;
+  university: { id: string; name: string; isAcademicPartnerOnly?: boolean } | null;
+  universityFee: number;
+  commissionRate: number;
+  expectedCommission: number;
+  received: number;
+  balance: number;
+  standing: 'full' | 'partial' | 'unpaid';
   commissions: CommissionRecord[];
 }
+
+interface Stats { expected: number; received: number; pending: number }
+
+const STANDING = {
+  full: { label: 'Fully Received', color: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' },
+  partial: { label: 'Partially Received', color: 'bg-amber-500/10 text-amber-600 border-amber-500/20' },
+  unpaid: { label: 'Not Received', color: 'bg-rose-500/10 text-rose-500 border-rose-500/20' },
+} as const;
+
+const today = () => new Date().toISOString().slice(0, 10);
+const blankForm = () => ({ amountReceived: '', dateReceived: today(), notes: '', status: 'received' });
 
 export function UniversityCommissionsPanel() {
   const { user } = useAuth();
   // The role decides unless an Org Admin has set something for this user (the server enforces it)
   const mayCreate = mayOn(user, 'university_commissions', 'create', true);
-  const [students, setStudents] = useState<StudentWithCommissions[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const list = useServerList<StudentRow, Stats>('/finance/commissions', 'Failed to load commissions');
+  const stats = list.stats || { expected: 0, received: 0, pending: 0 };
+  const [open, setOpen] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedStudent, setSelectedStudent] = useState<StudentWithCommissions | null>(null);
-  const [formData, setFormData] = useState({
-    amountReceived: '',
-    notes: '',
-    status: 'received'
-  });
+  const [selected, setSelected] = useState<StudentRow | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState(blankForm());
 
-  useEffect(() => {
-    fetchCommissions();
-  }, []);
-
-  const fetchCommissions = async () => {
-    setLoading(true);
-    try {
-      const res = await api.get('/finance/commissions');
-      setStudents(res.data.data || []);
-    } catch (err) {
-      console.error('Failed to fetch university commissions:', err);
-      toast.error('Failed to load commissions');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleRecordClick = (student: StudentWithCommissions) => {
-    setSelectedStudent(student);
-    setFormData({
-      amountReceived: '',
-      notes: '',
-      status: 'received'
-    });
+  const openDialog = (student: StudentRow) => {
+    setSelected(student);
+    setForm(blankForm());
     setDialogOpen(true);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedStudent) return;
-
-    const payload = {
-      studentId: selectedStudent.id,
-      universityId: selectedStudent.program.university.id,
-      amountReceived: Number(formData.amountReceived),
-      notes: formData.notes,
-      status: formData.status
-    };
-
+    if (!selected) return;
+    setSaving(true);
     try {
-      await api.post('/finance/commissions', payload);
-      toast.success('University commission payment recorded successfully');
+      await api.post('/finance/commissions', {
+        studentId: selected.id, amountReceived: Number(form.amountReceived), dateReceived: form.dateReceived, notes: form.notes, status: form.status,
+      });
+      toast.success('University commission recorded');
       setDialogOpen(false);
-      fetchCommissions();
+      list.refresh();
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Failed to record commission');
+    } finally {
+      setSaving(false);
     }
   };
 
-  // Helper calculation functions
-  const calculateCommissionData = (student: StudentWithCommissions) => {
-    let feeStructure = student.program?.feeStructures?.find(f => f.sessionId === student.sessionId && f.specialisation === student.specialisation);
-    if (!feeStructure) feeStructure = student.program?.feeStructures?.find(f => f.sessionId === student.sessionId && !f.specialisation);
-    if (!feeStructure) feeStructure = student.program?.feeStructures?.[0];
-    let totalUniversityFee = 0;
-    let expectedCommission = 0;
-    let baseCommissionRate = 0;
-
-    if (feeStructure) {
-      if ((feeStructure.billingCycle === 'per_year' || feeStructure.billingCycle === 'per_semester') && Array.isArray(feeStructure.yearlyFees) && feeStructure.yearlyFees.length > 0) {
-        feeStructure.yearlyFees.forEach((yf: any) => {
-          const uFee = Number(yf.universityFee || 0);
-          const cRate = Number(yf.commissionRate || 0);
-          totalUniversityFee += uFee;
-          expectedCommission += (uFee * cRate) / 100;
-        });
-        if (feeStructure.yearlyFees.length > 0) {
-          baseCommissionRate = Number(feeStructure.yearlyFees[0].commissionRate || 0);
-        }
-      } else {
-        totalUniversityFee = feeStructure.universityFee || 0;
-        baseCommissionRate = feeStructure.commissionRate || 0;
-        expectedCommission = (totalUniversityFee * baseCommissionRate) / 100;
-      }
-    }
-
-    const received = student.commissions.reduce((sum, c) => sum + (c.amountReceived || 0), 0);
-    const balance = Math.max(0, expectedCommission - received);
-    
-    let statusLabel = 'Unpaid';
-    let statusColor = 'bg-rose-500/10 text-rose-500 border-rose-500/20';
-
-    if (received >= expectedCommission && expectedCommission > 0) {
-      statusLabel = 'Fully Received';
-      statusColor = 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20';
-    } else if (received > 0) {
-      statusLabel = 'Partially Received';
-      statusColor = 'bg-amber-500/10 text-amber-500 border-amber-500/20';
-    }
-
-    return {
-      totalUniversityFee,
-      expectedCommission,
-      baseCommissionRate,
-      received,
-      balance,
-      statusLabel,
-      statusColor
-    };
-  };
-
-  const getOverallStats = () => {
-    let totalExpected = 0;
-    let totalReceived = 0;
-    students.forEach(s => {
-      const { expectedCommission, received } = calculateCommissionData(s);
-      totalExpected += expectedCommission;
-      totalReceived += received;
-    });
-    return {
-      expected: totalExpected,
-      received: totalReceived,
-      pending: Math.max(0, totalExpected - totalReceived)
-    };
-  };
-
-  const stats = getOverallStats();
-
-  const ledger = students.filter((student) => calculateCommissionData(student).expectedCommission > 0);
-  const currentPage = Math.min(page, Math.max(1, Math.ceil(ledger.length / pageSize)));
-  const pagedLedger = ledger.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+  const amount = Number(form.amountReceived);
 
   return (
     <div className="space-y-6 wizard-form">
       <div>
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">University Commission Management</h2>
-        <p className="text-muted-foreground text-sm mt-1.5">Track and log commissions received from universities against student admissions</p>
+        <p className="text-muted-foreground text-sm mt-1.5">Record commission received from universities against student admissions</p>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
           { label: 'Total Expected Commission', value: stats.expected, color: 'text-slate-900', box: 'bg-[#f4f6f3] text-slate-600', Icon: Landmark },
@@ -201,7 +104,8 @@ export function UniversityCommissionsPanel() {
           <div key={label} className="rounded-3xl bg-white border border-slate-100 p-6 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-medium text-slate-500">{label}</p>
-              <p className={`text-3xl font-semibold tracking-tight mt-1 truncate ${color}`}>{CS()}{value.toLocaleString(numLocale())}</p>
+              <p className={`text-2xl xl:text-3xl font-semibold tracking-tight mt-1 break-words ${color}`}>{moneyFull(value)}</p>
+              <p className="text-[11px] text-muted-foreground mt-1">({amountInWords(value)})</p>
             </div>
             <div className={`w-11 h-11 rounded-2xl shrink-0 flex items-center justify-center ${box}`}><Icon className="w-5 h-5" /></div>
           </div>
@@ -212,119 +116,123 @@ export function UniversityCommissionsPanel() {
         <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-3 flex-wrap">
           <div>
             <h3 className="text-lg font-semibold tracking-tight">Admissions &amp; Commissions Ledger</h3>
-            <p className="text-sm text-muted-foreground">View expected payouts and recorded payments for each student</p>
+            <p className="text-sm text-muted-foreground">Expected commission and amounts received for each student</p>
           </div>
-          {!loading && <span className="rounded-full bg-[#eaf6e6] text-[#256c1d] text-xs font-semibold px-3 py-1">{ledger.length} students</span>}
+          <div className="relative w-full sm:w-72">
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Input className="pl-10 h-11 rounded-full" placeholder="Search student, university…" value={list.searchInput} onChange={(e) => list.setSearchInput(e.target.value)} />
+          </div>
         </div>
         <div className="p-4 sm:p-5">
-          {loading ? (
+          {list.loading && list.rows.length === 0 ? (
             <div className="space-y-3">{[1, 2, 3].map(i => <div key={i} className="h-20 bg-slate-100 rounded-2xl animate-pulse" />)}</div>
-          ) : students.length === 0 ? (
+          ) : list.rows.length === 0 ? (
             <div className="text-center py-14 text-muted-foreground">
               <div className="w-14 h-14 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center mx-auto mb-3"><Landmark className="w-6 h-6" /></div>
-              <p className="text-sm">No student admissions found</p>
+              <p className="text-sm">{list.searchInput ? 'No students match your search' : 'No student admissions found'}</p>
             </div>
           ) : (
-            <div className="space-y-3">
-              {pagedLedger.map((student) => {
-                const { totalUniversityFee, expectedCommission, baseCommissionRate, received, balance, statusLabel, statusColor } = calculateCommissionData(student);
+            <div className={cn('space-y-3 transition-opacity', list.loading && 'opacity-60')}>
+              {list.rows.map((student) => {
+                const standing = STANDING[student.standing];
+                const expanded = open === student.id;
+                const rateKnown = student.expectedCommission > 0;
                 return (
-                  <div key={student.id} className="rounded-2xl bg-[#f4f6f3] hover:bg-[#eef5ec] transition-colors p-4 flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-4">
-                    <div className="min-w-0 2xl:w-1/4">
-                      <p className="font-semibold text-slate-900 truncate">{student.name}</p>
-                      <p className="text-xs text-muted-foreground truncate">{student.email}</p>
-                      <div className="flex items-center flex-wrap gap-2 mt-2">
-                        <span className="text-sm font-medium text-slate-700">{student.program?.name || 'N/A'}</span>
-                        <span className="text-xs text-muted-foreground">{student.program?.university?.name || 'N/A'}</span>
-                        {student.program?.university?.isAcademicPartnerOnly && (
-                          <Badge variant="outline" className="text-[10px] px-2 rounded-full bg-white text-slate-600 border-slate-200">Academic Partner</Badge>
-                        )}
+                  <div key={student.id} className="rounded-2xl bg-[#f4f6f3] hover:bg-[#eef5ec] transition-colors">
+                    <div className="p-4 flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-4">
+                      <div className="min-w-0 2xl:w-1/4">
+                        <p className="font-semibold text-slate-900 truncate">{student.name}</p>
+                        <p className="text-xs text-muted-foreground truncate">{student.enrollmentNo || student.email}</p>
+                        <div className="flex items-center flex-wrap gap-2 mt-2">
+                          <span className="text-sm font-medium text-slate-700">{student.program || 'N/A'}</span>
+                          <span className="text-xs text-muted-foreground">{student.university?.name || 'N/A'}</span>
+                          {student.university?.isAcademicPartnerOnly && <Badge variant="outline" className="text-[10px] px-2 rounded-full bg-white text-slate-600 border-slate-200">Academic Partner</Badge>}
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-right 2xl:flex-1">
+                        <div><p className="text-[11px] text-slate-500">University Fee</p><p className="font-semibold text-slate-900">{moneyFull(student.universityFee)}</p></div>
+                        <div><p className="text-[11px] text-slate-500">Comm. Rate</p><p className="font-semibold text-slate-900">{student.commissionRate}%</p></div>
+                        <div><p className="text-[11px] text-slate-500">Expected</p><p className="font-semibold text-slate-900">{rateKnown ? moneyFull(student.expectedCommission) : 'Not set'}</p></div>
+                        <div><p className="text-[11px] text-slate-500">Received</p><p className="font-semibold text-[#256c1d]">{moneyFull(student.received)}</p></div>
+                        <div><p className="text-[11px] text-slate-500">Balance</p><p className="font-semibold text-amber-600">{rateKnown ? moneyFull(student.balance) : '—'}</p></div>
+                      </div>
+                      <div className="flex items-center gap-3 justify-between 2xl:justify-end">
+                        {rateKnown && <Badge variant="outline" className={`rounded-full px-3 ${standing.color}`}>{standing.label}</Badge>}
+                        <Allowed when={mayCreate}>
+                          {/* Commission can be logged even when no rate is set; only a fully received one is closed */}
+                          <Button variant="outline" className="h-10 rounded-full px-5 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold"
+                            onClick={() => openDialog(student)} disabled={rateKnown && student.balance <= 0}>
+                            Log Commission
+                          </Button>
+                        </Allowed>
+                        <button type="button" aria-label="Show commissions" className="w-9 h-9 rounded-full hover:bg-white flex items-center justify-center" onClick={() => setOpen(expanded ? null : student.id)}>
+                          <ChevronDown className={cn('w-4 h-4 transition-transform', expanded && 'rotate-180')} />
+                        </button>
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 text-right 2xl:flex-1">
-                      <div><p className="text-[11px] text-slate-500">University Fee</p><p className="font-semibold text-slate-900">{CS()}{totalUniversityFee.toLocaleString(numLocale())}</p></div>
-                      <div><p className="text-[11px] text-slate-500">Comm. Rate</p><p className="font-semibold text-slate-900">{baseCommissionRate}%</p></div>
-                      <div><p className="text-[11px] text-slate-500">Expected</p><p className="font-semibold text-[#256c1d]">{CS()}{expectedCommission.toLocaleString(numLocale())}</p></div>
-                      <div><p className="text-[11px] text-slate-500">Received</p><p className="font-semibold text-[#256c1d]">{CS()}{received.toLocaleString(numLocale())}</p></div>
-                      <div><p className="text-[11px] text-slate-500">Balance</p><p className="font-semibold text-amber-600">{CS()}{balance.toLocaleString(numLocale())}</p></div>
-                    </div>
-                    <div className="flex items-center gap-3 justify-between 2xl:justify-end">
-                      <Badge variant="outline" className={`rounded-full px-3 ${statusColor}`}>{statusLabel}</Badge>
-                      <Allowed when={mayCreate}><Button
-                        variant="outline"
-                        className="h-10 rounded-full px-5 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold"
-                        onClick={() => handleRecordClick(student)}
-                        disabled={balance === 0 && expectedCommission > 0}
-                      >
-                        Log Payout
-                      </Button></Allowed>
-                    </div>
+                    {expanded && (
+                      <div className="border-t border-slate-200/70 px-4 py-3">
+                        {student.commissions.length === 0 ? <p className="text-sm text-muted-foreground py-2">No commission recorded yet</p> : (
+                          <table className="w-full text-sm">
+                            <thead><tr className="text-left text-[11px] uppercase tracking-wider text-slate-500"><th className="py-1.5 pr-3">Date</th><th className="pr-3">Notes</th><th className="text-right">Amount</th></tr></thead>
+                            <tbody>
+                              {student.commissions.map((c) => (
+                                <tr key={c.id} className="border-t border-slate-200/60">
+                                  <td className="py-1.5 pr-3">{new Date(c.dateReceived).toLocaleDateString('en-GB')}</td>
+                                  <td className="pr-3 text-muted-foreground">{c.notes || '—'}</td>
+                                  <td className="text-right font-semibold text-[#256c1d]">{moneyFull(c.amountReceived)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}
-              <ListPagination total={ledger.length} page={currentPage} pageSize={pageSize} onPageChange={setPage} onPageSizeChange={(n) => { setPageSize(n); setPage(1); }} />
+              <ListPagination total={list.total} page={list.page} pageSize={list.pageSize} onPageChange={list.setPage} onPageSizeChange={list.setPageSize} />
             </div>
           )}
         </div>
       </div>
 
-      {/* Record Commission Payment Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="wizard-form max-w-md rounded-[2rem] border-0 bg-white p-6 sm:p-8" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
-          <DialogHeader>
-            <DialogTitle className="text-xl font-semibold tracking-tight">Log Received Commission</DialogTitle>
-          </DialogHeader>
-          {selectedStudent && (() => {
-            const { expectedCommission, received, balance } = calculateCommissionData(selectedStudent);
-            return (
-              <form onSubmit={handleSubmit} className="space-y-4 pt-2">
-                <div className="p-4 rounded-2xl bg-[#f4f6f3] space-y-1">
-                  <p className="text-xs text-muted-foreground">Expected Commission: <span className="font-bold text-foreground">{CS()}{expectedCommission.toLocaleString(numLocale())}</span></p>
-                  <p className="text-xs text-muted-foreground">Already Received: <span className="font-semibold text-[#256c1d]">{CS()}{received.toLocaleString(numLocale())}</span></p>
-                  <p className="text-xs text-muted-foreground">Remaining Balance: <span className="font-semibold text-amber-600">{CS()}{balance.toLocaleString(numLocale())}</span></p>
-                </div>
-
-                <div className="space-y-1">
-                  <Label>Amount Received ({CS()})</Label>
-                  <Input
-                    type="number"
-                    min="1"
-                    max={balance}
-                    placeholder="Enter amount received"
-                    value={formData.amountReceived}
-                    onChange={(e) => setFormData({ ...formData, amountReceived: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <Label>Payment Notes</Label>
-                  <Input
-                    placeholder="e.g. Received via Bank Transfer, Ref# 12345"
-                    value={formData.notes}
-                    onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <Label>Payout Status</Label>
-                  <select
-                    className="w-full h-11 rounded-xl border border-transparent bg-[#f4f6f3] px-3 text-sm outline-none focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20"
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                  >
-                    <option value="received">Received / Cleared</option>
-                    <option value="pending">Pending Clearing</option>
-                  </select>
-                </div>
-
-                <div className="flex gap-2 border-t border-slate-100 pt-4">
-                  <Button type="submit" className="flex-1 h-11 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">Submit Payout</Button>
-                  <Button type="button" variant="outline" className="h-11 px-6 rounded-full" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                </div>
-              </form>
-            );
-          })()}
+        <DialogContent className="wizard-form max-w-md rounded-[2rem] border-0 bg-white p-6 sm:p-8" style={{ fontFamily: 'Urbanist, ui-sans-serif, system-ui, sans-serif' }}>
+          <DialogHeader><DialogTitle className="text-xl font-semibold tracking-tight">Log Received Commission</DialogTitle></DialogHeader>
+          {selected && (
+            <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+              <div className="p-4 rounded-2xl bg-[#f4f6f3] space-y-1">
+                <p className="text-sm font-semibold">{selected.name} <span className="font-normal text-muted-foreground">· {selected.university?.name}</span></p>
+                <p className="text-xs text-muted-foreground">Expected commission: <span className="font-bold text-foreground">{selected.expectedCommission > 0 ? moneyFull(selected.expectedCommission) : 'Not set'}</span></p>
+                <p className="text-xs text-muted-foreground">Already received: <span className="font-semibold text-[#256c1d]">{moneyFull(selected.received)}</span></p>
+              </div>
+              <div className="space-y-1">
+                <Label>Commission Amount ({CS()})</Label>
+                <Input type="number" min="0.01" step="0.01" required value={form.amountReceived} onChange={(e) => setForm({ ...form, amountReceived: e.target.value })} />
+                {amount > 0 && <p className="text-[11px] text-muted-foreground">({amountInWords(amount)})</p>}
+              </div>
+              <div className="space-y-1">
+                <Label>Date Received</Label>
+                <Input type="date" required max={today()} value={form.dateReceived} onChange={(e) => setForm({ ...form, dateReceived: e.target.value })} />
+              </div>
+              <div className="space-y-1">
+                <Label>Notes</Label>
+                <Input maxLength={300} placeholder="e.g. Received via bank transfer, Ref# 12345" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+              </div>
+              <div className="space-y-1">
+                <Label>Status</Label>
+                <select className="w-full h-11 rounded-xl border border-transparent bg-[#f4f6f3] px-3 text-sm outline-none focus:bg-white focus:border-[#54b947]" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+                  <option value="received">Received / Cleared</option>
+                  <option value="pending">Pending Clearing</option>
+                </select>
+              </div>
+              <div className="flex gap-2 border-t border-slate-100 pt-4">
+                <Button type="submit" disabled={saving} className="flex-1 h-11 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">{saving ? 'Saving…' : 'Submit'}</Button>
+                <Button type="button" variant="outline" className="h-11 px-6 rounded-full" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              </div>
+            </form>
+          )}
         </DialogContent>
       </Dialog>
     </div>

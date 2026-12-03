@@ -54,7 +54,8 @@ import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { toast } from 'sonner';
 
-import { CS } from '@/lib/currency';
+import { moneyFull, amountInWords } from '@/lib/currency';
+import { FinanceBalances } from '@/components/finance/FinanceBalances';
 export function ModernFinanceDashboard({ initialTab, onNavigate }: { initialTab?: string, onNavigate?: (tab: string) => void }) {
   const [activeTab, setActiveTab] = useState(initialTab || 'overview');
   const handleNavigate = (tab: string) => {
@@ -259,17 +260,22 @@ function OverviewContent({ onNavigate }: any) {
 
       <FinanceQuickActions onNavigate={onNavigate} />
 
+      <FinanceBalances
+        cash={metrics.cashBalance ?? 0} bank={metrics.bankBalance ?? 0} accounts={data.balances?.accounts || []}
+        bankUpdatedAt={data.balances?.bankUpdatedAt || null} bankUpdatedByName={data.balances?.bankUpdatedByName || null}
+        canUpdate={['finance_admin', 'org_admin', 'superadmin'].includes(user?.role || '')} onUpdated={fetchDashboardData}
+      />
+
       {/* Summary strip */}
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y divide-slate-100 [&>*:nth-child(-n+2)]:border-t-0">
-          <FinanceMetric title="Total Receivables" value={`${CS()}${(metrics.totalReceivables / 1000).toFixed(1)}K`} onClick={() => onNavigate('invoices')} />
-          <FinanceMetric title="Total Collected" value={`${CS()}${(metrics.totalCollected / 1000).toFixed(1)}K`} onClick={() => onNavigate('payments')} />
-          <FinanceMetric title="Cash & Bank Bal" value={`${CS()}${(metrics.cashAndBankBalance / 1000).toFixed(1)}K`} />
-          <FinanceMetric title="Operational Exp" value={`${CS()}${(metrics.operationalExpenses / 1000).toFixed(1)}K`} onClick={() => onNavigate('expenses')} />
-          <FinanceMetric title="Univ Fee Pending" value={`${CS()}${(metrics.universityFeePending / 1000).toFixed(1)}K`} onClick={() => onNavigate('university_fee')} />
-          <FinanceMetric title="Incentive Pending" value={`${CS()}${(metrics.incentivePending / 1000).toFixed(1)}K`} onClick={() => onNavigate('incentive_approval')} />
-          <FinanceMetric title="Payroll Pending" value={`${CS()}${(metrics.payrollPending / 1000).toFixed(1)}K`} onClick={() => onNavigate('payroll')} />
-          <FinanceMetric title="My Target" value={`${CS()}${(metrics.myTargetValue / 1000).toFixed(1)}K`} onClick={() => onNavigate('my_target')} />
+          <FinanceMetric title="Total Receivables" value={moneyFull(metrics.totalReceivables)} sub={`(${amountInWords(metrics.totalReceivables)})`} onClick={() => onNavigate('invoices')} />
+          <FinanceMetric title="Total Collected" value={moneyFull(metrics.totalCollected)} sub={`(${amountInWords(metrics.totalCollected)})`} onClick={() => onNavigate('payments')} />
+          <FinanceMetric title="Operational Exp" value={moneyFull(metrics.operationalExpenses)} sub={`(${amountInWords(metrics.operationalExpenses)})`} onClick={() => onNavigate('expenses')} />
+          <FinanceMetric title="Univ Fee Pending" value={moneyFull(metrics.universityFeePending)} sub={`(${amountInWords(metrics.universityFeePending)})`} onClick={() => onNavigate('university_fee')} />
+          <FinanceMetric title="Incentive Pending" value={moneyFull(metrics.incentivePending)} sub={`(${amountInWords(metrics.incentivePending)})`} onClick={() => onNavigate('incentive_approval')} />
+          <FinanceMetric title="Payroll Pending" value={moneyFull(metrics.payrollPending)} sub={`(${amountInWords(metrics.payrollPending)})`} onClick={() => onNavigate('payroll')} />
+          <FinanceMetric title="My Target" value={moneyFull(metrics.myTargetValue)} sub={`(${amountInWords(metrics.myTargetValue)})`} onClick={() => onNavigate('my_target')} />
         </div>
       </div>
 
@@ -335,7 +341,7 @@ function OverviewContent({ onNavigate }: any) {
                       <p className="text-xs text-muted-foreground">{new Date(c.createdAt).toLocaleDateString()}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold text-[#256c1d]">{CS()}{c.amount}</p>
+                      <p className="font-semibold text-[#256c1d]">{moneyFull(c.amount)}</p>
                       <Badge variant="outline" className="text-[10px] uppercase rounded-full bg-white border-slate-200">{c.paymentMode || c.method || 'PAID'}</Badge>
                     </div>
                   </div>
@@ -359,7 +365,7 @@ function OverviewContent({ onNavigate }: any) {
                       <p className="text-xs text-muted-foreground">{e.employee?.user?.name || e.user?.name || 'Unknown'}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold text-red-600">{CS()}{e.amount}</p>
+                      <p className="font-semibold text-red-600">{moneyFull(e.amount)}</p>
                       <Badge variant="outline" className="text-[10px] uppercase rounded-full bg-white border-slate-200">{e.status}</Badge>
                     </div>
                   </div>
@@ -398,7 +404,7 @@ function FinanceMetric({ title, value, sub, onClick }: any) {
       onClick={onClick}
     >
       <p className="text-sm font-medium text-slate-500">{title}</p>
-      <p className="text-3xl font-semibold tracking-tight text-slate-900 mt-2">{value}</p>
+      <p className="text-2xl xl:text-3xl font-semibold tracking-tight text-slate-900 mt-2 break-words">{value}</p>
       {sub && <p className="text-xs text-muted-foreground mt-2">{sub}</p>}
     </button>
   );

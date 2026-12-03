@@ -139,7 +139,7 @@ export function BankStatementDialog({ account, onClose, onChanged }: Props) {
     }
   };
 
-  const sourceLabel: Record<string, string> = { payment: 'Student payment', expense: 'Expense', manual: 'Manual', transfer: 'Transfer' };
+  const sourceLabel: Record<string, string> = { payment: 'Student payment', expense: 'Expense', manual: 'Manual', transfer: 'Transfer', adjustment: 'Balance update', university: 'University payment' };
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>

@@ -1,3 +1,4 @@
+import { CollectionAgentsPanel } from './CollectionAgentsPanel';
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -33,7 +34,7 @@ export function CollectionsPanel() {
   const maySend = mayOn(user, 'collections', 'send', true);
   const [loading, setLoading] = useState(true);
   const [hasAccess, setHasAccess] = useState(true);
-  const [activePanelTab, setActivePanelTab] = useState<'overview' | 'students' | 'overseers'>('overview');
+  const [activePanelTab, setActivePanelTab] = useState<'overview' | 'students' | 'agents' | 'overseers'>('overview');
   
   // Metrics state
   const [metrics, setMetrics] = useState<any>(null);
@@ -271,6 +272,15 @@ export function CollectionsPanel() {
           )}
         >
           Students Status ({metrics?.studentStats?.total || 0})
+        </button>
+        <button
+          onClick={() => setActivePanelTab('agents')}
+          className={cn(
+            "py-2.5 px-5 text-sm font-semibold rounded-full transition-colors whitespace-nowrap",
+            activePanelTab === 'agents' ? "bg-[#8ae47e] text-[#0b1d14]" : "text-slate-600 hover:bg-[#eaf6e6]"
+          )}
+        >
+          Agent Performance
         </button>
         {metrics?.currentUserOversight?.isAdmin && (
           <button
@@ -730,6 +740,8 @@ export function CollectionsPanel() {
             </Card>
           </div>
         )}
+
+        {activePanelTab === 'agents' && <CollectionAgentsPanel />}
 
         {/* TAB 3: COLLECTION AGENTS (MULTI-SELECT) */}
         {activePanelTab === 'overseers' && metrics?.currentUserOversight?.isAdmin && (

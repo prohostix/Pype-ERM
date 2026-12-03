@@ -1,6 +1,7 @@
 import PDFDocument from 'pdfkit';
 import prisma from '../lib/prisma.js';
 import { findCurrency, getOrgCurrencyCode, pdfSymbol } from './currency.js';
+import { buildFeeSummary, fetchImageBuffer, orgSignature, type FeeSummary } from './receiptSummary.js';
 
 export interface BillReceiptData {
   receiptNo: string;
@@ -40,6 +41,9 @@ export interface BillReceiptData {
   balanceFee?: number;
   balanceDue?: number;
   feeStructureMissing?: boolean;
+  /** Fee lines for a student receipt; absent for partner bills or when no fee is set up */
+  summary?: FeeSummary | null;
+  signature?: { url: string | null; name: string | null };
   organizationId?: string;
   currencyCode?: string;
   status?: string;
@@ -101,6 +105,10 @@ export async function generateReceiptPdfBuffer(data: BillReceiptData | any): Pro
   const curCode = data?.currencyCode || await getOrgCurrencyCode(data?.organizationId);
   const pdfSym = pdfSymbol(curCode);
   const pdfLocale = findCurrency(curCode).locale;
+  const [logoImage, signatureImage] = await Promise.all([
+    fetchImageBuffer(data?.organization?.logo),
+    fetchImageBuffer(data?.signature?.url),
+  ]);
   return new Promise((resolve, reject) => {
     try {
       const doc = new PDFDocument({
@@ -152,46 +160,45 @@ export async function generateReceiptPdfBuffer(data: BillReceiptData | any): Pro
       // ── 1. Header (Exact BillReceiptPanel Design) ─────────────
       let currentY = 30;
 
-      // Organization Letter Badge (or Logo fallback)
-      const badgeSize = 36;
-      doc.roundedRect(leftX, currentY, badgeSize, badgeSize, 8)
-        .fill('#1e40af');
-      doc.fillColor('#ffffff')
-        .font('Helvetica-Bold')
-        .fontSize(18)
-        .text(actualOrgName.charAt(0).toUpperCase(), leftX, currentY + 9, { width: badgeSize, align: 'center' });
+      // Logo (letter badge when there is no usable logo), name and subtitle
+      const badgeSize = 40;
+      let logoDrawn = false;
+      if (logoImage) {
+        try {
+          doc.image(logoImage, leftX, currentY, { fit: [140, badgeSize] });
+          logoDrawn = true;
+        } catch { /* unreadable image: use the badge */ }
+      }
+      let textLeft = leftX;
+      if (logoDrawn) {
+        textLeft = leftX + 150;
+      } else {
+        doc.roundedRect(leftX, currentY, badgeSize, badgeSize, 8).fill('#1e40af');
+        doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(18)
+          .text(actualOrgName.charAt(0).toUpperCase(), leftX, currentY + 11, { width: badgeSize, align: 'center' });
+        textLeft = leftX + badgeSize + 10;
+      }
+      doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(16).text(actualOrgName, textLeft, currentY + 2, { width: rightX - textLeft });
+      doc.fillColor('#64748b').font('Helvetica').fontSize(9)
+        .text(isPartnerInvoice ? 'Academic Partner Bill Receipt' : 'Cash Receipt', textLeft, currentY + 24);
 
-      // Org Name and Subtitle
-      const textLeft = leftX + badgeSize + 10;
-      doc.fillColor('#0f172a')
-        .font('Helvetica-Bold')
-        .fontSize(16)
-        .text(actualOrgName, textLeft, currentY + 2);
-
-      doc.fillColor('#64748b')
-        .font('Helvetica')
-        .fontSize(9)
-        .text(isPartnerInvoice ? 'Academic Partner Bill Receipt' : 'Cash Receipt', textLeft, currentY + 22);
-
-      // Right: Address block
-      const addressLines = data.organization?.address
-        ? data.organization.address.split('\n')
-        : [
-            '2nd Floor Al Madeena Tower, Calicut',
-            'Road Edappal, Malappuram',
-            'Kerala - 679576',
-            'Mob: 9526387777',
-            'Email: info@timseducation.com'
-          ];
-
-      let addrY = currentY;
+      // Office address sits under the logo
+      const addressLines: string[] = data.organization?.address
+        ? String(data.organization.address).split('\n').map((l: string) => l.trim()).filter(Boolean)
+        : [];
+      let addrY = currentY + badgeSize + 6;
       doc.fillColor('#475569').font('Helvetica').fontSize(8);
       addressLines.forEach((line: string) => {
-        doc.text(line.trim(), 290, addrY, { width: 275, align: 'right' });
+        doc.text(line, leftX, addrY, { width: 320 });
         addrY += 11;
       });
+      const contact = [data.organization?.phone && `Mob: ${data.organization.phone}`, data.organization?.email && `Email: ${data.organization.email}`].filter(Boolean).join('   ');
+      if (contact) {
+        doc.text(contact, leftX, addrY, { width: 400 });
+        addrY += 11;
+      }
 
-      currentY = Math.max(currentY + badgeSize + 10, addrY + 6);
+      currentY = addrY + 6;
 
       // Divider line
       doc.moveTo(leftX, currentY).lineTo(rightX, currentY).lineWidth(1.5).strokeColor('#e2e8f0').stroke();
@@ -449,32 +456,38 @@ export async function generateReceiptPdfBuffer(data: BillReceiptData | any): Pro
         doc.fillColor('#0f172a').font('Helvetica-Bold').text('Paid At:', leftX, summaryStartY + 42);
         doc.fillColor('#475569').font('Helvetica').text(payAt, leftX + 85, summaryStartY + 42);
 
-        // Right: Orange Summary Box (#fdf8f6 with #fed7aa border)
-        const orangeBoxHeight = 72;
+        // Right: fee summary. Discount comes off the original fee; every payment comes off the net fee.
+        const fmtAmt = (n: number) => `${pdfSym}${n.toLocaleString(pdfLocale, { minimumFractionDigits: 2 })}`;
+        const sm = data.summary;
+        const rows: Array<{ label: string; value: string; color?: string }> = data.feeStructureMissing || !sm
+          ? [
+              { label: 'Total Fee', value: data.feeStructureMissing ? 'Fee not set up' : fmtAmt(totalFeeAmount), color: '#9a3412' },
+              { label: 'Total Remitted Fee', value: fmtAmt(totalRemittedAmount), color: '#16a34a' },
+            ]
+          : [
+              { label: 'Original Total Fee', value: fmtAmt(sm.originalFee), color: '#9a3412' },
+              ...(sm.discount > 0 ? [{ label: 'Discount', value: `- ${fmtAmt(sm.discount)}`, color: '#16a34a' }] : []),
+              { label: 'Net Fee After Discount', value: fmtAmt(sm.netFee), color: '#9a3412' },
+              { label: 'Initial Payment Received', value: fmtAmt(sm.initialPayment), color: '#334155' },
+              ...(sm.additionalPaid > 0 ? [{ label: 'Additional Payments', value: fmtAmt(sm.additionalPaid), color: '#334155' }] : []),
+              { label: 'Total Amount Paid', value: fmtAmt(sm.totalPaid), color: '#16a34a' },
+            ];
+        const rowH = 15;
+        const orangeBoxHeight = 14 + rows.length * rowH + 24;
         doc.roundedRect(summaryBoxX, summaryStartY, summaryBoxWidth, orangeBoxHeight, 6).fillAndStroke('#fdf8f6', '#fed7aa');
-
-        // Row 1: Total Fee
-        doc.fillColor('#c2410c').font('Helvetica-Bold').fontSize(8.5).text('Total Fee', summaryBoxX + 12, summaryStartY + 10);
-        const totalFeeDisplay = data.feeStructureMissing ? 'Fee not set up' : `${pdfSym}${totalFeeAmount.toLocaleString(pdfLocale, { minimumFractionDigits: 2 })}`;
-        doc.fillColor('#9a3412').font('Helvetica-Bold').fontSize(9).text(totalFeeDisplay, summaryBoxX + 100, summaryStartY + 10, { width: 128, align: 'right' });
-
-        // Dashed divider 1
-        doc.moveTo(summaryBoxX + 12, summaryStartY + 25).lineTo(summaryBoxX + summaryBoxWidth - 12, summaryStartY + 25).lineWidth(0.8).dash(3, { space: 2 }).strokeColor('#fdba74').stroke();
+        let by = summaryStartY + 9;
+        rows.forEach((r) => {
+          doc.fillColor('#475569').font('Helvetica-Bold').fontSize(8).text(r.label, summaryBoxX + 12, by);
+          doc.fillColor(r.color || '#0f172a').font('Helvetica-Bold').fontSize(8.5).text(r.value, summaryBoxX + 110, by, { width: 118, align: 'right' });
+          by += rowH;
+        });
+        doc.moveTo(summaryBoxX + 12, by).lineTo(summaryBoxX + summaryBoxWidth - 12, by).lineWidth(0.8).dash(3, { space: 2 }).strokeColor('#fdba74').stroke();
         doc.undash();
-
-        // Row 2: Total Remitted Fee
-        doc.fillColor('#16a34a').font('Helvetica-Bold').fontSize(8.5).text('Total Remitted Fee', summaryBoxX + 12, summaryStartY + 31);
-        doc.text(`${pdfSym}${totalRemittedAmount.toLocaleString(pdfLocale, { minimumFractionDigits: 2 })}`, summaryBoxX + 100, summaryStartY + 31, { width: 128, align: 'right' });
-
-        // Dashed divider 2
-        doc.moveTo(summaryBoxX + 12, summaryStartY + 46).lineTo(summaryBoxX + summaryBoxWidth - 12, summaryStartY + 46).lineWidth(0.8).dash(3, { space: 2 }).strokeColor('#fdba74').stroke();
-        doc.undash();
-
-        // Row 3: Balance Fee
-        doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(8.5).text('BALANCE FEE', summaryBoxX + 12, summaryStartY + 53);
-        const balanceColor = balanceFeeAmount <= 0 ? '#16a34a' : '#ef4444';
-        const balanceDisplay = data.feeStructureMissing ? '—' : `${pdfSym}${balanceFeeAmount.toLocaleString(pdfLocale, { minimumFractionDigits: 2 })}`;
-        doc.fillColor(balanceColor).font('Helvetica-Bold').fontSize(11).text(balanceDisplay, summaryBoxX + 100, summaryStartY + 51, { width: 128, align: 'right' });
+        by += 7;
+        doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(8.5).text('BALANCE FEE', summaryBoxX + 12, by + 2);
+        const balanceNow = sm && !data.feeStructureMissing ? sm.balance : balanceFeeAmount;
+        doc.fillColor(balanceNow <= 0 ? '#16a34a' : '#ef4444').font('Helvetica-Bold').fontSize(11)
+          .text(data.feeStructureMissing ? '—' : fmtAmt(balanceNow), summaryBoxX + 100, by, { width: 128, align: 'right' });
 
         currentY = Math.max(summaryStartY + orangeBoxHeight + 20, 720);
       }
@@ -487,11 +500,22 @@ export async function generateReceiptPdfBuffer(data: BillReceiptData | any): Pro
 
       // Left: Disclaimer
       doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(8.5).text('NB: Fee is not refundable.', leftX, currentY);
-      doc.fillColor('#64748b').font('Helvetica').fontSize(7.5).text('This is a computer-generated receipt and does not require a physical signature.', leftX, currentY + 12);
+      doc.fillColor('#64748b').font('Helvetica').fontSize(7.5).text(
+        signatureImage
+          ? 'This is a computer-generated receipt and carries the authorized signature.'
+          : 'This is a computer-generated receipt and does not require a physical signature.', leftX, currentY + 12, { width: 300 });
 
-      // Right: Signature Title
-      doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(8.5).text('Received / Authorized by:', 360, currentY, { width: 205, align: 'right' });
-      doc.fillColor('#475569').font('Helvetica-Oblique').fontSize(8).text('Finance Officer / Accountant', 360, currentY + 12, { width: 205, align: 'right' });
+      // Right: authorized signature
+      let signY = currentY;
+      if (signatureImage) {
+        try {
+          doc.image(signatureImage, rightX - 120, currentY, { fit: [120, 34], align: 'right' });
+          signY = currentY + 36;
+        } catch { /* unreadable image: leave the line blank */ }
+      }
+      doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(8.5).text('Authorized Signatory', 360, signY, { width: 205, align: 'right' });
+      doc.fillColor('#475569').font('Helvetica-Oblique').fontSize(8)
+        .text(data.signature?.name || 'Finance Officer / Accountant', 360, signY + 12, { width: 205, align: 'right' });
 
       doc.end();
     } catch (err) {
@@ -626,6 +650,7 @@ export async function getReceiptData(id: string): Promise<BillReceiptData | null
 
   // Student Payment History across invoices
   const studentPaymentHistory: any[] = [];
+  let initialPaymentReceived = 0;
   if (actualStudentId) {
     const schedules = await prisma.paymentSchedule.findMany({ where: { studentId: actualStudentId } });
     if (schedules.length > 0) {
@@ -664,6 +689,7 @@ export async function getReceiptData(id: string): Promise<BillReceiptData | null
       .filter((e: any) => !['dropped', 'rejected', 'cancelled'].includes(e.status) && (!receiptProgramId || e.programId === receiptProgramId));
     for (const enr of studentEnrollments) {
       if (enr.initialPaymentAmount && enr.initialPaymentAmount > 0) {
+        initialPaymentReceived += enr.initialPaymentAmount;
         const alreadyExists = studentPaymentHistory.some(p => Math.abs(p.amount - (enr.initialPaymentAmount || 0)) < 0.01);
         if (!alreadyExists) {
           studentPaymentHistory.unshift({
@@ -833,6 +859,11 @@ export async function getReceiptData(id: string): Promise<BillReceiptData | null
     balanceFee: Math.max(0, overallProgramFee - overallPaid),
     balanceDue: Math.max(0, invoice.total - invoice.payments.reduce((s, p) => s + p.amount, 0)),
     feeStructureMissing,
+    summary: feeStructureMissing ? null : buildFeeSummary({
+      originalFee: totalFee, discount: actualStudent?.discountAmount, discountReason: actualStudent?.discountReason,
+      initialPayment: initialPaymentReceived, totalPaid: overallPaid,
+    }),
+    signature: orgSignature(invoice.organization),
     status: invoice.status,
     items: invoice.items as any,
     payments: invoice.payments,

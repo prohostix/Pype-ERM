@@ -26,6 +26,8 @@ export function OrganizationSettingsPanel() {
     phone: '',
     address: '',
     logo: '',
+    signatureUrl: '',
+    signatoryName: '',
     enrollmentApprovalFlow: 'direct',
     admissionPrefix: ''
   });
@@ -59,6 +61,8 @@ export function OrganizationSettingsPanel() {
           phone: org.phone || '',
           address: org.address || '',
           logo: org.logo || '',
+          signatureUrl: (org.metadata as any)?.signatureUrl || '',
+          signatoryName: (org.metadata as any)?.signatoryName || '',
           enrollmentApprovalFlow: (org.metadata as any)?.enrollmentApprovalFlow || 'direct',
           admissionPrefix: (org.metadata as any)?.admissionPrefix || ''
         });
@@ -96,6 +100,25 @@ export function OrganizationSettingsPanel() {
     }
   };
 
+  const handleSignaturePick = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    // The receipt PDF can only draw PNG or JPG
+    if (!/^image\/(png|jpe?g)$/.test(file.type)) {
+      toast.error('Signature must be a PNG or JPG image');
+      return;
+    }
+    const toastId = toast.loading('Uploading signature...');
+    try {
+      const url = await uploadFormFile(file);
+      setFormData(prev => ({ ...prev, signatureUrl: url }));
+      toast.success('Signature uploaded. Press Save Settings to keep it.', { id: toastId });
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to upload signature', { id: toastId });
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -124,6 +147,7 @@ export function OrganizationSettingsPanel() {
   }
 
   const logoUrl = api.getFileUrl(formData.logo);
+  const signatureUrl = api.getFileUrl(formData.signatureUrl);
 
   return (
     <div className="space-y-6 wizard-form max-w-4xl">
@@ -156,6 +180,27 @@ export function OrganizationSettingsPanel() {
               </Label>
               <input id="logo-input" type="file" className="hidden" accept="image/*" onChange={handleLogoPick} />
               <LogoCropDialog file={cropFile} onCancel={() => setCropFile(null)} onDone={uploadLogo} />
+            </div>
+          </div>
+
+          {/* Receipt signature */}
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div className="w-28 h-28 rounded-3xl border-2 border-dashed border-[#cfe9c9] bg-[#f4f6f3] flex items-center justify-center overflow-hidden shrink-0">
+              {signatureUrl ? <img src={signatureUrl} alt="Signature" className="w-full h-full object-contain p-2" /> : <span className="text-xs text-muted-foreground">No signature</span>}
+            </div>
+            <div className="space-y-2 text-center sm:text-left flex-1 pt-2">
+              <h3 className="text-base font-semibold">Authorized Signature</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Printed on every student receipt. Use a PNG or JPG with a plain or transparent background.</p>
+              <div className="flex flex-wrap items-center gap-2 justify-center sm:justify-start">
+                <Label htmlFor="signature-input" className="cursor-pointer">
+                  <div className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-[#cfe9c9] bg-white text-[#256c1d] text-sm font-semibold hover:bg-[#eaf6e6] transition-colors">
+                    <Upload className="w-4 h-4" /> {signatureUrl ? 'Change Signature' : 'Upload Signature'}
+                  </div>
+                </Label>
+                {signatureUrl && <Button type="button" variant="ghost" className="h-10 rounded-full text-red-600" onClick={() => setFormData({ ...formData, signatureUrl: '' })}>Remove</Button>}
+              </div>
+              <input id="signature-input" type="file" className="hidden" accept="image/png,image/jpeg" onChange={handleSignaturePick} />
+              <Input className="max-w-sm" maxLength={80} value={formData.signatoryName} onChange={e => setFormData({ ...formData, signatoryName: e.target.value })} placeholder="Signatory name and title, e.g. Accounts Manager" />
             </div>
           </div>
 

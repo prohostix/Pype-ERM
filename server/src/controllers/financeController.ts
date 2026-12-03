@@ -249,6 +249,23 @@ const paymentTargetError = async (req: PageRequest): Promise<string | null> => {
   return null;
 };
 
+/** The optional "collected by" agent of a receipt: blank, or one of the organization's appointed Collection Agents. */
+const readCollectedBy = async (organizationId: string, value: unknown): Promise<string | null | 'invalid'> => {
+  if (value === undefined || value === null || value === '') return null;
+  const agent = await prisma.collectionOverseer.findFirst({ where: { organizationId, userId: String(value) }, select: { userId: true } });
+  return agent ? agent.userId : 'invalid';
+};
+
+// GET /finance/collection-agents : the people a receipt can be credited to
+export const getCollectionAgentOptions = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const rows = await prisma.collectionOverseer.findMany({
+    where: { organizationId: req.user.organizationId, user: { status: 'active' } },
+    select: { user: { select: { id: true, name: true } } },
+    take: 200,
+  });
+  res.json({ success: true, data: rows.map((r) => r.user).sort((a, b) => a.name.localeCompare(b.name)) });
+});
+
 export const createPayment = asyncHandler(async (req: PageRequest, res: Response) => {
   const denied = await paymentTargetError(req);
   if (denied) {
@@ -390,9 +407,16 @@ export const createPayment = asyncHandler(async (req: PageRequest, res: Response
     }
   }
 
+  const collectedBy = await readCollectedBy(req.user.organizationId, req.body.collectedBy);
+  if (collectedBy === 'invalid') {
+    res.status(400).json({ success: false, message: 'Choose one of the appointed collection agents' });
+    return;
+  }
+
   const payment = await prisma.$transaction(async (tx) => {
     const created = await tx.paymentEntry.create({
       data: {
+        collectedBy,
         amount: Number(req.body.amount),
         method: req.body.method || 'cash',
         referenceNo: req.body.referenceNo || null,
@@ -498,6 +522,14 @@ export const updatePayment = asyncHandler(async (req: AuthRequest, res: Response
   }
   const { amount, method, referenceNo, notes, date, paymentDate, receivedAt } = req.body;
   const updateData: any = {};
+  if (req.body.collectedBy !== undefined) {
+    const collectedBy = await readCollectedBy(req.user.organizationId, req.body.collectedBy);
+    if (collectedBy === 'invalid') {
+      res.status(400).json({ success: false, message: 'Choose one of the appointed collection agents' });
+      return;
+    }
+    updateData.collectedBy = collectedBy;
+  }
   if (amount !== undefined) updateData.amount = Number(amount);
   if (method !== undefined) updateData.method = method;
   if (referenceNo !== undefined) updateData.referenceNo = referenceNo;
@@ -563,28 +595,40 @@ export const getPostingAccounts = asyncHandler(async (req: AuthRequest, res: Res
 
 // Expenses
 export const getExpenses = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const where: any = { organizationId: req.user.organizationId };
+  const organizationId = req.user.organizationId;
+  const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '10'), 10) || 10));
+  const search = String(req.query.search || '').trim().slice(0, 100);
+  const scope: any = { organizationId };
   // Branch-level isolation
   const globalRoles = ['superadmin', 'org_admin', 'ceo', 'general_manager'];
   if (!globalRoles.includes(req.user.role) && req.user.branchId) {
-    where.user = { branchId: req.user.branchId };
+    scope.user = { branchId: req.user.branchId };
   }
-  if (req.query.status) {
-    where.status = req.query.status as any;
-  }
-  if (req.query.category) {
-    where.category = req.query.category as string;
-  }
-  const expenses = await prisma.expenseClaim.findMany({
-    where,
-    include: {
-      user: {
-        select: { id: true, name: true, email: true }
-      }
-    },
-    orderBy: { createdAt: 'desc' }
-  });
-  res.json({ success: true, count: expenses.length, data: expenses });
+  const contains = { contains: search, mode: 'insensitive' as const };
+  const where: any = {
+    ...scope,
+    ...(req.query.status && { status: req.query.status as any }),
+    ...(req.query.category && { category: String(req.query.category) }),
+    ...(req.query.expenseType && { expenseType: String(req.query.expenseType) }),
+    ...(search && { OR: [{ description: contains }, { category: contains }, { user: { name: contains } }] }),
+  };
+  const [expenses, total, byStatus] = await Promise.all([
+    prisma.expenseClaim.findMany({
+      where,
+      select: {
+        id: true, amount: true, category: true, expenseType: true, description: true, receipts: true, status: true,
+        remarks: true, submittedAt: true, employeeId: true, user: { select: { id: true, name: true } },
+      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.expenseClaim.count({ where }),
+    prisma.expenseClaim.groupBy({ by: ['status'], where: scope, _count: { _all: true } }),
+  ]);
+  const counts = Object.fromEntries(byStatus.map((g) => [g.status, g._count._all]));
+  res.json({ success: true, count: expenses.length, total, counts, data: expenses });
 });
 export const getExpense = asyncHandler(async (req: AuthRequest, res: Response) => {
   const expense = await prisma.expenseClaim.findFirst({
@@ -611,10 +655,22 @@ const parseExpenseDate = (value: unknown): Date | null | 'invalid' => {
   return d;
 };
 
+/** Checks the category, type and bill list of a claim. Returns a message when something is wrong. */
+const expenseFieldProblem = async (p: { organizationId: string; category?: unknown; expenseType?: unknown; receipts?: unknown; keepCategory?: string }): Promise<string | null> => {
+  if (p.category !== undefined && p.category !== p.keepCategory && !(await categoryAllowed(p.organizationId, String(p.category)))) return 'Choose a category from the list';
+  if (p.expenseType !== undefined && p.expenseType !== '' && p.expenseType !== null && !isKnownType(String(p.expenseType))) return 'Choose an expense type from the list';
+  if (p.receipts !== undefined) {
+    if (!Array.isArray(p.receipts) || p.receipts.length > 5) return 'Attach up to 5 bills';
+    // New bills must come from the bill upload; older receipt links are kept as they are
+    if (p.receipts.some((r) => typeof r !== 'string' || !(BILL_KEY.test(r) || r.startsWith('/uploads/') || /^https?:\/\//.test(r)))) return 'A bill file is not valid';
+  }
+  return null;
+};
+
 const mayApproveExpenses = (req: PageRequest): boolean => can(req.access!, 'expenses', 'approve');
 
 export const createExpense = asyncHandler(async (req: PageRequest, res: Response) => {
-  const { amount, category, description, title, receipts, receiptUrl, status, remarks } = req.body;
+  const { amount, category, expenseType, description, title, receipts, receiptUrl, status, remarks } = req.body;
 
   if (amount === undefined || amount === null || isNaN(Number(amount))) {
     res.status(400).json({ success: false, message: 'Valid amount is required' });
@@ -626,12 +682,22 @@ export const createExpense = asyncHandler(async (req: PageRequest, res: Response
     res.status(400).json({ success: false, message: 'Expense date must be a valid date that is not in the future' });
     return;
   }
+  if (!(Number(amount) > 0) || Number(amount) > 1e10) {
+    res.status(400).json({ success: false, message: 'Amount must be greater than zero' });
+    return;
+  }
+  const problem = await expenseFieldProblem({ organizationId: req.user.organizationId, category, expenseType, receipts });
+  if (problem) {
+    res.status(400).json({ success: false, message: problem });
+    return;
+  }
 
   const expense = await prisma.expenseClaim.create({
     data: {
       ...(expenseDate ? { submittedAt: expenseDate } : {}),
       amount: Number(amount),
       category: category || 'other',
+      ...(expenseType ? { expenseType } : {}),
       description: description || title || '',
       receipts: receipts || (receiptUrl ? [receiptUrl] : []),
       // Only an approver may file a claim that is already decided, or file it for someone else
@@ -649,7 +715,7 @@ export const updateExpense = asyncHandler(async (req: PageRequest, res: Response
     res.status(404).json({ success: false, message: 'Expense not found' });
     return;
   }
-  const { title, description, amount, category, receipts, receiptUrl, status, remarks } = req.body;
+  const { title, description, amount, category, expenseType, receipts, receiptUrl, status, remarks } = req.body;
   if (!mayApproveExpenses(req)) {
     const refusal = status !== undefined && status !== exists.status ? 'Only an approver can change the status of an expense'
       : exists.status !== 'pending' ? 'Only an approver can change an expense that has been decided'
@@ -669,7 +735,22 @@ export const updateExpense = asyncHandler(async (req: PageRequest, res: Response
     res.status(400).json({ success: false, message: 'Use Mark as paid to pay an expense' });
     return;
   }
+  const problem = await expenseFieldProblem({ organizationId: req.user.organizationId, category, expenseType, receipts, keepCategory: exists.category });
+  if (problem) {
+    res.status(400).json({ success: false, message: problem });
+    return;
+  }
+  if (amount !== undefined && (!(Number(amount) > 0) || Number(amount) > 1e10)) {
+    res.status(400).json({ success: false, message: 'Amount must be greater than zero' });
+    return;
+  }
+  // The bill is evidence for the decision: once decided, only an approver may swap it
+  if (receipts !== undefined && exists.status !== 'pending' && !mayApproveExpenses(req)) {
+    res.status(403).json({ success: false, message: 'The bill cannot be changed after the expense is decided' });
+    return;
+  }
   const updateData: any = {};
+  if (expenseType !== undefined) updateData.expenseType = expenseType || null;
   if (description !== undefined) updateData.description = description;
   else if (title !== undefined) updateData.description = title;
   if (amount !== undefined) updateData.amount = Number(amount);
@@ -728,6 +809,8 @@ export const approveExpense = asyncHandler(async (req: PageRequest, res: Respons
   res.json({ success: true, data: expense });
 });
 
+import { BILL_KEY, isKnownType } from '../utils/expenseCategories.js';
+import { categoryAllowed } from './expenseCategoryController.js';
 import { handleTargetRollup, syncParentTargets } from '../utils/targetUtils.js';
 import { invoiceScope, type AccessRequest } from '../access/guard.js';
 import { can } from '../access/resolve.js';
@@ -1304,119 +1387,6 @@ const studentIsReachable = async (req: PageRequest, studentId: string): Promise<
     },
     select: { id: true }
   }));
-
-export const getUniversityCommissions = asyncHandler(async (req: PageRequest, res: Response) => {
-  const organizationId = req.user.organizationId;
-  const students = await prisma.student.findMany({
-    where: {
-      organizationId,
-      ...(req.ownBranchOnly && studentBranchWhere(req.user.branchId)),
-    },
-    include: {
-      program: {
-        include: {
-          university: true,
-          feeStructures: {
-            where: {
-              organizationId
-            }
-          }
-        }
-      },
-      commissions: true
-    },
-    orderBy: {
-      createdAt: 'desc'
-    }
-  });
-
-  res.json({ success: true, data: withoutPasswords(req, students as any[]) });
-});
-
-export const recordUniversityCommission = asyncHandler(async (req: PageRequest, res: Response) => {
-  const organizationId = req.user.organizationId;
-  const { studentId, universityId, amountReceived, notes, status } = req.body;
-
-  if (!studentId || !universityId || amountReceived === undefined) {
-    res.status(400).json({ success: false, message: 'Missing required fields' });
-    return;
-  }
-
-  if (!(await studentIsReachable(req, studentId))) {
-    res.status(404).json({ success: false, message: 'Student not found' });
-    return;
-  }
-
-  const commission = await prisma.universityCommission.create({
-    data: {
-      organizationId,
-      studentId,
-      universityId,
-      amountReceived: parseFloat(amountReceived),
-      status: status || 'received',
-      notes: notes || '',
-      dateReceived: new Date()
-    }
-  });
-
-  res.status(201).json({ success: true, data: commission });
-});
-
-export const getUniversityPayments = asyncHandler(async (req: PageRequest, res: Response) => {
-  const organizationId = req.user.organizationId;
-  const students = await prisma.student.findMany({
-    where: {
-      organizationId,
-      ...(req.ownBranchOnly && studentBranchWhere(req.user.branchId)),
-    },
-    include: {
-      program: {
-        include: {
-          university: true,
-          feeStructures: {
-            where: {
-              organizationId
-            }
-          }
-        }
-      },
-      universityPayments: true
-    },
-    orderBy: {
-      createdAt: 'desc'
-    }
-  });
-
-  res.json({ success: true, data: withoutPasswords(req, students as any[]) });
-});
-
-export const recordUniversityPayment = asyncHandler(async (req: PageRequest, res: Response) => {
-  const organizationId = req.user.organizationId;
-  const { studentId, universityId, amountPaid, notes, status } = req.body;
-
-  if (!studentId || !universityId || amountPaid === undefined) {
-    res.status(400).json({ success: false, message: 'Missing required fields' });
-    return;
-  }
-
-  if (!(await studentIsReachable(req, studentId))) {
-    res.status(404).json({ success: false, message: 'Student not found' });
-    return;
-  }
-
-  const payment = await prisma.universityPayment.create({
-    data: {
-      organizationId,
-      studentId,
-      universityId,
-      amountPaid: Number(amountPaid),
-      notes,
-      status: status || 'paid'
-    }
-  });
-
-  res.json({ success: true, data: payment });
-});
 
 // Collection Report
 export const getCollectionReport = asyncHandler(async (req: PageRequest, res: Response) => {

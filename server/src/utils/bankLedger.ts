@@ -78,7 +78,7 @@ interface Post {
   entryDate: Date;
   description: string;
   reference?: string | null;
-  sourceType: 'payment' | 'expense' | 'manual' | 'transfer';
+  sourceType: 'payment' | 'expense' | 'manual' | 'transfer' | 'adjustment' | 'university';
   sourceId?: string | null;
   transferId?: string | null;
   userId: string;
@@ -161,4 +161,50 @@ export const postPaymentLedger = async (
     description: `Enrollment payment ${payment.method}`, reference: payment.referenceNo,
     sourceType: 'payment', sourceId: payment.id, userId, reason,
   });
+};
+
+/** Who last set each account's balance by hand, and when. Taken from the latest live adjustment line. */
+export const lastAdjustments = async (organizationId: string, accountIds: string[]) => {
+  const result = new Map<string, { at: Date; by: string; byName: string | null }>();
+  if (!accountIds.length) return result;
+  const rows = await prisma.bankLedgerEntry.findMany({
+    where: { organizationId, accountId: { in: accountIds }, sourceType: 'adjustment', reversedAt: null },
+    select: { accountId: true, createdAt: true, createdBy: true },
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    take: 500,
+  });
+  for (const r of rows) if (!result.has(r.accountId)) result.set(r.accountId, { at: r.createdAt, by: r.createdBy, byName: null });
+  const users = await prisma.user.findMany({
+    where: { id: { in: [...new Set([...result.values()].map((v) => v.by))] } },
+    select: { id: true, name: true },
+  });
+  const names = new Map(users.map((u) => [u.id, u.name]));
+  for (const v of result.values()) v.byName = names.get(v.by) ?? null;
+  return result;
+};
+
+/** Cash and bank balances for the dashboard, each account with its last manual update. */
+export const balanceSummary = async (organizationId: string) => {
+  const accounts = await prisma.orgBankAccount.findMany({
+    where: { organizationId, isActive: true },
+    select: { id: true, accountName: true, bankName: true, accountNumber: true, kind: true, isPrimary: true, openingBalance: true, openingDate: true },
+    orderBy: [{ kind: 'desc' }, { isPrimary: 'desc' }, { bankName: 'asc' }, { id: 'asc' }],
+    take: 100,
+  });
+  const [balances, adjusted] = await Promise.all([balancesFor(organizationId, accounts), lastAdjustments(organizationId, accounts.map((a) => a.id))]);
+  const rows = accounts.map((a) => {
+    const last = adjusted.get(a.id);
+    return {
+      id: a.id, kind: a.kind, isPrimary: a.isPrimary, bankName: a.bankName, accountName: a.accountName,
+      accountNumber: a.accountNumber, balance: balances.get(a.id) ?? 0,
+      updatedAt: last?.at ?? null, updatedByName: last?.byName ?? null,
+    };
+  });
+  const sum = (kind: string) => money(rows.filter((r) => r.kind === kind).reduce((t, r) => t + r.balance, 0));
+  const bankRows = rows.filter((r) => r.kind === 'bank');
+  const latest = bankRows.filter((r) => r.updatedAt).sort((a, b) => +b.updatedAt! - +a.updatedAt!)[0];
+  return {
+    cash: sum('cash'), bank: sum('bank'), accounts: rows,
+    bankUpdatedAt: latest?.updatedAt ?? null, bankUpdatedByName: latest?.updatedByName ?? null,
+  };
 };

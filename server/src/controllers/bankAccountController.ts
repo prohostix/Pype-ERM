@@ -179,7 +179,7 @@ const statementWhere = (accountId: string, organizationId: string, query: any) =
   return {
     organizationId, accountId,
     ...(['in', 'out'].includes(query.direction) && { direction: query.direction }),
-    ...(['payment', 'expense', 'manual', 'transfer'].includes(query.sourceType) && { sourceType: query.sourceType }),
+    ...(['payment', 'expense', 'manual', 'transfer', 'adjustment', 'university'].includes(query.sourceType) && { sourceType: query.sourceType }),
     ...(query.includeReversed !== 'true' && { reversedAt: null }),
     ...((from || to) && { entryDate: { ...(from && { gte: from }), ...(to && { lte: to }) } }),
     ...(search && { OR: [{ description: contains }, { reference: contains }] }),
@@ -343,4 +343,43 @@ export const reverseManualEntry = asyncHandler(async (req: AuthRequest, res: Res
   const reason = text(req.body?.reason) || 'Reversed';
   await reverseEntries(prisma, entry.transferId ? { organizationId, transferId: entry.transferId } : { id: entry.id }, req.user.id, reason);
   res.json({ success: true });
+});
+
+/**
+ * Sets a bank account to the balance the person read off the bank. Nothing is overwritten: the gap
+ * between the entered figure and the ledger is posted as an "adjustment" line, so the statement still adds up.
+ */
+export const setBankBalance = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const organizationId = req.user.organizationId;
+  const target = Number(req.body.balance);
+  const seen = req.body.expectedBalance === undefined ? null : Number(req.body.expectedBalance);
+  if (req.body.balance === '' || req.body.balance === null || !Number.isFinite(target) || Math.abs(target) > 1e12) {
+    res.status(400).json({ success: false, message: 'Enter the balance as a number' });
+    return;
+  }
+  const note = text(req.body.note) || null;
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      const account = await tx.orgBankAccount.findFirst({ where: { id: req.params.id, organizationId } });
+      if (!account) throw Object.assign(new LedgerError('Bank account not found'), { status: 404 });
+      if (account.kind !== 'bank') throw new LedgerError('Only bank accounts can be updated here');
+      if (!account.isActive) throw new LedgerError('This account is inactive');
+      const current = (await balancesFor(organizationId, [account])).get(account.id) ?? 0;
+      // Someone moved money since the screen was loaded: ask them to look again
+      if (seen !== null && Number.isFinite(seen) && money(seen) !== current) {
+        throw Object.assign(new LedgerError('The balance changed since you opened this. Refresh and try again.'), { status: 409 });
+      }
+      const diff = money(money(target) - current);
+      if (diff === 0) return { changed: false, balance: current };
+      await postEntry(tx, {
+        organizationId, accountId: account.id, direction: diff > 0 ? 'in' : 'out', amount: Math.abs(diff), entryDate: new Date(),
+        description: `Balance updated to ${money(target)}${note ? `: ${note}` : ''}`, reference: note,
+        sourceType: 'adjustment', userId: req.user.id,
+      });
+      return { changed: true, balance: money(target) };
+    });
+    res.json({ success: true, data: result });
+  } catch (err) {
+    if (!fail(res, err)) throw err;
+  }
 });

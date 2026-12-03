@@ -1,3 +1,4 @@
+import { CollectionsPanel } from '@/components/panels/CollectionsPanel';
 import { MyProfilePanel } from '@/components/panels/MyProfilePanel';
 import { PageLoader } from '@/components/ui/page-loader';
 import { useState, useEffect, type ReactElement } from 'react';
@@ -119,6 +120,7 @@ export function Dashboard({ onNavigateToTable, useDepartmentDashboard, initialTa
 
   // Branch managers always get the branch dashboard — skip all other routing
   if (isBranchManager) {
+    if (initialTab === 'collections') return <CollectionsPanel />;
     return ai('branch', <ModernBranchManagerDashboard initialTab={initialTab} onNavigate={onNavigateToTable} />);
   }
 
@@ -127,6 +129,15 @@ export function Dashboard({ onNavigateToTable, useDepartmentDashboard, initialTa
     return (
       <PageLoader label="Loading your dashboard" />
     );
+  }
+
+  // A Collection Agent of any role opens the Collections panel itself. Only some dashboards have a Collections tab
+  // of their own (Organisation Admin, CEO, Collections, the plain employee dashboard); the server decides who may see it.
+  if (initialTab === 'collections') {
+    const hasOwnTab = ['org_admin', 'ceo', 'general_manager', 'superadmin', 'collections', 'collections_admin', 'finance_admin', 'finance_sub_admin', 'finance'].includes(user?.role || '');
+    const employeeWithOwnTab = user?.role === 'employee' && (!useDepartmentDashboard || !departmentType
+      || (hasSubDept ? ['collections', 'ceo', 'general_manager'].includes(departmentType) : !['sales', 'data_entry'].includes(departmentType)));
+    if (!hasOwnTab && !employeeWithOwnTab) return <CollectionsPanel />;
   }
 
   // Route employees to department-specific dashboards

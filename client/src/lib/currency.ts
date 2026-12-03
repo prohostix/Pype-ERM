@@ -46,3 +46,70 @@ export const compactMoney = (n: number, digits = 2): string => {
   }
   return `${sign}${s}${Math.round(v).toLocaleString(current.locale)}`;
 };
+
+/** Full amount, never shortened: "₹15,83,500" (up to 2 decimals, so paise are not lost). */
+export const moneyFull = (n: number | string | null | undefined) =>
+  money(n, { maximumFractionDigits: 2 });
+
+const ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve',
+  'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+const below100 = (n: number) => (n < 20 ? ONES[n] : `${TENS[Math.floor(n / 10)]}${n % 10 ? ` ${ONES[n % 10]}` : ''}`);
+const below1000 = (n: number) => {
+  const h = Math.floor(n / 100);
+  const r = n % 100;
+  return [h ? `${ONES[h]} Hundred` : '', below100(r)].filter(Boolean).join(' ');
+};
+
+/** Whole number in words. Indian grouping (Lakh, Crore) for en-IN, otherwise Thousand, Million, Billion. */
+const wholeInWords = (n: number, indian: boolean): string => {
+  if (n === 0) return 'Zero';
+  const parts: string[] = [];
+  let rest = n;
+  if (indian) {
+    const crore = Math.floor(rest / 1e7);
+    // Crores beyond 99 are said as "N Crore" with N in hundreds (e.g. 125 Crore)
+    if (crore) parts.push(`${wholeInWords(crore, true)} Crore`);
+    rest %= 1e7;
+    const lakh = Math.floor(rest / 1e5);
+    if (lakh) parts.push(`${below100(lakh)} Lakh`);
+    rest %= 1e5;
+    const thousand = Math.floor(rest / 1e3);
+    if (thousand) parts.push(`${below100(thousand)} Thousand`);
+    rest %= 1e3;
+  } else {
+    for (const [size, name] of [[1e12, 'Trillion'], [1e9, 'Billion'], [1e6, 'Million'], [1e3, 'Thousand']] as const) {
+      const chunk = Math.floor(rest / size);
+      if (chunk) parts.push(`${below1000(chunk)} ${name}`);
+      rest %= size;
+    }
+  }
+  if (rest) parts.push(below1000(rest));
+  return parts.join(' ');
+};
+
+const UNITS: Record<string, [string, string]> = {
+  INR: ['Rupees', 'Paise'], NPR: ['Rupees', 'Paisa'], LKR: ['Rupees', 'Cents'], PKR: ['Rupees', 'Paisa'],
+  USD: ['Dollars', 'Cents'], AUD: ['Dollars', 'Cents'], CAD: ['Dollars', 'Cents'], SGD: ['Dollars', 'Cents'], NZD: ['Dollars', 'Cents'],
+  EUR: ['Euro', 'Cents'], GBP: ['Pounds', 'Pence'], AED: ['Dirhams', 'Fils'], SAR: ['Riyals', 'Halalas'],
+};
+
+/**
+ * "Fifteen Lakh Eighty Three Thousand Five Hundred Rupees Only" for the organisation currency.
+ * Paise are included when present. Negative amounts start with "Minus".
+ */
+export const amountInWords = (value: number | string | null | undefined): string => {
+  const num = Math.round((Number(value) || 0) * 100) / 100;
+  const abs = Math.abs(num);
+  const whole = Math.floor(abs);
+  const minor = Math.round((abs - whole) * 100);
+  const [major, minorName] = UNITS[current.code] || [current.code, 'Cents'];
+  const indian = current.locale === 'en-IN';
+  const text = [
+    `${wholeInWords(whole, indian)} ${major}`,
+    minor ? `and ${wholeInWords(minor, indian)} ${minorName}` : '',
+    'Only',
+  ].filter(Boolean).join(' ');
+  return num < 0 ? `Minus ${text}` : text;
+};

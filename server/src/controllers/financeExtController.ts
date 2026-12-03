@@ -10,6 +10,7 @@ import { findCurrency, getOrgCurrencyCode } from '../utils/currency.js';
 import { invoiceScope, type AccessRequest } from '../access/guard.js';
 import type { PageRequest } from '../access/pageGuard.js';
 import { studentBranchWhere } from '../access/studentRules.js';
+import { buildFeeSummary, orgSignature } from '../utils/receiptSummary.js';
 // ── Payment Reminders ────────────────────────────────────────────────────────
 
 export const getOverdueSchedules = asyncHandler(async (req: AuthRequest, res: Response) => {
@@ -217,6 +218,7 @@ export const generateReceipt = asyncHandler(async (req: AccessRequest, res: Resp
 
     let studentPaymentHistory: any[] = [];
     let studentInvoices: any[] = [];
+    let initialPaymentReceived = 0;
 
     if (actualStudentId) {
       const schedules = await prisma.paymentSchedule.findMany({ where: { studentId: actualStudentId } });
@@ -258,6 +260,7 @@ export const generateReceipt = asyncHandler(async (req: AccessRequest, res: Resp
         .filter((e: any) => !['dropped', 'rejected', 'cancelled'].includes(e.status) && (!receiptProgramId || e.programId === receiptProgramId));
       for (const enr of studentEnrollments) {
         if (enr.initialPaymentAmount && enr.initialPaymentAmount > 0) {
+          initialPaymentReceived += enr.initialPaymentAmount;
           const alreadyExists = studentPaymentHistory.some(p => Math.abs(p.amount - (enr.initialPaymentAmount || 0)) < 0.01);
           if (!alreadyExists) {
             studentPaymentHistory.unshift({
@@ -513,7 +516,13 @@ export const generateReceipt = asyncHandler(async (req: AccessRequest, res: Resp
       overallProgramFee,
       overallPaid,
       overallBalance: Math.max(0, overallProgramFee - overallPaid),
-      universityFee
+      universityFee,
+      // Fee lines for the student receipt: discount comes off the original fee, payments off the net fee
+      summary: feeStructureMissing ? null : buildFeeSummary({
+        originalFee: totalFee, discount: actualStudent?.discountAmount, discountReason: actualStudent?.discountReason,
+        initialPayment: initialPaymentReceived, totalPaid: overallPaid,
+      }),
+      signature: orgSignature(invoice.organization),
     };
   } else if (paymentId) {
     const payment = await prisma.paymentEntry.findFirst({ where: { id: paymentId, ...ownOrg, ...(scope && { invoice: { AND: [scope] } }) } });

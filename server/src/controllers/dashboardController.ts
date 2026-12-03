@@ -6,6 +6,7 @@ import { findCurrency, getOrgCurrencyCode } from '../utils/currency.js';
 import { OPS_PENDING_STATUSES, deptReviewWhere } from './enrollmentReviewController.js';
 import { applyStudentScope } from './studentController.js';
 import { reregEligibleIds } from './reregistrationController.js';
+import { balanceSummary, ensureDefaultAccounts, money } from '../utils/bankLedger.js';
 
 const isOpsRole = (role: string) => role === 'ops_admin' || role === 'ops_sub_admin';
 
@@ -684,30 +685,11 @@ export const getFinanceOverviewMetrics = asyncHandler(async (req: AuthRequest, r
   });
   const totalCollected = payments.reduce((sum, p) => sum + p.amount, 0);
 
-  // 3. Cash & Bank Balance (Absolute organization balance)
-  const allPayments = await prisma.paymentEntry.findMany({ where: { organizationId: orgId } });
-  const allTopups = await prisma.walletTopUp.findMany({ where: { organizationId: orgId } });
-  
-  const totalInflow = 
-    allPayments.reduce((sum, p) => sum + p.amount, 0) + 
-    allTopups.reduce((sum, t) => sum + t.amount, 0);
-
-  const allExpenses = await prisma.expenseClaim.findMany({ 
-    where: { organizationId: orgId, status: { in: ['approved', 'reimbursed'] } } 
-  });
-  const allPayrolls = await prisma.payrollBatch.findMany({
-    where: { organizationId: orgId, status: { in: ['completed', 'payment_in_progress'] } }
-  });
-  const allUniPayments = await prisma.universityPayment.findMany({
-    where: { organizationId: orgId, status: 'paid' }
-  });
-
-  const totalOutflow = 
-    allExpenses.reduce((sum, e) => sum + e.amount, 0) +
-    allPayrolls.reduce((sum, p) => sum + p.totalAmount, 0) +
-    allUniPayments.reduce((sum, u) => sum + u.amountPaid, 0);
-
-  const cashAndBankBalance = totalInflow - totalOutflow;
+  // 3. Cash and bank balances (absolute, whole organization)
+  // Cash and bank are kept apart and come from the account ledger, not from summing every payment
+  await ensureDefaultAccounts(prisma, orgId);
+  const balances = await balanceSummary(orgId);
+  const cashAndBankBalance = money(balances.cash + balances.bank);
 
   // 4. Operational Expenses
   const expenses = await prisma.expenseClaim.findMany({
@@ -849,6 +831,8 @@ export const getFinanceOverviewMetrics = asyncHandler(async (req: AuthRequest, r
         totalReceivables,
         totalCollected,
         cashAndBankBalance,
+        cashBalance: balances.cash,
+        bankBalance: balances.bank,
         operationalExpenses,
         committedPayments,
         universityFeePending,
@@ -866,6 +850,7 @@ export const getFinanceOverviewMetrics = asyncHandler(async (req: AuthRequest, r
         expenseOverview,
         branchWiseCollection
       },
+      balances: { accounts: balances.accounts, bankUpdatedAt: balances.bankUpdatedAt, bankUpdatedByName: balances.bankUpdatedByName },
       alerts: {
         overdueStudentFees,
         universityFeeDue,
