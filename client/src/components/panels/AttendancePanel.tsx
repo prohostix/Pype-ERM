@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/useAuth';
+import { useOrgTimezone, formatOrgTime } from '@/hooks/useOrgTimezone';
 import api from '@/lib/api';
 import { AttendanceCalendar } from '@/components/attendance/AttendanceCalendar';
 import { toast } from 'sonner';
@@ -21,7 +22,8 @@ interface AttendancePanelProps {
 }
 
 export function AttendancePanel({ isMyPortal = false, initialFilter = 'all' }: AttendancePanelProps) {
-  const { user } = useAuth();
+
+  const orgTz = useOrgTimezone();  const { user } = useAuth();
   const hrRole = user?.role === 'hr_admin' || user?.role === 'hr_sub_admin';
   // Added by an Org Admin: sees the team, with only the actions they were allowed
   const given = !isMyPortal && isGiven(user, 'team_attendance');
@@ -200,8 +202,8 @@ export function AttendancePanel({ isMyPortal = false, initialFilter = 'all' }: A
             'Email': empEmail,
             'Date': rec.date ? new Date(rec.date).toLocaleDateString('en-IN') : '',
             'Status': rec.status?.replace('_', ' ').toUpperCase() || 'PRESENT',
-            'Check-In': rec.checkIn ? new Date(rec.checkIn).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--',
-            'Check-Out': rec.checkOut ? new Date(rec.checkOut).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--',
+            'Check-In': rec.checkIn ? formatOrgTime(rec.checkIn, orgTz) : '--',
+            'Check-Out': rec.checkOut ? formatOrgTime(rec.checkOut, orgTz) : '--',
             'Late Check-In': (rec.isLate && lateMins > 0) ? 'YES' : 'NO',
             'Late Minutes': lateMins,
             'Early Exit': (rec.isEarlyExit && (rec.earlyExitMinutes || 0) > 0) ? 'YES' : 'NO',
@@ -822,7 +824,7 @@ export function AttendancePanel({ isMyPortal = false, initialFilter = 'all' }: A
                           <div className="flex items-center gap-2">
                             <div className="flex items-center gap-1.5 bg-white text-[#256c1d] px-3 py-1.5 rounded-full">
                               <span className="opacity-70 text-[10px] uppercase tracking-wider font-bold">In</span>
-                              <span>{record.checkIn ? new Date(record.checkIn).toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit', hour12: true}) : '--'}</span>
+                              <span>{record.checkIn ? formatOrgTime(record.checkIn, orgTz) : '--'}</span>
                               {record.checkInPhoto && (
                                 <button onClick={() => { setSelectedPhoto(record.checkInPhoto); setPhotoViewerOpen(true); }} className="p-0.5 hover:bg-primary/20 rounded-md transition-colors ml-1" title="View Check-in Photo">
                                   <Camera className="w-3.5 h-3.5" />
@@ -832,7 +834,7 @@ export function AttendancePanel({ isMyPortal = false, initialFilter = 'all' }: A
                             <span className="text-muted-foreground/50">→</span>
                             <div className="flex items-center gap-1.5 bg-white text-[#256c1d] px-3 py-1.5 rounded-full">
                               <span className="opacity-70 text-[10px] uppercase tracking-wider font-bold">Out</span>
-                              <span>{record.checkOut ? new Date(record.checkOut).toLocaleTimeString('en-US', {hour: '2-digit', minute:'2-digit', hour12: true}) : '--'}</span>
+                              <span>{record.checkOut ? formatOrgTime(record.checkOut, orgTz) : '--'}</span>
                               {record.checkOutPhoto && (
                                 <button onClick={() => { setSelectedPhoto(record.checkOutPhoto); setPhotoViewerOpen(true); }} className="p-0.5 hover:bg-primary/20 rounded-md transition-colors ml-1" title="View Check-out Photo">
                                   <Camera className="w-3.5 h-3.5" />

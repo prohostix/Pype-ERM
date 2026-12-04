@@ -5,6 +5,7 @@ import { halfDayLeaveType } from '../utils/autoPunchOutLeave.js';
 import { dayCycleOf, isFirstDayOfLeaveMonth, leaveMonthOf, todayInIndia } from '../utils/leavePeriod.js';
 import { createAbsenceLeave } from '../utils/absenceLeave.js';
 import { absentRuleApplies } from '../utils/absentDays.js';
+import { effectiveOfficeHours, resolveTimezone, localClock, localDayRange, tzOffsetMs } from '../utils/orgTime.js';
 
 export const startAllCronJobs = () => {
   startInviteExpiryCron();
@@ -36,13 +37,12 @@ const startInviteExpiryCron = () => {
 export const runAutoPunchOut = async () => {
   console.log('🔄 Running auto punch-out for unclosed attendances...');
   try {
-    const todayStart = new Date();
-    todayStart.setHours(0, 0, 0, 0);
-
+    // Wide net first (any org timezone is within a day of the server's); each record is
+    // then checked against its own organisation's local "today" below.
     const pendingAttendances = await prisma.attendance.findMany({
       where: {
         checkOut: null,
-        date: { lt: todayStart }
+        date: { lt: new Date(Date.now() + 24 * 3600000) }
       }
     });
 
@@ -60,7 +60,7 @@ export const runAutoPunchOut = async () => {
         const settings = await prisma.hRSettings.findFirst({
           where: { organizationId: orgId }
         });
-        orgSettingsCache[orgId] = settings?.officeHours || {
+        orgSettingsCache[orgId] = (settings ? effectiveOfficeHours(settings) : null) || {
           checkInTime: '09:00',
           checkOutTime: '18:00',
           dayOverrides: [],
@@ -76,9 +76,11 @@ export const runAutoPunchOut = async () => {
       };
 
       const checkInDate = new Date(record.checkIn);
-      const istOffset = 330 * 60000;
-      const istCheckIn = new Date(checkInDate.getTime() + istOffset);
-      const currentDayName = weekdays[istCheckIn.getUTCDay()];
+      const orgTz = resolveTimezone(officeHours);
+      if (record.date >= localDayRange(new Date(), orgTz).start) continue; // still today for this organisation
+      const currentDayName = localClock(checkInDate, orgTz).weekday;
+      const istOffset = tzOffsetMs(checkInDate, orgTz);
+      const istCheckIn = new Date(checkInDate.getTime() + istOffset); // wall-clock-as-UTC in the org timezone
       const existingNotes = record.notes ? record.notes + '\n' : '';
 
       const isHalfDayRule = officeHours.autoPunchOutAsHalfDay === true;

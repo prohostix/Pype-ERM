@@ -13,6 +13,7 @@ import api from '@/lib/api';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useAuth } from '@/hooks/useAuth';
+import { setCachedOrgTimezone } from '@/hooks/useOrgTimezone';
 import { mayOn } from '@/lib/access';
 
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -251,7 +252,9 @@ export function HRSettingsPanel() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await api.post('/attendance/settings', settings);
+      await api.post('/attendance/settings', { ...settings, officeHours: { ...settings.officeHours, timezone: effectiveTz } });
+      setSettings((p: any) => ({ ...p, officeHours: { ...p.officeHours, timezone: effectiveTz } }));
+      setCachedOrgTimezone(effectiveTz);
       toast.success('Settings saved');
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Failed to save');
@@ -281,6 +284,22 @@ export function HRSettingsPanel() {
   };
 
   // Day overrides
+  const browserTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
+  const effectiveTz: string = settings.officeHours.timezone || settings.detectedTimezone || browserTz || 'Asia/Kolkata';
+  const baseTzOptions: [string, string][] = [
+    ['Asia/Kolkata', 'India (GMT+5:30)'],
+    ['Asia/Dubai', 'Dubai / UAE (GMT+4)'],
+    ['Asia/Riyadh', 'Saudi Arabia (GMT+3)'],
+    ['Asia/Qatar', 'Qatar (GMT+3)'],
+    ['Asia/Muscat', 'Oman (GMT+4)'],
+    ['Asia/Kuwait', 'Kuwait (GMT+3)'],
+    ['Asia/Bahrain', 'Bahrain (GMT+3)'],
+    ['Asia/Singapore', 'Singapore (GMT+8)'],
+    ['Europe/London', 'London'],
+    ['America/New_York', 'New York'],
+  ];
+  const tzOptions: [string, string][] = baseTzOptions.some(([v]) => v === effectiveTz) ? baseTzOptions : [[effectiveTz, effectiveTz], ...baseTzOptions];
+  const tzLabel = (tz: string) => tzOptions.find(([v]) => v === tz)?.[1] || tz;
   const overrides: any[] = settings.officeHours.dayOverrides || [];
   const overrideDays = overrides.map((o: any) => o.day);
 
@@ -375,6 +394,23 @@ export function HRSettingsPanel() {
                 <Input type="number" min="0" max="60" value={settings.officeHours.graceMinutes}
                   onChange={e => setHours({ graceMinutes: Number(e.target.value) })} />
                 <p className="text-xs text-muted-foreground mt-1">Employees arriving within this window won't be marked late</p>
+              </div>
+              <div>
+                <Label>Time Zone</Label>
+                <select
+                  className="w-full h-9 rounded-md border border-input bg-transparent px-3 text-sm"
+                  value={effectiveTz}
+                  onChange={e => setHours({ timezone: e.target.value })}
+                >
+                  {tzOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+                {!settings.officeHours.timezone && (
+                  <p className="text-xs text-amber-600 mt-1">
+                    Not confirmed yet. Using {tzLabel(effectiveTz)}
+                    {settings.detectedTimezone ? ' (detected from the office location)' : browserTz ? ' (detected from this browser)' : ''}. Save to confirm.
+                  </p>
+                )}
+                <p className="text-xs text-muted-foreground mt-1">Check-in/out times above, late marks and biometric punches are read in this time zone</p>
               </div>
               <div>
                 <Label className="mb-2 block">Working Days</Label>

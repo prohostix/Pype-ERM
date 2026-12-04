@@ -1,4 +1,3 @@
-import { istDay } from './usageController.js';
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
@@ -14,6 +13,7 @@ import dotenv from 'dotenv';
 import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { cancelAutoPunchOutLeave } from '../utils/autoPunchOutLeave.js';
 import { cancelAbsenceLeaves } from '../utils/absenceLeave.js';
+import { resolveTimezone, localClock, localDayRange, dayRangeFor, monthRange, localDateKey, zonedTimeToInstant, effectiveOfficeHours, detectTimezoneFromSettings, isValidTimezone } from '../utils/orgTime.js';
 
 dotenv.config();
 
@@ -49,15 +49,21 @@ export const DEFAULT_OFFICE_HOURS = {
   dayOverrides: [] as any[]
 };
 
+export async function getOrgTimezone(organizationId?: string | null): Promise<string> {
+  if (!organizationId) return resolveTimezone(undefined);
+  const settings = await prisma.hRSettings.findFirst({ where: { organizationId }, select: { officeHours: true, locations: true, location: true } });
+  return resolveTimezone(effectiveOfficeHours(settings));
+}
+
 export async function calculateLateMinutes(
   checkInDate: Date,
   employeeId: string,
   organizationId: string,
   officeHours: any
 ): Promise<{ isLate: boolean; lateMinutes: number }> {
-  const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const istCheckIn = new Date(checkInDate.getTime() + (330 * 60000));
-  const currentDayName = weekdays[istCheckIn.getUTCDay()];
+  const tz = resolveTimezone(officeHours);
+  const clock = localClock(checkInDate, tz);
+  const currentDayName = clock.weekday;
 
   const overrides = officeHours.dayOverrides || [];
   const dayOverride = overrides.find((o: any) => o.day === currentDayName);
@@ -66,9 +72,7 @@ export async function calculateLateMinutes(
   const checkOutTarget = dayOverride?.checkOutTime || officeHours.checkOutTime || '18:00';
   const gracePeriod = officeHours.graceMinutes !== undefined ? officeHours.graceMinutes : 15;
 
-  const punchHour = istCheckIn.getUTCHours();
-  const punchMin = istCheckIn.getUTCMinutes();
-  const punchTotalMins = punchHour * 60 + punchMin;
+  const punchTotalMins = clock.minutes;
 
   const [targetHour, targetMin] = checkInTarget.split(':').map(Number);
   let targetTotalMins = targetHour * 60 + targetMin;
@@ -76,10 +80,7 @@ export async function calculateLateMinutes(
   const [outTargetHour, outTargetMin] = checkOutTarget.split(':').map(Number);
   const outTargetTotalMins = outTargetHour * 60 + outTargetMin;
 
-  const startOfDay = new Date(checkInDate);
-  startOfDay.setHours(0, 0, 0, 0);
-  const endOfDay = new Date(checkInDate);
-  endOfDay.setHours(23, 59, 59, 999);
+  const { start: startOfDay, end: endOfDay } = localDayRange(checkInDate, tz);
 
   // 1. Check for any half-day leave for this day (approved, dept_approved, or pending)
   const halfDayLeave = await prisma.leaveRequest.findFirst({
@@ -120,9 +121,9 @@ export async function calculateEarlyExitMinutes(
   organizationId: string,
   officeHours: any
 ): Promise<{ isEarlyExit: boolean; earlyExitMinutes: number }> {
-  const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const istCheckOut = new Date(checkOutDate.getTime() + (330 * 60000));
-  const currentDayName = weekdays[istCheckOut.getUTCDay()];
+  const tz = resolveTimezone(officeHours);
+  const clock = localClock(checkOutDate, tz);
+  const currentDayName = clock.weekday;
 
   const overrides = officeHours.dayOverrides || [];
   const dayOverride = overrides.find((o: any) => o.day === currentDayName);
@@ -132,17 +133,12 @@ export async function calculateEarlyExitMinutes(
     ? officeHours.earlyExitGraceMinutes 
     : (officeHours.graceMinutes !== undefined ? officeHours.graceMinutes : 5);
 
-  const punchHour = istCheckOut.getUTCHours();
-  const punchMin = istCheckOut.getUTCMinutes();
-  const punchTotalMins = punchHour * 60 + punchMin;
+  const punchTotalMins = clock.minutes;
 
   const [outTargetHour, outTargetMin] = checkOutTarget.split(':').map(Number);
   const outTargetTotalMins = outTargetHour * 60 + outTargetMin;
 
-  const startOfDay = new Date(checkOutDate);
-  startOfDay.setHours(0, 0, 0, 0);
-  const endOfDay = new Date(checkOutDate);
-  endOfDay.setHours(23, 59, 59, 999);
+  const { start: startOfDay, end: endOfDay } = localDayRange(checkOutDate, tz);
 
   // 1. Check for approved/pending early_exit leave permission
   const earlyExitLeave = await prisma.leaveRequest.findFirst({
@@ -222,10 +218,8 @@ export const punchIn = asyncHandler(async (req: AuthRequest, res: Response) => {
   }
 
   const now = new Date();
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-  const todayEnd = new Date();
-  todayEnd.setHours(23, 59, 59, 999);
+  const orgTz = await getOrgTimezone(req.user.organizationId);
+  const { start: todayStart, end: todayEnd } = localDayRange(new Date(), orgTz);
 
   // Check if already checked in today (using 24h range check)
   const existing = await prisma.attendance.findFirst({
@@ -349,7 +343,7 @@ export const punchIn = asyncHandler(async (req: AuthRequest, res: Response) => {
     isLate = false;
     lateMinutes = 0;
   } else {
-    const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+    const officeHours = effectiveOfficeHours(settings);
     const lateCalc = await calculateLateMinutes(now, req.user.id, req.user.organizationId, officeHours);
     isLate = lateCalc.isLate;
     lateMinutes = lateCalc.lateMinutes;
@@ -419,10 +413,8 @@ export const punchOut = asyncHandler(async (req: AuthRequest, res: Response) => 
 
   const { latitude, longitude, address, photo } = req.body;
 
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-  const todayEnd = new Date();
-  todayEnd.setHours(23, 59, 59, 999);
+  const orgTz = await getOrgTimezone(req.user.organizationId);
+  const { start: todayStart, end: todayEnd } = localDayRange(new Date(), orgTz);
 
   const existing = await prisma.attendance.findFirst({
     where: {
@@ -544,7 +536,7 @@ export const punchOut = asyncHandler(async (req: AuthRequest, res: Response) => 
   // Early Exit Calculation
   let isEarlyExit = false;
   let earlyExitMinutes = 0;
-  const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+  const officeHours = effectiveOfficeHours(settings);
   const earlyCalc = await calculateEarlyExitMinutes(now, req.user.id, req.user.organizationId, officeHours);
   isEarlyExit = earlyCalc.isEarlyExit;
   earlyExitMinutes = earlyCalc.earlyExitMinutes;
@@ -584,10 +576,8 @@ export const getTodayAttendance = asyncHandler(async (req: AuthRequest, res: Res
     res.json({ success: true, data: null });
     return;
   }
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-  const todayEnd = new Date();
-  todayEnd.setHours(23, 59, 59, 999);
+  const orgTz = await getOrgTimezone(req.user.organizationId);
+  const { start: todayStart, end: todayEnd } = localDayRange(new Date(), orgTz);
 
   const attendance = await prisma.attendance.findFirst({
     where: {
@@ -606,8 +596,7 @@ export const getMonthlyLateSummary = asyncHandler(async (req: AuthRequest, res: 
   const year = parseInt(req.query.year as string) || new Date().getFullYear();
   const orgId = req.user.organizationId;
 
-  const startDate = new Date(year, month - 1, 1);
-  const endDate = new Date(year, month, 0, 23, 59, 59);
+  const { start: startDate, end: endDate } = monthRange(year, month, await getOrgTimezone(orgId));
 
   const lateRecords = await prisma.attendance.findMany({
     where: {
@@ -667,15 +656,13 @@ export const getAttendancesData = async (req: AuthRequest, forceStatus?: string)
   
   let isDateFiltered = false;
   let targetDate = new Date();
+  const orgTz = await getOrgTimezone(req.user.organizationId);
   
   // Date filter
   if (req.query.date) {
     isDateFiltered = true;
     const dateStr = req.query.date as string;
-    const start = new Date(dateStr);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(dateStr);
-    end.setHours(23, 59, 59, 999);
+    const { start, end } = dayRangeFor(dateStr, orgTz);
     where.date = { gte: start, lte: end };
     targetDate = start;
   }
@@ -690,10 +677,7 @@ export const getAttendancesData = async (req: AuthRequest, forceStatus?: string)
   if (!isDateFiltered && requestedStatus && mockStatuses.includes(requestedStatus) && requestedStatus !== 'all') {
     isDateFiltered = true;
     targetDate = new Date();
-    const start = new Date(targetDate);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(targetDate);
-    end.setHours(23, 59, 59, 999);
+    const { start, end } = localDayRange(targetDate, orgTz);
     where.date = { gte: start, lte: end };
   }
 
@@ -733,7 +717,7 @@ export const getAttendancesData = async (req: AuthRequest, forceStatus?: string)
     const absentEmployees = allEmployees.filter(emp => !presentEmployeeIds.has(emp.id));
     
     const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const todayName = days[targetDate.getDay()];
+    const todayName = localClock(targetDate, orgTz).weekday;
 
     const settings = await prisma.hRSettings.findUnique({
       where: { organizationId: req.user.organizationId }
@@ -749,10 +733,7 @@ export const getAttendancesData = async (req: AuthRequest, forceStatus?: string)
     
     const isWorkingDay = workingDays.some(d => d.toLowerCase() === todayName.toLowerCase());
     
-    const startOfDay = new Date(targetDate);
-    startOfDay.setHours(0, 0, 0, 0);
-    const endOfDay = new Date(targetDate);
-    endOfDay.setHours(23, 59, 59, 999);
+    const { start: startOfDay, end: endOfDay } = localDayRange(targetDate, orgTz);
     
     // Check if it's a holiday in the organization
     const holiday = await prisma.holiday.findFirst({
@@ -934,9 +915,14 @@ const clearAutoLeaveIfWorked = async (record: { employeeId: string; date: Date; 
  * A plain "YYYY-MM-DD" (or an ISO value at exactly 00:00:00.000Z, which is how a date-only
  * input becomes an ISO string) means that calendar day. Any other instant uses the server's own day.
  */
-const toServerDayStart = (value: unknown): Date | null => {
+const toServerDayStart = (value: unknown, tz: string = 'Asia/Kolkata'): Date | null => {
   if (!value) return null;
   const text = String(value);
+  if (tz !== 'Asia/Kolkata') {
+    const d0 = new Date(text);
+    if (isNaN(d0.getTime())) return null;
+    return dayRangeFor(text, tz).start;
+  }
   const m = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?Z)?$/);
   if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0, 0);
   const d = new Date(text);
@@ -964,15 +950,15 @@ export const createAttendance = asyncHandler(async (req: PageRequest, res: Respo
     return;
   }
 
-  const startOfDay = toServerDayStart(data.date);
+  const orgTz = await getOrgTimezone(orgId);
+  const startOfDay = toServerDayStart(data.date, orgTz);
   if (!startOfDay) {
     res.status(400).json({ success: false, message: 'Invalid date.' });
     return;
   }
   // Store the same midnight the punch-in and the daily absent job use, never the raw client value
   data.date = startOfDay;
-  const endOfDay = new Date(startOfDay);
-  endOfDay.setHours(23, 59, 59, 999);
+  const endOfDay = localDayRange(startOfDay, orgTz).end;
 
   if (data.checkIn && data.checkOut && new Date(data.checkOut) <= new Date(data.checkIn)) {
     res.status(400).json({ success: false, message: 'Check-out must be after check-in.' });
@@ -992,7 +978,7 @@ export const createAttendance = asyncHandler(async (req: PageRequest, res: Respo
 
   if (data.checkIn) {
     const settings = await prisma.hRSettings.findFirst({ where: { organizationId: orgId } });
-    const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+    const officeHours = effectiveOfficeHours(settings);
     const lateCalc = await calculateLateMinutes(new Date(data.checkIn), data.employeeId, orgId, officeHours);
     if (data.isLate === undefined) {
       data.isLate = lateCalc.isLate;
@@ -1009,7 +995,7 @@ export const createAttendance = asyncHandler(async (req: PageRequest, res: Respo
 
   if (data.checkOut && data.earlyExitMinutes === undefined) {
     const settings = await prisma.hRSettings.findFirst({ where: { organizationId: orgId } });
-    const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+    const officeHours = effectiveOfficeHours(settings);
     const earlyCalc = await calculateEarlyExitMinutes(new Date(data.checkOut), data.employeeId, orgId, officeHours);
     if (data.isEarlyExit === undefined) {
       data.isEarlyExit = earlyCalc.isEarlyExit;
@@ -1097,7 +1083,7 @@ export const updateAttendance = asyncHandler(async (req: PageRequest, res: Respo
 
   if (updateData.checkIn) {
     const settings = await prisma.hRSettings.findFirst({ where: { organizationId: req.user.organizationId } });
-    const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+    const officeHours = effectiveOfficeHours(settings);
     const lateCalc = await calculateLateMinutes(updateData.checkIn, attendance.employeeId, attendance.organizationId, officeHours);
     updateData.isLate = lateCalc.isLate;
     updateData.lateMinutes = lateCalc.lateMinutes;
@@ -1114,7 +1100,7 @@ export const updateAttendance = asyncHandler(async (req: PageRequest, res: Respo
 
   if (updateData.checkOut && earlyExitMinutes === undefined) {
     const settings = await prisma.hRSettings.findFirst({ where: { organizationId: req.user.organizationId } });
-    const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+    const officeHours = effectiveOfficeHours(settings);
     const earlyCalc = await calculateEarlyExitMinutes(updateData.checkOut, attendance.employeeId, attendance.organizationId, officeHours);
     updateData.isEarlyExit = earlyCalc.isEarlyExit;
     updateData.earlyExitMinutes = earlyCalc.earlyExitMinutes;
@@ -1144,9 +1130,12 @@ export const getHRSettings = asyncHandler(async (req: AuthRequest, res: Response
     return;
   }
   const settings = await prisma.hRSettings.findFirst({ where: { organizationId: orgId } });
+  const savedTz = (settings?.officeHours as any)?.timezone;
   const responseData = settings ? {
     ...settings,
-    requireLocationForCheckIn: settings.requireLocation
+    requireLocationForCheckIn: settings.requireLocation,
+    detectedTimezone: detectTimezoneFromSettings(settings),
+    timezoneConfirmed: typeof savedTz === 'string' && savedTz.length > 0,
   } : null;
   res.json({ success: true, data: responseData });
 });
@@ -1158,7 +1147,7 @@ export const createOrUpdateHRSettings = asyncHandler(async (req: AuthRequest, re
     return;
   }
   // The record's owner is never taken from the request
-  const { requireLocationForCheckIn, id: _id, organizationId: _organizationId, ...rest } = req.body;
+  const { requireLocationForCheckIn, id: _id, organizationId: _organizationId, detectedTimezone: _dt, timezoneConfirmed: _tc, ...rest } = req.body;
   const updateData: any = { ...rest };
   if (requireLocationForCheckIn !== undefined) {
     updateData.requireLocation = requireLocationForCheckIn;
@@ -1167,6 +1156,10 @@ export const createOrUpdateHRSettings = asyncHandler(async (req: AuthRequest, re
     const current = await prisma.hRSettings.findUnique({ where: { organizationId: orgId }, select: { officeHours: true } });
     const saved = (current?.officeHours as Record<string, unknown>) || {};
     const officeHours = { ...saved, ...updateData.officeHours };
+    if (officeHours.timezone !== undefined && !(typeof officeHours.timezone === 'string' && isValidTimezone(officeHours.timezone))) {
+      res.status(400).json({ success: false, message: 'Invalid time zone.' });
+      return;
+    }
     // The missed punch rules belong to the organisation admin; anyone else's save keeps what is stored
     if (!['org_admin', 'superadmin'].includes(req.user.role)) {
       officeHours.autoPunchOutAsHalfDay = saved.autoPunchOutAsHalfDay === true;
@@ -1226,14 +1219,8 @@ export const getActivityReport = asyncHandler(async (req: PageRequest, res: Resp
 
   where.user = userFilters;
   
-  let targetDate = new Date();
-  if (req.query.date) {
-    targetDate = new Date(req.query.date as string);
-  }
-  const start = new Date(targetDate);
-  start.setHours(0, 0, 0, 0);
-  const end = new Date(targetDate);
-  end.setHours(23, 59, 59, 999);
+  const orgTz = await getOrgTimezone(req.user.organizationId);
+  const { start, end } = dayRangeFor(req.query.date ? String(req.query.date) : new Date(), orgTz);
   
   const users = await prisma.user.findMany({
     where: userFilters,
@@ -1248,10 +1235,10 @@ export const getActivityReport = asyncHandler(async (req: PageRequest, res: Resp
     }
   });
 
-  // Real platform usage (heartbeats) and ERM actions (audit log) for the chosen day, in Indian time
-  const dayKey = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.date || '')) ? String(req.query.date) : istDay(Date.now());
-  const dayStart = new Date(`${dayKey}T00:00:00+05:30`);
-  const dayEnd = new Date(dayStart.getTime() + 24 * 3600_000);
+  // Real platform usage (heartbeats) and ERM actions (audit log) for the chosen day, in the organisation's time
+  const dayKey = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.date || '')) ? String(req.query.date) : localDateKey(new Date(), orgTz);
+  const dayStart = dayRangeFor(dayKey, orgTz).start;
+  const dayEnd = new Date(dayRangeFor(dayKey, orgTz).end.getTime() + 1);
   const userIds = users.map((u) => u.id);
   const [usageRows, auditRows] = await Promise.all([
     prisma.usageDay.findMany({ where: { organizationId: req.user.organizationId, date: dayKey, userId: { in: userIds } } }),
@@ -1365,14 +1352,12 @@ export const getMyAttendance = asyncHandler(async (req: AuthRequest, res: Respon
   const where: any = { employeeId: req.user.id };
   let isDateFiltered = false;
   let targetDate = new Date();
+  const orgTz = await getOrgTimezone(req.user.organizationId);
   
   if (req.query.date) {
     isDateFiltered = true;
-    targetDate = new Date(req.query.date as string);
-    const start = new Date(targetDate);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(targetDate);
-    end.setHours(23, 59, 59, 999);
+    const { start, end } = dayRangeFor(String(req.query.date), orgTz);
+    targetDate = start;
     where.date = { gte: start, lte: end };
   }
   
@@ -1385,10 +1370,7 @@ export const getMyAttendance = asyncHandler(async (req: AuthRequest, res: Respon
   if (!isDateFiltered && requestedStatus && mockStatuses.includes(requestedStatus) && requestedStatus !== 'all') {
     isDateFiltered = true;
     targetDate = new Date();
-    const start = new Date(targetDate);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(targetDate);
-    end.setHours(23, 59, 59, 999);
+    const { start, end } = localDayRange(targetDate, orgTz);
     where.date = { gte: start, lte: end };
   }
 
@@ -1408,7 +1390,7 @@ export const getMyAttendance = asyncHandler(async (req: AuthRequest, res: Respon
   if (isDateFiltered && (!requestedStatus || mockStatuses.includes(requestedStatus))) {
     if (attendances.length === 0) {
       const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const todayName = days[targetDate.getDay()];
+      const todayName = localClock(targetDate, orgTz).weekday;
 
       const settings = await prisma.hRSettings.findUnique({
         where: { organizationId: req.user.organizationId }
@@ -1424,10 +1406,7 @@ export const getMyAttendance = asyncHandler(async (req: AuthRequest, res: Respon
       
       const isWorkingDay = workingDays.some(d => d.toLowerCase() === todayName.toLowerCase());
       
-      const startOfDay = new Date(targetDate);
-      startOfDay.setHours(0, 0, 0, 0);
-      const endOfDay = new Date(targetDate);
-      endOfDay.setHours(23, 59, 59, 999);
+      const { start: startOfDay, end: endOfDay } = localDayRange(targetDate, orgTz);
       
       const holiday = await prisma.holiday.findFirst({
         where: {
@@ -1506,16 +1485,13 @@ export const getAttendanceByUserId = asyncHandler(async (req: PageRequest, res: 
   }
 
   if (startDate || endDate) {
+    const orgTz = await getOrgTimezone(req.user.organizationId);
     where.date = {};
     if (startDate) {
-      const start = new Date(startDate as string);
-      start.setHours(0, 0, 0, 0);
-      where.date.gte = start;
+      where.date.gte = dayRangeFor(String(startDate), orgTz).start;
     }
     if (endDate) {
-      const end = new Date(endDate as string);
-      end.setHours(23, 59, 59, 999);
-      where.date.lte = end;
+      where.date.lte = dayRangeFor(String(endDate), orgTz).end;
     }
   }
 
@@ -1678,10 +1654,7 @@ export const syncOfflinePunches = asyncHandler(async (req: AuthRequest, res: Res
         continue;
       }
 
-      const punchStart = new Date(punchTime);
-      punchStart.setHours(0, 0, 0, 0);
-      const punchEnd = new Date(punchTime);
-      punchEnd.setHours(23, 59, 59, 999);
+      const { start: punchStart, end: punchEnd } = localDayRange(punchTime, await getOrgTimezone(req.user.organizationId));
 
       // Late Calculation
       let isLate = false;
@@ -1699,7 +1672,7 @@ export const syncOfflinePunches = asyncHandler(async (req: AuthRequest, res: Res
       });
 
       if (type === 'in' && !hasLateComingLeave) {
-        const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+        const officeHours = effectiveOfficeHours(settings);
         const lateCalc = await calculateLateMinutes(punchTime, req.user.id, req.user.organizationId, officeHours);
         isLate = lateCalc.isLate;
         lateMinutes = lateCalc.lateMinutes;
@@ -1761,7 +1734,7 @@ export const syncOfflinePunches = asyncHandler(async (req: AuthRequest, res: Res
 
           let isEarlyExit = false;
           let earlyExitMinutes = 0;
-          const officeHours = (settings && settings.officeHours) ? settings.officeHours : DEFAULT_OFFICE_HOURS;
+          const officeHours = effectiveOfficeHours(settings);
           const earlyCalc = await calculateEarlyExitMinutes(punchTime, req.user.id, req.user.organizationId, officeHours);
           isEarlyExit = earlyCalc.isEarlyExit;
           earlyExitMinutes = earlyCalc.earlyExitMinutes;
@@ -1835,6 +1808,7 @@ export const importAttendance = asyncHandler(async (req: AuthRequest, res: Respo
       let imported = 0;
       let failed = 0;
       const errors = [];
+      const csvTz = await getOrgTimezone(orgId);
 
       for (const row of results) {
         try {
@@ -1858,16 +1832,21 @@ export const importAttendance = asyncHandler(async (req: AuthRequest, res: Respo
             continue;
           }
 
-          const date = new Date(dateStr);
-          date.setHours(0, 0, 0, 0);
-
-          let checkIn = row.checkin ? new Date(`${dateStr}T${row.checkin}Z`) : null; // simplified, ideally handle timezone
-          let checkOut = row.checkout ? new Date(`${dateStr}T${row.checkout}Z`) : null;
+          const date = dayRangeFor(dateStr, csvTz).start;
+          // CSV times are wall-clock times in the organisation's timezone
+          const parseWall = (t: string) => {
+            const d = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            const h = String(t).trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+            if (!d || !h) return null;
+            return zonedTimeToInstant(+d[1], +d[2], +d[3], +h[1], +h[2], +(h[3] || 0), csvTz);
+          };
+          let checkIn = row.checkin ? parseWall(row.checkin) : null;
+          let checkOut = row.checkout ? parseWall(row.checkout) : null;
 
           const existing = await prisma.attendance.findFirst({
             where: {
               employeeId: user.id,
-              date: { gte: date, lte: new Date(date.getTime() + 86399999) }
+              date: { gte: date, lte: localDayRange(date, csvTz).end }
             }
           });
 
@@ -1924,16 +1903,13 @@ export const exportAttendance = asyncHandler(async (req: AuthRequest, res: Respo
   where.user = { role: { not: 'student' }, ...(scopedBranchId ? { branchId: scopedBranchId } : {}) };
   
   if (startDate || endDate) {
+    const orgTz = await getOrgTimezone(req.user.organizationId);
     where.date = {};
     if (startDate) {
-      const start = new Date(startDate as string);
-      start.setHours(0, 0, 0, 0);
-      where.date.gte = start;
+      where.date.gte = dayRangeFor(String(startDate), orgTz).start;
     }
     if (endDate) {
-      const end = new Date(endDate as string);
-      end.setHours(23, 59, 59, 999);
-      where.date.lte = end;
+      where.date.lte = dayRangeFor(String(endDate), orgTz).end;
     }
   }
 

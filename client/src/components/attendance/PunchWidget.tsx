@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { toast } from 'sonner';
 import api from '@/lib/api';
 import { useAuth } from '@/hooks/useAuth';
+import { useOrgTimezone, formatOrgTime } from '@/hooks/useOrgTimezone';
 import Webcam from 'react-webcam';
 import 'leaflet/dist/leaflet.css';
 
@@ -36,7 +37,8 @@ interface PunchWidgetProps {
 }
 
 export function PunchWidget({ compact = false }: PunchWidgetProps) {
-  const [today, setToday] = useState<TodayAttendance | null>(null);
+
+  const orgTz = useOrgTimezone();  const [today, setToday] = useState<TodayAttendance | null>(null);
   const [loading, setLoading] = useState(true);
   const [punching, setPunching] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
@@ -234,7 +236,7 @@ export function PunchWidget({ compact = false }: PunchWidgetProps) {
 
   const formatTime = (iso?: string) => {
     if (!iso) return '--:--';
-    return new Date(iso).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+    return formatOrgTime(iso, orgTz);
   };
 
   const workingDuration = () => {

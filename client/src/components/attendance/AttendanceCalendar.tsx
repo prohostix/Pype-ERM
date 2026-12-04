@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import api from '@/lib/api';
+import { useOrgTimezone } from '@/hooks/useOrgTimezone';
 import { toast } from 'sonner';
 import { confirmDialog } from '@/lib/confirm';
 
@@ -35,9 +36,9 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   wfh:     { label: 'Work From Home', color: 'bg-sky-100 text-sky-700 border-transparent' },
 };
 
-function formatTime(isoString: string | null | undefined): string {
+function formatTime(isoString: string | null | undefined, tz: string = 'Asia/Kolkata'): string {
   if (!isoString) return '—';
-  return new Date(isoString).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  return new Date(isoString).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: tz });
 }
 
 function calcWorkingHours(checkIn: string | null, checkOut: string | null): string {
@@ -58,6 +59,8 @@ export function AttendanceCalendar({
   onToggleView,
   isHR
 }: AttendanceCalendarProps) {
+
+  const orgTz = useOrgTimezone();
   const today = new Date();
   const [selectedYear, setSelectedYear] = useState<number>(today.getFullYear());
   const [selectedMonth, setSelectedMonth] = useState<number>(today.getMonth()); // 0-indexed
@@ -463,7 +466,7 @@ export function AttendanceCalendar({
                       <span className="text-[10px] font-bold uppercase tracking-widest">Punch In</span>
                     </div>
                     <span className="text-xl font-black text-emerald-700 dark:text-emerald-300">
-                      {formatTime(detailRecord.record.checkIn)}
+                      {formatTime(detailRecord.record.checkIn, orgTz)}
                     </span>
                   </div>
                   <div className="p-4 rounded-2xl bg-red-50 relative overflow-hidden">
@@ -475,7 +478,7 @@ export function AttendanceCalendar({
                       <span className="text-[10px] font-bold uppercase tracking-widest">Punch Out</span>
                     </div>
                     <span className="text-xl font-black text-rose-700 dark:text-rose-300">
-                      {formatTime(detailRecord.record.checkOut)}
+                      {formatTime(detailRecord.record.checkOut, orgTz)}
                     </span>
                   </div>
                 </div>

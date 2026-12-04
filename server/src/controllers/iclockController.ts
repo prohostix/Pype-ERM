@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import prisma from '../lib/prisma.js';
-import { calculateLateMinutes, calculateEarlyExitMinutes, DEFAULT_OFFICE_HOURS } from './attendanceController.js';
+import { calculateLateMinutes, calculateEarlyExitMinutes, getOrgTimezone } from './attendanceController.js';
+import { zonedTimeToInstant, localDayRange, effectiveOfficeHours } from '../utils/orgTime.js';
 
 function differenceInMinutes(date1: Date, date2: Date) {
   return Math.abs(Math.floor((date1.getTime() - date2.getTime()) / 1000 / 60));
@@ -73,10 +74,9 @@ export const iclockPushData = async (req: Request, res: Response) => {
       const timestampStr = parts[1].trim(); // YYYY-MM-DD HH:MM:SS
       
       // Biometric device sends time in local IST (+05:30) but without timezone info.
-      // Append the IST offset so the server stores it as the correct UTC time.
-      const isoString = timestampStr.replace(' ', 'T') + '+05:30';
-      const punchTime = new Date(isoString);
-      if (isNaN(punchTime.getTime())) continue;
+      // The time is read in the organisation's own timezone (HR settings), once the user is known.
+      const m = timestampStr.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
+      if (!m) continue;
 
       // 1. Map PIN to User via biometricId
       // ZKTeco sends the user's PIN in the PIN field. We map this to User.biometricId.
@@ -97,11 +97,10 @@ export const iclockPushData = async (req: Request, res: Response) => {
       }
 
       // Check for existing attendance record for this employee on this day
-      const startOfDay = new Date(punchTime);
-      startOfDay.setHours(0, 0, 0, 0);
-      
-      const endOfDay = new Date(punchTime);
-      endOfDay.setHours(23, 59, 59, 999);
+      const orgTz = await getOrgTimezone(user.organizationId);
+      const punchTime = zonedTimeToInstant(+m[1], +m[2], +m[3], +m[4], +m[5], +m[6], orgTz);
+      if (isNaN(punchTime.getTime())) continue;
+      const { start: startOfDay, end: endOfDay } = localDayRange(punchTime, orgTz);
 
       let attendance = await prisma.attendance.findFirst({
         where: {
@@ -116,7 +115,7 @@ export const iclockPushData = async (req: Request, res: Response) => {
       if (!attendance) {
         // First punch of the day -> Check In
         const hrSettings = await prisma.hRSettings.findFirst({ where: { organizationId: user.organizationId } });
-        const officeHours = (hrSettings && hrSettings.officeHours) ? hrSettings.officeHours : DEFAULT_OFFICE_HOURS;
+        const officeHours = effectiveOfficeHours(hrSettings);
         const lateCalc = await calculateLateMinutes(punchTime, user.id, user.organizationId, officeHours);
 
         attendance = await prisma.attendance.create({
@@ -145,7 +144,7 @@ export const iclockPushData = async (req: Request, res: Response) => {
         workingHours = parseFloat((diffMinutes / 60).toFixed(2));
 
         const hrSettings = await prisma.hRSettings.findFirst({ where: { organizationId: user.organizationId } });
-        const officeHours = (hrSettings && hrSettings.officeHours) ? hrSettings.officeHours : DEFAULT_OFFICE_HOURS;
+        const officeHours = effectiveOfficeHours(hrSettings);
         const earlyCalc = await calculateEarlyExitMinutes(checkOutTime, user.id, user.organizationId, officeHours);
         const isEarlyExit = earlyCalc.isEarlyExit;
         const earlyExitMinutes = earlyCalc.earlyExitMinutes;
