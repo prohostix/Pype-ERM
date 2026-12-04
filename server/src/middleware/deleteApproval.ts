@@ -15,6 +15,11 @@ export const processDeleteRequest = async (req: Request, res: Response, next: Ne
       return Promise.resolve(originalFn(req, res, next)).catch(next);
     }
 
+    // Super admin deleting a generated bill (/organizations/:id/bills/:billId) needs no approval or reason.
+    if (authReq.user.role === 'superadmin' && /\/organizations\/[^/]+\/bills\/[^/?]+/.test(req.originalUrl)) {
+      return Promise.resolve(originalFn(req, res, next)).catch(next);
+    }
+
     const reason = req.headers['x-delete-reason'] as string || req.body?.reason;
     if (!reason) {
       return res.status(400).json({ success: false, message: 'Delete reason is mandatory for all deletion requests.' });

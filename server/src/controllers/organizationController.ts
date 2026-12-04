@@ -22,6 +22,9 @@ export async function getOrgBillingDateRange(orgId: string, billingMonth: string
   return { startDate, endDate, billingCycleLabel, salaryCycle: null };
 }
 
+/** Enrollment statuses that count towards a bill. */
+export const BILLABLE_ENROLLMENT_STATUSES = ['enrolled', 'completed', 'provisional_finance_verified', 'provisional_finance_pending'];
+
 /** Money is kept to 2 decimals so per-student fees like 0.1 x 3 do not drift. */
 const roundMoney = (n: number) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
@@ -31,12 +34,14 @@ const roundMoney = (n: number) => Math.round((Number(n) + Number.EPSILON) * 100)
 export async function getOrganizationMonthEnrollments(orgId: string, billingMonth: string) {
   const { startDate, endDate } = await getOrgBillingDateRange(orgId, billingMonth);
 
-  // Billing is per enrollment record, whatever its status (document review, pending, rejected, ...).
+  // Billing counts students who are enrolled (or completed) or provisionally admitted.
+  // Applications still in review/pending, rejected or dropped are not billed.
   // Each enrollment is dated by enrolledAt, else the day it was created.
   const inRange = { gte: startDate, lte: endDate };
   const enrollments = await prisma.enrollment.findMany({
     where: {
       organizationId: orgId,
+      status: { in: BILLABLE_ENROLLMENT_STATUSES },
       OR: [
         { enrolledAt: inRange },
         { AND: [{ enrolledAt: null }, { createdAt: inRange }] },
@@ -860,6 +865,47 @@ export const getOrgMonthEnrollments = asyncHandler(async (req: AuthRequest, res:
   });
 });
 
+/** Student counts for each of the last N billing months, using the same rules as the bill. */
+export const getOrgMonthlyStudentCounts = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { id } = req.params;
+  const months = Math.min(Math.max(parseInt(String(req.query.months || '12'), 10) || 12, 1), 24);
+
+  const org = await prisma.organization.findUnique({ where: { id }, select: { id: true } });
+  if (!org) {
+    res.status(404).json({ success: false, message: 'Organization not found' });
+    return;
+  }
+
+  const now = new Date();
+  const list = Array.from({ length: months }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    return {
+      month: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
+      label: d.toLocaleString('en-US', { month: 'long', year: 'numeric' }),
+    };
+  });
+
+  const data = await Promise.all(list.map(async ({ month, label }) => {
+    const [enrollments, range] = await Promise.all([
+      getOrganizationMonthEnrollments(id, month),
+      getOrgBillingDateRange(id, month),
+    ]);
+    const partner = enrollments.filter(e => e.isPartnerEnrollment).length;
+    const studyAbroad = enrollments.filter(e => e.isStudyAbroadEnrollment).length;
+    return {
+      month,
+      label,
+      cycleLabel: range.billingCycleLabel,
+      partner,
+      direct: enrollments.length - partner - studyAbroad,
+      studyAbroad,
+      total: enrollments.length,
+    };
+  }));
+
+  res.status(200).json({ success: true, data });
+});
+
 export const getBillHistory = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { organizationId, month } = req.query;
 
@@ -934,6 +980,29 @@ export const updateBillStatus = asyncHandler(async (req: AuthRequest, res: Respo
   });
 
   res.status(200).json({ success: true, data: bill, message: 'Bill status updated' });
+});
+
+
+export const deleteBill = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { id, billId } = req.params;
+
+  const org = await prisma.organization.findUnique({ where: { id } });
+  if (!org) {
+    res.status(404).json({ success: false, message: 'Organization not found' });
+    return;
+  }
+
+  const currentMetadata = (org.metadata as any) || {};
+  const history: any[] = Array.isArray(currentMetadata.billHistory) ? currentMetadata.billHistory : [];
+  if (!history.some(b => b.id === billId)) {
+    res.status(404).json({ success: false, message: 'Bill not found' });
+    return;
+  }
+
+  currentMetadata.billHistory = history.filter(b => b.id !== billId);
+  await prisma.organization.update({ where: { id }, data: { metadata: currentMetadata } });
+
+  res.status(200).json({ success: true, message: 'Bill deleted' });
 });
 
 

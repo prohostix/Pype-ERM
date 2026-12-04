@@ -21,7 +21,9 @@ import {
   generateOrgBill,
   getBillHistory,
   updateBillStatus,
+  deleteBill,
   getOrgMonthEnrollments,
+  getOrgMonthlyStudentCounts,
 } from '../controllers/organizationController.js';
 import {
   getCommunicationSettings,
@@ -101,7 +103,9 @@ router
 router.put('/:id/license', authorize('superadmin'), assignLicense);
 router.put('/:id/features', authorize('superadmin'), setOrganizationFeature);
 router.get('/:id/month-enrollments', authorize('superadmin', 'org_admin'), getOrgMonthEnrollments);
+router.get('/:id/monthly-student-counts', authorize('superadmin', 'org_admin'), getOrgMonthlyStudentCounts);
 router.post('/:id/generate-bill', authorize('superadmin'), generateOrgBill);
 router.patch('/:id/bills/:billId/status', authorize('superadmin'), updateBillStatus);
+router.delete('/:id/bills/:billId', authorize('superadmin'), deleteBill);
 
 export default router;

@@ -20,7 +20,8 @@ import {
   Download,
   History,
   Loader2,
-  Globe2
+  Globe2,
+  Trash2
 } from 'lucide-react';
 import html2pdf from 'html2pdf.js';
 import { Card, CardContent } from '@/components/ui/card';
@@ -182,6 +183,20 @@ export function LicensesPanel() {
   const [billHistory, setBillHistory] = useState<GeneratedBillItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [generatingId, setGeneratingId] = useState<string | null>(null);
+  const [generateOrgId, setGenerateOrgId] = useState<string | null>(null);
+  const [monthlyCounts, setMonthlyCounts] = useState<{ month: string; label: string; partner: number; direct: number; studyAbroad: number; total: number }[]>([]);
+  const [monthlyCountsLoading, setMonthlyCountsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!generateOrgId) { setMonthlyCounts([]); return; }
+    let cancelled = false;
+    setMonthlyCountsLoading(true);
+    api.get(`/organizations/${generateOrgId}/monthly-student-counts?months=12`)
+      .then(res => { if (!cancelled) setMonthlyCounts(res.data.data || []); })
+      .catch(() => { if (!cancelled) toast.error('Failed to load monthly student counts'); })
+      .finally(() => { if (!cancelled) setMonthlyCountsLoading(false); });
+    return () => { cancelled = true; };
+  }, [generateOrgId]);
 
   // Month selection for billing cycle (Defaults to current YYYY-MM)
   const now = new Date();
@@ -504,6 +519,19 @@ export function LicensesPanel() {
     } catch (err) {
       console.error('Failed to update bill status:', err);
       toast.error('Failed to update status');
+    }
+  };
+
+  // Permanently remove a generated bill from an organization's history
+  const handleDeleteBill = async (bill: GeneratedBillItem) => {
+    if (!window.confirm(`Delete bill ${bill.billNo} for ${bill.organizationName || 'this organization'}? This cannot be undone.`)) return;
+    try {
+      await api.delete(`/organizations/${bill.organizationId}/bills/${bill.id}`);
+      toast.success(`Bill ${bill.billNo} deleted`);
+      fetchData(selectedMonth);
+    } catch (err) {
+      console.error('Failed to delete bill:', err);
+      toast.error((err as { response?: { data?: { message?: string } } }).response?.data?.message || 'Failed to delete bill');
     }
   };
 
@@ -982,7 +1010,7 @@ export function LicensesPanel() {
                           <Button
                             size="sm"
                             className="h-10 px-5 rounded-full text-xs font-semibold bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14]"
-                            onClick={() => handleGenerateBill(org)}
+                            onClick={() => setGenerateOrgId(org.id)}
                             disabled={generatingId === org.id}
                           >
                             {generatingId === org.id ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <Receipt className="w-3.5 h-3.5 mr-1" />}
@@ -1202,6 +1230,15 @@ export function LicensesPanel() {
                               title="Download Invoice as PDF"
                             >
                               <Download className="w-3.5 h-3.5 mr-1" /> PDF
+                            </Button>
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="h-8 text-xs px-2 text-red-600 bg-red-50/60 hover:bg-red-100 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-800"
+                              onClick={() => handleDeleteBill(bill)}
+                              title="Delete this bill"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
                             </Button>
                           </div>
                         </TableCell>
@@ -1566,265 +1603,142 @@ export function LicensesPanel() {
 
           {statementData && (
             <>
-              <div id="statement-print-area" className="space-y-6 p-6 bg-white text-slate-900 rounded-xl print:p-0">
-              {/* Invoice Header */}
-              <div className="flex items-start justify-between border-b pb-4">
-                <div>
-                  <h3 className="text-2xl font-black tracking-tight text-primary">Pype ERM</h3>
-                  <p className="text-xs text-muted-foreground">Institutional Software Subscription & Feature Licensing</p>
-                </div>
-                <div className="text-right text-xs">
-                  <p className="font-mono font-bold text-sm text-foreground">{statementData.invoiceNo}</p>
-                  <p className="text-muted-foreground">Billing Month: <strong className="text-foreground">{statementData.billingMonthLabel}</strong></p>
-                  {statementData.billingCycleLabel && (
-                    <p className="text-muted-foreground">Billing Period: <strong className="text-foreground">{statementData.billingCycleLabel}</strong></p>
-                  )}
-                  <p className="text-muted-foreground">Date: {statementData.generatedAt}</p>
-                </div>
-              </div>
-
-              {/* Billed To */}
-              <div className="grid grid-cols-2 gap-4 text-xs">
-                <div>
-                  <span className="font-semibold text-muted-foreground uppercase tracking-wider text-[10px]">Billed To:</span>
-                  <p className="font-bold text-sm text-foreground mt-0.5">{statementData.orgName}</p>
-                  <p className="text-muted-foreground">{statementData.orgAddress || 'Campus Address Not Provided'}</p>
-                  <p className="text-muted-foreground">{statementData.orgEmail}</p>
-                  <p className="text-muted-foreground">{statementData.orgPhone}</p>
-                </div>
-                <div className="text-right">
-                  <span className="font-semibold text-muted-foreground uppercase tracking-wider text-[10px]">Cycle Status:</span>
-                  <div className="mt-1">
-                    <Badge variant={statementData.status === 'paid' ? 'default' : 'secondary'} className="capitalize">
-                      {statementData.status}
-                    </Badge>
+              <div id="statement-print-area" className="bg-white text-slate-900 p-8 print:p-0" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+                {/* Letterhead */}
+                <div className="flex items-start justify-between pb-4 border-b-2 border-slate-800">
+                  <div className="flex items-center gap-3">
+                    <img src="/erm-logo-green.png" alt="Pype ERM" className="h-14 w-14 object-contain" crossOrigin="anonymous" />
+                    <div>
+                      <h3 className="text-2xl font-bold tracking-wide text-slate-900 leading-none">Pype ERM</h3>
+                      <p className="text-[11px] text-slate-500 mt-1.5 tracking-wide">Institutional Software Subscription &amp; Licensing</p>
+                    </div>
                   </div>
-                  <p className="text-muted-foreground mt-1">
-                    Total Month Students: <strong className="text-foreground">{statementData.totalStudentCount}</strong>
-                    <span className="text-[11px] text-muted-foreground block">
-                      ({statementData.partnerStudentCount} partner + {statementData.directStudentCount} direct{statementData.studyAbroadEnabled ? ` + ${statementData.studyAbroadStudentCount} study abroad` : ''})
-                    </span>
-                  </p>
-                </div>
-              </div>
-
-              {/* Itemized Table */}
-              <div className="rounded-lg border overflow-hidden">
-                <Table>
-                  <TableHeader className="bg-muted/50">
-                    <TableRow>
-                      <TableHead className="text-xs font-semibold">Feature / Component</TableHead>
-                      <TableHead className="text-xs font-semibold text-center">Status / Count</TableHead>
-                      <TableHead className="text-xs font-semibold text-right">Rate / Usage</TableHead>
-                      <TableHead className="text-xs font-semibold text-right">Amount</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {/* Academic Partner Base */}
-                    <TableRow>
-                      <TableCell>
-                        <div className="font-semibold text-xs">Academic Partner — Base Value</div>
-                        <div className="text-[11px] text-muted-foreground">Franchise study center portal and center wallet system</div>
-                      </TableCell>
-                      <TableCell className="text-center text-xs">
-                        {statementData.partnerEnabled ? (
-                          <Badge variant="outline" className="text-[10px] bg-green-50 text-green-700 border-green-200">Enabled</Badge>
-                        ) : (
-                          <span className="text-muted-foreground">Disabled</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right text-xs">
-                        {statementData.partnerEnabled ? `${CS()}${statementData.partnerBase.toLocaleString(numLocale())}` : '—'}
-                      </TableCell>
-                      <TableCell className="text-right text-xs font-medium">
-                        {CS()}{(statementData.partnerEnabled ? statementData.partnerBase : 0).toLocaleString(numLocale())}
-                      </TableCell>
-                    </TableRow>
-
-                    {/* Academic Partner Per Enrollment */}
-                    <TableRow>
-                      <TableCell>
-                        <div className="font-semibold text-xs">Academic Partner — Partner Enrollments</div>
-                        <div className="text-[11px] text-muted-foreground">
-                          Students enrolled via partner centers in {statementData.billingMonthLabel}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-center text-xs">
-                        {statementData.partnerEnabled ? (
-                          <span className="font-semibold text-green-700 dark:text-green-300">
-                            {statementData.partnerStudentCount} partner students
-                          </span>
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right text-xs">
-                        {statementData.partnerEnabled ? `${CS()}${statementData.partnerPerEnrollment} / partner student` : '—'}
-                      </TableCell>
-                      <TableCell className="text-right text-xs font-medium">
-                        {CS()}{(statementData.partnerEnabled ? statementData.partnerEnrollmentTotal : 0).toLocaleString(numLocale())}
-                      </TableCell>
-                    </TableRow>
-
-                    {/* Direct Admissions Per Enrollment */}
-                    <TableRow>
-                      <TableCell>
-                        <div className="font-semibold text-xs">Direct Admissions — Per Enrollment Value</div>
-                        <div className="text-[11px] text-muted-foreground">
-                          Direct institutional admissions in {statementData.billingMonthLabel}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-center text-xs">
-                        <span className="font-semibold text-foreground">
-                          {statementData.directStudentCount} direct students
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-right text-xs">
-                        {CS()}{statementData.directPerEnrollment} / direct student
-                      </TableCell>
-                      <TableCell className="text-right text-xs font-medium">
-                        {CS()}{statementData.directEnrollmentTotal.toLocaleString(numLocale())}
-                      </TableCell>
-                    </TableRow>
-
-                    {/* Study Abroad Partner: Base + Per Enrollment */}
-                    {statementData.studyAbroadEnabled && (
-                      <TableRow>
-                        <TableCell>
-                          <div className="font-semibold text-xs">Study Abroad Partner — Base + Per Enrollment Value</div>
-                          <div className="text-[11px] text-muted-foreground">
-                            Base {CS()}{statementData.studyAbroadBase.toLocaleString(numLocale())} + {statementData.studyAbroadStudentCount} study abroad students × {CS()}{statementData.studyAbroadPerEnrollment}
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-center text-xs">
-                          <span className="font-semibold text-foreground">{statementData.studyAbroadStudentCount} study abroad students</span>
-                        </TableCell>
-                        <TableCell className="text-right text-xs">{CS()}{statementData.studyAbroadPerEnrollment} / study abroad student</TableCell>
-                        <TableCell className="text-right text-xs font-medium">{CS()}{statementData.studyAbroadSubtotal.toLocaleString(numLocale())}</TableCell>
-                      </TableRow>
-                    )}
-
-                    {/* Academic Center Base */}
-                    <TableRow>
-                      <TableCell>
-                        <div className="font-semibold text-xs">Academic Center — Base Value</div>
-                        <div className="text-[11px] text-muted-foreground">Physical center venues, offline classroom batches, and scheduling</div>
-                      </TableCell>
-                      <TableCell className="text-center text-xs">
-                        {statementData.centerEnabled ? (
-                          <Badge variant="outline" className="text-[10px] bg-emerald-50 text-emerald-700 border-emerald-200">Enabled</Badge>
-                        ) : (
-                          <span className="text-muted-foreground">Disabled</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right text-xs">
-                        {statementData.centerEnabled ? `${CS()}${statementData.centerBase.toLocaleString(numLocale())}` : '—'}
-                      </TableCell>
-                      <TableCell className="text-right text-xs font-medium">
-                        {CS()}{(statementData.centerEnabled ? statementData.centerBase : 0).toLocaleString(numLocale())}
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </div>
-
-              {/* Total Calculation */}
-              <div className="flex justify-end pt-2">
-                <div className="w-80 space-y-1.5 text-xs">
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>Academic Partner Subtotal:</span>
-                    <span>{CS()}{statementData.partnerSubtotal.toLocaleString(numLocale())}</span>
-                  </div>
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>Direct Admissions Total:</span>
-                    <span>{CS()}{statementData.directEnrollmentTotal.toLocaleString(numLocale())}</span>
-                  </div>
-                  <div className="flex justify-between text-muted-foreground">
-                    <span>Academic Center Subtotal:</span>
-                    <span>{CS()}{statementData.centerSubtotal.toLocaleString(numLocale())}</span>
-                  </div>
-                  <div className="flex justify-between font-bold text-base text-foreground pt-2 border-t">
-                    <span>Total Monthly Bill:</span>
-                    <span className="text-emerald-600 dark:text-emerald-400">{CS()}{statementData.totalAmount.toLocaleString(numLocale())}</span>
+                  <div className="text-right">
+                    <h2 className="text-xl font-bold tracking-[0.25em] text-slate-900">BILL</h2>
+                    <p className="text-[11px] text-slate-500 mt-1">Original for Recipient</p>
                   </div>
                 </div>
-              </div>
 
-              {/* Itemized Enrolled Students for this Billing Period */}
-              <div className="space-y-2.5 pt-3 border-t">
-                <div className="flex items-center justify-between">
+                {/* Bill meta + Billed to */}
+                <div className="grid grid-cols-2 gap-8 mt-6 text-xs">
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-green-600" />
-                      Enrolled Students in {statementData.billingMonthLabel} ({statementData.totalStudentCount})
-                    </h4>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
-                      {statementData.partnerStudentCount} via Academic Partners ({CS()}{statementData.partnerEnrollmentTotal}) • {statementData.directStudentCount} Direct Admissions ({CS()}{statementData.directEnrollmentTotal})
-                    </p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Billed To</p>
+                    <p className="text-sm font-bold text-slate-900">{statementData.orgName}</p>
+                    {statementData.orgAddress && <p className="text-slate-600 mt-0.5">{statementData.orgAddress}</p>}
+                    {statementData.orgEmail && <p className="text-slate-600">{statementData.orgEmail}</p>}
+                    {statementData.orgPhone && <p className="text-slate-600">{statementData.orgPhone}</p>}
+                  </div>
+                  <div>
+                    <table className="w-full text-xs">
+                      <tbody>
+                        <tr>
+                          <td className="py-0.5 text-slate-500">Bill No.</td>
+                          <td className="py-0.5 text-right font-bold font-mono">{statementData.invoiceNo}</td>
+                        </tr>
+                        <tr>
+                          <td className="py-0.5 text-slate-500">Bill Date</td>
+                          <td className="py-0.5 text-right font-semibold">{statementData.generatedAt}</td>
+                        </tr>
+                        <tr>
+                          <td className="py-0.5 text-slate-500">Billing Month</td>
+                          <td className="py-0.5 text-right font-semibold">{statementData.billingMonthLabel}</td>
+                        </tr>
+                        {statementData.billingCycleLabel && (
+                          <tr>
+                            <td className="py-0.5 text-slate-500">Billing Period</td>
+                            <td className="py-0.5 text-right font-semibold">{statementData.billingCycleLabel}</td>
+                          </tr>
+                        )}
+                        <tr>
+                          <td className="py-0.5 text-slate-500">Status</td>
+                          <td className="py-0.5 text-right font-bold uppercase tracking-wider">{statementData.status}</td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
 
-                {statementData.enrollments && statementData.enrollments.length > 0 ? (
-                  <div className="rounded-lg border overflow-hidden">
-                    <Table>
-                      <TableHeader className="[&_tr]:border-0 [&_th]:bg-[#f4f6f3] [&_th:first-child]:rounded-l-full [&_th:last-child]:rounded-r-full">
-                        <TableRow>
-                          <TableHead className="text-[11px] h-8 font-semibold w-10">#</TableHead>
-                          <TableHead className="text-[11px] h-8 font-semibold">Student Name</TableHead>
-                          <TableHead className="text-[11px] h-8 font-semibold">Enrollment #</TableHead>
-                          <TableHead className="text-[11px] h-8 font-semibold">Enrollment Channel / Center</TableHead>
-                          <TableHead className="text-[11px] h-8 font-semibold">Program</TableHead>
-                          <TableHead className="text-[11px] h-8 font-semibold text-right">Enrolled Date</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {statementData.enrollments.map((st, idx) => (
-                          <TableRow key={st.id || idx} className="text-xs print:break-inside-avoid">
-                            <TableCell className="py-1.5 text-[11px] text-muted-foreground font-mono">{idx + 1}</TableCell>
-                            <TableCell className="py-1.5 font-medium text-foreground">
-                              <div>{st.studentName}</div>
-                              <div className="text-[10px] text-muted-foreground">{st.studentEmail}</div>
-                            </TableCell>
-                            <TableCell className="py-1.5 font-mono text-[11px]">{st.enrollmentNumber}</TableCell>
-                            <TableCell className="py-1.5">
-                              {st.isPartnerEnrollment ? (
-                                <Badge variant="outline" className="text-[10px] bg-green-50 text-green-700 border-green-200 dark:bg-green-950/40 dark:text-green-300">
-                                  Partner: {st.studyCenterName || 'Study Center'}
-                                </Badge>
-                              ) : (
-                                <Badge variant="secondary" className="text-[10px] text-muted-foreground">
-                                  Direct Admission
-                                </Badge>
-                              )}
-                            </TableCell>
-                            <TableCell className="py-1.5 text-[11px]">
-                              {st.programName}
-                            </TableCell>
-                            <TableCell className="py-1.5 text-right text-[11px] text-muted-foreground">
-                              {st.enrolledAt ? new Date(st.enrolledAt).toLocaleDateString() : '—'}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </div>
-                ) : (
-                  <div className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">
-                    No student enrollments recorded for this billing period.
-                  </div>
-                )}
-              </div>
+                {/* Particulars */}
+                <table className="w-full mt-7 text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-slate-800 text-white">
+                      <th className="py-2 px-3 text-left font-semibold w-10">S.No</th>
+                      <th className="py-2 px-3 text-left font-semibold">Description</th>
+                      <th className="py-2 px-3 text-center font-semibold">Students</th>
+                      <th className="py-2 px-3 text-right font-semibold">Rate</th>
+                      <th className="py-2 px-3 text-right font-semibold">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(() => {
+                      const rows: { desc: string; sub: string; count: string; rate: string; amount: number }[] = [];
+                      if (statementData.partnerEnabled) {
+                        rows.push({ desc: 'Academic Partner — Platform Fee', sub: 'Partner study center portal and wallet system', count: '—', rate: '—', amount: statementData.partnerBase });
+                        rows.push({ desc: 'Academic Partner — Enrollments', sub: `Enrollments via partner centers, ${statementData.billingCycleLabel || statementData.billingMonthLabel}`, count: String(statementData.partnerStudentCount), rate: `${CS()}${statementData.partnerPerEnrollment.toLocaleString(numLocale())}`, amount: statementData.partnerEnrollmentTotal });
+                      }
+                      rows.push({ desc: 'Direct Admissions — Enrollments', sub: `Direct institutional admissions, ${statementData.billingCycleLabel || statementData.billingMonthLabel}`, count: String(statementData.directStudentCount), rate: `${CS()}${statementData.directPerEnrollment.toLocaleString(numLocale())}`, amount: statementData.directEnrollmentTotal });
+                      if (statementData.studyAbroadEnabled) {
+                        rows.push({ desc: 'Study Abroad Partner', sub: `Platform fee ${CS()}${statementData.studyAbroadBase.toLocaleString(numLocale())} + per-enrollment fee`, count: String(statementData.studyAbroadStudentCount), rate: `${CS()}${statementData.studyAbroadPerEnrollment.toLocaleString(numLocale())}`, amount: statementData.studyAbroadSubtotal });
+                      }
+                      if (statementData.centerEnabled) {
+                        rows.push({ desc: 'Academic Center — Platform Fee', sub: 'Center venues, offline batches and scheduling', count: '—', rate: '—', amount: statementData.centerBase });
+                      }
+                      return rows.map((r, i) => (
+                        <tr key={i} className="border-b border-slate-200" style={{ pageBreakInside: 'avoid' }}>
+                          <td className="py-2.5 px-3 text-slate-500">{i + 1}</td>
+                          <td className="py-2.5 px-3">
+                            <div className="font-semibold text-slate-900">{r.desc}</div>
+                            <div className="text-[10px] text-slate-500">{r.sub}</div>
+                          </td>
+                          <td className="py-2.5 px-3 text-center">{r.count}</td>
+                          <td className="py-2.5 px-3 text-right">{r.rate}</td>
+                          <td className="py-2.5 px-3 text-right font-semibold">{CS()}{r.amount.toLocaleString(numLocale())}</td>
+                        </tr>
+                      ));
+                    })()}
+                  </tbody>
+                </table>
 
-              {/* Official Attestation Footer inside PDF document */}
-              <div className="pt-4 border-t border-dashed flex items-center justify-between text-[11px] text-muted-foreground">
-                <div>
-                  This is an official computer-generated billing statement from <strong>Pype ERM</strong>.
+                {/* Summary + Totals */}
+                <div className="grid grid-cols-2 gap-8 mt-6 items-start">
+                  <div className="text-xs border border-slate-300 p-3">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1.5">Enrollment Summary</p>
+                    <div className="flex justify-between py-0.5"><span className="text-slate-600">Partner enrollments</span><span className="font-semibold">{statementData.partnerStudentCount}</span></div>
+                    <div className="flex justify-between py-0.5"><span className="text-slate-600">Direct admissions</span><span className="font-semibold">{statementData.directStudentCount}</span></div>
+                    {statementData.studyAbroadEnabled && (
+                      <div className="flex justify-between py-0.5"><span className="text-slate-600">Study abroad</span><span className="font-semibold">{statementData.studyAbroadStudentCount}</span></div>
+                    )}
+                    <div className="flex justify-between pt-1.5 mt-1 border-t border-slate-300 font-bold"><span>Total students</span><span>{statementData.totalStudentCount}</span></div>
+                  </div>
+                  <div className="text-xs">
+                    {statementData.partnerEnabled && (
+                      <div className="flex justify-between py-1 text-slate-600"><span>Academic Partner</span><span>{CS()}{statementData.partnerSubtotal.toLocaleString(numLocale())}</span></div>
+                    )}
+                    <div className="flex justify-between py-1 text-slate-600"><span>Direct Admissions</span><span>{CS()}{statementData.directEnrollmentTotal.toLocaleString(numLocale())}</span></div>
+                    {statementData.studyAbroadEnabled && (
+                      <div className="flex justify-between py-1 text-slate-600"><span>Study Abroad</span><span>{CS()}{statementData.studyAbroadSubtotal.toLocaleString(numLocale())}</span></div>
+                    )}
+                    {statementData.centerEnabled && (
+                      <div className="flex justify-between py-1 text-slate-600"><span>Academic Center</span><span>{CS()}{statementData.centerSubtotal.toLocaleString(numLocale())}</span></div>
+                    )}
+                    <div className="flex justify-between mt-2 py-2 px-3 bg-slate-800 text-white text-sm font-bold">
+                      <span>Total Amount Due</span>
+                      <span>{CS()}{statementData.totalAmount.toLocaleString(numLocale())}</span>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  Generated on {statementData.generatedAt}
+
+                {/* Footer */}
+                <div className="mt-10 pt-3 border-t border-slate-300 flex items-end justify-between text-[10px] text-slate-500">
+                  <div>
+                    <p>This is a computer-generated bill issued by <strong className="text-slate-700">Pype ERM</strong> and does not require a signature.</p>
+                    <p className="mt-0.5">Student-level details are available on request.</p>
+                  </div>
+                  <div className="text-right">
+                    <p>Generated on {statementData.generatedAt}</p>
+                  </div>
                 </div>
               </div>
-            </div>
 
             {/* Statement Dialog Footer (UI controls OUTSIDE the printable PDF area) */}
             <DialogFooter className="print:hidden pt-4 flex items-center justify-between sm:justify-between border-t mt-4">
@@ -1858,6 +1772,115 @@ export function LicensesPanel() {
             </DialogFooter>
           </>
         )}
+        </DialogContent>
+      </Dialog>
+
+      {/* DIALOG: Generate Bill — pick month + simple overview */}
+      <Dialog open={!!generateOrgId} onOpenChange={(o) => { if (!o) setGenerateOrgId(null); }}>
+        <DialogContent className="max-w-md">
+          {(() => {
+            const org = organizations.find(o => o.id === generateOrgId);
+            if (!org) return null;
+            const d = getOrgPlanDetails(org);
+            const money = (n: number) => `${CS()}${n.toLocaleString(numLocale())}`;
+            const lines: { label: string; count?: number; amount: number }[] = [];
+            if (d.hasAcademicPartners) {
+              lines.push({ label: 'Academic Partner base', amount: d.academicPartnerBasePrice });
+              lines.push({ label: 'Partner students', count: d.partnerStudentCount, amount: d.partnerEnrollmentTotal });
+            }
+            lines.push({ label: 'Direct students', count: d.directStudentCount, amount: d.directEnrollmentTotal });
+            if (d.hasStudyAbroad) lines.push({ label: 'Study Abroad', count: d.studyAbroadStudentCount, amount: d.effectiveStudyAbroadTotal });
+            if (d.hasAcademicCenters) lines.push({ label: 'Academic Center base', amount: d.academicCenterBasePrice });
+            return (
+              <>
+                <DialogHeader>
+                  <DialogTitle>Generate bill</DialogTitle>
+                  <DialogDescription>{org.name}</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs">Billing month</Label>
+                    <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+                      <SelectTrigger className="h-10"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {monthOptions.map(m => <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="rounded-lg border p-3 text-xs space-y-1.5">
+                    {loading ? (
+                      <div className="flex items-center gap-2 text-muted-foreground py-2"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading {selectedMonthLabel}…</div>
+                    ) : (
+                      <>
+                        {lines.map(l => (
+                          <div key={l.label} className="flex justify-between">
+                            <span className="text-muted-foreground">{l.label}{l.count !== undefined ? ` (${l.count})` : ''}</span>
+                            <span className="font-medium">{money(l.amount)}</span>
+                          </div>
+                        ))}
+                        <div className="flex justify-between pt-1.5 mt-1 border-t font-semibold text-sm">
+                          <span>Total · {d.totalStudentCount} students</span>
+                          <span>{money(d.totalBill)}</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  <div className="rounded-lg border overflow-hidden">
+                    <div className="px-3 py-1.5 bg-muted/50 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Students by month</div>
+                    <div className="max-h-44 overflow-y-auto">
+                      {monthlyCountsLoading ? (
+                        <div className="flex items-center gap-2 p-3 text-xs text-muted-foreground"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading…</div>
+                      ) : (
+                        <table className="w-full text-xs">
+                          <thead>
+                            <tr className="text-muted-foreground">
+                              <th className="text-left font-medium px-3 py-1">Month</th>
+                              <th className="text-right font-medium px-2 py-1">Partner</th>
+                              <th className="text-right font-medium px-2 py-1">Direct</th>
+                              {d.hasStudyAbroad && <th className="text-right font-medium px-2 py-1">Abroad</th>}
+                              <th className="text-right font-medium px-3 py-1">Total</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {monthlyCounts.map(m => (
+                              <tr
+                                key={m.month}
+                                onClick={() => setSelectedMonth(m.month)}
+                                className={`cursor-pointer border-t hover:bg-muted/40 ${m.month === selectedMonth ? 'bg-emerald-50 font-semibold' : ''}`}
+                              >
+                                <td className="px-3 py-1">{m.label}</td>
+                                <td className="px-2 py-1 text-right">{m.partner}</td>
+                                <td className="px-2 py-1 text-right">{m.direct}</td>
+                                {d.hasStudyAbroad && <td className="px-2 py-1 text-right">{m.studyAbroad}</td>}
+                                <td className="px-3 py-1 text-right">{m.total}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+                    </div>
+                  </div>
+                  {d.generatedBillForSelectedMonth && (
+                    <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">
+                      A bill for {selectedMonthLabel} already exists ({d.generatedBillForSelectedMonth.billNo}). Generating again will replace it.
+                    </p>
+                  )}
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" size="sm" onClick={() => setGenerateOrgId(null)}>Cancel</Button>
+                  <Button
+                    size="sm"
+                    className="bg-green-600 hover:bg-green-700 text-white"
+                    disabled={loading || generatingId === org.id}
+                    onClick={async () => { await handleGenerateBill(org); setGenerateOrgId(null); }}
+                  >
+                    {generatingId === org.id ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <Receipt className="w-3.5 h-3.5 mr-1" />}
+                    Generate bill
+                  </Button>
+                </DialogFooter>
+              </>
+            );
+          })()}
         </DialogContent>
       </Dialog>
 
