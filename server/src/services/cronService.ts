@@ -33,7 +33,6 @@ const startInviteExpiryCron = () => {
 };
 
 export const runAutoPunchOut = async () => {
-  console.log('🔄 Running auto punch-out for unclosed attendances...');
   try {
     // Wide net first (any org timezone is within a day of the server's); each record is
     // then checked against its own organisation's local "today" below.
@@ -75,7 +74,9 @@ export const runAutoPunchOut = async () => {
 
       const checkInDate = new Date(record.checkIn);
       const orgTz = resolveTimezone(officeHours);
-      if (record.date >= localDayRange(new Date(), orgTz).start) continue; // still today for this organisation
+      // Closed once the organisation's day of the check-in has ended there (its local date, taken from the check-in
+      // itself so a punch just after local midnight is not mistaken for the day before)
+      if (localDateKey(checkInDate, orgTz) >= localDateKey(new Date(), orgTz)) continue;
       const currentDayName = localClock(checkInDate, orgTz).weekday;
       const istOffset = tzOffsetMs(checkInDate, orgTz);
       const istCheckIn = new Date(checkInDate.getTime() + istOffset); // wall-clock-as-UTC in the org timezone
@@ -176,7 +177,7 @@ export const runAutoPunchOut = async () => {
       }
     }
     
-    console.log(`✅ Auto-punched out ${updatedCount} employees (${halfDayCount} marked as half-day with 0.5 leave deduction)`);
+    if (updatedCount > 0) console.log(`✅ Auto-punched out ${updatedCount} employees (${halfDayCount} marked as half-day with 0.5 leave deduction)`);
     return { updatedCount, halfDayCount };
   } catch (error) {
     console.error('❌ Auto punch-out cron error:', error);
@@ -184,13 +185,19 @@ export const runAutoPunchOut = async () => {
   }
 };
 
+let autoPunchOutRunning = false;
 const startAutoPunchOutCron = () => {
-  // Run at 12:01 AM every day (Asia/Kolkata)
-  cron.schedule('1 0 * * *', async () => {
+  // Every hour: each organisation's day ends at a different moment, so a record is closed within the
+  // hour after its own midnight. Only records still open are touched, so the repeat runs do nothing.
+  cron.schedule('5 * * * *', async () => {
+    if (autoPunchOutRunning) return;
+    autoPunchOutRunning = true;
     try {
       await runAutoPunchOut();
     } catch (error) {
       console.error('❌ Auto punch-out cron execution failed:', error);
+    } finally {
+      autoPunchOutRunning = false;
     }
   }, {
     timezone: 'Asia/Kolkata'
