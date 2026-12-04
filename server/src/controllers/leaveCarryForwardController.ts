@@ -3,7 +3,8 @@ import prisma from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { branchUserFilter, isUserInScope } from '../utils/branchScope.js';
-import { orgToday } from '../services/leaveAllocationService.js';
+import { orgToday, ELIGIBLE } from '../services/leaveAllocationService.js';
+import { allocationScope } from './salaryController.js';
 import { CARRY_TYPES, MAX_CARRY_DAYS, dayNumber, summarizeGrants } from '../utils/leaveCarryForward.js';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -39,7 +40,7 @@ export const getCarryForwards = asyncHandler(async (req: PageRequest, res: Respo
     prisma.leaveCarryForward.count({ where }),
     prisma.leaveCarryForward.findMany({
       where, orderBy: [{ expiresOn: 'asc' }, { id: 'asc' }], skip: (page - 1) * limit, take: limit,
-      select: { id: true, userId: true, leaveType: true, days: true, startDate: true, expiresOn: true, reason: true, status: true, createdAt: true, user: { select: { name: true } } },
+      select: { id: true, userId: true, leaveType: true, days: true, startDate: true, expiresOn: true, reason: true, status: true, createdAt: true, user: { select: { name: true, branch: { select: { name: true } } } } },
     }),
   ]);
   const summary = await summarizeGrants(rows.map(r => ({ ...r })), today);
@@ -47,7 +48,7 @@ export const getCarryForwards = asyncHandler(async (req: PageRequest, res: Respo
     success: true, total, page, limit,
     data: rows.map(r => {
       const s = summary.get(r.id);
-      return { id: r.id, userId: r.userId, employee: r.user.name, leaveType: r.leaveType, days: r.days, used: s?.used ?? 0, remaining: s?.remaining ?? r.days, startDate: r.startDate, expiresOn: r.expiresOn, reason: r.reason, state: r.status === 'cancelled' ? 'cancelled' : s?.state ?? 'active', createdAt: r.createdAt };
+      return { id: r.id, userId: r.userId, employee: r.user.name, branch: r.user.branch?.name ?? null, leaveType: r.leaveType, days: r.days, used: s?.used ?? 0, remaining: s?.remaining ?? r.days, startDate: r.startDate, expiresOn: r.expiresOn, reason: r.reason, state: r.status === 'cancelled' ? 'cancelled' : s?.state ?? 'active', createdAt: r.createdAt };
     }),
   });
 });
@@ -64,6 +65,8 @@ export const createCarryForward = asyncHandler(async (req: PageRequest, res: Res
   if (!start || !expires) return bad(res, 'Start and expiry dates are required (YYYY-MM-DD).');
   if (expires < start) return bad(res, 'The expiry date cannot be before the start date.');
   if (typeof reason !== 'string' || !reason.trim()) return bad(res, 'A reason is required.');
+  // A grant that has already expired would silently cover leave taken in the past
+  if (dayNumber(expires) < dayNumber(await orgToday(orgId))) return bad(res, 'The expiry date cannot be in the past.');
   if (!(await isUserInScope(req, userId, { includeGeneralManager: true }))) { res.status(404).json({ success: false, message: 'Employee not found' }); return; }
   if (refuseOwnRecord(req, res, userId, 'carry-forward leave')) return;
   const emp = await prisma.user.findFirst({ where: { id: userId, organizationId: orgId }, select: { role: true, status: true } });
@@ -99,6 +102,7 @@ export const updateCarryForward = asyncHandler(async (req: PageRequest, res: Res
   if (!start || !expires) return bad(res, 'Dates must be YYYY-MM-DD.');
   if (expires < start) return bad(res, 'The expiry date cannot be before the start date.');
   if (!reason) return bad(res, 'A reason is required.');
+  if (dayNumber(expires) < dayNumber(today)) return bad(res, 'The expiry date cannot be in the past.');
 
   // Leave already charged to it must stay covered
   const use = (await summarizeGrants([{ ...grant }], today)).get(grant.id);
@@ -122,4 +126,17 @@ export const cancelCarryForward = asyncHandler(async (req: PageRequest, res: Res
   if (use && use.used > 0) return bad(res, `${use.used} day${use.used === 1 ? ' has' : 's have'} already been used. Cancel or withdraw that leave first.`);
   const updated = await prisma.leaveCarryForward.update({ where: { id: grant.id }, data: { status: 'cancelled' } });
   res.json({ success: true, data: updated });
+});
+
+/** Employees HR may give carried-forward leave to: in their branch, and eligible for leave. Searched on the server. */
+export const searchCarryForwardEmployees = asyncHandler(async (req: PageRequest, res: Response) => {
+  const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
+  const where: any = { organizationId: req.user.organizationId, ...ELIGIBLE, ...allocationScope(req) };
+  // Someone acting on given access may not give themselves leave
+  if (search) where.AND = [{ OR: [{ name: { contains: search, mode: 'insensitive' } }, { userId: { contains: search, mode: 'insensitive' } }] }];
+  const rows = await prisma.user.findMany({
+    where, take: 20, orderBy: [{ name: 'asc' }, { id: 'asc' }],
+    select: { id: true, name: true, designation: true, branch: { select: { name: true } } },
+  });
+  res.json({ success: true, data: rows.map(r => ({ id: r.id, name: r.name, designation: r.designation, branch: r.branch?.name ?? null })) });
 });

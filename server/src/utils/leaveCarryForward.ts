@@ -132,3 +132,41 @@ export const summarizeGrants = async (
   }
   return out;
 };
+
+export interface SplitPreview {
+  fromGrants: number; fromQuota: number;
+  grantsUsed: { expiresOn: Date; days: number }[];
+  /** Windows of the grants that still have days, for explaining why dates are not covered */
+  windows: { startDate: Date; expiresOn: Date }[];
+  /** Requested days that no grant with days left covers, while some grant exists */
+  outsideDays: number;
+}
+
+/** How a leave being asked for would be split between carried-forward days and the monthly quota. */
+export const previewSplit = async (
+  userId: string, type: string, statuses: string[], extra: Omit<LeaveLike, 'key' | 'type'>,
+): Promise<SplitPreview> => {
+  const grants = await loadGrants(userId, type);
+  const total = rawDays(extra);
+  if (!grants.length) return { fromGrants: 0, fromQuota: total, grantsUsed: [], windows: [], outsideDays: 0 };
+
+  const earliest = grants.reduce((m, g) => (g.startDate < m ? g.startDate : m), grants[0].startDate);
+  const rows = await fetchLeaves(userId, [type], statuses, earliest);
+  const base: LeaveLike[] = rows.map(r => ({ key: r.id, type: r.type, isHalfDay: r.isHalfDay, startDate: r.startDate, endDate: r.endDate }));
+  const before = chargeLeaves(grants, base);
+  const after = chargeLeaves(grants, [...base, { key: '__new__', type, ...extra }]);
+  const mine = after.byLeave.get('__new__')!;
+
+  const open = grants.filter(g => (before.byGrant.get(g.id)?.remaining ?? 0) > 0);
+  let outside = 0;
+  const days = extra.isHalfDay ? [dayNumber(extra.startDate)] : Array.from({ length: Math.max(0, dayNumber(extra.endDate) - dayNumber(extra.startDate) + 1) }, (_, i) => dayNumber(extra.startDate) + i);
+  for (const d of days) {
+    if (!open.some(g => dayNumber(g.startDate) <= d && d <= dayNumber(g.expiresOn))) outside += extra.isHalfDay ? 0.5 : 1;
+  }
+  return {
+    fromGrants: mine.grant, fromQuota: mine.regular,
+    grantsUsed: grants.map(g => ({ expiresOn: g.expiresOn, days: (after.byGrant.get(g.id)?.used ?? 0) - (before.byGrant.get(g.id)?.used ?? 0) })).filter(g => g.days > 0),
+    windows: open.map(g => ({ startDate: g.startDate, expiresOn: g.expiresOn })),
+    outsideDays: outside,
+  };
+};

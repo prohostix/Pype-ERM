@@ -958,7 +958,7 @@ export const createAttendance = asyncHandler(async (req: PageRequest, res: Respo
   }
   // Store the same midnight the punch-in and the daily absent job use, never the raw client value
   data.date = startOfDay;
-  const endOfDay = localDayRange(startOfDay, orgTz).end;
+  const endOfDay = new Date(startOfDay.getTime() + 86400000 - 1);
 
   if (data.checkIn && data.checkOut && new Date(data.checkOut) <= new Date(data.checkIn)) {
     res.status(400).json({ success: false, message: 'Check-out must be after check-in.' });
@@ -1846,7 +1846,7 @@ export const importAttendance = asyncHandler(async (req: AuthRequest, res: Respo
           const existing = await prisma.attendance.findFirst({
             where: {
               employeeId: user.id,
-              date: { gte: date, lte: localDayRange(date, csvTz).end }
+              date: { gte: date, lte: new Date(date.getTime() + 86399999) }
             }
           });
 

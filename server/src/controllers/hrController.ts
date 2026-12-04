@@ -10,6 +10,7 @@ import { currentLeaveMonthFor, leaveMonthFor, orgLeaveCycle } from '../utils/org
 import { leaveMonthOf, leaveWindows } from '../utils/leavePeriod.js';
 import { allocationFor } from '../utils/leaveAllocationLookup.js';
 import { loadGrants, summarizeGrants, regularDaysInWindow } from '../utils/leaveCarryForward.js';
+import { decideLeave } from '../utils/leaveTypeDecision.js';
 import { orgToday } from '../services/leaveAllocationService.js';
 
 // --- Leave Requests ---
@@ -175,6 +176,21 @@ export const getLeaveRequest = asyncHandler(async (req: AuthRequest, res: Respon
   res.json({ success: true, data: leave });
 });
 
+/** How a leave being filled in would be recorded and covered, shown on the request form before it is sent. */
+export const previewLeave = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const q = req.query as Record<string, string | undefined>;
+  const date = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(`${v}T00:00:00Z`) : null);
+  const type = String(q.type || '');
+  const start = date(q.startDate);
+  const isHalfDay = q.isHalfDay === 'true';
+  const end = isHalfDay ? start : date(q.endDate);
+  if (!['sick', 'casual', 'earned', 'wfh'].includes(type) || !start || !end || end < start) {
+    res.status(400).json({ success: false, message: 'A leave type and valid dates are required.' });
+    return;
+  }
+  res.json({ success: true, data: await decideLeave({ userId: req.user.id, organizationId: req.user.organizationId, type, start, end, isHalfDay }) });
+});
+
 export const createLeaveRequest = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { startDate, endDate, departmentId, isHalfDay, halfDayType, type, reason, permissionTime } = req.body;
   
@@ -192,33 +208,9 @@ export const createLeaveRequest = asyncHandler(async (req: AuthRequest, res: Res
     formattedReason = `[Time: ${permissionTime}] ${formattedReason}`.trim();
   }
 
-  if (type === 'sick' || type === 'casual' || type === 'wfh') {
-    const allocation = await allocationFor(req.user.id, currentYear, currentMonth);
-
-    if (!allocation) {
-      finalType = 'unpaid';
-    } else {
-      // Days a carried-forward grant covers do not use the monthly quota; `extra` is this request itself
-      const PENDING_TOO = ['approved', 'dept_approved', 'pending'];
-      const asked = { isHalfDay: isHalfDay || false, startDate: start, endDate: end };
-      const sickOverQuota = async () => (await regularDaysInWindow(req.user.id, 'sick', windows.month, PENDING_TOO, asked)) > allocation.sickLeave;
-      const casualOverQuota = async () => (await regularDaysInWindow(req.user.id, 'casual', windows.casual, PENDING_TOO, asked)) > allocation.casualLeave * 3;
-
-      if (type === 'sick') {
-        if (await sickOverQuota()) {
-          // Fallback to casual
-          finalType = (await casualOverQuota()) ? 'unpaid' : 'casual';
-        }
-      } else if (type === 'casual') {
-        if (await casualOverQuota()) {
-          // Fallback to sick
-          finalType = (await sickOverQuota()) ? 'unpaid' : 'sick';
-        }
-      } else if (type === 'wfh') {
-        // WFH limits are handled strictly via salary deductions for exceeded days, 
-        // so we don't force a fallback to unpaid here.
-      }
-    }
+  // The same decision the form previews: a type without enough leave falls back or becomes unpaid
+  if (!isPermission) {
+    finalType = (await decideLeave({ userId: req.user.id, organizationId: req.user.organizationId, type, start, end, isHalfDay: !!isHalfDay })).finalType;
   }
 
   const leave = await prisma.leaveRequest.create({

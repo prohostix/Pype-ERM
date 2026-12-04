@@ -2,6 +2,7 @@ import express from 'express';
 import {
   getLeaveRequests,
   getMyLeaveBalance,
+  previewLeave,
   getCurrentLeavePeriod,
   getLeaveRequest,
   createLeaveRequest,
@@ -81,7 +82,7 @@ import {
   getPayrollPeriod,
   getDeductionsReport,
 } from '../controllers/salaryController.js';
-import { getCarryForwards, createCarryForward, updateCarryForward, cancelCarryForward } from '../controllers/leaveCarryForwardController.js';
+import { getCarryForwards, searchCarryForwardEmployees, createCarryForward, updateCarryForward, cancelCarryForward } from '../controllers/leaveCarryForwardController.js';
 import { protect, authorize } from '../middleware/auth.js';
 
 import { pageAction, givenContext, ownedBy } from '../access/pageGuard.js';
@@ -94,6 +95,7 @@ router.use(protect);
 router.route('/leaves').get(givenContext('leave_requests'), getLeaveRequests).post(createLeaveRequest);
 router.route('/leaves/stats').get(authorize('hr_admin', 'hr_sub_admin', 'dept_admin'), getLeaveStats);
 router.get('/leaves/balance', getMyLeaveBalance);
+router.get('/leaves/preview', previewLeave);
 router.get('/leaves/period', getCurrentLeavePeriod);
 router.get('/leaves/my', getMyLeaves);
 router.route('/leaves/:id')
@@ -165,6 +167,7 @@ router.route('/leave-allocations/:userId')
   .delete(pageAction('leave_allocation', 'delete', ['hr_admin', 'hr_sub_admin', 'org_admin', 'superadmin']), deleteLeaveAllocation);
 
 // Leave carried forward by HR (extra days with a start and an expiry date)
+router.get('/leave-carry-forwards/employees', pageAction('leave_allocation', 'create', ['hr_admin', 'hr_sub_admin']), searchCarryForwardEmployees);
 router.get('/leave-carry-forwards', pageAction('leave_allocation', 'view', ['hr_admin', 'hr_sub_admin']), getCarryForwards);
 router.post('/leave-carry-forwards', pageAction('leave_allocation', 'create', ['hr_admin', 'hr_sub_admin']), createCarryForward);
 router.put('/leave-carry-forwards/:id', pageAction('leave_allocation', 'edit', ['hr_admin', 'hr_sub_admin']), updateCarryForward);

@@ -55,9 +55,9 @@ export function zonedTimeToInstant(y: number, mo: number, d: number, h: number, 
 }
 
 /**
- * Start and end of the calendar day containing `date`.
- * Indian (default) organisations keep the original server-local day so that attendance
- * rows already stored keep matching; any other timezone uses its true local day.
+ * The attendance day containing `date`, as the range of the `date` column: midnight UTC of the
+ * organisation's local calendar date. Indian (default) organisations keep the original
+ * server-local day so that rows already stored keep matching.
  */
 export function localDayRange(date: Date, tz: string): { start: Date; end: Date } {
   if (tz === DEFAULT_TIMEZONE) {
@@ -67,10 +67,11 @@ export function localDayRange(date: Date, tz: string): { start: Date; end: Date 
     end.setHours(23, 59, 59, 999);
     return { start, end };
   }
+  // Attendance dates are kept as midnight UTC of the calendar date (the form every other job reads),
+  // so the day is the local date of this instant, taken from midnight UTC
   const w = wallClock(date, tz);
-  const start = zonedTimeToInstant(w.year, w.month, w.day, 0, 0, 0, tz);
-  const next = zonedTimeToInstant(w.year, w.month, w.day + 1, 0, 0, 0, tz);
-  return { start, end: new Date(next.getTime() - 1) };
+  const start = new Date(Date.UTC(w.year, w.month - 1, w.day));
+  return { start, end: new Date(start.getTime() + 86400000 - 1) };
 }
 
 /** Timezone of the office, worked out from its geofence coordinates; null when there are none. */
@@ -110,9 +111,8 @@ export function dayRangeFor(value: Date | string, tz: string): { start: Date; en
   if (tz !== DEFAULT_TIMEZONE && typeof value === 'string') {
     const m = value.match(DATE_ONLY);
     if (m) {
-      const start = zonedTimeToInstant(+m[1], +m[2], +m[3], 0, 0, 0, tz);
-      const next = zonedTimeToInstant(+m[1], +m[2], +m[3] + 1, 0, 0, 0, tz);
-      return { start, end: new Date(next.getTime() - 1) };
+      const start = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+      return { start, end: new Date(start.getTime() + 86400000 - 1) };
     }
   }
   return localDayRange(typeof value === 'string' ? new Date(value) : value, tz);
@@ -123,9 +123,8 @@ export function monthRange(year: number, month: number, tz: string): { start: Da
   if (tz === DEFAULT_TIMEZONE) {
     return { start: new Date(year, month - 1, 1), end: new Date(year, month, 0, 23, 59, 59) };
   }
-  const start = zonedTimeToInstant(year, month, 1, 0, 0, 0, tz);
-  const next = zonedTimeToInstant(year, month + 1, 1, 0, 0, 0, tz);
-  return { start, end: new Date(next.getTime() - 1) };
+  const start = new Date(Date.UTC(year, month - 1, 1));
+  return { start, end: new Date(Date.UTC(year, month, 1) - 1) };
 }
 
 /** Calendar date (YYYY-MM-DD) of an instant in the organisation's timezone. */

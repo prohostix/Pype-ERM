@@ -4,7 +4,7 @@ import { startEscalationCron } from './escalationService.js';
 import { halfDayLeaveType } from '../utils/autoPunchOutLeave.js';
 import { createAbsenceLeave } from '../utils/absenceLeave.js';
 import { absentRuleApplies } from '../utils/absentDays.js';
-import { effectiveOfficeHours, resolveTimezone, localClock, localDayRange, tzOffsetMs } from '../utils/orgTime.js';
+import { effectiveOfficeHours, resolveTimezone, localClock, localDayRange, tzOffsetMs, localDateKey, DEFAULT_TIMEZONE } from '../utils/orgTime.js';
 
 export const startAllCronJobs = () => {
   startInviteExpiryCron();
@@ -202,15 +202,24 @@ const startAutoAbsentCron = () => {
   cron.schedule('58 23 * * *', async () => {
     console.log('🔄 Running auto absent check for missing attendances...');
     try {
-      const today = new Date();
+      const now = new Date();
       const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const todayName = days[today.getDay()];
-      
-      const todayStart = new Date(today);
-      todayStart.setHours(0, 0, 0, 0);
-      
-      const todayEnd = new Date(today);
-      todayEnd.setHours(23, 59, 59, 999);
+
+      // The day to mark, per organisation timezone. India keeps the server's own day, as always.
+      // Any other zone marks the day that has just ended there: its local date minus one, which at this
+      // time of night is the same calendar day the India check covers. Dates are midnight UTC of that day.
+      const dayFor = (tz: string) => {
+        if (tz === DEFAULT_TIMEZONE) {
+          const start = new Date(now);
+          start.setHours(0, 0, 0, 0);
+          const end = new Date(now);
+          end.setHours(23, 59, 59, 999);
+          return { start, end, name: days[now.getDay()] };
+        }
+        const [y, m, d] = localDateKey(now, tz).split('-').map(Number);
+        const start = new Date(Date.UTC(y, m - 1, d - 1));
+        return { start, end: new Date(start.getTime() + 86400000 - 1), name: days[start.getUTCDay()] };
+      };
 
       const activeEmployees = await prisma.user.findMany({
         where: {
@@ -252,12 +261,14 @@ const startAutoAbsentCron = () => {
             }
           }
           const org = await prisma.organization.findUnique({ where: { id: emp.organizationId }, select: { metadata: true } });
+          const day = dayFor(resolveTimezone(settings ? effectiveOfficeHours(settings) : undefined));
           const absentUnpaid = (settings?.officeHours as any)?.absentAsUnpaidLeave === true
-            && absentRuleApplies(todayStart, (org?.metadata as any)?.salaryCycle);
-          orgSettingsCache[emp.organizationId] = { workingDays, stdHours, absentUnpaid };
+            && absentRuleApplies(day.start, (org?.metadata as any)?.salaryCycle);
+          orgSettingsCache[emp.organizationId] = { workingDays, stdHours, absentUnpaid, day };
         }
 
         const orgSettings = orgSettingsCache[emp.organizationId];
+        const { start: todayStart, end: todayEnd, name: todayName } = orgSettings.day as { start: Date; end: Date; name: string };
         const isWorkingDay = orgSettings.workingDays.includes(todayName);
 
         // Check if today is a Holiday in the database

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Plus, Trash2, CheckCircle, XCircle, Clock, RefreshCw, RotateCcw, ChevronDown, ChevronUp, CalendarPlus, ShieldAlert, FileText, UserCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -73,6 +73,9 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
   const [createOpen, setCreateOpen] = useState(false);
   const [form, setForm] = useState({ type: 'sick', startDate: '', endDate: '', permissionTime: '', reason: '', isHalfDay: false, halfDayType: 'first_half' });
   const [submitting, setSubmitting] = useState(false);
+  // How the leave being filled in would be recorded and covered (carry-forward days, monthly quota)
+  const [preview, setPreview] = useState<null | { finalType: string; converted: boolean; days: number; split: null | { fromCarryForward: number; fromQuota: number; quotaLeft: number }; notes: string[] }>(null);
+  const previewRequest = useRef(0);
 
   // Action dialog (approve/reject with remarks)
   const [actionDialog, setActionDialog] = useState(false);
@@ -103,6 +106,13 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
   const [period, setPeriod] = useState<{ year: number; month: number } | null>(null);
   const periodDates = useLeavePeriodDates(period?.year ?? 0, period?.month ?? 0);
 
+  // A type is empty only when nothing is left, counting carried-forward days that have not expired yet
+  const empty = (t: 'sick' | 'casual' | 'earned') => {
+    const b = balances?.[t];
+    if (!b) return false;
+    return b.available <= 0 && !(b.carriedForward?.grants || []).some((g: any) => g.remaining > 0);
+  };
+
   const fetchLeaves = async () => {
     setLoading(true);
     try {
@@ -120,6 +130,19 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
   };
 
   useEffect(() => { fetchLeaves(); }, []);
+
+  useEffect(() => {
+    const counted = ['sick', 'casual', 'earned', 'wfh'].includes(form.type);
+    const end = form.isHalfDay ? form.startDate : form.endDate;
+    if (!counted || !form.startDate || !end || end < form.startDate) { setPreview(null); return; }
+    const id = ++previewRequest.current;
+    const t = setTimeout(() => {
+      api.get('/hr/leaves/preview', { params: { type: form.type, startDate: form.startDate, endDate: end, isHalfDay: form.isHalfDay } })
+        .then(res => { if (id === previewRequest.current) setPreview(res.data.data); })
+        .catch(() => { if (id === previewRequest.current) setPreview(null); });
+    }, 300);
+    return () => clearTimeout(t);
+  }, [form.type, form.startDate, form.endDate, form.isHalfDay]);
 
   // Leave months follow the salary cycle, so today's may not be the calendar month
   useEffect(() => {
@@ -737,9 +760,9 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
               >
                 <SelectTrigger className="rounded-xl h-11"><SelectValue /></SelectTrigger>
                 <SelectContent className="rounded-xl">
-                  <SelectItem value="sick" disabled={balances?.sick?.available <= 0}>Sick Leave {balances?.sick?.available <= 0 ? '(Empty)' : ''}</SelectItem>
-                  <SelectItem value="casual" disabled={balances?.casual?.available <= 0}>Casual Leave {balances?.casual?.available <= 0 ? '(Empty)' : ''}</SelectItem>
-                  <SelectItem value="earned" disabled={balances?.earned?.available <= 0}>Earned Leave {balances?.earned?.available <= 0 ? '(Empty)' : ''}</SelectItem>
+                  <SelectItem value="sick" disabled={empty('sick')}>Sick Leave {empty('sick') ? '(Empty)' : ''}</SelectItem>
+                  <SelectItem value="casual" disabled={empty('casual')}>Casual Leave {empty('casual') ? '(Empty)' : ''}</SelectItem>
+                  <SelectItem value="earned" disabled={empty('earned')}>Earned Leave {empty('earned') ? '(Empty)' : ''}</SelectItem>
                   <SelectItem value="wfh">Work From Home {balances?.wfh?.available <= 0 ? '(Penalty applies)' : ''}</SelectItem>
                   <SelectItem value="unpaid">Unpaid Leave</SelectItem>
                   <SelectItem value="late_coming">Late Coming (Permission)</SelectItem>
@@ -816,6 +839,18 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
                   )}
                 </div>
               </>
+            )}
+
+            {preview && (preview.split || preview.notes.length > 0) && (
+              <div className={`rounded-2xl border p-4 text-sm space-y-1 ${preview.converted || preview.notes.some(n => n.includes('only be used')) ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-[#eaf6e6] border-[#cfe9c9] text-[#256c1d]'}`}>
+                {preview.split && (
+                  <div className="font-semibold">
+                    {preview.days} day{preview.days === 1 ? '' : 's'}: {preview.split.fromCarryForward} from carry-forward, {preview.split.fromQuota} from your {preview.finalType} quota
+                    <span className="font-normal"> ({preview.split.quotaLeft} left in the quota before this request)</span>
+                  </div>
+                )}
+                {preview.notes.map((n, i) => <div key={i}>{n}</div>)}
+              </div>
             )}
 
             <div className="space-y-2">

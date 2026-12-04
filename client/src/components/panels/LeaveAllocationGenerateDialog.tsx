@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { ListPagination } from '@/components/ui/list-pagination';
 import { toast } from 'sonner';
 import api from '@/lib/api';
+import { useBranchFilter, BranchSelect } from '@/hooks/useBranchFilter';
 
 const FIELDS = [
   ['sickLeave', 'Sick'], ['casualLeave', 'Casual'], ['earnedLeave', 'Earned'], ['complementaryLeave', 'Comp.'], ['wfh', 'WFH'],
@@ -39,6 +40,7 @@ export function LeaveAllocationGenerateDialog({ open, target, onClose, onDone }:
   const [overrides, setOverrides] = useState<Record<string, Partial<Record<Field, number>>>>({});
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   const latest = useRef(0);
+  const branch = useBranchFilter();
 
   useEffect(() => { // a new dialog starts clean
     if (open) { setOverrides({}); setExcluded(new Set()); setSearch(''); setDebounced(''); setPage(1); }
@@ -50,14 +52,14 @@ export function LeaveAllocationGenerateDialog({ open, target, onClose, onDone }:
     if (!open || !target) return;
     const id = ++latest.current;
     setLoading(true);
-    api.get('/hr/leave-allocations/preview', { params: { year: target.year, month: target.month, page, limit: pageSize, search: debounced || undefined } })
+    api.get('/hr/leave-allocations/preview', { params: { year: target.year, month: target.month, page, limit: pageSize, search: debounced || undefined, branchId: branch.branchId || undefined } })
       .then(res => {
         if (id !== latest.current) return; // an older request
         setRows(res.data.data || []); setTotal(res.data.total || 0); setPeriod(res.data.period);
       })
       .catch(err => { if (id === latest.current) toast.error(err.response?.data?.message || 'Failed to load'); })
       .finally(() => { if (id === latest.current) setLoading(false); });
-  }, [open, target?.year, target?.month, page, pageSize, debounced]);
+  }, [open, target?.year, target?.month, page, pageSize, debounced, branch.branchId]);
 
   const value = (r: Row, f: Field) => overrides[r.userId]?.[f] ?? r[f];
   const setValue = (r: Row, f: Field, v: string) =>
@@ -69,7 +71,7 @@ export function LeaveAllocationGenerateDialog({ open, target, onClose, onDone }:
     if (!target) return;
     setSaving(true);
     try {
-      const res = await api.post('/hr/leave-allocations/generate', { ...target, overrides, excluded: [...excluded] });
+      const res = await api.post('/hr/leave-allocations/generate', { ...target, overrides, excluded: [...excluded], branchId: branch.branchId || undefined });
       toast.success(res.data.message);
       onDone();
       onClose();
@@ -90,6 +92,10 @@ export function LeaveAllocationGenerateDialog({ open, target, onClose, onDone }:
           {period && <p className="text-sm text-muted-foreground">Covers {period.from} to {period.to}. Review the numbers, change any that need it, then generate.</p>}
         </DialogHeader>
 
+        <div className="flex flex-wrap items-center gap-2">
+          <BranchSelect filter={{ ...branch, setBranchId: (v: string) => { branch.setBranchId(v); setPage(1); setOverrides({}); setExcluded(new Set()); } }} />
+          {branch.show && <span className="text-xs text-muted-foreground">{branch.branchId ? 'Only this branch will be generated.' : 'All branches will be generated.'}</span>}
+        </div>
         <div className="relative max-w-xs">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input className="pl-9" placeholder="Search employee" value={search} onChange={e => setSearch(e.target.value)} />

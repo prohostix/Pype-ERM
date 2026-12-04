@@ -15,6 +15,7 @@ import { confirmDialog } from '@/lib/confirm';
 import { mayOn } from '@/lib/access';
 import { LeaveAllocationGenerateDialog, type AllocationTarget } from './LeaveAllocationGenerateDialog';
 import { LeaveCarryForwardPanel } from './LeaveCarryForwardPanel';
+import { useBranchFilter, BranchSelect } from '@/hooks/useBranchFilter';
 
 interface LeaveAllocation {
   id?: string;
@@ -49,8 +50,9 @@ export function LeaveAllocationPanel() {
   const periodDates = useLeavePeriodDates(year, month);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [bulkDialogOpen, setBulkDialogOpen] = useState(false);
+  const branch = useBranchFilter();
   const [tab, setTab] = useState<'allocations' | 'carry'>('allocations');
-  const [carryUser, setCarryUser] = useState<string | undefined>();
+  const [carryUser, setCarryUser] = useState<{ id: string; name: string } | undefined>();
   const [generateTarget, setGenerateTarget] = useState<AllocationTarget | null>(null);
   const openGenerate = async () => {
     try {
@@ -83,7 +85,7 @@ export function LeaveAllocationPanel() {
     sickLeave: 0, casualLeave: 0, earnedLeave: 0, complementaryLeave: 0, wfh: 0
   });
 
-  useEffect(() => { fetchAll(); }, [year, month]);
+  useEffect(() => { fetchAll(); }, [year, month, branch.branchId]);
 
   // Leave months follow the salary cycle, so today's may not be the calendar month
   useEffect(() => {
@@ -96,12 +98,12 @@ export function LeaveAllocationPanel() {
     setLoading(true);
     try {
       const [allocRes, usersRes] = await Promise.all([
-        api.get(`/hr/leave-allocations?year=${year}&month=${month}`),
+        api.get(`/hr/leave-allocations?year=${year}&month=${month}${branch.branchId ? `&branchId=${branch.branchId}` : ''}`),
         api.get('/users'),
       ]);
       setAllocations(allocRes.data.data || []);
       const allUsers: User[] = (usersRes.data.data || []).filter((u: any) => u.status !== 'resigned');
-      setUsers(allUsers.filter(u => !['ceo', 'org_admin', 'superadmin'].includes(u.role)));
+      setUsers(allUsers.filter(u => !['ceo', 'org_admin', 'superadmin'].includes(u.role) && (!branch.branchId || (u as any).branchId === branch.branchId)));
     } catch {
       toast.error('Failed to load leave allocations');
     } finally {
@@ -197,7 +199,7 @@ export function LeaveAllocationPanel() {
           <p className="text-muted-foreground text-sm mt-1.5">Extra days carried forward for an employee, with when they can be used and when they expire</p>
         </div>
         {tabBar}
-        <LeaveCarryForwardPanel users={users} canCreate={mayCreate} canEdit={mayEdit} canDelete={mayDelete} presetUserId={carryUser} onPresetUsed={() => setCarryUser(undefined)} />
+        <LeaveCarryForwardPanel canCreate={mayCreate} canEdit={mayEdit} canDelete={mayDelete} presetUser={carryUser} onPresetUsed={() => setCarryUser(undefined)} />
       </div>
     );
   }
@@ -212,6 +214,7 @@ export function LeaveAllocationPanel() {
           {periodDates && <p className="text-sm font-semibold text-[#256c1d] mt-1">Leave period: {periodDates}</p>}
         </div>
         <div className="flex gap-2 flex-wrap">
+          <BranchSelect filter={branch} />
           <select
             className="h-11 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 outline-none focus:border-[#54b947]"
             value={month}
@@ -326,7 +329,7 @@ export function LeaveAllocationPanel() {
                         </Button>
                       )}
                       {mayCreate && (
-                        <Button size="sm" variant="outline" className="h-10 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6] px-3 text-xs font-semibold" onClick={() => { setCarryUser(uid); setTab('carry'); }} title="Add carry-forward leave">
+                        <Button size="sm" variant="outline" className="h-10 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6] px-3 text-xs font-semibold" onClick={() => { setCarryUser({ id: uid, name: user?.name || 'Employee' }); setTab('carry'); }} title="Add carry-forward leave">
                           Carry forward
                         </Button>
                       )}

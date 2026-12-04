@@ -507,7 +507,7 @@ export const updateSalaryCycle = asyncHandler(async (req: AuthRequest, res: Resp
 // ─── Monthly leave allocation, set up by HR ──────────────────────────────────────────────────────
 
 /** Employees this HR user may set up: their branch when branch-restricted, otherwise everyone. */
-const allocationScope = (req: PageRequest): Record<string, any> => {
+export const allocationScope = (req: PageRequest): Record<string, any> => {
   const scopedBranchId = getScopedBranchId(req);
   return {
     ...(req.ownBranchOnly && { id: { not: req.user.id } }),
