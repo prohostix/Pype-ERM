@@ -929,6 +929,22 @@ const clearAutoLeaveIfWorked = async (record: { employeeId: string; date: Date; 
   if (record.status !== 'absent') await cancelAbsenceLeaves(record.employeeId, record.date);
 };
 
+/**
+ * Turns a date sent by the client into the server's midnight for that calendar day.
+ * A plain "YYYY-MM-DD" (or an ISO value at exactly 00:00:00.000Z, which is how a date-only
+ * input becomes an ISO string) means that calendar day. Any other instant uses the server's own day.
+ */
+const toServerDayStart = (value: unknown): Date | null => {
+  if (!value) return null;
+  const text = String(value);
+  const m = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?Z)?$/);
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0, 0);
+  const d = new Date(text);
+  if (isNaN(d.getTime())) return null;
+  d.setHours(0, 0, 0, 0);
+  return d;
+};
+
 export const createAttendance = asyncHandler(async (req: PageRequest, res: Response) => {
   const orgId = req.user.organizationId || req.body.organizationId;
   if (!orgId) {
@@ -948,11 +964,20 @@ export const createAttendance = asyncHandler(async (req: PageRequest, res: Respo
     return;
   }
 
-  const targetDate = new Date(data.date);
-  const startOfDay = new Date(targetDate);
-  startOfDay.setHours(0, 0, 0, 0);
-  const endOfDay = new Date(targetDate);
+  const startOfDay = toServerDayStart(data.date);
+  if (!startOfDay) {
+    res.status(400).json({ success: false, message: 'Invalid date.' });
+    return;
+  }
+  // Store the same midnight the punch-in and the daily absent job use, never the raw client value
+  data.date = startOfDay;
+  const endOfDay = new Date(startOfDay);
   endOfDay.setHours(23, 59, 59, 999);
+
+  if (data.checkIn && data.checkOut && new Date(data.checkOut) <= new Date(data.checkIn)) {
+    res.status(400).json({ success: false, message: 'Check-out must be after check-in.' });
+    return;
+  }
 
   // Check if an attendance record already exists for this employee on this day
   const existing = await prisma.attendance.findFirst({
@@ -1024,7 +1049,7 @@ export const createAttendance = asyncHandler(async (req: PageRequest, res: Respo
       const fallbackExisting = await prisma.attendance.findFirst({
         where: {
           employeeId: data.employeeId,
-          date: new Date(data.date)
+          date: startOfDay
         }
       });
       if (fallbackExisting) {
@@ -1056,6 +1081,12 @@ export const updateAttendance = asyncHandler(async (req: PageRequest, res: Respo
   const updateData: any = {};
   if (checkIn !== undefined) updateData.checkIn = checkIn ? new Date(checkIn) : null;
   if (checkOut !== undefined) updateData.checkOut = checkOut ? new Date(checkOut) : null;
+  const finalIn = updateData.checkIn !== undefined ? updateData.checkIn : attendance.checkIn;
+  const finalOut = updateData.checkOut !== undefined ? updateData.checkOut : attendance.checkOut;
+  if (finalIn && finalOut && finalOut <= finalIn) {
+    res.status(400).json({ success: false, message: 'Check-out must be after check-in.' });
+    return;
+  }
   if (status !== undefined) updateData.status = status;
   if (isLate !== undefined) updateData.isLate = isLate;
   if (lateMinutes !== undefined) updateData.lateMinutes = Number(lateMinutes);

@@ -1,8 +1,0 @@
-import prisma from './src/lib/prisma.js';
-async function main() {
-  const branches = await prisma.branch.findMany({ select: { id: true, name: true, code: true } });
-  console.log('Branches:', branches);
-  const hrs = await prisma.user.findMany({ where: { role: 'hr_admin' }, select: { id: true, name: true, branchId: true } });
-  console.log('HRs:', hrs);
-}
-main().catch(console.error).finally(() => prisma.$disconnect());

@@ -301,7 +301,7 @@ export function AttendancePanel({ isMyPortal = false, initialFilter = 'all' }: A
       };
       const payload: any = {
         employeeId: formData.employeeId,
-        date: new Date(formData.date).toISOString(),
+        date: formData.date, // plain YYYY-MM-DD; the server decides the day boundary
         status: formData.status,
         notes: formData.notes,
       };
