@@ -969,6 +969,21 @@ exports.Prisma.LeaveAllocationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.LeaveCarryForwardScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  leaveType: 'leaveType',
+  days: 'days',
+  startDate: 'startDate',
+  expiresOn: 'expiresOn',
+  reason: 'reason',
+  status: 'status',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.PayrollBatchScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -2092,6 +2107,7 @@ exports.Prisma.ModelName = {
   EscalationLog: 'EscalationLog',
   InternalMark: 'InternalMark',
   LeaveAllocation: 'LeaveAllocation',
+  LeaveCarryForward: 'LeaveCarryForward',
   PayrollBatch: 'PayrollBatch',
   Poll: 'Poll',
   ProgramAllocation: 'ProgramAllocation',

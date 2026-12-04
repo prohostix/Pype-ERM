@@ -8,6 +8,9 @@ import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { cancelAbsenceLeaves } from '../utils/absenceLeave.js';
 import { currentLeaveMonthFor, leaveMonthFor, orgLeaveCycle } from '../utils/orgLeaveCycle.js';
 import { leaveMonthOf, leaveWindows } from '../utils/leavePeriod.js';
+import { allocationFor } from '../utils/leaveAllocationLookup.js';
+import { loadGrants, summarizeGrants, regularDaysInWindow } from '../utils/leaveCarryForward.js';
+import { orgToday } from '../services/leaveAllocationService.js';
 
 // --- Leave Requests ---
 export const getLeaveRequests = asyncHandler(async (req: PageRequest, res: Response) => {
@@ -64,9 +67,8 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     }
   }
 
-  const allocation = await prisma.leaveAllocation.findFirst({
-    where: { userId: req.user.id, year: currentYear, month: currentMonth }
-  });
+  // A month HR has not generated yet falls back to the latest earlier allocation
+  const allocation = await allocationFor(req.user.id, currentYear, currentMonth);
   const windows = leaveWindows(cycle, { year: currentYear, month: currentMonth });
 
   const defaultBalance = {
@@ -81,41 +83,32 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     return res.json({ success: true, data: defaultBalance });
   }
 
+  // Leave days are charged to carried-forward grants first; only the rest counts against the normal quota
+  const COUNTED = ['approved', 'dept_approved'];
+  const today = await orgToday(req.user.organizationId);
+  const grantRows = (await loadGrants(req.user.id)).map(g => ({ ...g, userId: req.user.id }));
+  const grantSummary = await summarizeGrants(grantRows, today);
+  const carried = (type: string) => {
+    const grants = [...grantSummary.values()].filter(g => g.leaveType === type && g.state !== 'expired')
+      .sort((a, b) => a.expiresOn.getTime() - b.expiresOn.getTime());
+    const usable = grants.filter(g => g.state === 'active').reduce((sum, g) => sum + g.remaining, 0);
+    return { total: usable, grants: grants.map(g => ({ id: g.id, days: g.days, used: g.used, remaining: g.remaining, startDate: g.startDate, expiresOn: g.expiresOn, state: g.state })) };
+  };
+
   // 1. Sick Leave
   const sickMonthlyAccrual = allocation.sickLeave;
-  const usedSickThisMonthRaw = await prisma.leaveRequest.findMany({
-    where: {
-      employeeId: req.user.id, type: 'sick',
-      status: { in: ['approved', 'dept_approved'] },
-      startDate: windows.month
-    }
-  });
-  const usedSickThisMonth = usedSickThisMonthRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
+  const usedSickThisMonth = await regularDaysInWindow(req.user.id, 'sick', windows.month, COUNTED);
 
   // 2. Casual Leave (3 month lookback)
   const casualMonthlyAccrual = allocation.casualLeave;
-  const usedCasualRecentRaw = await prisma.leaveRequest.findMany({
-    where: {
-      employeeId: req.user.id, type: 'casual',
-      status: { in: ['approved', 'dept_approved'] },
-      startDate: windows.casual
-    }
-  });
-  const usedCasualRecent = usedCasualRecentRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
+  const usedCasualRecent = await regularDaysInWindow(req.user.id, 'casual', windows.casual, COUNTED);
   const availableCasual = Math.max(0, (casualMonthlyAccrual * 3) - usedCasualRecent);
   const carryForwardCasual = Math.max(0, availableCasual - casualMonthlyAccrual);
 
   // 3. Earned Leave (YTD)
   const earnedMonthlyAccrual = allocation.earnedLeave;
   const accruedEarned = earnedMonthlyAccrual * currentMonth;
-  const usedEarnedRaw = await prisma.leaveRequest.findMany({
-    where: {
-      employeeId: req.user.id, type: 'earned',
-      status: { in: ['approved', 'dept_approved'] },
-      startDate: windows.year
-    }
-  });
-  const usedEarned = usedEarnedRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
+  const usedEarned = await regularDaysInWindow(req.user.id, 'earned', windows.year, COUNTED);
 
   // 4. Unpaid Leave
   const unpaidRaw = await prisma.leaveRequest.findMany({
@@ -129,43 +122,41 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
 
   // 5. WFH (Monthly)
   const wfhMonthlyAccrual = allocation.wfh;
-  const usedWfhRaw = await prisma.leaveRequest.findMany({
-    where: {
-      employeeId: req.user.id, type: 'wfh',
-      status: { in: ['approved', 'dept_approved'] },
-      startDate: windows.month
-    }
-  });
-  const usedWfhThisMonth = usedWfhRaw.reduce((acc, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
+  const usedWfhThisMonth = await regularDaysInWindow(req.user.id, 'wfh', windows.month, COUNTED);
 
+  const cf = { sick: carried('sick'), casual: carried('casual'), earned: carried('earned'), wfh: carried('wfh') };
   const balance = {
     sick: {
       yearlyLimit: allocation.sickLeave,
       accrued: sickMonthlyAccrual,
       used: usedSickThisMonth,
-      available: Math.max(0, sickMonthlyAccrual - usedSickThisMonth),
-      carryForward: 0
+      available: Math.max(0, sickMonthlyAccrual - usedSickThisMonth) + cf.sick.total,
+      carryForward: 0,
+      carriedForward: cf.sick
     },
     casual: {
       yearlyLimit: allocation.casualLeave,
       accrued: casualMonthlyAccrual,
       used: usedCasualRecent,
-      available: availableCasual,
-      carryForward: carryForwardCasual
+      available: availableCasual + cf.casual.total,
+      carryForward: carryForwardCasual,
+      carriedForward: cf.casual
     },
     earned: {
       yearlyLimit: allocation.earnedLeave,
       accrued: accruedEarned,
       used: usedEarned,
-      available: Math.max(0, accruedEarned - usedEarned),
-      carryForward: 0
+      available: Math.max(0, accruedEarned - usedEarned) + cf.earned.total,
+      carryForward: 0,
+      carriedForward: cf.earned
     },
     wfh: {
       yearlyLimit: allocation.wfh,
       accrued: wfhMonthlyAccrual,
       used: usedWfhThisMonth,
-      available: Math.max(0, wfhMonthlyAccrual - usedWfhThisMonth),
-      carryForward: 0
+      available: Math.max(0, wfhMonthlyAccrual - usedWfhThisMonth) + cf.wfh.total,
+      carryForward: 0,
+      carriedForward: cf.wfh
     },
     unpaid: { taken: unpaidTaken }
   };
@@ -202,68 +193,26 @@ export const createLeaveRequest = asyncHandler(async (req: AuthRequest, res: Res
   }
 
   if (type === 'sick' || type === 'casual' || type === 'wfh') {
-    const allocation = await prisma.leaveAllocation.findFirst({
-      where: { userId: req.user.id, year: currentYear, month: currentMonth }
-    });
+    const allocation = await allocationFor(req.user.id, currentYear, currentMonth);
 
     if (!allocation) {
       finalType = 'unpaid';
     } else {
-      const getUsedSick = async () => {
-        const usedSickThisMonth = await prisma.leaveRequest.findMany({
-          where: {
-            employeeId: req.user.id, type: 'sick',
-            status: { in: ['approved', 'dept_approved', 'pending'] },
-            startDate: windows.month
-          }
-        });
-        return usedSickThisMonth.reduce((acc: number, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
-      };
-
-      const getUsedCasual = async () => {
-        const usedCasualRecent = await prisma.leaveRequest.findMany({
-          where: {
-            employeeId: req.user.id, type: 'casual',
-            status: { in: ['approved', 'dept_approved', 'pending'] },
-            startDate: windows.casual
-          }
-        });
-        return usedCasualRecent.reduce((acc: number, l: any) => acc + (l.isHalfDay ? 0.5 : (l.endDate.getTime() - l.startDate.getTime()) / 86400000 + 1), 0);
-      };
+      // Days a carried-forward grant covers do not use the monthly quota; `extra` is this request itself
+      const PENDING_TOO = ['approved', 'dept_approved', 'pending'];
+      const asked = { isHalfDay: isHalfDay || false, startDate: start, endDate: end };
+      const sickOverQuota = async () => (await regularDaysInWindow(req.user.id, 'sick', windows.month, PENDING_TOO, asked)) > allocation.sickLeave;
+      const casualOverQuota = async () => (await regularDaysInWindow(req.user.id, 'casual', windows.casual, PENDING_TOO, asked)) > allocation.casualLeave * 3;
 
       if (type === 'sick') {
-        const monthlyAccrual = allocation.sickLeave;
-        const usedDays = await getUsedSick();
-        const availableBalance = monthlyAccrual - usedDays;
-
-        if (requestedDays > availableBalance) {
+        if (await sickOverQuota()) {
           // Fallback to casual
-          const casualMonthlyAccrual = allocation.casualLeave;
-          const usedCasual = await getUsedCasual();
-          const availableCasual = (casualMonthlyAccrual * 3) - usedCasual;
-
-          if (requestedDays <= availableCasual) {
-            finalType = 'casual';
-          } else {
-            finalType = 'unpaid';
-          }
+          finalType = (await casualOverQuota()) ? 'unpaid' : 'casual';
         }
       } else if (type === 'casual') {
-        const casualMonthlyAccrual = allocation.casualLeave;
-        const usedCasual = await getUsedCasual();
-        const availableCasual = (casualMonthlyAccrual * 3) - usedCasual;
-        
-        if (requestedDays > availableCasual) {
+        if (await casualOverQuota()) {
           // Fallback to sick
-          const sickMonthlyAccrual = allocation.sickLeave;
-          const usedSick = await getUsedSick();
-          const availableSick = sickMonthlyAccrual - usedSick;
-
-          if (requestedDays <= availableSick) {
-            finalType = 'sick';
-          } else {
-            finalType = 'unpaid';
-          }
+          finalType = (await sickOverQuota()) ? 'unpaid' : 'sick';
         }
       } else if (type === 'wfh') {
         // WFH limits are handled strictly via salary deductions for exceeded days, 

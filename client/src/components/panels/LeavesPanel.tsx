@@ -25,6 +25,7 @@ import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
+import { CarriedForward } from '@/components/leave/CarriedForward';
 import api from '@/lib/api';
 import { useLeavePeriodDates } from '@/hooks/useLeavePeriodDates';
 import { isGiven, mayOn } from '@/lib/access';
@@ -270,6 +271,7 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
                 <div className="text-sm text-muted-foreground">
                   Taken: {balances.sick.used.toFixed(1)}
                 </div>
+                <CarriedForward info={balances.sick?.carriedForward} />
               </CardContent>
             </Card>
 
@@ -291,6 +293,7 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
                     +{balances.casual.carryForward.toFixed(1)} Carry Forward
                   </Badge>
                 )}
+                <CarriedForward info={balances.casual?.carriedForward} />
               </CardContent>
             </Card>
 
@@ -307,6 +310,7 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
                 <div className="text-sm text-muted-foreground">
                   Taken: {balances.earned.used.toFixed(1)}
                 </div>
+                <CarriedForward info={balances.earned?.carriedForward} />
               </CardContent>
             </Card>
 
@@ -323,6 +327,7 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
                 <div className="text-sm text-muted-foreground">
                   Taken: {balances.wfh?.used.toFixed(1) || 0}
                 </div>
+                <CarriedForward info={balances.wfh?.carriedForward} />
               </CardContent>
             </Card>
 

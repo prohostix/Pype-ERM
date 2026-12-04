@@ -13,6 +13,8 @@ import { useLeavePeriodDates } from '@/hooks/useLeavePeriodDates';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { confirmDialog } from '@/lib/confirm';
 import { mayOn } from '@/lib/access';
+import { LeaveAllocationGenerateDialog, type AllocationTarget } from './LeaveAllocationGenerateDialog';
+import { LeaveCarryForwardPanel } from './LeaveCarryForwardPanel';
 
 interface LeaveAllocation {
   id?: string;
@@ -47,6 +49,20 @@ export function LeaveAllocationPanel() {
   const periodDates = useLeavePeriodDates(year, month);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [bulkDialogOpen, setBulkDialogOpen] = useState(false);
+  const [tab, setTab] = useState<'allocations' | 'carry'>('allocations');
+  const [carryUser, setCarryUser] = useState<string | undefined>();
+  const [generateTarget, setGenerateTarget] = useState<AllocationTarget | null>(null);
+  const openGenerate = async () => {
+    try {
+      const d = (await api.get('/hr/leave-allocations/status')).data.data;
+      // This month if anyone is missing from it, otherwise the next one
+      const t = d.current.missing > 0 ? d.current : d.next;
+      if (t.missing === 0) { toast.info('Everyone already has a leave allocation for the current and the next leave month.'); return; }
+      setGenerateTarget({ year: t.year, month: t.month });
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || 'Failed to check leave months');
+    }
+  };
   // HR tied to a branch only ever initializes (and sees) their own branch's employees.
   const { user: me } = useAuth();
   const mayCreate = mayOn(me, 'leave_allocation', 'create', true);
@@ -164,8 +180,31 @@ export function LeaveAllocationPanel() {
 
   const remaining = (total: number, used?: number) => Math.max(0, (total || 0) - (used || 0));
 
+  const tabBar = (
+      <div className="inline-flex rounded-full bg-[#f4f6f3] p-1">
+        {([['allocations', 'Allocations'], ['carry', 'Carry forward']] as const).map(([v, l]) => (
+          <button key={v} type="button" onClick={() => setTab(v)}
+            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${tab === v ? 'bg-[#0b1d14] text-white' : 'text-slate-600 hover:text-slate-900'}`}>{l}</button>
+        ))}
+      </div>
+  );
+
+  if (tab === 'carry') {
+    return (
+      <div className="space-y-6 wizard-form">
+        <div>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Leave Allocations</h2>
+          <p className="text-muted-foreground text-sm mt-1.5">Extra days carried forward for an employee, with when they can be used and when they expire</p>
+        </div>
+        {tabBar}
+        <LeaveCarryForwardPanel users={users} canCreate={mayCreate} canEdit={mayEdit} canDelete={mayDelete} presetUserId={carryUser} onPresetUsed={() => setCarryUser(undefined)} />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 wizard-form">
+      {tabBar}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Leave Allocations</h2>
@@ -195,6 +234,11 @@ export function LeaveAllocationPanel() {
           <Button variant="outline" onClick={fetchAll} className="h-11 px-5 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6]">
             <RefreshCw className="w-4 h-4 mr-2" /> Refresh
           </Button>
+          {mayCreate && (
+            <Button onClick={openGenerate} className="h-11 px-5 rounded-full">
+              <Calendar className="w-4 h-4 mr-2" /> Generate month
+            </Button>
+          )}
           {mayCreate && (
             <Button variant="outline" onClick={() => setBulkDialogOpen(true)} className="h-11 px-5 rounded-full bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6]">
               <Zap className="w-4 h-4 mr-2" /> Bulk Init
@@ -281,6 +325,11 @@ export function LeaveAllocationPanel() {
                           <Edit className="w-3.5 h-3.5" />
                         </Button>
                       )}
+                      {mayCreate && (
+                        <Button size="sm" variant="outline" className="h-10 rounded-full bg-white border-slate-200 hover:bg-[#eaf6e6] px-3 text-xs font-semibold" onClick={() => { setCarryUser(uid); setTab('carry'); }} title="Add carry-forward leave">
+                          Carry forward
+                        </Button>
+                      )}
                       {mayDelete && (
                         <Button
                           size="sm"
@@ -349,6 +398,8 @@ export function LeaveAllocationPanel() {
       </Dialog>
 
       {/* Bulk Init Dialog */}
+      <LeaveAllocationGenerateDialog open={!!generateTarget} target={generateTarget} onClose={() => setGenerateTarget(null)} onDone={fetchAll} />
+
       <Dialog open={bulkDialogOpen} onOpenChange={setBulkDialogOpen}>
         <DialogContent className="wizard-form max-w-md rounded-[2rem] border-0 bg-white p-6 sm:p-8" style={{ fontFamily: "Urbanist, ui-sans-serif, system-ui, sans-serif" }}>
           <DialogHeader>

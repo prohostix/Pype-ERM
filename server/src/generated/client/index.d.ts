@@ -229,6 +229,11 @@ export type InternalMark = $Result.DefaultSelection<Prisma.$InternalMarkPayload>
  */
 export type LeaveAllocation = $Result.DefaultSelection<Prisma.$LeaveAllocationPayload>
 /**
+ * Model LeaveCarryForward
+ * Leave carried forward by HR: extra days of one leave type that can be used between two dates
+ */
+export type LeaveCarryForward = $Result.DefaultSelection<Prisma.$LeaveCarryForwardPayload>
+/**
  * Model PayrollBatch
  * 
  */
@@ -1487,6 +1492,16 @@ export class PrismaClient<
   get leaveAllocation(): Prisma.LeaveAllocationDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.leaveCarryForward`: Exposes CRUD operations for the **LeaveCarryForward** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeaveCarryForwards
+    * const leaveCarryForwards = await prisma.leaveCarryForward.findMany()
+    * ```
+    */
+  get leaveCarryForward(): Prisma.LeaveCarryForwardDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.payrollBatch`: Exposes CRUD operations for the **PayrollBatch** model.
     * Example usage:
     * ```ts
@@ -2572,6 +2587,7 @@ export namespace Prisma {
     EscalationLog: 'EscalationLog',
     InternalMark: 'InternalMark',
     LeaveAllocation: 'LeaveAllocation',
+    LeaveCarryForward: 'LeaveCarryForward',
     PayrollBatch: 'PayrollBatch',
     Poll: 'Poll',
     ProgramAllocation: 'ProgramAllocation',
@@ -2648,7 +2664,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration"
+      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5831,6 +5847,80 @@ export namespace Prisma {
           count: {
             args: Prisma.LeaveAllocationCountArgs<ExtArgs>
             result: $Utils.Optional<LeaveAllocationCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeaveCarryForward: {
+        payload: Prisma.$LeaveCarryForwardPayload<ExtArgs>
+        fields: Prisma.LeaveCarryForwardFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeaveCarryForwardFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeaveCarryForwardFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>
+          }
+          findFirst: {
+            args: Prisma.LeaveCarryForwardFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeaveCarryForwardFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>
+          }
+          findMany: {
+            args: Prisma.LeaveCarryForwardFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>[]
+          }
+          create: {
+            args: Prisma.LeaveCarryForwardCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>
+          }
+          createMany: {
+            args: Prisma.LeaveCarryForwardCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeaveCarryForwardCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>[]
+          }
+          delete: {
+            args: Prisma.LeaveCarryForwardDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>
+          }
+          update: {
+            args: Prisma.LeaveCarryForwardUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeaveCarryForwardDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeaveCarryForwardUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeaveCarryForwardUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeaveCarryForwardUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeaveCarryForwardPayload>
+          }
+          aggregate: {
+            args: Prisma.LeaveCarryForwardAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeaveCarryForward>
+          }
+          groupBy: {
+            args: Prisma.LeaveCarryForwardGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeaveCarryForwardGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeaveCarryForwardCountArgs<ExtArgs>
+            result: $Utils.Optional<LeaveCarryForwardCountAggregateOutputType> | number
           }
         }
       }
@@ -10499,6 +10589,7 @@ export namespace Prisma {
     escalationLog?: EscalationLogOmit
     internalMark?: InternalMarkOmit
     leaveAllocation?: LeaveAllocationOmit
+    leaveCarryForward?: LeaveCarryForwardOmit
     payrollBatch?: PayrollBatchOmit
     poll?: PollOmit
     programAllocation?: ProgramAllocationOmit
@@ -10671,6 +10762,7 @@ export namespace Prisma {
     invoices: number
     leads: number
     leaveAllocations: number
+    leaveCarryForwards: number
     leaveRequests: number
     meetings: number
     classMeetings: number
@@ -10760,6 +10852,7 @@ export namespace Prisma {
     invoices?: boolean | OrganizationCountOutputTypeCountInvoicesArgs
     leads?: boolean | OrganizationCountOutputTypeCountLeadsArgs
     leaveAllocations?: boolean | OrganizationCountOutputTypeCountLeaveAllocationsArgs
+    leaveCarryForwards?: boolean | OrganizationCountOutputTypeCountLeaveCarryForwardsArgs
     leaveRequests?: boolean | OrganizationCountOutputTypeCountLeaveRequestsArgs
     meetings?: boolean | OrganizationCountOutputTypeCountMeetingsArgs
     classMeetings?: boolean | OrganizationCountOutputTypeCountClassMeetingsArgs
@@ -11043,6 +11136,13 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountLeaveAllocationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeaveAllocationWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountLeaveCarryForwardsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveCarryForwardWhereInput
   }
 
   /**
@@ -11613,6 +11713,7 @@ export namespace Prisma {
     referredLeads: number
     createdLeaveAllocations: number
     leaveAllocations: number
+    leaveCarryForwards: number
     deptApprovedLeaves: number
     leaveRequests: number
     hrApprovedLeaves: number
@@ -11695,6 +11796,7 @@ export namespace Prisma {
     referredLeads?: boolean | UserCountOutputTypeCountReferredLeadsArgs
     createdLeaveAllocations?: boolean | UserCountOutputTypeCountCreatedLeaveAllocationsArgs
     leaveAllocations?: boolean | UserCountOutputTypeCountLeaveAllocationsArgs
+    leaveCarryForwards?: boolean | UserCountOutputTypeCountLeaveCarryForwardsArgs
     deptApprovedLeaves?: boolean | UserCountOutputTypeCountDeptApprovedLeavesArgs
     leaveRequests?: boolean | UserCountOutputTypeCountLeaveRequestsArgs
     hrApprovedLeaves?: boolean | UserCountOutputTypeCountHrApprovedLeavesArgs
@@ -11989,6 +12091,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountLeaveAllocationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeaveAllocationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountLeaveCarryForwardsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveCarryForwardWhereInput
   }
 
   /**
@@ -14276,6 +14385,7 @@ export namespace Prisma {
     invoices?: boolean | Organization$invoicesArgs<ExtArgs>
     leads?: boolean | Organization$leadsArgs<ExtArgs>
     leaveAllocations?: boolean | Organization$leaveAllocationsArgs<ExtArgs>
+    leaveCarryForwards?: boolean | Organization$leaveCarryForwardsArgs<ExtArgs>
     leaveRequests?: boolean | Organization$leaveRequestsArgs<ExtArgs>
     meetings?: boolean | Organization$meetingsArgs<ExtArgs>
     classMeetings?: boolean | Organization$classMeetingsArgs<ExtArgs>
@@ -14422,6 +14532,7 @@ export namespace Prisma {
     invoices?: boolean | Organization$invoicesArgs<ExtArgs>
     leads?: boolean | Organization$leadsArgs<ExtArgs>
     leaveAllocations?: boolean | Organization$leaveAllocationsArgs<ExtArgs>
+    leaveCarryForwards?: boolean | Organization$leaveCarryForwardsArgs<ExtArgs>
     leaveRequests?: boolean | Organization$leaveRequestsArgs<ExtArgs>
     meetings?: boolean | Organization$meetingsArgs<ExtArgs>
     classMeetings?: boolean | Organization$classMeetingsArgs<ExtArgs>
@@ -14522,6 +14633,7 @@ export namespace Prisma {
       invoices: Prisma.$InvoicePayload<ExtArgs>[]
       leads: Prisma.$LeadPayload<ExtArgs>[]
       leaveAllocations: Prisma.$LeaveAllocationPayload<ExtArgs>[]
+      leaveCarryForwards: Prisma.$LeaveCarryForwardPayload<ExtArgs>[]
       leaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
       meetings: Prisma.$MeetingPayload<ExtArgs>[]
       classMeetings: Prisma.$ClassMeetingPayload<ExtArgs>[]
@@ -15020,6 +15132,7 @@ export namespace Prisma {
     invoices<T extends Organization$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leads<T extends Organization$leadsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveAllocations<T extends Organization$leaveAllocationsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$leaveAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveCarryForwards<T extends Organization$leaveCarryForwardsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$leaveCarryForwardsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveRequests<T extends Organization$leaveRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$leaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     meetings<T extends Organization$meetingsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$meetingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     classMeetings<T extends Organization$classMeetingsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$classMeetingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClassMeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -16280,6 +16393,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LeaveAllocationScalarFieldEnum | LeaveAllocationScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.leaveCarryForwards
+   */
+  export type Organization$leaveCarryForwardsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    where?: LeaveCarryForwardWhereInput
+    orderBy?: LeaveCarryForwardOrderByWithRelationInput | LeaveCarryForwardOrderByWithRelationInput[]
+    cursor?: LeaveCarryForwardWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveCarryForwardScalarFieldEnum | LeaveCarryForwardScalarFieldEnum[]
   }
 
   /**
@@ -20779,6 +20916,7 @@ export namespace Prisma {
     referredLeads?: boolean | User$referredLeadsArgs<ExtArgs>
     createdLeaveAllocations?: boolean | User$createdLeaveAllocationsArgs<ExtArgs>
     leaveAllocations?: boolean | User$leaveAllocationsArgs<ExtArgs>
+    leaveCarryForwards?: boolean | User$leaveCarryForwardsArgs<ExtArgs>
     deptApprovedLeaves?: boolean | User$deptApprovedLeavesArgs<ExtArgs>
     leaveRequests?: boolean | User$leaveRequestsArgs<ExtArgs>
     hrApprovedLeaves?: boolean | User$hrApprovedLeavesArgs<ExtArgs>
@@ -20991,6 +21129,7 @@ export namespace Prisma {
     referredLeads?: boolean | User$referredLeadsArgs<ExtArgs>
     createdLeaveAllocations?: boolean | User$createdLeaveAllocationsArgs<ExtArgs>
     leaveAllocations?: boolean | User$leaveAllocationsArgs<ExtArgs>
+    leaveCarryForwards?: boolean | User$leaveCarryForwardsArgs<ExtArgs>
     deptApprovedLeaves?: boolean | User$deptApprovedLeavesArgs<ExtArgs>
     leaveRequests?: boolean | User$leaveRequestsArgs<ExtArgs>
     hrApprovedLeaves?: boolean | User$hrApprovedLeavesArgs<ExtArgs>
@@ -21109,6 +21248,7 @@ export namespace Prisma {
       referredLeads: Prisma.$LeadPayload<ExtArgs>[]
       createdLeaveAllocations: Prisma.$LeaveAllocationPayload<ExtArgs>[]
       leaveAllocations: Prisma.$LeaveAllocationPayload<ExtArgs>[]
+      leaveCarryForwards: Prisma.$LeaveCarryForwardPayload<ExtArgs>[]
       deptApprovedLeaves: Prisma.$LeaveRequestPayload<ExtArgs>[]
       leaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
       hrApprovedLeaves: Prisma.$LeaveRequestPayload<ExtArgs>[]
@@ -21629,6 +21769,7 @@ export namespace Prisma {
     referredLeads<T extends User$referredLeadsArgs<ExtArgs> = {}>(args?: Subset<T, User$referredLeadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdLeaveAllocations<T extends User$createdLeaveAllocationsArgs<ExtArgs> = {}>(args?: Subset<T, User$createdLeaveAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveAllocations<T extends User$leaveAllocationsArgs<ExtArgs> = {}>(args?: Subset<T, User$leaveAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    leaveCarryForwards<T extends User$leaveCarryForwardsArgs<ExtArgs> = {}>(args?: Subset<T, User$leaveCarryForwardsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     deptApprovedLeaves<T extends User$deptApprovedLeavesArgs<ExtArgs> = {}>(args?: Subset<T, User$deptApprovedLeavesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     leaveRequests<T extends User$leaveRequestsArgs<ExtArgs> = {}>(args?: Subset<T, User$leaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     hrApprovedLeaves<T extends User$hrApprovedLeavesArgs<ExtArgs> = {}>(args?: Subset<T, User$hrApprovedLeavesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -23034,6 +23175,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LeaveAllocationScalarFieldEnum | LeaveAllocationScalarFieldEnum[]
+  }
+
+  /**
+   * User.leaveCarryForwards
+   */
+  export type User$leaveCarryForwardsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    where?: LeaveCarryForwardWhereInput
+    orderBy?: LeaveCarryForwardOrderByWithRelationInput | LeaveCarryForwardOrderByWithRelationInput[]
+    cursor?: LeaveCarryForwardWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LeaveCarryForwardScalarFieldEnum | LeaveCarryForwardScalarFieldEnum[]
   }
 
   /**
@@ -76478,6 +76643,1202 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: LeaveAllocationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeaveCarryForward
+   */
+
+  export type AggregateLeaveCarryForward = {
+    _count: LeaveCarryForwardCountAggregateOutputType | null
+    _avg: LeaveCarryForwardAvgAggregateOutputType | null
+    _sum: LeaveCarryForwardSumAggregateOutputType | null
+    _min: LeaveCarryForwardMinAggregateOutputType | null
+    _max: LeaveCarryForwardMaxAggregateOutputType | null
+  }
+
+  export type LeaveCarryForwardAvgAggregateOutputType = {
+    days: number | null
+  }
+
+  export type LeaveCarryForwardSumAggregateOutputType = {
+    days: number | null
+  }
+
+  export type LeaveCarryForwardMinAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    userId: string | null
+    leaveType: string | null
+    days: number | null
+    startDate: Date | null
+    expiresOn: Date | null
+    reason: string | null
+    status: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeaveCarryForwardMaxAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    userId: string | null
+    leaveType: string | null
+    days: number | null
+    startDate: Date | null
+    expiresOn: Date | null
+    reason: string | null
+    status: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeaveCarryForwardCountAggregateOutputType = {
+    id: number
+    organizationId: number
+    userId: number
+    leaveType: number
+    days: number
+    startDate: number
+    expiresOn: number
+    reason: number
+    status: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeaveCarryForwardAvgAggregateInputType = {
+    days?: true
+  }
+
+  export type LeaveCarryForwardSumAggregateInputType = {
+    days?: true
+  }
+
+  export type LeaveCarryForwardMinAggregateInputType = {
+    id?: true
+    organizationId?: true
+    userId?: true
+    leaveType?: true
+    days?: true
+    startDate?: true
+    expiresOn?: true
+    reason?: true
+    status?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeaveCarryForwardMaxAggregateInputType = {
+    id?: true
+    organizationId?: true
+    userId?: true
+    leaveType?: true
+    days?: true
+    startDate?: true
+    expiresOn?: true
+    reason?: true
+    status?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LeaveCarryForwardCountAggregateInputType = {
+    id?: true
+    organizationId?: true
+    userId?: true
+    leaveType?: true
+    days?: true
+    startDate?: true
+    expiresOn?: true
+    reason?: true
+    status?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeaveCarryForwardAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveCarryForward to aggregate.
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveCarryForwards to fetch.
+     */
+    orderBy?: LeaveCarryForwardOrderByWithRelationInput | LeaveCarryForwardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeaveCarryForwardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveCarryForwards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveCarryForwards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeaveCarryForwards
+    **/
+    _count?: true | LeaveCarryForwardCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeaveCarryForwardAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeaveCarryForwardSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeaveCarryForwardMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeaveCarryForwardMaxAggregateInputType
+  }
+
+  export type GetLeaveCarryForwardAggregateType<T extends LeaveCarryForwardAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeaveCarryForward]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeaveCarryForward[P]>
+      : GetScalarType<T[P], AggregateLeaveCarryForward[P]>
+  }
+
+
+
+
+  export type LeaveCarryForwardGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeaveCarryForwardWhereInput
+    orderBy?: LeaveCarryForwardOrderByWithAggregationInput | LeaveCarryForwardOrderByWithAggregationInput[]
+    by: LeaveCarryForwardScalarFieldEnum[] | LeaveCarryForwardScalarFieldEnum
+    having?: LeaveCarryForwardScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeaveCarryForwardCountAggregateInputType | true
+    _avg?: LeaveCarryForwardAvgAggregateInputType
+    _sum?: LeaveCarryForwardSumAggregateInputType
+    _min?: LeaveCarryForwardMinAggregateInputType
+    _max?: LeaveCarryForwardMaxAggregateInputType
+  }
+
+  export type LeaveCarryForwardGroupByOutputType = {
+    id: string
+    organizationId: string
+    userId: string
+    leaveType: string
+    days: number
+    startDate: Date
+    expiresOn: Date
+    reason: string
+    status: string
+    createdBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: LeaveCarryForwardCountAggregateOutputType | null
+    _avg: LeaveCarryForwardAvgAggregateOutputType | null
+    _sum: LeaveCarryForwardSumAggregateOutputType | null
+    _min: LeaveCarryForwardMinAggregateOutputType | null
+    _max: LeaveCarryForwardMaxAggregateOutputType | null
+  }
+
+  type GetLeaveCarryForwardGroupByPayload<T extends LeaveCarryForwardGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeaveCarryForwardGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeaveCarryForwardGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeaveCarryForwardGroupByOutputType[P]>
+            : GetScalarType<T[P], LeaveCarryForwardGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeaveCarryForwardSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    userId?: boolean
+    leaveType?: boolean
+    days?: boolean
+    startDate?: boolean
+    expiresOn?: boolean
+    reason?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leaveCarryForward"]>
+
+  export type LeaveCarryForwardSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    userId?: boolean
+    leaveType?: boolean
+    days?: boolean
+    startDate?: boolean
+    expiresOn?: boolean
+    reason?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leaveCarryForward"]>
+
+  export type LeaveCarryForwardSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    userId?: boolean
+    leaveType?: boolean
+    days?: boolean
+    startDate?: boolean
+    expiresOn?: boolean
+    reason?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["leaveCarryForward"]>
+
+  export type LeaveCarryForwardSelectScalar = {
+    id?: boolean
+    organizationId?: boolean
+    userId?: boolean
+    leaveType?: boolean
+    days?: boolean
+    startDate?: boolean
+    expiresOn?: boolean
+    reason?: boolean
+    status?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeaveCarryForwardOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "userId" | "leaveType" | "days" | "startDate" | "expiresOn" | "reason" | "status" | "createdBy" | "createdAt" | "updatedAt", ExtArgs["result"]["leaveCarryForward"]>
+  export type LeaveCarryForwardInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type LeaveCarryForwardIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type LeaveCarryForwardIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $LeaveCarryForwardPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeaveCarryForward"
+    objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationId: string
+      userId: string
+      leaveType: string
+      days: number
+      startDate: Date
+      expiresOn: Date
+      reason: string
+      status: string
+      createdBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["leaveCarryForward"]>
+    composites: {}
+  }
+
+  type LeaveCarryForwardGetPayload<S extends boolean | null | undefined | LeaveCarryForwardDefaultArgs> = $Result.GetResult<Prisma.$LeaveCarryForwardPayload, S>
+
+  type LeaveCarryForwardCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeaveCarryForwardFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeaveCarryForwardCountAggregateInputType | true
+    }
+
+  export interface LeaveCarryForwardDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeaveCarryForward'], meta: { name: 'LeaveCarryForward' } }
+    /**
+     * Find zero or one LeaveCarryForward that matches the filter.
+     * @param {LeaveCarryForwardFindUniqueArgs} args - Arguments to find a LeaveCarryForward
+     * @example
+     * // Get one LeaveCarryForward
+     * const leaveCarryForward = await prisma.leaveCarryForward.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeaveCarryForwardFindUniqueArgs>(args: SelectSubset<T, LeaveCarryForwardFindUniqueArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeaveCarryForward that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeaveCarryForwardFindUniqueOrThrowArgs} args - Arguments to find a LeaveCarryForward
+     * @example
+     * // Get one LeaveCarryForward
+     * const leaveCarryForward = await prisma.leaveCarryForward.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeaveCarryForwardFindUniqueOrThrowArgs>(args: SelectSubset<T, LeaveCarryForwardFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveCarryForward that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardFindFirstArgs} args - Arguments to find a LeaveCarryForward
+     * @example
+     * // Get one LeaveCarryForward
+     * const leaveCarryForward = await prisma.leaveCarryForward.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeaveCarryForwardFindFirstArgs>(args?: SelectSubset<T, LeaveCarryForwardFindFirstArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeaveCarryForward that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardFindFirstOrThrowArgs} args - Arguments to find a LeaveCarryForward
+     * @example
+     * // Get one LeaveCarryForward
+     * const leaveCarryForward = await prisma.leaveCarryForward.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeaveCarryForwardFindFirstOrThrowArgs>(args?: SelectSubset<T, LeaveCarryForwardFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeaveCarryForwards that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeaveCarryForwards
+     * const leaveCarryForwards = await prisma.leaveCarryForward.findMany()
+     * 
+     * // Get first 10 LeaveCarryForwards
+     * const leaveCarryForwards = await prisma.leaveCarryForward.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leaveCarryForwardWithIdOnly = await prisma.leaveCarryForward.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeaveCarryForwardFindManyArgs>(args?: SelectSubset<T, LeaveCarryForwardFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeaveCarryForward.
+     * @param {LeaveCarryForwardCreateArgs} args - Arguments to create a LeaveCarryForward.
+     * @example
+     * // Create one LeaveCarryForward
+     * const LeaveCarryForward = await prisma.leaveCarryForward.create({
+     *   data: {
+     *     // ... data to create a LeaveCarryForward
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeaveCarryForwardCreateArgs>(args: SelectSubset<T, LeaveCarryForwardCreateArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeaveCarryForwards.
+     * @param {LeaveCarryForwardCreateManyArgs} args - Arguments to create many LeaveCarryForwards.
+     * @example
+     * // Create many LeaveCarryForwards
+     * const leaveCarryForward = await prisma.leaveCarryForward.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeaveCarryForwardCreateManyArgs>(args?: SelectSubset<T, LeaveCarryForwardCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeaveCarryForwards and returns the data saved in the database.
+     * @param {LeaveCarryForwardCreateManyAndReturnArgs} args - Arguments to create many LeaveCarryForwards.
+     * @example
+     * // Create many LeaveCarryForwards
+     * const leaveCarryForward = await prisma.leaveCarryForward.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeaveCarryForwards and only return the `id`
+     * const leaveCarryForwardWithIdOnly = await prisma.leaveCarryForward.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeaveCarryForwardCreateManyAndReturnArgs>(args?: SelectSubset<T, LeaveCarryForwardCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeaveCarryForward.
+     * @param {LeaveCarryForwardDeleteArgs} args - Arguments to delete one LeaveCarryForward.
+     * @example
+     * // Delete one LeaveCarryForward
+     * const LeaveCarryForward = await prisma.leaveCarryForward.delete({
+     *   where: {
+     *     // ... filter to delete one LeaveCarryForward
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeaveCarryForwardDeleteArgs>(args: SelectSubset<T, LeaveCarryForwardDeleteArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeaveCarryForward.
+     * @param {LeaveCarryForwardUpdateArgs} args - Arguments to update one LeaveCarryForward.
+     * @example
+     * // Update one LeaveCarryForward
+     * const leaveCarryForward = await prisma.leaveCarryForward.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeaveCarryForwardUpdateArgs>(args: SelectSubset<T, LeaveCarryForwardUpdateArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeaveCarryForwards.
+     * @param {LeaveCarryForwardDeleteManyArgs} args - Arguments to filter LeaveCarryForwards to delete.
+     * @example
+     * // Delete a few LeaveCarryForwards
+     * const { count } = await prisma.leaveCarryForward.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeaveCarryForwardDeleteManyArgs>(args?: SelectSubset<T, LeaveCarryForwardDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeaveCarryForwards.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeaveCarryForwards
+     * const leaveCarryForward = await prisma.leaveCarryForward.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeaveCarryForwardUpdateManyArgs>(args: SelectSubset<T, LeaveCarryForwardUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeaveCarryForwards and returns the data updated in the database.
+     * @param {LeaveCarryForwardUpdateManyAndReturnArgs} args - Arguments to update many LeaveCarryForwards.
+     * @example
+     * // Update many LeaveCarryForwards
+     * const leaveCarryForward = await prisma.leaveCarryForward.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more LeaveCarryForwards and only return the `id`
+     * const leaveCarryForwardWithIdOnly = await prisma.leaveCarryForward.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends LeaveCarryForwardUpdateManyAndReturnArgs>(args: SelectSubset<T, LeaveCarryForwardUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeaveCarryForward.
+     * @param {LeaveCarryForwardUpsertArgs} args - Arguments to update or create a LeaveCarryForward.
+     * @example
+     * // Update or create a LeaveCarryForward
+     * const leaveCarryForward = await prisma.leaveCarryForward.upsert({
+     *   create: {
+     *     // ... data to create a LeaveCarryForward
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeaveCarryForward we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeaveCarryForwardUpsertArgs>(args: SelectSubset<T, LeaveCarryForwardUpsertArgs<ExtArgs>>): Prisma__LeaveCarryForwardClient<$Result.GetResult<Prisma.$LeaveCarryForwardPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeaveCarryForwards.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardCountArgs} args - Arguments to filter LeaveCarryForwards to count.
+     * @example
+     * // Count the number of LeaveCarryForwards
+     * const count = await prisma.leaveCarryForward.count({
+     *   where: {
+     *     // ... the filter for the LeaveCarryForwards we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeaveCarryForwardCountArgs>(
+      args?: Subset<T, LeaveCarryForwardCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeaveCarryForwardCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeaveCarryForward.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeaveCarryForwardAggregateArgs>(args: Subset<T, LeaveCarryForwardAggregateArgs>): Prisma.PrismaPromise<GetLeaveCarryForwardAggregateType<T>>
+
+    /**
+     * Group by LeaveCarryForward.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeaveCarryForwardGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeaveCarryForwardGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeaveCarryForwardGroupByArgs['orderBy'] }
+        : { orderBy?: LeaveCarryForwardGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeaveCarryForwardGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeaveCarryForwardGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeaveCarryForward model
+   */
+  readonly fields: LeaveCarryForwardFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeaveCarryForward.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeaveCarryForwardClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeaveCarryForward model
+   */
+  interface LeaveCarryForwardFieldRefs {
+    readonly id: FieldRef<"LeaveCarryForward", 'String'>
+    readonly organizationId: FieldRef<"LeaveCarryForward", 'String'>
+    readonly userId: FieldRef<"LeaveCarryForward", 'String'>
+    readonly leaveType: FieldRef<"LeaveCarryForward", 'String'>
+    readonly days: FieldRef<"LeaveCarryForward", 'Float'>
+    readonly startDate: FieldRef<"LeaveCarryForward", 'DateTime'>
+    readonly expiresOn: FieldRef<"LeaveCarryForward", 'DateTime'>
+    readonly reason: FieldRef<"LeaveCarryForward", 'String'>
+    readonly status: FieldRef<"LeaveCarryForward", 'String'>
+    readonly createdBy: FieldRef<"LeaveCarryForward", 'String'>
+    readonly createdAt: FieldRef<"LeaveCarryForward", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeaveCarryForward", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeaveCarryForward findUnique
+   */
+  export type LeaveCarryForwardFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveCarryForward to fetch.
+     */
+    where: LeaveCarryForwardWhereUniqueInput
+  }
+
+  /**
+   * LeaveCarryForward findUniqueOrThrow
+   */
+  export type LeaveCarryForwardFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveCarryForward to fetch.
+     */
+    where: LeaveCarryForwardWhereUniqueInput
+  }
+
+  /**
+   * LeaveCarryForward findFirst
+   */
+  export type LeaveCarryForwardFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveCarryForward to fetch.
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveCarryForwards to fetch.
+     */
+    orderBy?: LeaveCarryForwardOrderByWithRelationInput | LeaveCarryForwardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveCarryForwards.
+     */
+    cursor?: LeaveCarryForwardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveCarryForwards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveCarryForwards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveCarryForwards.
+     */
+    distinct?: LeaveCarryForwardScalarFieldEnum | LeaveCarryForwardScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveCarryForward findFirstOrThrow
+   */
+  export type LeaveCarryForwardFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveCarryForward to fetch.
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveCarryForwards to fetch.
+     */
+    orderBy?: LeaveCarryForwardOrderByWithRelationInput | LeaveCarryForwardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeaveCarryForwards.
+     */
+    cursor?: LeaveCarryForwardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveCarryForwards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveCarryForwards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveCarryForwards.
+     */
+    distinct?: LeaveCarryForwardScalarFieldEnum | LeaveCarryForwardScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveCarryForward findMany
+   */
+  export type LeaveCarryForwardFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * Filter, which LeaveCarryForwards to fetch.
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeaveCarryForwards to fetch.
+     */
+    orderBy?: LeaveCarryForwardOrderByWithRelationInput | LeaveCarryForwardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeaveCarryForwards.
+     */
+    cursor?: LeaveCarryForwardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeaveCarryForwards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeaveCarryForwards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeaveCarryForwards.
+     */
+    distinct?: LeaveCarryForwardScalarFieldEnum | LeaveCarryForwardScalarFieldEnum[]
+  }
+
+  /**
+   * LeaveCarryForward create
+   */
+  export type LeaveCarryForwardCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LeaveCarryForward.
+     */
+    data: XOR<LeaveCarryForwardCreateInput, LeaveCarryForwardUncheckedCreateInput>
+  }
+
+  /**
+   * LeaveCarryForward createMany
+   */
+  export type LeaveCarryForwardCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeaveCarryForwards.
+     */
+    data: LeaveCarryForwardCreateManyInput | LeaveCarryForwardCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeaveCarryForward createManyAndReturn
+   */
+  export type LeaveCarryForwardCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeaveCarryForwards.
+     */
+    data: LeaveCarryForwardCreateManyInput | LeaveCarryForwardCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeaveCarryForward update
+   */
+  export type LeaveCarryForwardUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LeaveCarryForward.
+     */
+    data: XOR<LeaveCarryForwardUpdateInput, LeaveCarryForwardUncheckedUpdateInput>
+    /**
+     * Choose, which LeaveCarryForward to update.
+     */
+    where: LeaveCarryForwardWhereUniqueInput
+  }
+
+  /**
+   * LeaveCarryForward updateMany
+   */
+  export type LeaveCarryForwardUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeaveCarryForwards.
+     */
+    data: XOR<LeaveCarryForwardUpdateManyMutationInput, LeaveCarryForwardUncheckedUpdateManyInput>
+    /**
+     * Filter which LeaveCarryForwards to update
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * Limit how many LeaveCarryForwards to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveCarryForward updateManyAndReturn
+   */
+  export type LeaveCarryForwardUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * The data used to update LeaveCarryForwards.
+     */
+    data: XOR<LeaveCarryForwardUpdateManyMutationInput, LeaveCarryForwardUncheckedUpdateManyInput>
+    /**
+     * Filter which LeaveCarryForwards to update
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * Limit how many LeaveCarryForwards to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LeaveCarryForward upsert
+   */
+  export type LeaveCarryForwardUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LeaveCarryForward to update in case it exists.
+     */
+    where: LeaveCarryForwardWhereUniqueInput
+    /**
+     * In case the LeaveCarryForward found by the `where` argument doesn't exist, create a new LeaveCarryForward with this data.
+     */
+    create: XOR<LeaveCarryForwardCreateInput, LeaveCarryForwardUncheckedCreateInput>
+    /**
+     * In case the LeaveCarryForward was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeaveCarryForwardUpdateInput, LeaveCarryForwardUncheckedUpdateInput>
+  }
+
+  /**
+   * LeaveCarryForward delete
+   */
+  export type LeaveCarryForwardDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
+    /**
+     * Filter which LeaveCarryForward to delete.
+     */
+    where: LeaveCarryForwardWhereUniqueInput
+  }
+
+  /**
+   * LeaveCarryForward deleteMany
+   */
+  export type LeaveCarryForwardDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeaveCarryForwards to delete
+     */
+    where?: LeaveCarryForwardWhereInput
+    /**
+     * Limit how many LeaveCarryForwards to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeaveCarryForward without action
+   */
+  export type LeaveCarryForwardDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeaveCarryForward
+     */
+    select?: LeaveCarryForwardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeaveCarryForward
+     */
+    omit?: LeaveCarryForwardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LeaveCarryForwardInclude<ExtArgs> | null
   }
 
 
@@ -150459,6 +151820,24 @@ export namespace Prisma {
   export type LeaveAllocationScalarFieldEnum = (typeof LeaveAllocationScalarFieldEnum)[keyof typeof LeaveAllocationScalarFieldEnum]
 
 
+  export const LeaveCarryForwardScalarFieldEnum: {
+    id: 'id',
+    organizationId: 'organizationId',
+    userId: 'userId',
+    leaveType: 'leaveType',
+    days: 'days',
+    startDate: 'startDate',
+    expiresOn: 'expiresOn',
+    reason: 'reason',
+    status: 'status',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeaveCarryForwardScalarFieldEnum = (typeof LeaveCarryForwardScalarFieldEnum)[keyof typeof LeaveCarryForwardScalarFieldEnum]
+
+
   export const PayrollBatchScalarFieldEnum: {
     id: 'id',
     organizationId: 'organizationId',
@@ -152025,6 +153404,7 @@ export namespace Prisma {
     invoices?: InvoiceListRelationFilter
     leads?: LeadListRelationFilter
     leaveAllocations?: LeaveAllocationListRelationFilter
+    leaveCarryForwards?: LeaveCarryForwardListRelationFilter
     leaveRequests?: LeaveRequestListRelationFilter
     meetings?: MeetingListRelationFilter
     classMeetings?: ClassMeetingListRelationFilter
@@ -152130,6 +153510,7 @@ export namespace Prisma {
     invoices?: InvoiceOrderByRelationAggregateInput
     leads?: LeadOrderByRelationAggregateInput
     leaveAllocations?: LeaveAllocationOrderByRelationAggregateInput
+    leaveCarryForwards?: LeaveCarryForwardOrderByRelationAggregateInput
     leaveRequests?: LeaveRequestOrderByRelationAggregateInput
     meetings?: MeetingOrderByRelationAggregateInput
     classMeetings?: ClassMeetingOrderByRelationAggregateInput
@@ -152238,6 +153619,7 @@ export namespace Prisma {
     invoices?: InvoiceListRelationFilter
     leads?: LeadListRelationFilter
     leaveAllocations?: LeaveAllocationListRelationFilter
+    leaveCarryForwards?: LeaveCarryForwardListRelationFilter
     leaveRequests?: LeaveRequestListRelationFilter
     meetings?: MeetingListRelationFilter
     classMeetings?: ClassMeetingListRelationFilter
@@ -152637,6 +154019,7 @@ export namespace Prisma {
     referredLeads?: LeadListRelationFilter
     createdLeaveAllocations?: LeaveAllocationListRelationFilter
     leaveAllocations?: LeaveAllocationListRelationFilter
+    leaveCarryForwards?: LeaveCarryForwardListRelationFilter
     deptApprovedLeaves?: LeaveRequestListRelationFilter
     leaveRequests?: LeaveRequestListRelationFilter
     hrApprovedLeaves?: LeaveRequestListRelationFilter
@@ -152764,6 +154147,7 @@ export namespace Prisma {
     referredLeads?: LeadOrderByRelationAggregateInput
     createdLeaveAllocations?: LeaveAllocationOrderByRelationAggregateInput
     leaveAllocations?: LeaveAllocationOrderByRelationAggregateInput
+    leaveCarryForwards?: LeaveCarryForwardOrderByRelationAggregateInput
     deptApprovedLeaves?: LeaveRequestOrderByRelationAggregateInput
     leaveRequests?: LeaveRequestOrderByRelationAggregateInput
     hrApprovedLeaves?: LeaveRequestOrderByRelationAggregateInput
@@ -152894,6 +154278,7 @@ export namespace Prisma {
     referredLeads?: LeadListRelationFilter
     createdLeaveAllocations?: LeaveAllocationListRelationFilter
     leaveAllocations?: LeaveAllocationListRelationFilter
+    leaveCarryForwards?: LeaveCarryForwardListRelationFilter
     deptApprovedLeaves?: LeaveRequestListRelationFilter
     leaveRequests?: LeaveRequestListRelationFilter
     hrApprovedLeaves?: LeaveRequestListRelationFilter
@@ -158007,6 +159392,101 @@ export namespace Prisma {
     createdBy?: StringNullableWithAggregatesFilter<"LeaveAllocation"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"LeaveAllocation"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LeaveAllocation"> | Date | string
+  }
+
+  export type LeaveCarryForwardWhereInput = {
+    AND?: LeaveCarryForwardWhereInput | LeaveCarryForwardWhereInput[]
+    OR?: LeaveCarryForwardWhereInput[]
+    NOT?: LeaveCarryForwardWhereInput | LeaveCarryForwardWhereInput[]
+    id?: StringFilter<"LeaveCarryForward"> | string
+    organizationId?: StringFilter<"LeaveCarryForward"> | string
+    userId?: StringFilter<"LeaveCarryForward"> | string
+    leaveType?: StringFilter<"LeaveCarryForward"> | string
+    days?: FloatFilter<"LeaveCarryForward"> | number
+    startDate?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    expiresOn?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    reason?: StringFilter<"LeaveCarryForward"> | string
+    status?: StringFilter<"LeaveCarryForward"> | string
+    createdBy?: StringNullableFilter<"LeaveCarryForward"> | string | null
+    createdAt?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    updatedAt?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type LeaveCarryForwardOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    userId?: SortOrder
+    leaveType?: SortOrder
+    days?: SortOrder
+    startDate?: SortOrder
+    expiresOn?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    organization?: OrganizationOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type LeaveCarryForwardWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeaveCarryForwardWhereInput | LeaveCarryForwardWhereInput[]
+    OR?: LeaveCarryForwardWhereInput[]
+    NOT?: LeaveCarryForwardWhereInput | LeaveCarryForwardWhereInput[]
+    organizationId?: StringFilter<"LeaveCarryForward"> | string
+    userId?: StringFilter<"LeaveCarryForward"> | string
+    leaveType?: StringFilter<"LeaveCarryForward"> | string
+    days?: FloatFilter<"LeaveCarryForward"> | number
+    startDate?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    expiresOn?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    reason?: StringFilter<"LeaveCarryForward"> | string
+    status?: StringFilter<"LeaveCarryForward"> | string
+    createdBy?: StringNullableFilter<"LeaveCarryForward"> | string | null
+    createdAt?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    updatedAt?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type LeaveCarryForwardOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    userId?: SortOrder
+    leaveType?: SortOrder
+    days?: SortOrder
+    startDate?: SortOrder
+    expiresOn?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LeaveCarryForwardCountOrderByAggregateInput
+    _avg?: LeaveCarryForwardAvgOrderByAggregateInput
+    _max?: LeaveCarryForwardMaxOrderByAggregateInput
+    _min?: LeaveCarryForwardMinOrderByAggregateInput
+    _sum?: LeaveCarryForwardSumOrderByAggregateInput
+  }
+
+  export type LeaveCarryForwardScalarWhereWithAggregatesInput = {
+    AND?: LeaveCarryForwardScalarWhereWithAggregatesInput | LeaveCarryForwardScalarWhereWithAggregatesInput[]
+    OR?: LeaveCarryForwardScalarWhereWithAggregatesInput[]
+    NOT?: LeaveCarryForwardScalarWhereWithAggregatesInput | LeaveCarryForwardScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeaveCarryForward"> | string
+    organizationId?: StringWithAggregatesFilter<"LeaveCarryForward"> | string
+    userId?: StringWithAggregatesFilter<"LeaveCarryForward"> | string
+    leaveType?: StringWithAggregatesFilter<"LeaveCarryForward"> | string
+    days?: FloatWithAggregatesFilter<"LeaveCarryForward"> | number
+    startDate?: DateTimeWithAggregatesFilter<"LeaveCarryForward"> | Date | string
+    expiresOn?: DateTimeWithAggregatesFilter<"LeaveCarryForward"> | Date | string
+    reason?: StringWithAggregatesFilter<"LeaveCarryForward"> | string
+    status?: StringWithAggregatesFilter<"LeaveCarryForward"> | string
+    createdBy?: StringNullableWithAggregatesFilter<"LeaveCarryForward"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"LeaveCarryForward"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LeaveCarryForward"> | Date | string
   }
 
   export type PayrollBatchWhereInput = {
@@ -163642,6 +165122,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -163747,6 +165228,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -163850,6 +165332,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -163955,6 +165438,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -164390,6 +165874,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -164517,6 +166002,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -164630,6 +166116,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -164757,6 +166244,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -170443,6 +171931,109 @@ export namespace Prisma {
     earnedLeave?: FloatFieldUpdateOperationsInput | number
     complementaryLeave?: FloatFieldUpdateOperationsInput | number
     wfh?: FloatFieldUpdateOperationsInput | number
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveCarryForwardCreateInput = {
+    id?: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutLeaveCarryForwardsInput
+    user: UserCreateNestedOneWithoutLeaveCarryForwardsInput
+  }
+
+  export type LeaveCarryForwardUncheckedCreateInput = {
+    id?: string
+    organizationId: string
+    userId: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveCarryForwardUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutLeaveCarryForwardsNestedInput
+    user?: UserUpdateOneRequiredWithoutLeaveCarryForwardsNestedInput
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveCarryForwardCreateManyInput = {
+    id?: string
+    organizationId: string
+    userId: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveCarryForwardUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176613,6 +178204,12 @@ export namespace Prisma {
     none?: LeaveAllocationWhereInput
   }
 
+  export type LeaveCarryForwardListRelationFilter = {
+    every?: LeaveCarryForwardWhereInput
+    some?: LeaveCarryForwardWhereInput
+    none?: LeaveCarryForwardWhereInput
+  }
+
   export type LeaveRequestListRelationFilter = {
     every?: LeaveRequestWhereInput
     some?: LeaveRequestWhereInput
@@ -177074,6 +178671,10 @@ export namespace Prisma {
   }
 
   export type LeaveAllocationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LeaveCarryForwardOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -180883,6 +182484,59 @@ export namespace Prisma {
     wfh?: SortOrder
   }
 
+  export type LeaveCarryForwardCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    userId?: SortOrder
+    leaveType?: SortOrder
+    days?: SortOrder
+    startDate?: SortOrder
+    expiresOn?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeaveCarryForwardAvgOrderByAggregateInput = {
+    days?: SortOrder
+  }
+
+  export type LeaveCarryForwardMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    userId?: SortOrder
+    leaveType?: SortOrder
+    days?: SortOrder
+    startDate?: SortOrder
+    expiresOn?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeaveCarryForwardMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    userId?: SortOrder
+    leaveType?: SortOrder
+    days?: SortOrder
+    startDate?: SortOrder
+    expiresOn?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeaveCarryForwardSumOrderByAggregateInput = {
+    days?: SortOrder
+  }
+
   export type EnumPayrollBatchStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PayrollBatchStatus | EnumPayrollBatchStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PayrollBatchStatus[] | ListEnumPayrollBatchStatusFieldRefInput<$PrismaModel>
@@ -184090,6 +185744,13 @@ export namespace Prisma {
     connect?: LeaveAllocationWhereUniqueInput | LeaveAllocationWhereUniqueInput[]
   }
 
+  export type LeaveCarryForwardCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutOrganizationInput, LeaveCarryForwardUncheckedCreateWithoutOrganizationInput> | LeaveCarryForwardCreateWithoutOrganizationInput[] | LeaveCarryForwardUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutOrganizationInput | LeaveCarryForwardCreateOrConnectWithoutOrganizationInput[]
+    createMany?: LeaveCarryForwardCreateManyOrganizationInputEnvelope
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+  }
+
   export type LeaveRequestCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<LeaveRequestCreateWithoutOrganizationInput, LeaveRequestUncheckedCreateWithoutOrganizationInput> | LeaveRequestCreateWithoutOrganizationInput[] | LeaveRequestUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: LeaveRequestCreateOrConnectWithoutOrganizationInput | LeaveRequestCreateOrConnectWithoutOrganizationInput[]
@@ -184702,6 +186363,13 @@ export namespace Prisma {
     connectOrCreate?: LeaveAllocationCreateOrConnectWithoutOrganizationInput | LeaveAllocationCreateOrConnectWithoutOrganizationInput[]
     createMany?: LeaveAllocationCreateManyOrganizationInputEnvelope
     connect?: LeaveAllocationWhereUniqueInput | LeaveAllocationWhereUniqueInput[]
+  }
+
+  export type LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutOrganizationInput, LeaveCarryForwardUncheckedCreateWithoutOrganizationInput> | LeaveCarryForwardCreateWithoutOrganizationInput[] | LeaveCarryForwardUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutOrganizationInput | LeaveCarryForwardCreateOrConnectWithoutOrganizationInput[]
+    createMany?: LeaveCarryForwardCreateManyOrganizationInputEnvelope
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
   }
 
   export type LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput = {
@@ -185551,6 +187219,20 @@ export namespace Prisma {
     update?: LeaveAllocationUpdateWithWhereUniqueWithoutOrganizationInput | LeaveAllocationUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: LeaveAllocationUpdateManyWithWhereWithoutOrganizationInput | LeaveAllocationUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: LeaveAllocationScalarWhereInput | LeaveAllocationScalarWhereInput[]
+  }
+
+  export type LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutOrganizationInput, LeaveCarryForwardUncheckedCreateWithoutOrganizationInput> | LeaveCarryForwardCreateWithoutOrganizationInput[] | LeaveCarryForwardUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutOrganizationInput | LeaveCarryForwardCreateOrConnectWithoutOrganizationInput[]
+    upsert?: LeaveCarryForwardUpsertWithWhereUniqueWithoutOrganizationInput | LeaveCarryForwardUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: LeaveCarryForwardCreateManyOrganizationInputEnvelope
+    set?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    disconnect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    delete?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    update?: LeaveCarryForwardUpdateWithWhereUniqueWithoutOrganizationInput | LeaveCarryForwardUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: LeaveCarryForwardUpdateManyWithWhereWithoutOrganizationInput | LeaveCarryForwardUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: LeaveCarryForwardScalarWhereInput | LeaveCarryForwardScalarWhereInput[]
   }
 
   export type LeaveRequestUpdateManyWithoutOrganizationNestedInput = {
@@ -186775,6 +188457,20 @@ export namespace Prisma {
     update?: LeaveAllocationUpdateWithWhereUniqueWithoutOrganizationInput | LeaveAllocationUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: LeaveAllocationUpdateManyWithWhereWithoutOrganizationInput | LeaveAllocationUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: LeaveAllocationScalarWhereInput | LeaveAllocationScalarWhereInput[]
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutOrganizationInput, LeaveCarryForwardUncheckedCreateWithoutOrganizationInput> | LeaveCarryForwardCreateWithoutOrganizationInput[] | LeaveCarryForwardUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutOrganizationInput | LeaveCarryForwardCreateOrConnectWithoutOrganizationInput[]
+    upsert?: LeaveCarryForwardUpsertWithWhereUniqueWithoutOrganizationInput | LeaveCarryForwardUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: LeaveCarryForwardCreateManyOrganizationInputEnvelope
+    set?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    disconnect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    delete?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    update?: LeaveCarryForwardUpdateWithWhereUniqueWithoutOrganizationInput | LeaveCarryForwardUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: LeaveCarryForwardUpdateManyWithWhereWithoutOrganizationInput | LeaveCarryForwardUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: LeaveCarryForwardScalarWhereInput | LeaveCarryForwardScalarWhereInput[]
   }
 
   export type LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput = {
@@ -188405,6 +190101,13 @@ export namespace Prisma {
     connect?: LeaveAllocationWhereUniqueInput | LeaveAllocationWhereUniqueInput[]
   }
 
+  export type LeaveCarryForwardCreateNestedManyWithoutUserInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutUserInput, LeaveCarryForwardUncheckedCreateWithoutUserInput> | LeaveCarryForwardCreateWithoutUserInput[] | LeaveCarryForwardUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutUserInput | LeaveCarryForwardCreateOrConnectWithoutUserInput[]
+    createMany?: LeaveCarryForwardCreateManyUserInputEnvelope
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+  }
+
   export type LeaveRequestCreateNestedManyWithoutDeptApproverInput = {
     create?: XOR<LeaveRequestCreateWithoutDeptApproverInput, LeaveRequestUncheckedCreateWithoutDeptApproverInput> | LeaveRequestCreateWithoutDeptApproverInput[] | LeaveRequestUncheckedCreateWithoutDeptApproverInput[]
     connectOrCreate?: LeaveRequestCreateOrConnectWithoutDeptApproverInput | LeaveRequestCreateOrConnectWithoutDeptApproverInput[]
@@ -189044,6 +190747,13 @@ export namespace Prisma {
     connectOrCreate?: LeaveAllocationCreateOrConnectWithoutUserInput | LeaveAllocationCreateOrConnectWithoutUserInput[]
     createMany?: LeaveAllocationCreateManyUserInputEnvelope
     connect?: LeaveAllocationWhereUniqueInput | LeaveAllocationWhereUniqueInput[]
+  }
+
+  export type LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutUserInput, LeaveCarryForwardUncheckedCreateWithoutUserInput> | LeaveCarryForwardCreateWithoutUserInput[] | LeaveCarryForwardUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutUserInput | LeaveCarryForwardCreateOrConnectWithoutUserInput[]
+    createMany?: LeaveCarryForwardCreateManyUserInputEnvelope
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
   }
 
   export type LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput = {
@@ -189905,6 +191615,20 @@ export namespace Prisma {
     update?: LeaveAllocationUpdateWithWhereUniqueWithoutUserInput | LeaveAllocationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: LeaveAllocationUpdateManyWithWhereWithoutUserInput | LeaveAllocationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: LeaveAllocationScalarWhereInput | LeaveAllocationScalarWhereInput[]
+  }
+
+  export type LeaveCarryForwardUpdateManyWithoutUserNestedInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutUserInput, LeaveCarryForwardUncheckedCreateWithoutUserInput> | LeaveCarryForwardCreateWithoutUserInput[] | LeaveCarryForwardUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutUserInput | LeaveCarryForwardCreateOrConnectWithoutUserInput[]
+    upsert?: LeaveCarryForwardUpsertWithWhereUniqueWithoutUserInput | LeaveCarryForwardUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: LeaveCarryForwardCreateManyUserInputEnvelope
+    set?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    disconnect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    delete?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    update?: LeaveCarryForwardUpdateWithWhereUniqueWithoutUserInput | LeaveCarryForwardUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: LeaveCarryForwardUpdateManyWithWhereWithoutUserInput | LeaveCarryForwardUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: LeaveCarryForwardScalarWhereInput | LeaveCarryForwardScalarWhereInput[]
   }
 
   export type LeaveRequestUpdateManyWithoutDeptApproverNestedInput = {
@@ -191159,6 +192883,20 @@ export namespace Prisma {
     update?: LeaveAllocationUpdateWithWhereUniqueWithoutUserInput | LeaveAllocationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: LeaveAllocationUpdateManyWithWhereWithoutUserInput | LeaveAllocationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: LeaveAllocationScalarWhereInput | LeaveAllocationScalarWhereInput[]
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<LeaveCarryForwardCreateWithoutUserInput, LeaveCarryForwardUncheckedCreateWithoutUserInput> | LeaveCarryForwardCreateWithoutUserInput[] | LeaveCarryForwardUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: LeaveCarryForwardCreateOrConnectWithoutUserInput | LeaveCarryForwardCreateOrConnectWithoutUserInput[]
+    upsert?: LeaveCarryForwardUpsertWithWhereUniqueWithoutUserInput | LeaveCarryForwardUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: LeaveCarryForwardCreateManyUserInputEnvelope
+    set?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    disconnect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    delete?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    connect?: LeaveCarryForwardWhereUniqueInput | LeaveCarryForwardWhereUniqueInput[]
+    update?: LeaveCarryForwardUpdateWithWhereUniqueWithoutUserInput | LeaveCarryForwardUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: LeaveCarryForwardUpdateManyWithWhereWithoutUserInput | LeaveCarryForwardUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: LeaveCarryForwardScalarWhereInput | LeaveCarryForwardScalarWhereInput[]
   }
 
   export type LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput = {
@@ -197055,6 +198793,34 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutLeaveAllocationsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLeaveAllocationsInput, UserUpdateWithoutLeaveAllocationsInput>, UserUncheckedUpdateWithoutLeaveAllocationsInput>
+  }
+
+  export type OrganizationCreateNestedOneWithoutLeaveCarryForwardsInput = {
+    create?: XOR<OrganizationCreateWithoutLeaveCarryForwardsInput, OrganizationUncheckedCreateWithoutLeaveCarryForwardsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutLeaveCarryForwardsInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutLeaveCarryForwardsInput = {
+    create?: XOR<UserCreateWithoutLeaveCarryForwardsInput, UserUncheckedCreateWithoutLeaveCarryForwardsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLeaveCarryForwardsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type OrganizationUpdateOneRequiredWithoutLeaveCarryForwardsNestedInput = {
+    create?: XOR<OrganizationCreateWithoutLeaveCarryForwardsInput, OrganizationUncheckedCreateWithoutLeaveCarryForwardsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutLeaveCarryForwardsInput
+    upsert?: OrganizationUpsertWithoutLeaveCarryForwardsInput
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutLeaveCarryForwardsInput, OrganizationUpdateWithoutLeaveCarryForwardsInput>, OrganizationUncheckedUpdateWithoutLeaveCarryForwardsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutLeaveCarryForwardsNestedInput = {
+    create?: XOR<UserCreateWithoutLeaveCarryForwardsInput, UserUncheckedCreateWithoutLeaveCarryForwardsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutLeaveCarryForwardsInput
+    upsert?: UserUpsertWithoutLeaveCarryForwardsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutLeaveCarryForwardsInput, UserUpdateWithoutLeaveCarryForwardsInput>, UserUncheckedUpdateWithoutLeaveCarryForwardsInput>
   }
 
   export type PayrollBatchCreatepayrollIdsInput = {
@@ -203567,6 +205333,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LeaveCarryForwardCreateWithoutOrganizationInput = {
+    id?: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutLeaveCarryForwardsInput
+  }
+
+  export type LeaveCarryForwardUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    userId: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveCarryForwardCreateOrConnectWithoutOrganizationInput = {
+    where: LeaveCarryForwardWhereUniqueInput
+    create: XOR<LeaveCarryForwardCreateWithoutOrganizationInput, LeaveCarryForwardUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type LeaveCarryForwardCreateManyOrganizationInputEnvelope = {
+    data: LeaveCarryForwardCreateManyOrganizationInput | LeaveCarryForwardCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LeaveRequestCreateWithoutOrganizationInput = {
     id?: string
     type: $Enums.LeaveType
@@ -205210,6 +207014,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -205335,6 +207140,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -207385,6 +209191,40 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"LeaveAllocation"> | Date | string
   }
 
+  export type LeaveCarryForwardUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: LeaveCarryForwardWhereUniqueInput
+    update: XOR<LeaveCarryForwardUpdateWithoutOrganizationInput, LeaveCarryForwardUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<LeaveCarryForwardCreateWithoutOrganizationInput, LeaveCarryForwardUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type LeaveCarryForwardUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: LeaveCarryForwardWhereUniqueInput
+    data: XOR<LeaveCarryForwardUpdateWithoutOrganizationInput, LeaveCarryForwardUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type LeaveCarryForwardUpdateManyWithWhereWithoutOrganizationInput = {
+    where: LeaveCarryForwardScalarWhereInput
+    data: XOR<LeaveCarryForwardUpdateManyMutationInput, LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type LeaveCarryForwardScalarWhereInput = {
+    AND?: LeaveCarryForwardScalarWhereInput | LeaveCarryForwardScalarWhereInput[]
+    OR?: LeaveCarryForwardScalarWhereInput[]
+    NOT?: LeaveCarryForwardScalarWhereInput | LeaveCarryForwardScalarWhereInput[]
+    id?: StringFilter<"LeaveCarryForward"> | string
+    organizationId?: StringFilter<"LeaveCarryForward"> | string
+    userId?: StringFilter<"LeaveCarryForward"> | string
+    leaveType?: StringFilter<"LeaveCarryForward"> | string
+    days?: FloatFilter<"LeaveCarryForward"> | number
+    startDate?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    expiresOn?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    reason?: StringFilter<"LeaveCarryForward"> | string
+    status?: StringFilter<"LeaveCarryForward"> | string
+    createdBy?: StringNullableFilter<"LeaveCarryForward"> | string | null
+    createdAt?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+    updatedAt?: DateTimeFilter<"LeaveCarryForward"> | Date | string
+  }
+
   export type LeaveRequestUpsertWithWhereUniqueWithoutOrganizationInput = {
     where: LeaveRequestWhereUniqueInput
     update: XOR<LeaveRequestUpdateWithoutOrganizationInput, LeaveRequestUncheckedUpdateWithoutOrganizationInput>
@@ -209411,6 +211251,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -209514,6 +211355,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -209814,6 +211656,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -209940,6 +211783,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -210041,6 +211885,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -210145,6 +211990,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -210628,6 +212474,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -210753,6 +212600,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -210908,6 +212756,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -211034,6 +212883,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -211287,6 +213137,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -211413,6 +213264,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -211520,6 +213372,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -211624,6 +213477,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -214082,6 +215936,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LeaveCarryForwardCreateWithoutUserInput = {
+    id?: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutLeaveCarryForwardsInput
+  }
+
+  export type LeaveCarryForwardUncheckedCreateWithoutUserInput = {
+    id?: string
+    organizationId: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveCarryForwardCreateOrConnectWithoutUserInput = {
+    where: LeaveCarryForwardWhereUniqueInput
+    create: XOR<LeaveCarryForwardCreateWithoutUserInput, LeaveCarryForwardUncheckedCreateWithoutUserInput>
+  }
+
+  export type LeaveCarryForwardCreateManyUserInputEnvelope = {
+    data: LeaveCarryForwardCreateManyUserInput | LeaveCarryForwardCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LeaveRequestCreateWithoutDeptApproverInput = {
     id?: string
     type: $Enums.LeaveType
@@ -216443,6 +218335,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -216547,6 +218440,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -216670,6 +218564,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -216796,6 +218691,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -216913,6 +218809,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -217038,6 +218935,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -218663,6 +220561,22 @@ export namespace Prisma {
     data: XOR<LeaveAllocationUpdateManyMutationInput, LeaveAllocationUncheckedUpdateManyWithoutUserInput>
   }
 
+  export type LeaveCarryForwardUpsertWithWhereUniqueWithoutUserInput = {
+    where: LeaveCarryForwardWhereUniqueInput
+    update: XOR<LeaveCarryForwardUpdateWithoutUserInput, LeaveCarryForwardUncheckedUpdateWithoutUserInput>
+    create: XOR<LeaveCarryForwardCreateWithoutUserInput, LeaveCarryForwardUncheckedCreateWithoutUserInput>
+  }
+
+  export type LeaveCarryForwardUpdateWithWhereUniqueWithoutUserInput = {
+    where: LeaveCarryForwardWhereUniqueInput
+    data: XOR<LeaveCarryForwardUpdateWithoutUserInput, LeaveCarryForwardUncheckedUpdateWithoutUserInput>
+  }
+
+  export type LeaveCarryForwardUpdateManyWithWhereWithoutUserInput = {
+    where: LeaveCarryForwardScalarWhereInput
+    data: XOR<LeaveCarryForwardUpdateManyMutationInput, LeaveCarryForwardUncheckedUpdateManyWithoutUserInput>
+  }
+
   export type LeaveRequestUpsertWithWhereUniqueWithoutDeptApproverInput = {
     where: LeaveRequestWhereUniqueInput
     update: XOR<LeaveRequestUpdateWithoutDeptApproverInput, LeaveRequestUncheckedUpdateWithoutDeptApproverInput>
@@ -219621,6 +221535,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -219725,6 +221640,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -219854,6 +221770,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -219980,6 +221897,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -220521,6 +222439,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -220625,6 +222544,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -220748,6 +222668,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -220874,6 +222795,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -220986,6 +222908,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -221090,6 +223013,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -221219,6 +223143,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -221345,6 +223270,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -221510,6 +223436,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -221636,6 +223563,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -221753,6 +223681,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -221879,6 +223808,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -222053,6 +223983,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -222179,6 +224110,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -222280,6 +224212,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -222384,6 +224317,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -222534,6 +224468,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -222660,6 +224595,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -222783,6 +224719,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -222909,6 +224846,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -223095,6 +225033,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -223221,6 +225160,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -223328,6 +225268,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -223432,6 +225373,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -223549,6 +225491,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -223675,6 +225618,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -223776,6 +225720,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -223880,6 +225825,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -224014,6 +225960,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -224140,6 +226087,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -224247,6 +226195,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -224351,6 +226300,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -224790,6 +226740,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -224894,6 +226845,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -225119,6 +227071,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -225244,6 +227197,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -225607,6 +227561,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -225711,6 +227666,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -226187,6 +228143,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -226291,6 +228248,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -226898,6 +228856,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -227002,6 +228961,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -227815,6 +229775,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -227941,6 +229902,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -228042,6 +230004,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -228146,6 +230109,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -228269,6 +230233,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -228395,6 +230360,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -228512,6 +230478,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -228638,6 +230605,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -228820,6 +230788,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -228945,6 +230914,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -229410,6 +231380,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -229536,6 +231507,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -229643,6 +231615,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -229747,6 +231720,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -229876,6 +231850,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -230002,6 +231977,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -230125,6 +232101,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -230251,6 +232228,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -231135,6 +233113,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -231261,6 +233240,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -231378,6 +233358,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -231504,6 +233485,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -231605,6 +233587,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -231709,6 +233692,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -231885,6 +233869,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -232011,6 +233996,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -232900,6 +234886,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -233026,6 +235013,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -233149,6 +235137,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -233275,6 +235264,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -233382,6 +235372,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -233486,6 +235477,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -233674,6 +235666,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -233800,6 +235793,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -234318,6 +236312,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -234422,6 +236417,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -234869,6 +236865,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -234973,6 +236970,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -235297,6 +237295,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -235401,6 +237400,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -235524,6 +237524,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkCreateNestedManyWithoutEnteredByUserInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -235650,6 +237651,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUncheckedCreateNestedManyWithoutEnteredByUserInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -235762,6 +237764,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -235866,6 +237869,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -235995,6 +237999,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUpdateManyWithoutEnteredByUserNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -236121,6 +238126,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUncheckedUpdateManyWithoutEnteredByUserNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -236233,6 +238239,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -236359,6 +238366,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -236460,6 +238468,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -236564,6 +238573,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -236698,6 +238708,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -236824,6 +238835,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -236931,6 +238943,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -237035,6 +239048,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -237138,6 +239152,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -237242,6 +239257,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -237365,6 +239381,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -237491,6 +239508,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -237603,6 +239621,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -237707,6 +239726,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -237836,6 +239856,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -237962,6 +239983,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -238057,6 +240079,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -238161,6 +240184,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -238284,6 +240308,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -238410,6 +240435,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -238522,6 +240548,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -238626,6 +240653,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -238755,6 +240783,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -238881,6 +240910,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -239034,6 +241064,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -239138,6 +241169,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -239261,6 +241293,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -239387,6 +241420,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -239562,6 +241596,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -239666,6 +241701,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -239795,6 +241831,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -239921,6 +241958,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -240017,6 +242055,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -240121,6 +242160,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -240239,6 +242279,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -240343,6 +242384,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -240519,6 +242561,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
     hostedMeetings?: MeetingCreateNestedManyWithoutHostInput
@@ -240645,6 +242688,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
     hostedMeetings?: MeetingUncheckedCreateNestedManyWithoutHostInput
@@ -240762,6 +242806,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
     hostedMeetings?: MeetingCreateNestedManyWithoutHostInput
@@ -240888,6 +242933,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
     hostedMeetings?: MeetingUncheckedCreateNestedManyWithoutHostInput
@@ -241005,6 +243051,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hostedMeetings?: MeetingCreateNestedManyWithoutHostInput
@@ -241131,6 +243178,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hostedMeetings?: MeetingUncheckedCreateNestedManyWithoutHostInput
@@ -241232,6 +243280,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
     notifications?: NotificationCreateNestedManyWithoutOrganizationInput
@@ -241336,6 +243385,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -241533,6 +243583,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
     hostedMeetings?: MeetingUpdateManyWithoutHostNestedInput
@@ -241659,6 +243710,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
     hostedMeetings?: MeetingUncheckedUpdateManyWithoutHostNestedInput
@@ -241782,6 +243834,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
     hostedMeetings?: MeetingUpdateManyWithoutHostNestedInput
@@ -241908,6 +243961,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
     hostedMeetings?: MeetingUncheckedUpdateManyWithoutHostNestedInput
@@ -242031,6 +244085,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hostedMeetings?: MeetingUpdateManyWithoutHostNestedInput
@@ -242157,6 +244212,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hostedMeetings?: MeetingUncheckedUpdateManyWithoutHostNestedInput
@@ -242264,6 +244320,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
     notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
@@ -242368,6 +244425,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -242486,6 +244544,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -242612,6 +244671,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -242729,6 +244789,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -242855,6 +244916,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -242956,6 +245018,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -243060,6 +245123,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -243183,6 +245247,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -243309,6 +245374,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -243437,6 +245503,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -243563,6 +245630,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -243686,6 +245754,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -243812,6 +245881,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -243919,6 +245989,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -244023,6 +246094,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -244152,6 +246224,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -244278,6 +246351,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -244390,6 +246464,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -244516,6 +246591,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -244633,6 +246709,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -244759,6 +246836,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -244876,6 +246954,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -245002,6 +247081,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -245103,6 +247183,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -245207,6 +247288,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -245330,6 +247412,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -245456,6 +247539,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -245573,6 +247657,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -245699,6 +247784,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -245827,6 +247913,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -245953,6 +248040,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -246076,6 +248164,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -246202,6 +248291,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -246325,6 +248415,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -246451,6 +248542,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -246558,6 +248650,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -246662,6 +248755,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -246791,6 +248885,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -246917,6 +249012,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -247040,6 +249136,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -247166,6 +249263,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -247277,6 +249375,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -247403,6 +249502,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -247561,6 +249661,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -247665,6 +249766,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -248094,6 +250196,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -248219,6 +250322,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -248441,6 +250545,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -248567,6 +250672,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -248737,6 +250843,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -248841,6 +250948,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -249221,6 +251329,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -249347,6 +251456,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -249448,6 +251558,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -249552,6 +251663,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -249732,6 +251844,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -249857,6 +251970,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -250222,6 +252336,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -250348,6 +252463,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -250455,6 +252571,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -250559,6 +252676,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -250893,6 +253011,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -250997,6 +253116,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -251249,6 +253369,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -251375,6 +253496,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -251604,6 +253726,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -251708,6 +253831,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -251953,6 +254077,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -252079,6 +254204,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -252180,6 +254306,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
     notifications?: NotificationCreateNestedManyWithoutOrganizationInput
@@ -252284,6 +254411,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -252418,6 +254546,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -252544,6 +254673,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -252651,6 +254781,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
     notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
@@ -252755,6 +254886,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -252857,6 +254989,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     notifications?: NotificationCreateNestedManyWithoutOrganizationInput
@@ -252961,6 +255094,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -253079,6 +255213,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
@@ -253183,6 +255318,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -253342,6 +255478,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -253446,6 +255583,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -253627,6 +255765,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -253731,6 +255870,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -253848,6 +255988,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -253974,6 +256115,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -254091,6 +256233,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -254217,6 +256360,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -254318,6 +256462,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -254422,6 +256567,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -255160,6 +257306,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -255286,6 +257433,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -255409,6 +257557,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -255535,6 +257684,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -255642,6 +257792,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -255746,6 +257897,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -256176,6 +258328,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -256302,6 +258455,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -256419,6 +258573,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -256545,6 +258700,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -256646,6 +258802,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -256750,6 +258907,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -256926,6 +259084,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -257052,6 +259211,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -257169,6 +259329,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -257295,6 +259456,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -257413,6 +259575,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -257539,6 +259702,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -257950,6 +260114,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -258076,6 +260241,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -258229,6 +260395,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -258355,6 +260522,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -258478,6 +260646,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -258604,6 +260773,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -258711,6 +260881,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -258815,6 +260986,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -259003,6 +261175,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -259129,6 +261302,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -259252,6 +261426,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -259378,6 +261553,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -259502,6 +261678,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -259628,6 +261805,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -260063,6 +262241,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -260189,6 +262368,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -260332,6 +262512,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -260458,6 +262639,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -260575,6 +262757,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -260701,6 +262884,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -260802,6 +262986,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -260906,6 +263091,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -261040,6 +263226,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -261166,6 +263353,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -261289,6 +263477,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -261415,6 +263604,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -261522,6 +263712,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -261626,6 +263817,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -261759,6 +263951,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -261863,6 +264056,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -262088,6 +264282,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -262192,6 +264387,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -262391,6 +264587,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -262495,6 +264692,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -262709,6 +264907,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -262835,6 +265034,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -262947,6 +265147,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -263051,6 +265252,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -263277,6 +265479,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -263403,6 +265606,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -263542,6 +265746,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -263646,6 +265851,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -263769,6 +265975,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -263895,6 +266102,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -264056,6 +266264,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -264160,6 +266369,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -264289,6 +266499,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -264415,6 +266626,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -264526,6 +266738,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -264652,6 +266865,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -264753,6 +266967,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -264857,6 +267072,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -264991,6 +267207,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -265117,6 +267334,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -265224,6 +267442,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -265328,6 +267547,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -265430,6 +267650,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -265534,6 +267755,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -265657,6 +267879,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -265783,6 +268006,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -265895,6 +268119,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -265999,6 +268224,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -266128,6 +268354,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -266254,6 +268481,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -266350,6 +268578,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -266454,6 +268683,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -266572,6 +268802,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -266676,6 +268907,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -266778,6 +269010,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -266882,6 +269115,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -267005,6 +269239,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -267131,6 +269366,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -267243,6 +269479,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -267347,6 +269584,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -267476,6 +269714,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -267602,6 +269841,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -267698,6 +269938,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -267802,6 +270043,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -267925,6 +270167,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -268051,6 +270294,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -268168,6 +270412,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -268294,6 +270539,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -268406,6 +270652,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -268510,6 +270757,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -268639,6 +270887,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -268765,6 +271014,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -268888,6 +271138,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -269014,6 +271265,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -269110,6 +271362,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -269214,6 +271467,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -269337,6 +271591,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -269463,6 +271718,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -269580,6 +271836,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -269706,6 +271963,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -269873,6 +272131,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -269977,6 +272236,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -270106,6 +272366,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -270232,6 +272493,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -270355,6 +272617,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -270481,6 +272744,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -270654,6 +272918,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -270780,6 +273045,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -270897,6 +273163,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -271023,6 +273290,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -271140,6 +273408,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -271266,6 +273535,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -271367,6 +273637,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -271471,6 +273742,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -271594,6 +273866,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -271720,6 +273993,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -271925,6 +274199,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -272051,6 +274326,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -272174,6 +274450,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -272300,6 +274577,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -272423,6 +274701,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -272549,6 +274828,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -272656,6 +274936,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -272760,6 +275041,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -272889,6 +275171,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -273015,6 +275298,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -273231,6 +275515,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -273335,6 +275620,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -273506,6 +275792,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -273610,6 +275897,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -273728,6 +276016,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -273854,6 +276143,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -273955,6 +276245,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -274059,6 +276350,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -274437,6 +276729,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -274563,6 +276856,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -274670,6 +276964,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -274774,6 +277069,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -275148,6 +277444,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkCreateNestedManyWithoutEnteredByUserInput
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -275274,6 +277571,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUncheckedCreateNestedManyWithoutEnteredByUserInput
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -275375,6 +277673,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -275479,6 +277778,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -275602,6 +277902,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkCreateNestedManyWithoutEnteredByUserInput
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -275728,6 +278029,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUncheckedCreateNestedManyWithoutEnteredByUserInput
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -275856,6 +278158,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUpdateManyWithoutEnteredByUserNestedInput
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -275982,6 +278285,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUncheckedUpdateManyWithoutEnteredByUserNestedInput
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -276089,6 +278393,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -276193,6 +278498,7 @@ export namespace Prisma {
     internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -276322,6 +278628,7 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUpdateManyWithoutEnteredByUserNestedInput
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -276448,6 +278755,935 @@ export namespace Prisma {
     enteredMarks?: InternalMarkUncheckedUpdateManyWithoutEnteredByUserNestedInput
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
+    deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
+    hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
+    hostedMeetings?: MeetingUncheckedUpdateManyWithoutHostNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentEntryUncheckedUpdateManyWithoutReceiverNestedInput
+    createdPaymentLinks?: PaymentLinkUncheckedUpdateManyWithoutCreatorNestedInput
+    confirmedPayrolls?: PayrollUncheckedUpdateManyWithoutConfirmerNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutUserNestedInput
+    financeApprovedPayrolls?: PayrollUncheckedUpdateManyWithoutFinanceApproverNestedInput
+    processedPayrolls?: PayrollUncheckedUpdateManyWithoutProcessorNestedInput
+    transferredPayrolls?: PayrollUncheckedUpdateManyWithoutTransfererNestedInput
+    batchApproved?: PayrollBatchUncheckedUpdateManyWithoutApproverNestedInput
+    batchRejected?: PayrollBatchUncheckedUpdateManyWithoutRejectorNestedInput
+    batchTransferred?: PayrollBatchUncheckedUpdateManyWithoutTransfererNestedInput
+    createdPolls?: PollUncheckedUpdateManyWithoutCreatorNestedInput
+    programAllocations?: ProgramAllocationUncheckedUpdateManyWithoutAllocatedByMgrNestedInput
+    uploadedMaterials?: ProgramMaterialUncheckedUpdateManyWithoutUploaderNestedInput
+    referralLink?: ReferralLinkUncheckedUpdateOneWithoutUserNestedInput
+    salaryApproved?: SalaryConfigUncheckedUpdateManyWithoutApproverNestedInput
+    salaryCreated?: SalaryConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    salaryConfig?: SalaryConfigUncheckedUpdateOneWithoutUserNestedInput
+    approvedRequests?: SessionRequestUncheckedUpdateManyWithoutApproverNestedInput
+    sessionRequests?: SessionRequestUncheckedUpdateManyWithoutUserNestedInput
+    studentProfile?: StudentUncheckedUpdateOneWithoutUserNestedInput
+    enrolledStudents?: StudentUncheckedUpdateManyWithoutEnrolledByUserNestedInput
+    referredStudents?: StudentUncheckedUpdateManyWithoutReferrerNestedInput
+    financeApprovedCenters?: StudyCenterUncheckedUpdateManyWithoutApproverNestedInput
+    referredStudyCenters?: StudyCenterUncheckedUpdateManyWithoutReferrerNestedInput
+    verifiedStudyCenters?: StudyCenterUncheckedUpdateManyWithoutVerifierNestedInput
+    studyCenterInvites?: StudyCenterInviteUncheckedUpdateManyWithoutReferrerNestedInput
+    managedSubDepartments?: SubDepartmentUncheckedUpdateManyWithoutManagerUserNestedInput
+    targets?: TargetUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedTasks?: TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUncheckedUpdateManyWithoutAssignerNestedInput
+    escalatedTasks?: TaskUncheckedUpdateManyWithoutEscalatedUserNestedInput
+    configuredAuthFees?: UniversityAuthFeeUncheckedUpdateManyWithoutConfiguredByUserNestedInput
+    subordinates?: UserUncheckedUpdateManyWithoutManagerNestedInput
+    studyAbroadPartnerAdminOf?: StudyAbroadPartnerUncheckedUpdateOneWithoutAdminUserNestedInput
+    studyAbroadPartnersReferred?: StudyAbroadPartnerUncheckedUpdateManyWithoutReferrerNestedInput
+    verifiedWalletTopUps?: WalletTopUpUncheckedUpdateManyWithoutVerifierNestedInput
+    assistantManagedDepartments?: DepartmentUncheckedUpdateManyWithoutAssistantManagersNestedInput
+    designations?: DesignationUncheckedUpdateManyWithoutFilledByNestedInput
+    communicationLogs?: CommunicationLogUncheckedUpdateManyWithoutSenderNestedInput
+    fcmTokens?: UserFCMTokenUncheckedUpdateManyWithoutUserNestedInput
+    opsSubAdminAllocations?: ProgramAllocationUncheckedUpdateManyWithoutOpsSubAdminNestedInput
+    usageDays?: UsageDayUncheckedUpdateManyWithoutUserNestedInput
+    enteredEnrollments?: EnrollmentUncheckedUpdateManyWithoutEnteredByUserNestedInput
+    createdInvites?: StudyCenterInviteUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type OrganizationCreateWithoutLeaveCarryForwardsInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrganizationInput
+    branches?: BranchCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
+    leads?: LeadCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationCreateNestedManyWithoutOrganizationInput
+    license?: LicenseCreateNestedOneWithoutOrganizationsInput
+    payments?: PaymentEntryCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionCreateNestedManyWithoutOrganizationInput
+    countries?: CountryCreateNestedManyWithoutOrganizationInput
+    polls?: PollCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestCreateNestedManyWithoutOrganizationInput
+    students?: StudentCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentCreateNestedManyWithoutOrganizationInput
+    targets?: TargetCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
+    users?: UserCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutLeaveCarryForwardsInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseId?: string | null
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+    branches?: BranchUncheckedCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelUncheckedCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerUncheckedCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintUncheckedCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationUncheckedCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeUncheckedCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileUncheckedCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationUncheckedCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingUncheckedCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayUncheckedCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+    leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+    payments?: PaymentEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleUncheckedCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    countries?: CountryUncheckedCreateNestedManyWithoutOrganizationInput
+    polls?: PollUncheckedCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramUncheckedCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleUncheckedCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigUncheckedCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    students?: StudentUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletUncheckedCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    targets?: TargetUncheckedCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityUncheckedCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeUncheckedCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+    users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyUncheckedCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogUncheckedCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeUncheckedCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutLeaveCarryForwardsInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutLeaveCarryForwardsInput, OrganizationUncheckedCreateWithoutLeaveCarryForwardsInput>
+  }
+
+  export type UserCreateWithoutLeaveCarryForwardsInput = {
+    id?: string
+    userId?: string | null
+    additionalDepartmentIds?: NullableJsonNullValueInput | InputJsonValue
+    ceoPanelId?: string | null
+    email: string
+    password: string
+    name: string
+    role: $Enums.UserRole
+    avatar?: string | null
+    phone?: string | null
+    designation?: string | null
+    status?: $Enums.UserStatus
+    lastLogin?: Date | string | null
+    biometricId?: string | null
+    allowSystemPunchIn?: boolean
+    requireSelfiePunchIn?: boolean
+    allowAnywherePunchIn?: boolean
+    requiresAttendance?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    permissions?: NullableJsonNullValueInput | InputJsonValue
+    assignedSalesUsers?: NullableJsonNullValueInput | InputJsonValue
+    assignedOpsUsers?: NullableJsonNullValueInput | InputJsonValue
+    studentBatchTransfers?: StudentBatchTransferCreateNestedManyWithoutTransferredByInput
+    approvedSessions?: AdmissionSessionCreateNestedManyWithoutApproverInput
+    createdSessions?: AdmissionSessionCreateNestedManyWithoutCreatorInput
+    postedAnnouncements?: AnnouncementCreateNestedManyWithoutAuthorInput
+    assets?: AssetCreateNestedManyWithoutUserInput
+    attendances?: AttendanceCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    managedBranch?: BranchCreateNestedOneWithoutBranchManagerInput
+    ceoPanel?: CeoPanelCreateNestedOneWithoutUserInput
+    collectionOverseers?: CollectionOverseerCreateNestedManyWithoutUserInput
+    complaints?: ComplaintCreateNestedManyWithoutUserInput
+    credentialResponder?: CredentialRequestCreateNestedManyWithoutResponderInput
+    credentialRequester?: CredentialRequestCreateNestedManyWithoutUserInput
+    managedDepartments?: DepartmentCreateNestedManyWithoutManagerInput
+    documentLogs?: DocumentLogCreateNestedManyWithoutLoggedByUserInput
+    editDeleteResponder?: EditDeleteRequestCreateNestedManyWithoutResponderInput
+    editDeleteRequester?: EditDeleteRequestCreateNestedManyWithoutUserInput
+    employeeProfile?: EmployeeCreateNestedOneWithoutUserInput
+    employeeProfileDetail?: EmployeeProfileCreateNestedOneWithoutUserInput
+    deptReviewedEnrollments?: EnrollmentCreateNestedManyWithoutDepartmentReviewerInput
+    financeReviewedEnrollments?: EnrollmentCreateNestedManyWithoutFinanceReviewerInput
+    verifiedReceipts?: EnrollmentCreateNestedManyWithoutReceiptVerifierInput
+    salesLedEnrollments?: EnrollmentCreateNestedManyWithoutSalesUserInput
+    universityReviewedEnrollments?: EnrollmentCreateNestedManyWithoutUniversityReviewerInput
+    deptAdminEscalations?: EscalationCreateNestedManyWithoutDeptAdminInput
+    employeeEscalations?: EscalationCreateNestedManyWithoutEmployeeInput
+    handledEscalations?: EscalationCreateNestedManyWithoutHandlerInput
+    resolvedEscalations?: EscalationCreateNestedManyWithoutResolverInput
+    approvedExpenseClaims?: ExpenseClaimCreateNestedManyWithoutApproverInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutUserInput
+    createdFees?: FeeStructureCreateNestedManyWithoutCreatorInput
+    createdGstSettings?: GSTSettingCreateNestedManyWithoutCreatorInput
+    approvedIncentives?: IncentiveStructureCreateNestedManyWithoutApproverInput
+    createdIncentives?: IncentiveStructureCreateNestedManyWithoutCreatorInput
+    enteredMarks?: InternalMarkCreateNestedManyWithoutEnteredByUserInput
+    referredLeads?: LeadCreateNestedManyWithoutReferrerInput
+    createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
+    leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
+    hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
+    hostedMeetings?: MeetingCreateNestedManyWithoutHostInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentEntryCreateNestedManyWithoutReceiverInput
+    createdPaymentLinks?: PaymentLinkCreateNestedManyWithoutCreatorInput
+    confirmedPayrolls?: PayrollCreateNestedManyWithoutConfirmerInput
+    payrolls?: PayrollCreateNestedManyWithoutUserInput
+    financeApprovedPayrolls?: PayrollCreateNestedManyWithoutFinanceApproverInput
+    processedPayrolls?: PayrollCreateNestedManyWithoutProcessorInput
+    transferredPayrolls?: PayrollCreateNestedManyWithoutTransfererInput
+    batchApproved?: PayrollBatchCreateNestedManyWithoutApproverInput
+    batchRejected?: PayrollBatchCreateNestedManyWithoutRejectorInput
+    batchTransferred?: PayrollBatchCreateNestedManyWithoutTransfererInput
+    createdPolls?: PollCreateNestedManyWithoutCreatorInput
+    programAllocations?: ProgramAllocationCreateNestedManyWithoutAllocatedByMgrInput
+    uploadedMaterials?: ProgramMaterialCreateNestedManyWithoutUploaderInput
+    referralLink?: ReferralLinkCreateNestedOneWithoutUserInput
+    salaryApproved?: SalaryConfigCreateNestedManyWithoutApproverInput
+    salaryCreated?: SalaryConfigCreateNestedManyWithoutCreatorInput
+    salaryConfig?: SalaryConfigCreateNestedOneWithoutUserInput
+    approvedRequests?: SessionRequestCreateNestedManyWithoutApproverInput
+    sessionRequests?: SessionRequestCreateNestedManyWithoutUserInput
+    studentProfile?: StudentCreateNestedOneWithoutUserInput
+    enrolledStudents?: StudentCreateNestedManyWithoutEnrolledByUserInput
+    referredStudents?: StudentCreateNestedManyWithoutReferrerInput
+    financeApprovedCenters?: StudyCenterCreateNestedManyWithoutApproverInput
+    referredStudyCenters?: StudyCenterCreateNestedManyWithoutReferrerInput
+    verifiedStudyCenters?: StudyCenterCreateNestedManyWithoutVerifierInput
+    studyCenterInvites?: StudyCenterInviteCreateNestedManyWithoutReferrerInput
+    managedSubDepartments?: SubDepartmentCreateNestedManyWithoutManagerUserInput
+    targets?: TargetCreateNestedManyWithoutEmployeeInput
+    assignedTasks?: TaskCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskCreateNestedManyWithoutAssignerInput
+    escalatedTasks?: TaskCreateNestedManyWithoutEscalatedUserInput
+    configuredAuthFees?: UniversityAuthFeeCreateNestedManyWithoutConfiguredByUserInput
+    branch?: BranchCreateNestedOneWithoutUsersInput
+    department?: DepartmentCreateNestedOneWithoutUsersInput
+    organization?: OrganizationCreateNestedOneWithoutUsersInput
+    manager?: UserCreateNestedOneWithoutSubordinatesInput
+    subordinates?: UserCreateNestedManyWithoutManagerInput
+    studyCenter?: StudyCenterCreateNestedOneWithoutCenterAdminsInput
+    studyAbroadPartnerAdminOf?: StudyAbroadPartnerCreateNestedOneWithoutAdminUserInput
+    studyAbroadPartnersReferred?: StudyAbroadPartnerCreateNestedManyWithoutReferrerInput
+    subDepartment?: SubDepartmentCreateNestedOneWithoutUsersInput
+    university?: UniversityCreateNestedOneWithoutAdminsInput
+    verifiedWalletTopUps?: WalletTopUpCreateNestedManyWithoutVerifierInput
+    assistantManagedDepartments?: DepartmentCreateNestedManyWithoutAssistantManagersInput
+    designations?: DesignationCreateNestedManyWithoutFilledByInput
+    communicationLogs?: CommunicationLogCreateNestedManyWithoutSenderInput
+    fcmTokens?: UserFCMTokenCreateNestedManyWithoutUserInput
+    opsSubAdminAllocations?: ProgramAllocationCreateNestedManyWithoutOpsSubAdminInput
+    usageDays?: UsageDayCreateNestedManyWithoutUserInput
+    enteredEnrollments?: EnrollmentCreateNestedManyWithoutEnteredByUserInput
+    createdInvites?: StudyCenterInviteCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutLeaveCarryForwardsInput = {
+    id?: string
+    userId?: string | null
+    organizationId?: string | null
+    departmentId?: string | null
+    additionalDepartmentIds?: NullableJsonNullValueInput | InputJsonValue
+    branchId?: string | null
+    subDepartmentId?: string | null
+    ceoPanelId?: string | null
+    studyCenterId?: string | null
+    universityId?: string | null
+    email: string
+    password: string
+    name: string
+    role: $Enums.UserRole
+    avatar?: string | null
+    phone?: string | null
+    designation?: string | null
+    reportingTo?: string | null
+    status?: $Enums.UserStatus
+    lastLogin?: Date | string | null
+    biometricId?: string | null
+    allowSystemPunchIn?: boolean
+    requireSelfiePunchIn?: boolean
+    allowAnywherePunchIn?: boolean
+    requiresAttendance?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    permissions?: NullableJsonNullValueInput | InputJsonValue
+    assignedSalesUsers?: NullableJsonNullValueInput | InputJsonValue
+    assignedOpsUsers?: NullableJsonNullValueInput | InputJsonValue
+    studentBatchTransfers?: StudentBatchTransferUncheckedCreateNestedManyWithoutTransferredByInput
+    approvedSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutApproverInput
+    createdSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutCreatorInput
+    postedAnnouncements?: AnnouncementUncheckedCreateNestedManyWithoutAuthorInput
+    assets?: AssetUncheckedCreateNestedManyWithoutUserInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    managedBranch?: BranchUncheckedCreateNestedOneWithoutBranchManagerInput
+    ceoPanel?: CeoPanelUncheckedCreateNestedOneWithoutUserInput
+    collectionOverseers?: CollectionOverseerUncheckedCreateNestedManyWithoutUserInput
+    complaints?: ComplaintUncheckedCreateNestedManyWithoutUserInput
+    credentialResponder?: CredentialRequestUncheckedCreateNestedManyWithoutResponderInput
+    credentialRequester?: CredentialRequestUncheckedCreateNestedManyWithoutUserInput
+    managedDepartments?: DepartmentUncheckedCreateNestedManyWithoutManagerInput
+    documentLogs?: DocumentLogUncheckedCreateNestedManyWithoutLoggedByUserInput
+    editDeleteResponder?: EditDeleteRequestUncheckedCreateNestedManyWithoutResponderInput
+    editDeleteRequester?: EditDeleteRequestUncheckedCreateNestedManyWithoutUserInput
+    employeeProfile?: EmployeeUncheckedCreateNestedOneWithoutUserInput
+    employeeProfileDetail?: EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+    deptReviewedEnrollments?: EnrollmentUncheckedCreateNestedManyWithoutDepartmentReviewerInput
+    financeReviewedEnrollments?: EnrollmentUncheckedCreateNestedManyWithoutFinanceReviewerInput
+    verifiedReceipts?: EnrollmentUncheckedCreateNestedManyWithoutReceiptVerifierInput
+    salesLedEnrollments?: EnrollmentUncheckedCreateNestedManyWithoutSalesUserInput
+    universityReviewedEnrollments?: EnrollmentUncheckedCreateNestedManyWithoutUniversityReviewerInput
+    deptAdminEscalations?: EscalationUncheckedCreateNestedManyWithoutDeptAdminInput
+    employeeEscalations?: EscalationUncheckedCreateNestedManyWithoutEmployeeInput
+    handledEscalations?: EscalationUncheckedCreateNestedManyWithoutHandlerInput
+    resolvedEscalations?: EscalationUncheckedCreateNestedManyWithoutResolverInput
+    approvedExpenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutApproverInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutUserInput
+    createdFees?: FeeStructureUncheckedCreateNestedManyWithoutCreatorInput
+    createdGstSettings?: GSTSettingUncheckedCreateNestedManyWithoutCreatorInput
+    approvedIncentives?: IncentiveStructureUncheckedCreateNestedManyWithoutApproverInput
+    createdIncentives?: IncentiveStructureUncheckedCreateNestedManyWithoutCreatorInput
+    enteredMarks?: InternalMarkUncheckedCreateNestedManyWithoutEnteredByUserInput
+    referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
+    createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
+    leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
+    hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
+    hostedMeetings?: MeetingUncheckedCreateNestedManyWithoutHostInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentEntryUncheckedCreateNestedManyWithoutReceiverInput
+    createdPaymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutCreatorInput
+    confirmedPayrolls?: PayrollUncheckedCreateNestedManyWithoutConfirmerInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutUserInput
+    financeApprovedPayrolls?: PayrollUncheckedCreateNestedManyWithoutFinanceApproverInput
+    processedPayrolls?: PayrollUncheckedCreateNestedManyWithoutProcessorInput
+    transferredPayrolls?: PayrollUncheckedCreateNestedManyWithoutTransfererInput
+    batchApproved?: PayrollBatchUncheckedCreateNestedManyWithoutApproverInput
+    batchRejected?: PayrollBatchUncheckedCreateNestedManyWithoutRejectorInput
+    batchTransferred?: PayrollBatchUncheckedCreateNestedManyWithoutTransfererInput
+    createdPolls?: PollUncheckedCreateNestedManyWithoutCreatorInput
+    programAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutAllocatedByMgrInput
+    uploadedMaterials?: ProgramMaterialUncheckedCreateNestedManyWithoutUploaderInput
+    referralLink?: ReferralLinkUncheckedCreateNestedOneWithoutUserInput
+    salaryApproved?: SalaryConfigUncheckedCreateNestedManyWithoutApproverInput
+    salaryCreated?: SalaryConfigUncheckedCreateNestedManyWithoutCreatorInput
+    salaryConfig?: SalaryConfigUncheckedCreateNestedOneWithoutUserInput
+    approvedRequests?: SessionRequestUncheckedCreateNestedManyWithoutApproverInput
+    sessionRequests?: SessionRequestUncheckedCreateNestedManyWithoutUserInput
+    studentProfile?: StudentUncheckedCreateNestedOneWithoutUserInput
+    enrolledStudents?: StudentUncheckedCreateNestedManyWithoutEnrolledByUserInput
+    referredStudents?: StudentUncheckedCreateNestedManyWithoutReferrerInput
+    financeApprovedCenters?: StudyCenterUncheckedCreateNestedManyWithoutApproverInput
+    referredStudyCenters?: StudyCenterUncheckedCreateNestedManyWithoutReferrerInput
+    verifiedStudyCenters?: StudyCenterUncheckedCreateNestedManyWithoutVerifierInput
+    studyCenterInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutReferrerInput
+    managedSubDepartments?: SubDepartmentUncheckedCreateNestedManyWithoutManagerUserInput
+    targets?: TargetUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedTasks?: TaskUncheckedCreateNestedManyWithoutAssigneeInput
+    createdTasks?: TaskUncheckedCreateNestedManyWithoutAssignerInput
+    escalatedTasks?: TaskUncheckedCreateNestedManyWithoutEscalatedUserInput
+    configuredAuthFees?: UniversityAuthFeeUncheckedCreateNestedManyWithoutConfiguredByUserInput
+    subordinates?: UserUncheckedCreateNestedManyWithoutManagerInput
+    studyAbroadPartnerAdminOf?: StudyAbroadPartnerUncheckedCreateNestedOneWithoutAdminUserInput
+    studyAbroadPartnersReferred?: StudyAbroadPartnerUncheckedCreateNestedManyWithoutReferrerInput
+    verifiedWalletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutVerifierInput
+    assistantManagedDepartments?: DepartmentUncheckedCreateNestedManyWithoutAssistantManagersInput
+    designations?: DesignationUncheckedCreateNestedManyWithoutFilledByInput
+    communicationLogs?: CommunicationLogUncheckedCreateNestedManyWithoutSenderInput
+    fcmTokens?: UserFCMTokenUncheckedCreateNestedManyWithoutUserInput
+    opsSubAdminAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutOpsSubAdminInput
+    usageDays?: UsageDayUncheckedCreateNestedManyWithoutUserInput
+    enteredEnrollments?: EnrollmentUncheckedCreateNestedManyWithoutEnteredByUserInput
+    createdInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutLeaveCarryForwardsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLeaveCarryForwardsInput, UserUncheckedCreateWithoutLeaveCarryForwardsInput>
+  }
+
+  export type OrganizationUpsertWithoutLeaveCarryForwardsInput = {
+    update: XOR<OrganizationUpdateWithoutLeaveCarryForwardsInput, OrganizationUncheckedUpdateWithoutLeaveCarryForwardsInput>
+    create: XOR<OrganizationCreateWithoutLeaveCarryForwardsInput, OrganizationUncheckedCreateWithoutLeaveCarryForwardsInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutLeaveCarryForwardsInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutLeaveCarryForwardsInput, OrganizationUncheckedUpdateWithoutLeaveCarryForwardsInput>
+  }
+
+  export type OrganizationUpdateWithoutLeaveCarryForwardsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
+    license?: LicenseUpdateOneWithoutOrganizationsNestedInput
+    payments?: PaymentEntryUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
+    users?: UserUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutLeaveCarryForwardsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseId?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUncheckedUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUncheckedUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUncheckedUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUncheckedUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUncheckedUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUncheckedUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+    payments?: PaymentEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUncheckedUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUncheckedUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUncheckedUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUncheckedUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUncheckedUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+    users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUncheckedUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type UserUpsertWithoutLeaveCarryForwardsInput = {
+    update: XOR<UserUpdateWithoutLeaveCarryForwardsInput, UserUncheckedUpdateWithoutLeaveCarryForwardsInput>
+    create: XOR<UserCreateWithoutLeaveCarryForwardsInput, UserUncheckedCreateWithoutLeaveCarryForwardsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutLeaveCarryForwardsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutLeaveCarryForwardsInput, UserUncheckedUpdateWithoutLeaveCarryForwardsInput>
+  }
+
+  export type UserUpdateWithoutLeaveCarryForwardsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalDepartmentIds?: NullableJsonNullValueInput | InputJsonValue
+    ceoPanelId?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLogin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    biometricId?: NullableStringFieldUpdateOperationsInput | string | null
+    allowSystemPunchIn?: BoolFieldUpdateOperationsInput | boolean
+    requireSelfiePunchIn?: BoolFieldUpdateOperationsInput | boolean
+    allowAnywherePunchIn?: BoolFieldUpdateOperationsInput | boolean
+    requiresAttendance?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    permissions?: NullableJsonNullValueInput | InputJsonValue
+    assignedSalesUsers?: NullableJsonNullValueInput | InputJsonValue
+    assignedOpsUsers?: NullableJsonNullValueInput | InputJsonValue
+    studentBatchTransfers?: StudentBatchTransferUpdateManyWithoutTransferredByNestedInput
+    approvedSessions?: AdmissionSessionUpdateManyWithoutApproverNestedInput
+    createdSessions?: AdmissionSessionUpdateManyWithoutCreatorNestedInput
+    postedAnnouncements?: AnnouncementUpdateManyWithoutAuthorNestedInput
+    assets?: AssetUpdateManyWithoutUserNestedInput
+    attendances?: AttendanceUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    managedBranch?: BranchUpdateOneWithoutBranchManagerNestedInput
+    ceoPanel?: CeoPanelUpdateOneWithoutUserNestedInput
+    collectionOverseers?: CollectionOverseerUpdateManyWithoutUserNestedInput
+    complaints?: ComplaintUpdateManyWithoutUserNestedInput
+    credentialResponder?: CredentialRequestUpdateManyWithoutResponderNestedInput
+    credentialRequester?: CredentialRequestUpdateManyWithoutUserNestedInput
+    managedDepartments?: DepartmentUpdateManyWithoutManagerNestedInput
+    documentLogs?: DocumentLogUpdateManyWithoutLoggedByUserNestedInput
+    editDeleteResponder?: EditDeleteRequestUpdateManyWithoutResponderNestedInput
+    editDeleteRequester?: EditDeleteRequestUpdateManyWithoutUserNestedInput
+    employeeProfile?: EmployeeUpdateOneWithoutUserNestedInput
+    employeeProfileDetail?: EmployeeProfileUpdateOneWithoutUserNestedInput
+    deptReviewedEnrollments?: EnrollmentUpdateManyWithoutDepartmentReviewerNestedInput
+    financeReviewedEnrollments?: EnrollmentUpdateManyWithoutFinanceReviewerNestedInput
+    verifiedReceipts?: EnrollmentUpdateManyWithoutReceiptVerifierNestedInput
+    salesLedEnrollments?: EnrollmentUpdateManyWithoutSalesUserNestedInput
+    universityReviewedEnrollments?: EnrollmentUpdateManyWithoutUniversityReviewerNestedInput
+    deptAdminEscalations?: EscalationUpdateManyWithoutDeptAdminNestedInput
+    employeeEscalations?: EscalationUpdateManyWithoutEmployeeNestedInput
+    handledEscalations?: EscalationUpdateManyWithoutHandlerNestedInput
+    resolvedEscalations?: EscalationUpdateManyWithoutResolverNestedInput
+    approvedExpenseClaims?: ExpenseClaimUpdateManyWithoutApproverNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutUserNestedInput
+    createdFees?: FeeStructureUpdateManyWithoutCreatorNestedInput
+    createdGstSettings?: GSTSettingUpdateManyWithoutCreatorNestedInput
+    approvedIncentives?: IncentiveStructureUpdateManyWithoutApproverNestedInput
+    createdIncentives?: IncentiveStructureUpdateManyWithoutCreatorNestedInput
+    enteredMarks?: InternalMarkUpdateManyWithoutEnteredByUserNestedInput
+    referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
+    createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
+    leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
+    hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
+    hostedMeetings?: MeetingUpdateManyWithoutHostNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentEntryUpdateManyWithoutReceiverNestedInput
+    createdPaymentLinks?: PaymentLinkUpdateManyWithoutCreatorNestedInput
+    confirmedPayrolls?: PayrollUpdateManyWithoutConfirmerNestedInput
+    payrolls?: PayrollUpdateManyWithoutUserNestedInput
+    financeApprovedPayrolls?: PayrollUpdateManyWithoutFinanceApproverNestedInput
+    processedPayrolls?: PayrollUpdateManyWithoutProcessorNestedInput
+    transferredPayrolls?: PayrollUpdateManyWithoutTransfererNestedInput
+    batchApproved?: PayrollBatchUpdateManyWithoutApproverNestedInput
+    batchRejected?: PayrollBatchUpdateManyWithoutRejectorNestedInput
+    batchTransferred?: PayrollBatchUpdateManyWithoutTransfererNestedInput
+    createdPolls?: PollUpdateManyWithoutCreatorNestedInput
+    programAllocations?: ProgramAllocationUpdateManyWithoutAllocatedByMgrNestedInput
+    uploadedMaterials?: ProgramMaterialUpdateManyWithoutUploaderNestedInput
+    referralLink?: ReferralLinkUpdateOneWithoutUserNestedInput
+    salaryApproved?: SalaryConfigUpdateManyWithoutApproverNestedInput
+    salaryCreated?: SalaryConfigUpdateManyWithoutCreatorNestedInput
+    salaryConfig?: SalaryConfigUpdateOneWithoutUserNestedInput
+    approvedRequests?: SessionRequestUpdateManyWithoutApproverNestedInput
+    sessionRequests?: SessionRequestUpdateManyWithoutUserNestedInput
+    studentProfile?: StudentUpdateOneWithoutUserNestedInput
+    enrolledStudents?: StudentUpdateManyWithoutEnrolledByUserNestedInput
+    referredStudents?: StudentUpdateManyWithoutReferrerNestedInput
+    financeApprovedCenters?: StudyCenterUpdateManyWithoutApproverNestedInput
+    referredStudyCenters?: StudyCenterUpdateManyWithoutReferrerNestedInput
+    verifiedStudyCenters?: StudyCenterUpdateManyWithoutVerifierNestedInput
+    studyCenterInvites?: StudyCenterInviteUpdateManyWithoutReferrerNestedInput
+    managedSubDepartments?: SubDepartmentUpdateManyWithoutManagerUserNestedInput
+    targets?: TargetUpdateManyWithoutEmployeeNestedInput
+    assignedTasks?: TaskUpdateManyWithoutAssigneeNestedInput
+    createdTasks?: TaskUpdateManyWithoutAssignerNestedInput
+    escalatedTasks?: TaskUpdateManyWithoutEscalatedUserNestedInput
+    configuredAuthFees?: UniversityAuthFeeUpdateManyWithoutConfiguredByUserNestedInput
+    branch?: BranchUpdateOneWithoutUsersNestedInput
+    department?: DepartmentUpdateOneWithoutUsersNestedInput
+    organization?: OrganizationUpdateOneWithoutUsersNestedInput
+    manager?: UserUpdateOneWithoutSubordinatesNestedInput
+    subordinates?: UserUpdateManyWithoutManagerNestedInput
+    studyCenter?: StudyCenterUpdateOneWithoutCenterAdminsNestedInput
+    studyAbroadPartnerAdminOf?: StudyAbroadPartnerUpdateOneWithoutAdminUserNestedInput
+    studyAbroadPartnersReferred?: StudyAbroadPartnerUpdateManyWithoutReferrerNestedInput
+    subDepartment?: SubDepartmentUpdateOneWithoutUsersNestedInput
+    university?: UniversityUpdateOneWithoutAdminsNestedInput
+    verifiedWalletTopUps?: WalletTopUpUpdateManyWithoutVerifierNestedInput
+    assistantManagedDepartments?: DepartmentUpdateManyWithoutAssistantManagersNestedInput
+    designations?: DesignationUpdateManyWithoutFilledByNestedInput
+    communicationLogs?: CommunicationLogUpdateManyWithoutSenderNestedInput
+    fcmTokens?: UserFCMTokenUpdateManyWithoutUserNestedInput
+    opsSubAdminAllocations?: ProgramAllocationUpdateManyWithoutOpsSubAdminNestedInput
+    usageDays?: UsageDayUpdateManyWithoutUserNestedInput
+    enteredEnrollments?: EnrollmentUpdateManyWithoutEnteredByUserNestedInput
+    createdInvites?: StudyCenterInviteUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLeaveCarryForwardsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    organizationId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    additionalDepartmentIds?: NullableJsonNullValueInput | InputJsonValue
+    branchId?: NullableStringFieldUpdateOperationsInput | string | null
+    subDepartmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    ceoPanelId?: NullableStringFieldUpdateOperationsInput | string | null
+    studyCenterId?: NullableStringFieldUpdateOperationsInput | string | null
+    universityId?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    designation?: NullableStringFieldUpdateOperationsInput | string | null
+    reportingTo?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLogin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    biometricId?: NullableStringFieldUpdateOperationsInput | string | null
+    allowSystemPunchIn?: BoolFieldUpdateOperationsInput | boolean
+    requireSelfiePunchIn?: BoolFieldUpdateOperationsInput | boolean
+    allowAnywherePunchIn?: BoolFieldUpdateOperationsInput | boolean
+    requiresAttendance?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    permissions?: NullableJsonNullValueInput | InputJsonValue
+    assignedSalesUsers?: NullableJsonNullValueInput | InputJsonValue
+    assignedOpsUsers?: NullableJsonNullValueInput | InputJsonValue
+    studentBatchTransfers?: StudentBatchTransferUncheckedUpdateManyWithoutTransferredByNestedInput
+    approvedSessions?: AdmissionSessionUncheckedUpdateManyWithoutApproverNestedInput
+    createdSessions?: AdmissionSessionUncheckedUpdateManyWithoutCreatorNestedInput
+    postedAnnouncements?: AnnouncementUncheckedUpdateManyWithoutAuthorNestedInput
+    assets?: AssetUncheckedUpdateManyWithoutUserNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    managedBranch?: BranchUncheckedUpdateOneWithoutBranchManagerNestedInput
+    ceoPanel?: CeoPanelUncheckedUpdateOneWithoutUserNestedInput
+    collectionOverseers?: CollectionOverseerUncheckedUpdateManyWithoutUserNestedInput
+    complaints?: ComplaintUncheckedUpdateManyWithoutUserNestedInput
+    credentialResponder?: CredentialRequestUncheckedUpdateManyWithoutResponderNestedInput
+    credentialRequester?: CredentialRequestUncheckedUpdateManyWithoutUserNestedInput
+    managedDepartments?: DepartmentUncheckedUpdateManyWithoutManagerNestedInput
+    documentLogs?: DocumentLogUncheckedUpdateManyWithoutLoggedByUserNestedInput
+    editDeleteResponder?: EditDeleteRequestUncheckedUpdateManyWithoutResponderNestedInput
+    editDeleteRequester?: EditDeleteRequestUncheckedUpdateManyWithoutUserNestedInput
+    employeeProfile?: EmployeeUncheckedUpdateOneWithoutUserNestedInput
+    employeeProfileDetail?: EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+    deptReviewedEnrollments?: EnrollmentUncheckedUpdateManyWithoutDepartmentReviewerNestedInput
+    financeReviewedEnrollments?: EnrollmentUncheckedUpdateManyWithoutFinanceReviewerNestedInput
+    verifiedReceipts?: EnrollmentUncheckedUpdateManyWithoutReceiptVerifierNestedInput
+    salesLedEnrollments?: EnrollmentUncheckedUpdateManyWithoutSalesUserNestedInput
+    universityReviewedEnrollments?: EnrollmentUncheckedUpdateManyWithoutUniversityReviewerNestedInput
+    deptAdminEscalations?: EscalationUncheckedUpdateManyWithoutDeptAdminNestedInput
+    employeeEscalations?: EscalationUncheckedUpdateManyWithoutEmployeeNestedInput
+    handledEscalations?: EscalationUncheckedUpdateManyWithoutHandlerNestedInput
+    resolvedEscalations?: EscalationUncheckedUpdateManyWithoutResolverNestedInput
+    approvedExpenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutApproverNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutUserNestedInput
+    createdFees?: FeeStructureUncheckedUpdateManyWithoutCreatorNestedInput
+    createdGstSettings?: GSTSettingUncheckedUpdateManyWithoutCreatorNestedInput
+    approvedIncentives?: IncentiveStructureUncheckedUpdateManyWithoutApproverNestedInput
+    createdIncentives?: IncentiveStructureUncheckedUpdateManyWithoutCreatorNestedInput
+    enteredMarks?: InternalMarkUncheckedUpdateManyWithoutEnteredByUserNestedInput
+    referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
+    createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
+    leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -276561,6 +279797,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -276687,6 +279924,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -276788,6 +280026,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -276892,6 +280131,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -277015,6 +280255,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -277141,6 +280382,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -277258,6 +280500,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -277384,6 +280627,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -277512,6 +280756,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -277638,6 +280883,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -277745,6 +280991,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -277849,6 +281096,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -277978,6 +281226,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -278104,6 +281353,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -278227,6 +281477,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -278353,6 +281604,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -278465,6 +281717,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -278591,6 +281844,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -278692,6 +281946,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -278796,6 +282051,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -278930,6 +282186,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -279056,6 +282313,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -279163,6 +282421,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -279267,6 +282526,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -279385,6 +282645,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -279511,6 +282772,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -279628,6 +282890,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -279754,6 +283017,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -279946,6 +283210,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -280050,6 +283315,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -280237,6 +283503,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -280363,6 +283630,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -280486,6 +283754,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -280612,6 +283881,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -280816,6 +284086,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -280920,6 +284191,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -281081,6 +284353,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -281185,6 +284458,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -281308,6 +284582,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -281434,6 +284709,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -281546,6 +284822,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -281650,6 +284927,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -281779,6 +285057,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -281905,6 +285184,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -282001,6 +285281,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -282105,6 +285386,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -282276,6 +285558,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -282380,6 +285663,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -282557,6 +285841,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -282683,6 +285968,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -282875,6 +286161,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -282979,6 +286266,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -283102,6 +286390,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -283228,6 +286517,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -283356,6 +286646,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -283482,6 +286773,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -283686,6 +286978,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -283790,6 +287083,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -283919,6 +287213,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -284045,6 +287340,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -284190,6 +287486,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -284294,6 +287591,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -284417,6 +287715,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -284543,6 +287842,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -284660,6 +287960,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -284786,6 +288087,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -284953,6 +288255,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -285057,6 +288360,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -285186,6 +288490,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -285312,6 +288617,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -285435,6 +288741,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -285561,6 +288868,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -285821,6 +289129,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -285947,6 +289256,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -286048,6 +289358,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -286152,6 +289463,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -286446,6 +289758,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -286572,6 +289885,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -286679,6 +289993,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -286783,6 +290098,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -286901,6 +290217,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -287027,6 +290344,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -287128,6 +290446,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -287232,6 +290551,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -287421,6 +290741,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -287547,6 +290868,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -287654,6 +290976,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -287758,6 +291081,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -287936,6 +291260,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -288062,6 +291387,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -288163,6 +291489,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -288267,6 +291594,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -288560,6 +291888,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -288686,6 +292015,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -288793,6 +292123,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -288897,6 +292228,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -289177,6 +292509,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -289281,6 +292614,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -289607,6 +292941,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -289711,6 +293046,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -290568,6 +293904,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -290694,6 +294031,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -290811,6 +294149,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -290937,6 +294276,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -291038,6 +294378,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -291142,6 +294483,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -291276,6 +294618,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -291402,6 +294745,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -291525,6 +294869,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -291651,6 +294996,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -291758,6 +295104,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -291862,6 +295209,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -291965,6 +295313,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -292069,6 +295418,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -292245,6 +295595,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -292371,6 +295722,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -292483,6 +295835,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -292587,6 +295940,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -292775,6 +296129,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -292901,6 +296256,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -293087,6 +296443,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -293191,6 +296548,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -293494,6 +296852,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -293598,6 +296957,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -293875,6 +297235,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -294001,6 +297362,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -294102,6 +297464,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -294206,6 +297569,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -294534,6 +297898,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -294660,6 +298025,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -294767,6 +298133,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -294871,6 +298238,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -295178,6 +298546,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -295282,6 +298651,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -295405,6 +298775,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -295531,6 +298902,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -295643,6 +299015,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -295747,6 +299120,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -295876,6 +299250,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -296002,6 +299377,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -296099,6 +299475,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -296203,6 +299580,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -296529,6 +299907,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -296633,6 +300012,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -296970,6 +300350,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -297096,6 +300477,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -297224,6 +300606,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -297350,6 +300733,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -297462,6 +300846,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -297588,6 +300973,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -297869,6 +301255,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -297995,6 +301382,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -298251,6 +301639,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -298355,6 +301744,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -298522,6 +301912,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -298626,6 +302017,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -298783,6 +302175,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -298887,6 +302280,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -299158,6 +302552,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -299262,6 +302657,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -299523,6 +302919,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -299627,6 +303024,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -299750,6 +303148,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -299876,6 +303275,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -299988,6 +303388,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -300092,6 +303493,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -300221,6 +303623,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -300347,6 +303750,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -300459,6 +303863,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -300585,6 +303990,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -300713,6 +304119,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -300839,6 +304246,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -300935,6 +304343,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -301039,6 +304448,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -301611,6 +305021,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -301715,6 +305126,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -302008,6 +305420,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -302112,6 +305525,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -302274,6 +305688,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -302378,6 +305793,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -302614,6 +306030,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -302718,6 +306135,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -303110,6 +306528,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -303214,6 +306633,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -303420,6 +306840,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -303524,6 +306945,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -303687,6 +307109,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -303791,6 +307214,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -303932,6 +307356,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -304036,6 +307461,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304333,6 +307759,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -304437,6 +307864,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -304618,6 +308046,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -304722,6 +308151,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304929,6 +308359,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -305033,6 +308464,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -305264,6 +308696,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -305368,6 +308801,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -305892,6 +309326,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -305996,6 +309431,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -307079,6 +310515,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -307183,6 +310620,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -307513,6 +310951,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -307617,6 +311056,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -307919,6 +311359,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -308023,6 +311464,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -308381,6 +311823,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -308485,6 +311928,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -308838,6 +312282,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -308942,6 +312387,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -309313,6 +312759,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -309417,6 +312864,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -309719,6 +313167,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -309823,6 +313272,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -310153,6 +313603,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -310257,6 +313708,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -310571,6 +314023,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -310675,6 +314128,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -311029,6 +314483,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -311133,6 +314588,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -311337,6 +314793,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -311441,6 +314898,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -311673,6 +315131,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -311777,6 +315236,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -311985,6 +315445,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -312089,6 +315550,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -312520,6 +315982,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -312624,6 +316087,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -313060,6 +316524,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -313186,6 +316651,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -313663,6 +317129,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -313789,6 +317256,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -314088,6 +317556,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -314192,6 +317661,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314469,6 +317939,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -314573,6 +318044,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -314940,6 +318412,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -315044,6 +318517,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -315498,6 +318972,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -315602,6 +319077,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -315918,6 +319394,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -316022,6 +319499,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -316350,6 +319828,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -316454,6 +319933,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -316557,6 +320037,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -316661,6 +320142,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -316784,6 +320266,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -316910,6 +320393,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -317027,6 +320511,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -317153,6 +320638,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -317359,6 +320845,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -317463,6 +320950,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -317592,6 +321080,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -317718,6 +321207,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -317841,6 +321331,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -317967,6 +321458,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -318095,6 +321587,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -318199,6 +321692,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -318398,6 +321892,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -318502,6 +321997,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -318673,6 +322169,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -318777,6 +322274,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -318895,6 +322393,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -318999,6 +322498,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -319101,6 +322601,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -319205,6 +322706,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -319425,6 +322927,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -319529,6 +323032,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -319745,6 +323249,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -319849,6 +323354,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -319967,6 +323473,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -320071,6 +323578,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -320173,6 +323681,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -320277,6 +323786,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -320453,6 +323963,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -320557,6 +324068,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -321559,6 +325071,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -321663,6 +325176,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -321786,6 +325300,7 @@ export namespace Prisma {
     referredLeads?: LeadCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestCreateNestedManyWithoutHrApproverInput
@@ -321912,6 +325427,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedCreateNestedManyWithoutReferrerInput
     createdLeaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutCreatorInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutUserInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutUserInput
     deptApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutDeptApproverInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutUserInput
     hrApprovedLeaves?: LeaveRequestUncheckedCreateNestedManyWithoutHrApproverInput
@@ -322024,6 +325540,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -322128,6 +325645,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -322257,6 +325775,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -322383,6 +325902,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -322479,6 +325999,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -322583,6 +326104,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -322747,6 +326269,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -322851,6 +326374,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -322969,6 +326493,7 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
     leads?: LeadCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
@@ -323073,6 +326598,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
     leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
     leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
     leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
     meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
     classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
@@ -323234,6 +326760,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -323338,6 +326865,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -324288,6 +327816,20 @@ export namespace Prisma {
     earnedLeave?: number
     complementaryLeave?: number
     wfh?: number
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveCarryForwardCreateManyOrganizationInput = {
+    id?: string
+    userId: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
     createdBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -326820,6 +330362,48 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeaveCarryForwardUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutLeaveCarryForwardsNestedInput
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type LeaveRequestUpdateWithoutOrganizationInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumLeaveTypeFieldUpdateOperationsInput | $Enums.LeaveType
@@ -328636,6 +332220,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -328761,6 +332346,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -329757,6 +333343,7 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
@@ -329860,6 +333447,7 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
     leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
     meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
     classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -330536,6 +334124,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -330661,6 +334250,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -330839,6 +334429,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -330965,6 +334556,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -331854,6 +335446,20 @@ export namespace Prisma {
     earnedLeave?: number
     complementaryLeave?: number
     wfh?: number
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LeaveCarryForwardCreateManyUserInput = {
+    id?: string
+    organizationId: string
+    leaveType: string
+    days: number
+    startDate: Date | string
+    expiresOn: Date | string
+    reason: string
+    status?: string
     createdBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -335281,6 +338887,48 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeaveCarryForwardUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutLeaveCarryForwardsNestedInput
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeaveCarryForwardUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    leaveType?: StringFieldUpdateOperationsInput | string
+    days?: FloatFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type LeaveRequestUpdateWithoutDeptApproverInput = {
     id?: StringFieldUpdateOperationsInput | string
     type?: EnumLeaveTypeFieldUpdateOperationsInput | $Enums.LeaveType
@@ -337723,6 +341371,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -337848,6 +341497,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -339420,6 +343070,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -339545,6 +343196,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -341904,6 +345556,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -342029,6 +345682,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -344065,6 +347719,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -344190,6 +347845,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -344622,6 +348278,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -344747,6 +348404,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput
@@ -345204,6 +348862,7 @@ export namespace Prisma {
     referredLeads?: LeadUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUpdateManyWithoutHrApproverNestedInput
@@ -345330,6 +348989,7 @@ export namespace Prisma {
     referredLeads?: LeadUncheckedUpdateManyWithoutReferrerNestedInput
     createdLeaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutCreatorNestedInput
     leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutUserNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutUserNestedInput
     deptApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutDeptApproverNestedInput
     leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutUserNestedInput
     hrApprovedLeaves?: LeaveRequestUncheckedUpdateManyWithoutHrApproverNestedInput

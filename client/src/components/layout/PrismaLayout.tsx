@@ -35,6 +35,7 @@ import { cn } from '@/lib/utils';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { PunchWidget } from '@/components/attendance/PunchWidget';
 import { useAuth } from '@/hooks/useAuth';
+import { LeaveAllocationReminder } from '@/components/layout/LeaveAllocationReminder';
 import api from '@/lib/api';
 import { EnrollStudentPanel } from '../panels/EnrollStudentPanel';
 import { CardHint } from '../panels/CardHint';
@@ -494,6 +495,7 @@ export function PrismaLayout({
             <PageErrorBoundary>{children}</PageErrorBoundary>
           </div>
         </section>
+        <LeaveAllocationReminder />
         <AutoHints />
       </main>
     </div>

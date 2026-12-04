@@ -2,7 +2,6 @@ import cron from 'node-cron';
 import prisma from '../lib/prisma.js';
 import { startEscalationCron } from './escalationService.js';
 import { halfDayLeaveType } from '../utils/autoPunchOutLeave.js';
-import { dayCycleOf, isFirstDayOfLeaveMonth, leaveMonthOf, todayInIndia } from '../utils/leavePeriod.js';
 import { createAbsenceLeave } from '../utils/absenceLeave.js';
 import { absentRuleApplies } from '../utils/absentDays.js';
 import { effectiveOfficeHours, resolveTimezone, localClock, localDayRange, tzOffsetMs } from '../utils/orgTime.js';
@@ -12,7 +11,6 @@ export const startAllCronJobs = () => {
   startEscalationCron();
   startAutoPunchOutCron();
   startAutoAbsentCron();
-  startLeaveAllocationCron();
   console.log('✅ All cron jobs started');
 };
 
@@ -323,132 +321,4 @@ const startAutoAbsentCron = () => {
       console.error('❌ Auto absent cron error:', error);
     }
   });
-};
-
-
-
-export const runLeaveAllocationRollover = async (targetYear?: number, targetMonth?: number, organizationId?: string) => {
-  const today = new Date();
-  const currentMonth = targetMonth || (today.getMonth() + 1); // 1-12
-  const currentYear = targetYear || today.getFullYear();
-
-  // Determine previous month/year
-  let prevMonth = currentMonth - 1;
-  let prevYear = currentYear;
-  if (prevMonth === 0) {
-    prevMonth = 12;
-    prevYear = currentYear - 1;
-  }
-
-  const activeEmployees = await prisma.user.findMany({
-    where: {
-      role: { notIn: ['superadmin', 'student', 'center_admin'] },
-      status: 'active',
-      ...(organizationId && { organizationId })
-    },
-    include: { employeeProfileDetail: true }
-  });
-
-  // Batch query allocations for previous month and current month
-  const [prevAllocations, currentAllocations] = await Promise.all([
-    prisma.leaveAllocation.findMany({
-      where: { year: prevYear, month: prevMonth }
-    }),
-    prisma.leaveAllocation.findMany({
-      where: { year: currentYear, month: currentMonth }
-    })
-  ]);
-
-  const prevAllocMap = new Map(prevAllocations.map(a => [a.userId, a]));
-  const currentAllocSet = new Set(currentAllocations.map(a => a.userId));
-
-  const toCreate: Array<{
-    userId: string;
-    organizationId: string;
-    year: number;
-    month: number;
-    sickLeave: number;
-    casualLeave: number;
-    earnedLeave: number;
-    complementaryLeave: number;
-    wfh: number;
-  }> = [];
-
-  for (const emp of activeEmployees) {
-    if (!emp.organizationId) continue;
-
-    // Skip future joiners
-    if (emp.employeeProfileDetail?.joinDate) {
-      const joinDate = new Date(emp.employeeProfileDetail.joinDate);
-      if (joinDate > today) {
-        continue;
-      }
-    }
-
-    // Skip if current month allocation already exists (preserve HR customizations)
-    if (currentAllocSet.has(emp.id)) {
-      continue;
-    }
-
-    // Only rollover if previous month allocation exists
-    const prevAlloc = prevAllocMap.get(emp.id);
-    if (!prevAlloc) {
-      continue;
-    }
-
-    toCreate.push({
-      userId: emp.id,
-      organizationId: emp.organizationId,
-      year: currentYear,
-      month: currentMonth,
-      sickLeave: prevAlloc.sickLeave,
-      casualLeave: prevAlloc.casualLeave,
-      earnedLeave: prevAlloc.earnedLeave,
-      complementaryLeave: prevAlloc.complementaryLeave,
-      wfh: prevAlloc.wfh
-    });
-  }
-
-  if (toCreate.length > 0) {
-    await prisma.leaveAllocation.createMany({
-      data: toCreate,
-      skipDuplicates: true
-    });
-  }
-
-  return {
-    year: currentYear,
-    month: currentMonth,
-    prevYear,
-    prevMonth,
-    allocatedCount: toCreate.length
-  };
-};
-
-/** Rolls allocations over for each organisation whose leave month starts today. */
-export const rollOverLeaveMonthsStartingToday = async () => {
-  const today = todayInIndia();
-  const organizations = await prisma.organization.findMany({ select: { id: true, name: true, metadata: true } });
-  for (const org of organizations) {
-    const cycle = dayCycleOf((org.metadata as any)?.salaryCycle);
-    if (!isFirstDayOfLeaveMonth(cycle, today)) continue;
-    const { year, month } = leaveMonthOf(cycle, today);
-    try {
-      const result = await runLeaveAllocationRollover(year, month, org.id);
-      console.log(`✅ Rolled over leaves for ${result.allocatedCount} employees of ${org.name} (Month ${month}/${year})`);
-    } catch (error) {
-      console.error(`❌ Leave allocation rollover error for ${org.name}:`, error);
-    }
-  }
-};
-
-const startLeaveAllocationCron = () => {
-  // Every day at 00:01 India time; a leave month starts on the 1st or on the salary cycle's first day
-  cron.schedule('1 0 * * *', async () => {
-    try {
-      await rollOverLeaveMonthsStartingToday();
-    } catch (error) {
-      console.error('❌ Leave allocation rollover error:', error);
-    }
-  }, { timezone: 'Asia/Kolkata' });
 };

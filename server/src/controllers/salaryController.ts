@@ -7,6 +7,7 @@ import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { loadPayrollRules, calculatePay } from '../services/payrollCalculation.js';
 import { branchUserFilter, getScopedBranchId, isUserInScope, GLOBAL_ROLES as GLOBAL_ROLES_FOR_SCOPE } from '../utils/branchScope.js';
 import { currentLeaveMonthFor } from '../utils/orgLeaveCycle.js';
+import { leaveMonthState, proposeAllocations, countMissing, QUOTA_FIELDS, REMINDER_DAYS } from '../services/leaveAllocationService.js';
 
 // Only these fields can be written from a request. Identity and approval fields (id, userId,
 // organizationId, approvalStatus, approvedBy, ...) are never taken from the client.
@@ -501,4 +502,99 @@ export const updateSalaryCycle = asyncHandler(async (req: AuthRequest, res: Resp
   });
 
   res.json({ success: true, message: 'Salary cycle updated successfully', data: updatedCycle });
+});
+
+// ─── Monthly leave allocation, set up by HR ──────────────────────────────────────────────────────
+
+/** Employees this HR user may set up: their branch when branch-restricted, otherwise everyone. */
+const allocationScope = (req: PageRequest): Record<string, any> => {
+  const scopedBranchId = getScopedBranchId(req);
+  return {
+    ...(req.ownBranchOnly && { id: { not: req.user.id } }),
+    ...(scopedBranchId
+      ? { OR: [{ branchId: scopedBranchId }, ...(!req.ownBranchOnly && !GLOBAL_ROLES_FOR_SCOPE.includes(req.user.role) ? [{ role: 'general_manager' as const, branchId: null }] : [])] }
+      : {}),
+  };
+};
+
+/** Which month, if any, HR should be asked to generate now. */
+export const getLeaveAllocationStatus = asyncHandler(async (req: PageRequest, res: Response) => {
+  const orgId = req.user.organizationId;
+  const state = await leaveMonthState(orgId);
+  const scope = allocationScope(req);
+  const [currentMissing, nextMissing] = await Promise.all([
+    countMissing(orgId, state.current, state.today, scope),
+    countMissing(orgId, state.next, state.today, scope),
+  ]);
+  // An organisation that has never set up leave allocations is not nagged; HR can still generate from the panel
+  const usesLeave = Boolean(await prisma.leaveAllocation.findFirst({ where: { organizationId: orgId }, select: { id: true } }));
+  const target = !usesLeave ? null : currentMissing > 0
+    ? { ...state.current, missing: currentMissing, reason: 'current_missing' as const }
+    : state.daysLeft <= REMINDER_DAYS && nextMissing > 0
+      ? { ...state.next, missing: nextMissing, reason: 'ending_soon' as const }
+      : null;
+  res.json({
+    success: true,
+    data: {
+      daysLeft: state.daysLeft,
+      current: { ...state.current, missing: currentMissing },
+      next: { ...state.next, missing: nextMissing },
+      target,
+      usesLeave,
+    },
+  });
+});
+
+/** The proposed allocation for employees who have none for a month, a page at a time. */
+export const previewLeaveAllocations = asyncHandler(async (req: PageRequest, res: Response) => {
+  const orgId = req.user.organizationId;
+  const state = await leaveMonthState(orgId);
+  const label = pickTargetMonth(req.query, state);
+  if (!label) { res.status(400).json({ success: false, message: 'Only the current or the next leave month can be generated.' }); return; }
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 10));
+  const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
+  const range = label.year === state.current.year && label.month === state.current.month ? state.current : state.next;
+  const { total, rows, summary } = await proposeAllocations(orgId, label, state.today, allocationScope(req), { skip: (page - 1) * limit, take: limit, search });
+  res.json({ success: true, data: rows, total, page, limit, summary, period: { year: label.year, month: label.month, from: range.from, to: range.to } });
+});
+
+const pickTargetMonth = (q: any, state: Awaited<ReturnType<typeof leaveMonthState>>) => {
+  const year = Number(q.year), month = Number(q.month);
+  for (const m of [state.current, state.next]) if (m.year === year && m.month === month) return { year, month };
+  return null;
+};
+
+/**
+ * Creates the month's allocations for everyone who has none, using the proposed numbers.
+ * HR's edits arrive as `overrides` (by user id) and people to leave out as `excluded`, so the review can span many pages.
+ */
+export const generateLeaveAllocations = asyncHandler(async (req: PageRequest, res: Response) => {
+  const orgId = req.user.organizationId;
+  const state = await leaveMonthState(orgId);
+  const label = pickTargetMonth(req.body || {}, state);
+  if (!label) { res.status(400).json({ success: false, message: 'Only the current or the next leave month can be generated.' }); return; }
+
+  const overrides: Record<string, any> = req.body?.overrides && typeof req.body.overrides === 'object' ? req.body.overrides : {};
+  const excluded = new Set<string>(Array.isArray(req.body?.excluded) ? req.body.excluded.map(String) : []);
+  for (const [userId, v] of Object.entries(overrides)) {
+    for (const f of QUOTA_FIELDS) {
+      if (v?.[f] === undefined) continue;
+      const n = Number(v[f]);
+      if (!Number.isFinite(n) || n < 0 || n > 366 || Math.round(n * 2) !== n * 2) {
+        res.status(400).json({ success: false, message: `${f} for ${userId} must be 0 to 366, in steps of 0.5` });
+        return;
+      }
+    }
+  }
+
+  const { rows } = await proposeAllocations(orgId, label, state.today, allocationScope(req));
+  const data = rows.filter(r => !excluded.has(r.userId)).map(r => {
+    const o = overrides[r.userId] || {};
+    const q: Record<string, number> = {};
+    for (const f of QUOTA_FIELDS) q[f] = o[f] !== undefined ? Number(o[f]) : r[f];
+    return { ...q, userId: r.userId, organizationId: orgId, year: label.year, month: label.month, createdBy: req.user.id };
+  });
+  const created = data.length ? (await prisma.leaveAllocation.createMany({ data: data as any, skipDuplicates: true })).count : 0;
+  res.json({ success: true, message: `Created leave for ${created} employee${created === 1 ? '' : 's'} (${label.month}/${label.year})`, data: { created, excluded: excluded.size } });
 });

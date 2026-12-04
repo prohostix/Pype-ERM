@@ -74,10 +74,14 @@ import {
   deleteLeaveAllocation,
   upsertLeaveAllocation,
   bulkInitLeaveAllocations,
+  getLeaveAllocationStatus,
+  previewLeaveAllocations,
+  generateLeaveAllocations,
   generateSmartPayroll,
   getPayrollPeriod,
   getDeductionsReport,
 } from '../controllers/salaryController.js';
+import { getCarryForwards, createCarryForward, updateCarryForward, cancelCarryForward } from '../controllers/leaveCarryForwardController.js';
 import { protect, authorize } from '../middleware/auth.js';
 
 import { pageAction, givenContext, ownedBy } from '../access/pageGuard.js';
@@ -150,12 +154,21 @@ router.route('/salary-cycle')
   .put(authorize('org_admin', 'superadmin'), updateSalaryCycle);
 
 // Leave Allocations
+router.get('/leave-allocations/status', pageAction('leave_allocation', 'view', ['hr_admin', 'hr_sub_admin']), getLeaveAllocationStatus);
+router.get('/leave-allocations/preview', pageAction('leave_allocation', 'create', ['hr_admin', 'hr_sub_admin']), previewLeaveAllocations);
+router.post('/leave-allocations/generate', pageAction('leave_allocation', 'create', ['hr_admin', 'hr_sub_admin']), generateLeaveAllocations);
 router.get('/leave-allocations', pageAction('leave_allocation', 'view', ['hr_admin', 'hr_sub_admin']), getLeaveAllocations);
 router.post('/leave-allocations/bulk-init', pageAction('leave_allocation', 'create', ['hr_admin', 'hr_sub_admin']), bulkInitLeaveAllocations);
 router.route('/leave-allocations/:userId')
   .get(pageAction('leave_allocation', 'view', ['hr_admin', 'hr_sub_admin']), getLeaveAllocation)
   .put(pageAction('leave_allocation', 'edit', ['hr_admin', 'hr_sub_admin']), upsertLeaveAllocation)
   .delete(pageAction('leave_allocation', 'delete', ['hr_admin', 'hr_sub_admin', 'org_admin', 'superadmin']), deleteLeaveAllocation);
+
+// Leave carried forward by HR (extra days with a start and an expiry date)
+router.get('/leave-carry-forwards', pageAction('leave_allocation', 'view', ['hr_admin', 'hr_sub_admin']), getCarryForwards);
+router.post('/leave-carry-forwards', pageAction('leave_allocation', 'create', ['hr_admin', 'hr_sub_admin']), createCarryForward);
+router.put('/leave-carry-forwards/:id', pageAction('leave_allocation', 'edit', ['hr_admin', 'hr_sub_admin']), updateCarryForward);
+router.delete('/leave-carry-forwards/:id', pageAction('leave_allocation', 'delete', ['hr_admin', 'hr_sub_admin', 'org_admin', 'superadmin']), cancelCarryForward);
 
 // Smart Payroll Generation (uses salary configs + late deductions)
 router.get('/payroll/period', pageAction('payroll', 'create', ['hr_admin', 'hr_sub_admin']), getPayrollPeriod);

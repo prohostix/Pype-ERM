@@ -1,4 +1,6 @@
 import prisma from '../lib/prisma.js';
+import { allocationFor } from './leaveAllocationLookup.js';
+import { regularDaysInWindow } from './leaveCarryForward.js';
 import { leaveMonthOf, leaveWindows } from './leavePeriod.js';
 import { orgLeaveCycle } from './orgLeaveCycle.js';
 
@@ -17,18 +19,19 @@ const daysOf = (leaves: { isHalfDay: boolean | null; startDate: Date; endDate: D
 export const halfDayLeaveType = async (employeeId: string, date: Date): Promise<'casual' | 'sick' | 'earned' | 'unpaid'> => {
   const cycle = await cycleOfEmployee(employeeId);
   const { year, month } = leaveMonthOf(cycle, date);
-  const allocation = await prisma.leaveAllocation.findFirst({ where: { userId: employeeId, year, month } });
+  const allocation = await allocationFor(employeeId, year, month);
   if (!allocation) return 'unpaid';
   const windows = leaveWindows(cycle, { year, month });
 
-  const used = async (type: 'casual' | 'sick' | 'earned', startDate: { gte: Date; lt: Date }) => daysOf(await prisma.leaveRequest.findMany({
-    where: { employeeId, type, status: { in: ['approved', 'dept_approved', 'pending'] }, startDate },
-    select: { isHalfDay: true, startDate: true, endDate: true }
-  }));
+  // Carried-forward days are used first, so only what they do not cover counts against the quota
+  const COUNTED = ['approved', 'dept_approved', 'pending'];
+  const half = { isHalfDay: true, startDate: date, endDate: date };
+  const fits = async (type: 'casual' | 'sick' | 'earned', window: { gte: Date; lt: Date }, quota: number) =>
+    (await regularDaysInWindow(employeeId, type, window, COUNTED, half)) <= quota;
 
-  if (allocation.casualLeave * 3 - await used('casual', windows.casual) >= 0.5) return 'casual';
-  if (allocation.sickLeave - await used('sick', windows.month) >= 0.5) return 'sick';
-  if (allocation.earnedLeave * month - await used('earned', windows.year) >= 0.5) return 'earned';
+  if (await fits('casual', windows.casual, allocation.casualLeave * 3)) return 'casual';
+  if (await fits('sick', windows.month, allocation.sickLeave)) return 'sick';
+  if (await fits('earned', windows.year, allocation.earnedLeave * month)) return 'earned';
   return 'unpaid';
 };
 
