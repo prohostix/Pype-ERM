@@ -1,6 +1,7 @@
 import prisma from '../lib/prisma.js';
 import { allocationFor } from './leaveAllocationLookup.js';
 import { regularDaysInWindow } from './leaveCarryForward.js';
+import { casualQuotaFor } from './casualQuota.js';
 import { leaveMonthOf, leaveWindows } from './leavePeriod.js';
 import { orgLeaveCycle } from './orgLeaveCycle.js';
 
@@ -29,7 +30,7 @@ export const halfDayLeaveType = async (employeeId: string, date: Date): Promise<
   const fits = async (type: 'casual' | 'sick' | 'earned', window: { gte: Date; lt: Date }, quota: number) =>
     (await regularDaysInWindow(employeeId, type, window, COUNTED, half)) <= quota;
 
-  if (await fits('casual', windows.casual, allocation.casualLeave * 3)) return 'casual';
+  if (await fits('casual', windows.casual, await casualQuotaFor(employeeId, { year, month }, allocation))) return 'casual';
   if (await fits('sick', windows.month, allocation.sickLeave)) return 'sick';
   if (await fits('earned', windows.year, allocation.earnedLeave * month)) return 'earned';
   return 'unpaid';

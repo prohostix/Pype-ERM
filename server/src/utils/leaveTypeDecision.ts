@@ -1,6 +1,7 @@
 import { orgLeaveCycle } from './orgLeaveCycle.js';
 import { leaveMonthOf, leaveWindows } from './leavePeriod.js';
 import { allocationFor } from './leaveAllocationLookup.js';
+import { casualQuotaFor } from './casualQuota.js';
 import { regularDaysInWindow, previewSplit, rawDays } from './leaveCarryForward.js';
 
 const COUNTED = ['approved', 'dept_approved', 'pending'];
@@ -43,7 +44,8 @@ export const decideLeave = async (a: {
   } else if (type === 'sick' || type === 'casual') {
     // Days a carried-forward grant covers do not use the monthly quota
     const sickOver = async () => (await regularDaysInWindow(userId, 'sick', windows.month, COUNTED, asked)) > allocation.sickLeave;
-    const casualOver = async () => (await regularDaysInWindow(userId, 'casual', windows.casual, COUNTED, asked)) > allocation.casualLeave * 3;
+    const casualQuota = await casualQuotaFor(userId, { year, month }, allocation);
+    const casualOver = async () => (await regularDaysInWindow(userId, 'casual', windows.casual, COUNTED, asked)) > casualQuota;
     if (type === 'sick' && (await sickOver())) finalType = (await casualOver()) ? 'unpaid' : 'casual';
     if (type === 'casual' && (await casualOver())) finalType = (await sickOver()) ? 'unpaid' : 'sick';
     if (finalType !== type) out.notes.push(`Not enough ${type} leave for these dates, so this will be recorded as ${finalType === 'unpaid' ? 'unpaid leave' : `${finalType} leave`}.`);
@@ -53,7 +55,7 @@ export const decideLeave = async (a: {
 
   if (['sick', 'casual', 'earned', 'wfh'].includes(finalType) && allocation) {
     const sp = await previewSplit(userId, finalType, COUNTED, asked);
-    const quota = finalType === 'sick' ? allocation.sickLeave : finalType === 'casual' ? allocation.casualLeave * 3
+    const quota = finalType === 'sick' ? allocation.sickLeave : finalType === 'casual' ? await casualQuotaFor(userId, { year, month }, allocation)
       : finalType === 'earned' ? allocation.earnedLeave * month : allocation.wfh;
     const window = finalType === 'sick' || finalType === 'wfh' ? windows.month : finalType === 'casual' ? windows.casual : windows.year;
     const used = await regularDaysInWindow(userId, finalType, window, COUNTED);

@@ -306,14 +306,14 @@ export function LeavesPanel({ isMyPortal = false }: { isMyPortal?: boolean }) {
                   <Badge variant="outline" className="rounded-full bg-[#eaf6e6] text-[#256c1d] border-[#cfe9c9]">{balances.casual.available.toFixed(1)} Available</Badge>
                 </div>
                 <div className="text-sm text-muted-foreground mb-1">
-                  Accrued (Last 3m): {(balances.casual.accrued * 3).toFixed(1)}
+                  Accrued (Last 3m): {balances.casual.accrued.toFixed(1)}
                 </div>
                 <div className="text-sm text-muted-foreground mb-1">
                   Taken: {balances.casual.used.toFixed(1)}
                 </div>
                 {balances.casual.carryForward > 0 && (
                   <Badge variant="secondary" className="text-xs mt-1">
-                    +{balances.casual.carryForward.toFixed(1)} Carry Forward
+                    +{balances.casual.carryForward.toFixed(1)} unused from earlier months
                   </Badge>
                 )}
                 <CarriedForward info={balances.casual?.carriedForward} />

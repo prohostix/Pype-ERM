@@ -9,6 +9,7 @@ import { cancelAbsenceLeaves } from '../utils/absenceLeave.js';
 import { currentLeaveMonthFor, leaveMonthFor, orgLeaveCycle } from '../utils/orgLeaveCycle.js';
 import { leaveMonthOf, leaveWindows } from '../utils/leavePeriod.js';
 import { allocationFor } from '../utils/leaveAllocationLookup.js';
+import { casualQuotaFor } from '../utils/casualQuota.js';
 import { loadGrants, summarizeGrants, regularDaysInWindow } from '../utils/leaveCarryForward.js';
 import { decideLeave } from '../utils/leaveTypeDecision.js';
 import { orgToday } from '../services/leaveAllocationService.js';
@@ -103,7 +104,9 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
   // 2. Casual Leave (3 month lookback)
   const casualMonthlyAccrual = allocation.casualLeave;
   const usedCasualRecent = await regularDaysInWindow(req.user.id, 'casual', windows.casual, COUNTED);
-  const availableCasual = Math.max(0, (casualMonthlyAccrual * 3) - usedCasualRecent);
+  // What was actually allocated over the three months, not this month's number times three
+  const casualQuota = await casualQuotaFor(req.user.id, { year: currentYear, month: currentMonth }, allocation);
+  const availableCasual = Math.max(0, casualQuota - usedCasualRecent);
   const carryForwardCasual = Math.max(0, availableCasual - casualMonthlyAccrual);
 
   // 3. Earned Leave (YTD)
@@ -137,7 +140,7 @@ export const getMyLeaveBalance = asyncHandler(async (req: AuthRequest, res: Resp
     },
     casual: {
       yearlyLimit: allocation.casualLeave,
-      accrued: casualMonthlyAccrual,
+      accrued: casualQuota,
       used: usedCasualRecent,
       available: availableCasual + cf.casual.total,
       carryForward: carryForwardCasual,
