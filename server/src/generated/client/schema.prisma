@@ -1768,6 +1768,8 @@ model UniversityPayment {
   // UTR, cheque number or similar
   referenceNo    String?
   recordedBy     String?
+  // Which year or semester of the fee structure this pays (0 = first). Empty on payments logged before this was recorded
+  periodIndex    Int?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)

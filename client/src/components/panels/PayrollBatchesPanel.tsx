@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { CreditCard, RefreshCw } from 'lucide-react';
+import { CreditCard, Download, RefreshCw } from 'lucide-react';
+import * as XLSX from 'xlsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -119,6 +120,45 @@ export function PayrollBatchesPanel() {
     }
   };
 
+  const round2 = (n: unknown) => Math.round((Number(n) || 0) * 100) / 100;
+
+  /** One row per employee: earnings, each allowance and deduction in its own column, and the net pay. */
+  const downloadBreakdown = (batch: PayrollBatch) => {
+    const payrolls: any[] = (batch as any).payrolls || [];
+    if (payrolls.length === 0) {
+      toast.error('No employee breakdown to download for this batch');
+      return;
+    }
+    const keys = (field: 'allowances' | 'deductions') => [...new Set(payrolls.flatMap((p) => Object.keys(p[field] || {})))];
+    const allowanceKeys = keys('allowances');
+    const deductionKeys = keys('deductions');
+    const rows = payrolls.map((p) => {
+      const row: Record<string, string | number> = {
+        'Employee ID': p.user?.employeeProfile?.employeeId || p.employeeId || '',
+        'Employee Name': p.user?.name || '',
+        'Basic Salary': round2(p.basicSalary),
+      };
+      allowanceKeys.forEach((k) => { row[`${k} (Allowance)`] = round2(p.allowances?.[k]); });
+      row['Bonus'] = round2(p.bonus);
+      row['Overtime'] = round2(p.overtime);
+      row['Gross Salary'] = round2(p.grossSalary);
+      deductionKeys.forEach((k) => { row[`${k} (Deduction)`] = round2(p.deductions?.[k]); });
+      row['Net Salary'] = round2(p.netSalary);
+      return row;
+    });
+    // Totals row, so the sheet adds up to the batch total
+    const totals: Record<string, string | number> = { 'Employee ID': '', 'Employee Name': 'Total' };
+    Object.keys(rows[0]).forEach((col) => {
+      if (col === 'Employee ID' || col === 'Employee Name') return;
+      totals[col] = round2(rows.reduce((t, r) => t + Number(r[col] || 0), 0));
+    });
+    const sheet = XLSX.utils.json_to_sheet([...rows, totals]);
+    sheet['!cols'] = Object.keys(rows[0]).map((c) => ({ wch: Math.max(14, c.length + 2) }));
+    const book = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, sheet, 'Employee Breakdown');
+    XLSX.writeFile(book, `Payroll_Batch_${batch.month}_Employee_Breakdown.xlsx`);
+  };
+
   const getStatusColor = (status: string) => {
     const map: Record<string, string> = {
       pending_finance_approval: 'bg-amber-100 text-amber-700',
@@ -188,7 +228,7 @@ export function PayrollBatchesPanel() {
                           <div className="text-sm text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
                             <span>{batch.employeeCount} employees</span>
                             <span className="font-medium text-foreground">
-                              Total: {CS()}{batch.totalAmount?.toLocaleString()}
+                              Total: {CS()}{batch.totalAmount?.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                             </span>
                             {batch.transferer && (
                               <span>Transferred by: {batch.transferer.name}</span>
@@ -251,6 +291,10 @@ export function PayrollBatchesPanel() {
                               Complete Payment
                             </Button>
                           )}
+                          <Button size="sm" variant="outline" className="h-9 rounded-full px-4 bg-white border-[#cfe9c9] text-[#256c1d] hover:bg-[#eaf6e6] font-semibold" onClick={() => downloadBreakdown(batch)}>
+                            <Download className="w-4 h-4 mr-1.5" />
+                            Download Excel
+                          </Button>
                           <Button size="sm" variant="ghost" className="h-9 rounded-full px-4 text-[#256c1d] hover:bg-white font-semibold" onClick={() => setExpandedBatch(expandedBatch === bid ? null : bid)}>
                             {expandedBatch === bid ? 'Hide Details' : 'View Details'}
                           </Button>

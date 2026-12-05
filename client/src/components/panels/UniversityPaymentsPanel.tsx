@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertCircle, Landmark, Search, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -14,6 +14,7 @@ import { useServerList } from '@/hooks/useServerList';
 import { mayOn } from '@/lib/access';
 import { Allowed } from '@/components/ui/allowed';
 import { AccountSelect } from '@/components/finance/AccountSelect';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 
 interface PaymentRecord {
@@ -24,6 +25,19 @@ interface PaymentRecord {
   paymentMode: string | null;
   referenceNo: string | null;
   notes: string | null;
+  periodIndex: number | null;
+}
+
+interface PeriodRow {
+  index: number;
+  name: string;
+  fee: number;
+  paid: number;
+  balance: number;
+  dueDate: string | null;
+  overdue: boolean;
+  status: 'full' | 'partial' | 'unpaid' | 'none';
+  locked: boolean;
 }
 
 interface StudentRow {
@@ -38,6 +52,9 @@ interface StudentRow {
   balance: number;
   standing: 'full' | 'partial' | 'unpaid';
   payments: PaymentRecord[];
+  periods: PeriodRow[];
+  billingCycle: string | null;
+  matched: boolean;
 }
 
 interface Stats { expected: number; received: number; pending: number }
@@ -60,13 +77,25 @@ const STANDING = {
 } as const;
 
 const today = () => new Date().toISOString().slice(0, 10);
-const blankForm = () => ({ amountPaid: '', paymentMode: 'bank_transfer', referenceNo: '', datePaid: today(), bankAccountId: '', notes: '', status: 'paid' });
+const blankForm = () => ({ amountPaid: '', paymentMode: 'bank_transfer', referenceNo: '', datePaid: today(), bankAccountId: '', notes: '', status: 'paid', periodIndex: '' });
 
 export function UniversityPaymentsPanel() {
   const { user } = useAuth();
   // The role decides unless an Org Admin has set something for this user (the server enforces it)
   const mayCreate = mayOn(user, 'university_fee', 'create', true);
-  const list = useServerList<StudentRow, Stats>('/finance/university-payments', 'Failed to load payments');
+  const [universityId, setUniversityId] = useState('all');
+  const [sessionId, setSessionId] = useState('all');
+  const [universities, setUniversities] = useState<{ id: string; name: string }[]>([]);
+  const [sessions, setSessions] = useState<{ id: string; name: string; universityId: string | null }[]>([]);
+  useEffect(() => {
+    api.get('/operations/universities?all=true').then((r) => setUniversities(r.data.data || [])).catch(() => {});
+    api.get('/operations/sessions').then((r) => setSessions(r.data.data || [])).catch(() => {});
+  }, []);
+  const sessionOptions = universityId === 'all' ? sessions : sessions.filter((s) => s.universityId === universityId);
+  const list = useServerList<StudentRow, Stats>('/finance/university-payments', 'Failed to load payments', {
+    universityId: universityId === 'all' ? undefined : universityId,
+    sessionId: sessionId === 'all' ? undefined : sessionId,
+  });
   const stats = list.stats || { expected: 0, received: 0, pending: 0 };
   const [open, setOpen] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -76,7 +105,9 @@ export function UniversityPaymentsPanel() {
 
   const openDialog = (student: StudentRow) => {
     setSelected(student);
-    setForm(blankForm());
+    // Start on the earliest year or semester that still has a balance
+    const next = student.periods.find((p) => !p.locked && p.balance > 0);
+    setForm({ ...blankForm(), periodIndex: next ? String(next.index) : '' });
     setDialogOpen(true);
   };
 
@@ -87,7 +118,7 @@ export function UniversityPaymentsPanel() {
     try {
       await api.post('/finance/university-payments', {
         studentId: selected.id, amountPaid: Number(form.amountPaid), paymentMode: form.paymentMode, referenceNo: form.referenceNo,
-        datePaid: form.datePaid, bankAccountId: form.bankAccountId || undefined, notes: form.notes, status: form.status,
+        datePaid: form.datePaid, periodIndex: form.periodIndex === '' ? undefined : Number(form.periodIndex), bankAccountId: form.bankAccountId || undefined, notes: form.notes, status: form.status,
       });
       toast.success('University payment recorded');
       setDialogOpen(false);
@@ -131,9 +162,25 @@ export function UniversityPaymentsPanel() {
             <h3 className="text-lg font-semibold tracking-tight">University Fee Ledger</h3>
             <p className="text-sm text-muted-foreground">Expected and recorded university fee payments for each student</p>
           </div>
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+          <Select value={universityId} onValueChange={(v) => { setUniversityId(v); setSessionId('all'); }}>
+            <SelectTrigger className="h-11 rounded-full w-full sm:w-52"><SelectValue placeholder="University" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All universities</SelectItem>
+              {universities.map((u) => <SelectItem key={u.id} value={u.id}>{u.name}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={sessionId} onValueChange={setSessionId}>
+            <SelectTrigger className="h-11 rounded-full w-full sm:w-44"><SelectValue placeholder="Session" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All sessions</SelectItem>
+              {sessionOptions.map((s) => <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>)}
+            </SelectContent>
+          </Select>
           <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input className="pl-10 h-11 rounded-full" placeholder="Search student, university, reference…" value={list.searchInput} onChange={(e) => list.setSearchInput(e.target.value)} />
+          </div>
           </div>
         </div>
         <div className="p-4 sm:p-5">
@@ -142,7 +189,7 @@ export function UniversityPaymentsPanel() {
           ) : list.rows.length === 0 ? (
             <div className="text-center py-14 text-muted-foreground">
               <div className="w-14 h-14 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center mx-auto mb-3"><Landmark className="w-6 h-6" /></div>
-              <p className="text-sm">{list.searchInput ? 'No students match your search' : 'No student admissions found'}</p>
+              <p className="text-sm">{list.searchInput || universityId !== 'all' || sessionId !== 'all' ? 'No students match your filters' : 'No student admissions found'}</p>
             </div>
           ) : (
             <div className={cn('space-y-3 transition-opacity', list.loading && 'opacity-60')}>
@@ -181,16 +228,37 @@ export function UniversityPaymentsPanel() {
                     </div>
                     {expanded && (
                       <div className="border-t border-slate-200/70 px-4 py-3">
+                        {!student.matched && <p className="text-xs text-amber-600 pb-2">No fee structure matches this student's session; showing the first one found.</p>}
+                        {student.periods.length > 0 && (
+                          <div className="overflow-x-auto pb-3 mb-3 border-b border-slate-200/70">
+                            <table className="w-full text-sm">
+                              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-slate-500"><th className="py-1.5 pr-3">{student.billingCycle === 'per_semester' ? 'Semester' : student.billingCycle === 'per_year' ? 'Year' : 'Period'}</th><th className="pr-3">Due</th><th className="pr-3 text-right">Fee</th><th className="pr-3 text-right">Paid</th><th className="pr-3 text-right">Balance</th><th className="text-right">Status</th></tr></thead>
+                              <tbody>
+                                {student.periods.map((p) => (
+                                  <tr key={p.index} className={cn('border-t border-slate-200/60', p.locked && 'opacity-50')}>
+                                    <td className="py-1.5 pr-3 font-medium">{p.name}</td>
+                                    <td className={cn('pr-3', p.overdue && !p.locked && 'text-rose-500 font-medium')}>{p.dueDate ? new Date(p.dueDate).toLocaleDateString('en-GB') : '—'}{p.overdue && !p.locked && ' (overdue)'}</td>
+                                    <td className="pr-3 text-right">{moneyFull(p.fee)}</td>
+                                    <td className="pr-3 text-right text-[#256c1d]">{moneyFull(p.paid)}</td>
+                                    <td className="pr-3 text-right text-amber-600">{moneyFull(p.balance)}</td>
+                                    <td className="text-right text-xs">{p.locked ? 'Opens after re-registration' : p.status === 'none' ? 'No fee' : STANDING[p.status].label}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
                         {student.payments.length === 0 ? <p className="text-sm text-muted-foreground py-2">No payments recorded yet</p> : (
                           <div className="overflow-x-auto">
                             <table className="w-full text-sm">
-                              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-slate-500"><th className="py-1.5 pr-3">Date</th><th className="pr-3">Mode</th><th className="pr-3">Reference</th><th className="pr-3">Status</th><th className="text-right">Amount</th></tr></thead>
+                              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-slate-500"><th className="py-1.5 pr-3">Date</th><th className="pr-3">Mode</th><th className="pr-3">Reference</th><th className="pr-3">For</th><th className="pr-3">Status</th><th className="text-right">Amount</th></tr></thead>
                               <tbody>
                                 {student.payments.map((p) => (
                                   <tr key={p.id} className="border-t border-slate-200/60">
                                     <td className="py-1.5 pr-3">{new Date(p.datePaid).toLocaleDateString('en-GB')}</td>
                                     <td className="pr-3">{modeLabel(p.paymentMode)}</td>
                                     <td className="pr-3 font-mono text-xs">{p.referenceNo || '—'}</td>
+                                    <td className="pr-3">{p.periodIndex !== null ? student.periods[p.periodIndex]?.name || '—' : '—'}</td>
                                     <td className="pr-3 capitalize">{p.status === 'pending' ? 'Pending' : 'Paid'}</td>
                                     <td className="text-right font-semibold text-[#256c1d]">{moneyFull(p.amountPaid)}</td>
                                   </tr>
@@ -221,9 +289,17 @@ export function UniversityPaymentsPanel() {
                 <p className="text-xs text-muted-foreground">Already paid: <span className="font-semibold text-[#256c1d]">{moneyFull(selected.paid)}</span></p>
                 <p className="text-xs text-muted-foreground">Remaining balance: <span className="font-semibold text-amber-600">{moneyFull(selected.balance)}</span></p>
               </div>
+              {selected.periods.length > 1 && (
+                <div className="space-y-1">
+                  <Label>Paying for</Label>
+                  <select className="w-full h-11 rounded-xl border border-transparent bg-[#f4f6f3] px-3 text-sm outline-none focus:bg-white focus:border-[#54b947]" value={form.periodIndex} onChange={(e) => setForm({ ...form, periodIndex: e.target.value })}>
+                    {selected.periods.map((p) => <option key={p.index} value={p.index} disabled={p.locked || p.balance <= 0}>{p.name} — {p.locked ? 'opens after re-registration' : `balance ${moneyFull(p.balance)}`}</option>)}
+                  </select>
+                </div>
+              )}
               <div className="space-y-1">
                 <Label>Amount Paid ({CS()})</Label>
-                <Input type="number" min="0.01" step="0.01" max={selected.balance} required value={form.amountPaid} onChange={(e) => setForm({ ...form, amountPaid: e.target.value })} />
+                <Input type="number" min="0.01" step="0.01" max={form.periodIndex === '' ? selected.balance : selected.periods[Number(form.periodIndex)]?.balance ?? selected.balance} required value={form.amountPaid} onChange={(e) => setForm({ ...form, amountPaid: e.target.value })} />
                 {amount > 0 && <p className="text-[11px] text-muted-foreground">({amountInWords(amount)})</p>}
               </div>
               <div className="grid grid-cols-2 gap-3">

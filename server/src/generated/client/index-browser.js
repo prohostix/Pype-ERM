@@ -1255,6 +1255,7 @@ exports.Prisma.UniversityPaymentScalarFieldEnum = {
   paymentMode: 'paymentMode',
   referenceNo: 'referenceNo',
   recordedBy: 'recordedBy',
+  periodIndex: 'periodIndex',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

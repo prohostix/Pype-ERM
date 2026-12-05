@@ -57,3 +57,70 @@ export const readDay = (value: unknown): Date | 'invalid' => {
   if (isNaN(day.getTime()) || day.getTime() > Date.now() + 86400000) return 'invalid';
   return day;
 };
+
+export interface FeePeriod { index: number; name: string; fee: number; dueDate: string | null }
+export interface PeriodRow extends FeePeriod { paid: number; balance: number; overdue: boolean; status: 'full' | 'partial' | 'unpaid' | 'none' }
+
+/** Every year or semester the university charges for. A structure with no breakdown is one "Full course" period. */
+export const periodsFor = (fs: FeeStructureLike & { dueDate?: Date | string | null } | undefined): FeePeriod[] => {
+  if (!fs) return [];
+  const yearly = Array.isArray(fs.yearlyFees) ? (fs.yearlyFees as any[]) : [];
+  if ((fs.billingCycle === 'per_year' || fs.billingCycle === 'per_semester') && yearly.length > 0) {
+    const word = fs.billingCycle === 'per_semester' ? 'Semester' : 'Year';
+    return yearly.map((y, i) => ({
+      index: i,
+      name: String(y?.periodName || '').trim() || `${word} ${i + 1}`,
+      fee: round(num(y?.universityFee)),
+      dueDate: y?.dueDate ? String(y.dueDate).slice(0, 10) : null,
+    }));
+  }
+  const due = fs.dueDate ? new Date(fs.dueDate).toISOString().slice(0, 10) : null;
+  return [{ index: 0, name: 'Full course', fee: round(num(fs.universityFee)), dueDate: due }];
+};
+
+/**
+ * Splits what was paid across the periods. A payment tagged with a period goes to it;
+ * untagged (older) payments fill the earliest periods that still have a balance.
+ */
+export const allocatePayments = (periods: FeePeriod[], payments: { periodIndex: number | null; amount: number }[], today = new Date().toISOString().slice(0, 10)): PeriodRow[] => {
+  const paid = periods.map(() => 0);
+  let loose = 0;
+  for (const p of payments) {
+    if (p.periodIndex !== null && p.periodIndex >= 0 && p.periodIndex < periods.length) paid[p.periodIndex] += p.amount;
+    else loose += p.amount;
+  }
+  periods.forEach((per, i) => {
+    if (loose <= 0) return;
+    const take = Math.min(loose, Math.max(0, per.fee - paid[i]));
+    paid[i] += take;
+    loose -= take;
+  });
+  // Anything left over (more paid than the fees add up to) stays on the last period so the total still matches
+  if (loose > 0 && periods.length) paid[periods.length - 1] += loose;
+  return periods.map((per, i) => {
+    const p = round(paid[i]);
+    const balance = round(Math.max(0, per.fee - p));
+    return {
+      ...per, paid: p, balance,
+      overdue: balance > 0 && !!per.dueDate && per.dueDate < today,
+      status: per.fee <= 0 ? 'none' : p >= per.fee ? 'full' : p > 0 ? 'partial' : 'unpaid',
+    };
+  });
+};
+
+/**
+ * Which periods a student has reached. Semester 1 is the admission; the rest open when the student re-registers into them.
+ * A year opens with its first semester (year 2 = semester 3). A program without semesters has nothing to re-register into, so everything is open.
+ */
+export const reachedIndexes = (periods: FeePeriod[], billingCycle: string | null | undefined, hasSemesters: boolean, done: number[]): Set<number> => {
+  if (!hasSemesters || (billingCycle !== 'per_semester' && billingCycle !== 'per_year')) return new Set(periods.map((p) => p.index));
+  const first = (i: number) => (billingCycle === 'per_year' ? 2 * i + 1 : i + 1);
+  return new Set(periods.filter((p) => p.index === 0 || done.includes(first(p.index))).map((p) => p.index));
+};
+
+/** What the student owes the university for the periods reached so far. */
+export const reachedFee = (fs: FeeStructureLike | undefined, hasSemesters: boolean, done: number[]): number => {
+  const periods = periodsFor(fs);
+  const open = reachedIndexes(periods, fs?.billingCycle, hasSemesters, done);
+  return round(periods.filter((p) => open.has(p.index)).reduce((t, p) => t + p.fee, 0));
+};

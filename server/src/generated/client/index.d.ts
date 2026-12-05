@@ -99464,10 +99464,12 @@ export namespace Prisma {
 
   export type UniversityPaymentAvgAggregateOutputType = {
     amountPaid: number | null
+    periodIndex: number | null
   }
 
   export type UniversityPaymentSumAggregateOutputType = {
     amountPaid: number | null
+    periodIndex: number | null
   }
 
   export type UniversityPaymentMinAggregateOutputType = {
@@ -99482,6 +99484,7 @@ export namespace Prisma {
     paymentMode: string | null
     referenceNo: string | null
     recordedBy: string | null
+    periodIndex: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -99498,6 +99501,7 @@ export namespace Prisma {
     paymentMode: string | null
     referenceNo: string | null
     recordedBy: string | null
+    periodIndex: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -99514,6 +99518,7 @@ export namespace Prisma {
     paymentMode: number
     referenceNo: number
     recordedBy: number
+    periodIndex: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -99522,10 +99527,12 @@ export namespace Prisma {
 
   export type UniversityPaymentAvgAggregateInputType = {
     amountPaid?: true
+    periodIndex?: true
   }
 
   export type UniversityPaymentSumAggregateInputType = {
     amountPaid?: true
+    periodIndex?: true
   }
 
   export type UniversityPaymentMinAggregateInputType = {
@@ -99540,6 +99547,7 @@ export namespace Prisma {
     paymentMode?: true
     referenceNo?: true
     recordedBy?: true
+    periodIndex?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -99556,6 +99564,7 @@ export namespace Prisma {
     paymentMode?: true
     referenceNo?: true
     recordedBy?: true
+    periodIndex?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -99572,6 +99581,7 @@ export namespace Prisma {
     paymentMode?: true
     referenceNo?: true
     recordedBy?: true
+    periodIndex?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -99675,6 +99685,7 @@ export namespace Prisma {
     paymentMode: string | null
     referenceNo: string | null
     recordedBy: string | null
+    periodIndex: number | null
     createdAt: Date
     updatedAt: Date
     _count: UniversityPaymentCountAggregateOutputType | null
@@ -99710,6 +99721,7 @@ export namespace Prisma {
     paymentMode?: boolean
     referenceNo?: boolean
     recordedBy?: boolean
+    periodIndex?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -99729,6 +99741,7 @@ export namespace Prisma {
     paymentMode?: boolean
     referenceNo?: boolean
     recordedBy?: boolean
+    periodIndex?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -99748,6 +99761,7 @@ export namespace Prisma {
     paymentMode?: boolean
     referenceNo?: boolean
     recordedBy?: boolean
+    periodIndex?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
@@ -99767,11 +99781,12 @@ export namespace Prisma {
     paymentMode?: boolean
     referenceNo?: boolean
     recordedBy?: boolean
+    periodIndex?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UniversityPaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "studentId" | "universityId" | "amountPaid" | "datePaid" | "status" | "notes" | "paymentMode" | "referenceNo" | "recordedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["universityPayment"]>
+  export type UniversityPaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "studentId" | "universityId" | "amountPaid" | "datePaid" | "status" | "notes" | "paymentMode" | "referenceNo" | "recordedBy" | "periodIndex" | "createdAt" | "updatedAt", ExtArgs["result"]["universityPayment"]>
   export type UniversityPaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
     student?: boolean | StudentDefaultArgs<ExtArgs>
@@ -99807,6 +99822,7 @@ export namespace Prisma {
       paymentMode: string | null
       referenceNo: string | null
       recordedBy: string | null
+      periodIndex: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["universityPayment"]>
@@ -100246,6 +100262,7 @@ export namespace Prisma {
     readonly paymentMode: FieldRef<"UniversityPayment", 'String'>
     readonly referenceNo: FieldRef<"UniversityPayment", 'String'>
     readonly recordedBy: FieldRef<"UniversityPayment", 'String'>
+    readonly periodIndex: FieldRef<"UniversityPayment", 'Int'>
     readonly createdAt: FieldRef<"UniversityPayment", 'DateTime'>
     readonly updatedAt: FieldRef<"UniversityPayment", 'DateTime'>
   }
@@ -152163,6 +152180,7 @@ export namespace Prisma {
     paymentMode: 'paymentMode',
     referenceNo: 'referenceNo',
     recordedBy: 'recordedBy',
+    periodIndex: 'periodIndex',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -161207,6 +161225,7 @@ export namespace Prisma {
     paymentMode?: StringNullableFilter<"UniversityPayment"> | string | null
     referenceNo?: StringNullableFilter<"UniversityPayment"> | string | null
     recordedBy?: StringNullableFilter<"UniversityPayment"> | string | null
+    periodIndex?: IntNullableFilter<"UniversityPayment"> | number | null
     createdAt?: DateTimeFilter<"UniversityPayment"> | Date | string
     updatedAt?: DateTimeFilter<"UniversityPayment"> | Date | string
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
@@ -161226,6 +161245,7 @@ export namespace Prisma {
     paymentMode?: SortOrderInput | SortOrder
     referenceNo?: SortOrderInput | SortOrder
     recordedBy?: SortOrderInput | SortOrder
+    periodIndex?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     organization?: OrganizationOrderByWithRelationInput
@@ -161248,6 +161268,7 @@ export namespace Prisma {
     paymentMode?: StringNullableFilter<"UniversityPayment"> | string | null
     referenceNo?: StringNullableFilter<"UniversityPayment"> | string | null
     recordedBy?: StringNullableFilter<"UniversityPayment"> | string | null
+    periodIndex?: IntNullableFilter<"UniversityPayment"> | number | null
     createdAt?: DateTimeFilter<"UniversityPayment"> | Date | string
     updatedAt?: DateTimeFilter<"UniversityPayment"> | Date | string
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
@@ -161267,6 +161288,7 @@ export namespace Prisma {
     paymentMode?: SortOrderInput | SortOrder
     referenceNo?: SortOrderInput | SortOrder
     recordedBy?: SortOrderInput | SortOrder
+    periodIndex?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UniversityPaymentCountOrderByAggregateInput
@@ -161291,6 +161313,7 @@ export namespace Prisma {
     paymentMode?: StringNullableWithAggregatesFilter<"UniversityPayment"> | string | null
     referenceNo?: StringNullableWithAggregatesFilter<"UniversityPayment"> | string | null
     recordedBy?: StringNullableWithAggregatesFilter<"UniversityPayment"> | string | null
+    periodIndex?: IntNullableWithAggregatesFilter<"UniversityPayment"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"UniversityPayment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"UniversityPayment"> | Date | string
   }
@@ -173814,6 +173837,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutUniversityPaymentsInput
@@ -173833,6 +173857,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -173846,6 +173871,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutUniversityPaymentsNestedInput
@@ -173865,6 +173891,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -173881,6 +173908,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -173894,6 +173922,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -173910,6 +173939,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -183422,12 +183452,14 @@ export namespace Prisma {
     paymentMode?: SortOrder
     referenceNo?: SortOrder
     recordedBy?: SortOrder
+    periodIndex?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type UniversityPaymentAvgOrderByAggregateInput = {
     amountPaid?: SortOrder
+    periodIndex?: SortOrder
   }
 
   export type UniversityPaymentMaxOrderByAggregateInput = {
@@ -183442,6 +183474,7 @@ export namespace Prisma {
     paymentMode?: SortOrder
     referenceNo?: SortOrder
     recordedBy?: SortOrder
+    periodIndex?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -183458,12 +183491,14 @@ export namespace Prisma {
     paymentMode?: SortOrder
     referenceNo?: SortOrder
     recordedBy?: SortOrder
+    periodIndex?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type UniversityPaymentSumOrderByAggregateInput = {
     amountPaid?: SortOrder
+    periodIndex?: SortOrder
   }
 
   export type EnumAssetTypeFilter<$PrismaModel = never> = {
@@ -206921,6 +206956,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     student: StudentCreateNestedOneWithoutUniversityPaymentsInput
@@ -206938,6 +206974,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -210464,6 +210501,7 @@ export namespace Prisma {
     paymentMode?: StringNullableFilter<"UniversityPayment"> | string | null
     referenceNo?: StringNullableFilter<"UniversityPayment"> | string | null
     recordedBy?: StringNullableFilter<"UniversityPayment"> | string | null
+    periodIndex?: IntNullableFilter<"UniversityPayment"> | number | null
     createdAt?: DateTimeFilter<"UniversityPayment"> | Date | string
     updatedAt?: DateTimeFilter<"UniversityPayment"> | Date | string
   }
@@ -226978,6 +227016,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutUniversityPaymentsInput
@@ -226995,6 +227034,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -234201,6 +234241,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     organization: OrganizationCreateNestedOneWithoutUniversityPaymentsInput
@@ -234218,6 +234259,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -328371,6 +328413,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -332122,6 +332165,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     student?: StudentUpdateOneRequiredWithoutUniversityPaymentsNestedInput
@@ -332139,6 +332183,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -332154,6 +332199,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -342451,6 +342497,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -342972,6 +343019,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutUniversityPaymentsNestedInput
@@ -342989,6 +343037,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -343004,6 +343053,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -346197,6 +346247,7 @@ export namespace Prisma {
     paymentMode?: string | null
     referenceNo?: string | null
     recordedBy?: string | null
+    periodIndex?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -346888,6 +346939,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organization?: OrganizationUpdateOneRequiredWithoutUniversityPaymentsNestedInput
@@ -346905,6 +346957,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -346920,6 +346973,7 @@ export namespace Prisma {
     paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     referenceNo?: NullableStringFieldUpdateOperationsInput | string | null
     recordedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    periodIndex?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
