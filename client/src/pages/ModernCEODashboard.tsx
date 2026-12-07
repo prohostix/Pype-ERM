@@ -48,6 +48,7 @@ import { AssetManagementPanel } from '@/components/panels/AssetManagementPanel';
 import { HolidaysPanel } from '@/components/panels/HolidaysPanel';
 import { NoticeBoardPanel } from '@/components/panels/NoticeBoardPanel';
 import { PayrollPanel } from '@/components/panels/PayrollPanel';
+import { PayrollOverviewPanel } from '@/components/panels/PayrollOverviewPanel';
 
 /**
  * Sidebar for the CEO and the General Manager: the executive items plus the
@@ -94,6 +95,12 @@ export function getExecutiveNavItems(role?: string) {
     { id: 'expenses', label: 'Expenses' },
     { id: 'finance_enrollments', label: 'Finance Enrollments' },
     { id: 'collections', label: 'Collections' },
+    ...(role === 'general_manager'
+      ? [
+          { id: '__hr_section', label: 'Human Resources', isSection: true },
+          { id: 'payroll_overview', label: 'Payroll' },
+        ]
+      : []),
     { id: '__shared_section', label: 'Management', isSection: true },
     { id: 'users', label: 'Users' },
     { id: 'departments', label: 'Departments' },
@@ -133,6 +140,7 @@ function renderSharedPanel(tab: string) {
     case 'my_leaves': return <LeavesPanel isMyPortal />;
     case 'my_attendance': return <AttendancePanel isMyPortal />;
     case 'my_payslips': return <PayrollPanel />;
+    case 'payroll_overview': return <PayrollOverviewPanel />;
     case 'holidays': return <HolidaysPanel />;
     case 'notice-board': return <NoticeBoardPanel />;
     case 'meetings': return <MeetingsPanel />;

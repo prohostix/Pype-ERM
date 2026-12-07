@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
+import { PayrollStatus } from '../generated/client/index.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { getPayrollBranchId, payrollScopeWhere } from '../utils/payrollScope.js';
 import { can } from '../access/resolve.js';
@@ -100,6 +101,68 @@ export const getPayrolls = asyncHandler(async (req: PayrollRequest, res: Respons
     orderBy: { createdAt: 'desc' }
   });
   res.status(200).json({ success: true, count: payrolls.length, data: payrolls });
+});
+
+/**
+ * GET /payroll/overview : read-only view of the payroll HR has generated, for the General Manager.
+ * Query: branchId, month (YYYY-MM or "all", default the latest), status, search, page, limit.
+ */
+export const getPayrollOverview = asyncHandler(async (req: PageRequest, res: Response) => {
+  const organizationId = req.user.organizationId;
+  const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '10'), 10) || 10));
+  const search = String(req.query.search || '').trim().slice(0, 100);
+  const status = String(req.query.status || 'all');
+
+  // Someone only given the Payroll page by an Org Admin stays inside their own branch
+  const requested = String(req.query.branchId || 'all');
+  const branchId = req.ownBranchOnly ? req.user.branchId || 'none' : requested !== 'all' ? requested : null;
+
+  const scope: any = { organizationId, user: { role: { not: 'center_admin' }, ...(branchId && { branchId }) } };
+
+  const [monthRows, branches] = await Promise.all([
+    prisma.payroll.groupBy({ by: ['month'], where: scope, orderBy: { month: 'desc' } }),
+    prisma.branch.findMany({
+      where: { organizationId, ...(req.ownBranchOnly && { id: branchId! }) },
+      select: { id: true, name: true },
+      orderBy: { name: 'asc' },
+    }),
+  ]);
+  const months = monthRows.map((m) => m.month);
+  const month = String(req.query.month || months[0] || 'all');
+
+  const where: any = {
+    ...scope,
+    ...(month !== 'all' && { month }),
+    ...(Object.values(PayrollStatus).includes(status as PayrollStatus) && { status }),
+    ...(search && { user: { ...scope.user, name: { contains: search, mode: 'insensitive' } } }),
+  };
+
+  const [rows, totals] = await Promise.all([
+    prisma.payroll.findMany({
+      where,
+      select: {
+        id: true, month: true, status: true, basicSalary: true, allowances: true, deductions: true,
+        bonus: true, overtime: true, grossSalary: true, netSalary: true, remarks: true,
+        user: { select: { name: true, designation: true, branch: { select: { name: true } } } },
+      },
+      orderBy: [{ month: 'desc' }, { user: { name: 'asc' } }, { id: 'asc' }],
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.payroll.aggregate({ where, _count: true, _sum: { grossSalary: true, netSalary: true } }),
+  ]);
+
+  res.json({
+    success: true,
+    data: rows,
+    total: totals._count,
+    totalGross: totals._sum.grossSalary || 0,
+    totalNet: totals._sum.netSalary || 0,
+    month,
+    months,
+    branches,
+  });
 });
 
 export const getPayroll = asyncHandler(async (req: PayrollRequest, res: Response) => {

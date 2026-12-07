@@ -1,6 +1,7 @@
 import express from 'express';
 import {
   getPayrolls,
+  getPayrollOverview,
   getPayroll,
   createPayroll,
   updatePayroll,
@@ -41,6 +42,9 @@ router.put('/batches/:id/complete-payment', pageAction('payroll_batches', 'edit'
 // Payroll actions (must be before /:id to avoid param conflicts)
 router.post('/generate', pageAction('payroll', 'create', PAYROLL_EDITORS), generateMonthlyPayroll);
 router.post('/transfer-to-finance', pageAction('payroll', 'approve', CONFIRMERS), transferToFinance);
+
+// Read-only list across branches
+router.get('/overview', pageAction('payroll', 'view', ['general_manager']), getPayrollOverview);
 
 // Payroll CRUD
 router.route('/').get(payrollContext, getPayrolls).post(pageAction('payroll', 'create', PAYROLL_EDITORS), createPayroll);
