@@ -38,12 +38,14 @@ export const activityLogger = async (req: Request, res: Response, next: NextFunc
       if (!(req as any).user) return; // rejected before auth
       const base = actionForMethod(req.method);
       const isRead = req.method === 'GET';
+      // What a complaint says is private to the people handling it
+      const isPrivate = /^\/hr\/complaints/.test(path);
       const query = req.query && Object.keys(req.query).length ? { query: req.query } : undefined;
       logActivity(req, {
         action: res.statusCode < 400 ? base : `${base}_failed`,
         oldValue: res.statusCode < 400 ? before : undefined,
         // reads record the filters used, writes record what was sent
-        newValue: isRead ? query : (req.body && Object.keys(req.body).length ? req.body : undefined),
+        newValue: isPrivate ? undefined : isRead ? query : (req.body && Object.keys(req.body).length ? req.body : undefined),
         statusCode: res.statusCode,
       });
     });

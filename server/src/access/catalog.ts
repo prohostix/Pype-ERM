@@ -321,7 +321,7 @@ const CONNECTED: Record<string, (user: AccessUser) => Action[]> = {
   leave_allocation: forRoles([HR_ADMINS, ['view', 'create', 'edit', 'delete']]),
   holidays: forRoles([HR_ADMINS, ['view', 'create', 'edit', 'delete']], [['branch_manager'], ['view']]),
   vacancies: forRoles([[...HR_ADMINS, ...EXECUTIVES], ['view', 'create', 'edit', 'delete']]),
-  complaints: forRoles([HR_ADMINS, ['view', 'edit', 'delete']]),
+  complaints: forRoles([HR_ADMINS, ['view', 'edit']]),
   assets: forRoles([[...HR_ADMINS, ...EXECUTIVES, 'branch_manager'], ['view', 'create', 'edit', 'delete']]),
   users: forRoles([HR_ADMINS, ['view', 'create', 'edit', 'delete']]),
   departments: forRoles([EXECUTIVES, ['view']]),

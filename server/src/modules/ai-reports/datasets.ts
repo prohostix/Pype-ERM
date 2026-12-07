@@ -615,8 +615,10 @@ export const DATASETS: Record<string, DatasetDef> = {
     },
     scope: (c) => {
       if (['student', 'faculty', 'university_admin'].includes(c.role)) return null;
-      if (c.isGlobal) return org(c);
-      if (HR_ROLES.includes(c.role)) return and(org(c), c.branchId ? { user: { branchId: c.branchId } } : null);
+      // One sent straight to management shows only in its filer's own reports
+      const open = { OR: [{ confidential: false }, { employeeId: c.id }] };
+      if (c.isGlobal) return and(org(c), open);
+      if (HR_ROLES.includes(c.role)) return and(org(c), c.branchId ? { user: { branchId: c.branchId } } : null, open);
       return { employeeId: c.id, organizationId: c.organizationId };
     },
   },

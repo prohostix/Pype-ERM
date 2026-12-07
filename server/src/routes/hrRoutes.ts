@@ -22,12 +22,6 @@ import {
   validateVacancyForHiring,
   fillVacancyPosition,
   getVacancyStats,
-  getComplaints,
-  getComplaint,
-  createComplaint,
-  updateComplaint,
-  deleteComplaint,
-  resolveComplaint,
   getHolidays,
   getHoliday,
   createHoliday,
@@ -83,6 +77,7 @@ import {
   getDeductionsReport,
 } from '../controllers/salaryController.js';
 import { getCarryForwards, searchCarryForwardEmployees, createCarryForward, updateCarryForward, cancelCarryForward } from '../controllers/leaveCarryForwardController.js';
+import { getComplaintOptions, getComplaints, getComplaint, createComplaint, actOnComplaint } from '../controllers/complaintController.js';
 import { protect, authorize } from '../middleware/auth.js';
 
 import { pageAction, givenContext, ownedBy } from '../access/pageGuard.js';
@@ -128,13 +123,11 @@ router.put('/vacancies/:id/close', pageAction('vacancies', 'edit', ['hr_admin', 
 router.get('/vacancies/:id/validate', pageAction('vacancies', 'view', ['hr_admin', 'hr_sub_admin', 'superadmin', 'org_admin', 'ceo', 'general_manager']), validateVacancyForHiring);
 router.patch('/vacancies/:id/fill', pageAction('vacancies', 'edit', ['hr_admin', 'hr_sub_admin', 'superadmin', 'org_admin', 'ceo', 'general_manager']), fillVacancyPosition);
 
-// Complaints
+// Complaints: any staff member may raise one; the controller decides who sees and handles it
 router.route('/complaints').get(givenContext('complaints'), getComplaints).post(createComplaint);
-router.route('/complaints/:id')
-  .get(givenContext('complaints'), getComplaint)
-  .put(pageAction('complaints', 'edit', ['hr_admin', 'hr_sub_admin']), updateComplaint)
-  .delete(pageAction('complaints', 'delete', ['hr_admin', 'hr_sub_admin']), deleteComplaint);
-router.put('/complaints/:id/resolve', pageAction('complaints', 'edit', ['hr_admin', 'hr_sub_admin']), resolveComplaint);
+router.get('/complaints/options', givenContext('complaints'), getComplaintOptions);
+router.get('/complaints/:id', givenContext('complaints'), getComplaint);
+router.post('/complaints/:id/actions', givenContext('complaints'), actOnComplaint);
 
 // Holidays
 router.route('/holidays').get(getHolidays).post(pageAction('holidays', 'create', ['hr_admin', 'hr_sub_admin']), createHoliday);

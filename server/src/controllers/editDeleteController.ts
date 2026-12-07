@@ -256,8 +256,6 @@ async function executeApprovedDeletion(entityId: string, organizationId: string,
         await prisma.announcement.delete({ where: { id } });
       } else if (sub === 'polls') {
         await prisma.poll.delete({ where: { id } });
-      } else if (sub === 'complaints') {
-        await prisma.complaint.delete({ where: { id } });
       }
     } else if (endpoint === 'finance') {
       if (sub === 'invoices') {

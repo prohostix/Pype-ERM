@@ -72,8 +72,8 @@ export async function resolveTargetName(url: string): Promise<string | null> {
         return p ? `Poll: ${p.question}` : null;
       }
       if (parts[1] === 'complaints') {
-        const c = await prisma.complaint.findUnique({ where: { id }, select: { subject: true } });
-        return c ? `Complaint: ${c.subject}` : null;
+        // The subject is private to the people handling it
+        return 'Complaint';
       }
     }
     

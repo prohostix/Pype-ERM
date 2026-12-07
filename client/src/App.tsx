@@ -13,6 +13,7 @@ import StudentApplicationPage from '@/pages/StudentApplicationPage';
 import { ApkDownloadRedirect, apkPlatformForPath } from '@/pages/ApkDownloadRedirect';
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage';
 import { getOpsNavItems } from '@/pages/ModernOpsDashboard';
+import { canRaiseComplaints, COMPLAINT_TABS } from '@/lib/complaints';
 import { getHRNavItems } from '@/pages/ModernHRDashboard';
 import { getFinanceNavItems } from '@/pages/ModernFinanceDashboard';
 import { getSalesNavItems } from '@/pages/ModernSalesDashboard';
@@ -353,7 +354,7 @@ function App() {
       isCollectionsOverseer && !list.some((t) => t.id === 'collections' || t.id === 'student_collections')
         ? [...list, { id: 'collections', label: 'Collections' }]
         : list;
-    const items = withMyProfile(applyAccessToMenu(user, withAIReports(withCollections(getAvailableTables()))));
+    const items = withMyProfile(withComplaints(applyAccessToMenu(user, withAIReports(withCollections(getAvailableTables())))));
     const orgFeatures = getOrgFeatures(user);
     const isSuper = user?.role === 'superadmin';
     // Feature not granted to this organization: drop the menu entry (and its now-empty section header).
@@ -432,6 +433,12 @@ function App() {
     const first = items.findIndex((t) => !t.isSection);
     const at = first === -1 ? items.length : first + 1;
     return [...items.slice(0, at), { id: 'ai_reports', label: '✨ AI Reports' }, ...items.slice(at)];
+  }
+
+  /** All staff can raise a complaint. Menus that already have the screen keep their own entry. */
+  function withComplaints(items: TableItem[]): TableItem[] {
+    if (!user || !canRaiseComplaints(user.role) || items.length === 0 || items.some((t) => COMPLAINT_TABS.includes(t.id))) return items;
+    return [...items, { id: 'complaints', label: 'Complaints' }];
   }
 
   /** Every user type can open My Profile. Menus that already list it keep their own entry. */

@@ -422,8 +422,23 @@ exports.Prisma.ComplaintScalarFieldEnum = {
   submittedAt: 'submittedAt',
   resolvedAt: 'resolvedAt',
   resolution: 'resolution',
+  confidential: 'confidential',
+  escalatedToId: 'escalatedToId',
+  escalatedById: 'escalatedById',
+  escalatedAt: 'escalatedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ComplaintEventScalarFieldEnum = {
+  id: 'id',
+  complaintId: 'complaintId',
+  actorId: 'actorId',
+  type: 'type',
+  note: 'note',
+  toUserId: 'toUserId',
+  internal: 'internal',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.NotificationScalarFieldEnum = {
@@ -2079,6 +2094,7 @@ exports.Prisma.ModelName = {
   Invoice: 'Invoice',
   Lead: 'Lead',
   Complaint: 'Complaint',
+  ComplaintEvent: 'ComplaintEvent',
   Notification: 'Notification',
   AuditLog: 'AuditLog',
   Announcement: 'Announcement',

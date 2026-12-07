@@ -22,6 +22,8 @@ import { ModernStudentPortal } from './ModernStudentPortal';
 import { ModernFacultyPortal } from './ModernFacultyPortal';
 import { AIReportBuilder } from '@/components/ai-reports/AIReportBuilder';
 import { accessScreen } from '@/lib/accessPages';
+import { ComplaintsPanel } from '@/components/panels/ComplaintsPanel';
+import { canRaiseComplaints, COMPLAINT_TABS } from '@/lib/complaints';
 
 
 interface DashboardProps {
@@ -110,6 +112,9 @@ export function Dashboard({ onNavigateToTable, useDepartmentDashboard, initialTa
     (initialTab === 'ai_reports' && aiAllowed ? <AIReportBuilder panel={panel} /> : dashboard);
 
   const isBranchManager = Boolean((user as any)?.isBranchManager) && user?.role !== 'student';
+
+  // All staff can raise a complaint, so this comes before the page blocks; the server decides who handles them
+  if (initialTab && COMPLAINT_TABS.includes(initialTab) && canRaiseComplaints(user?.role)) return <ComplaintsPanel />;
 
   // A page added for this person, or one blocked for them, whatever their dashboard
   const accessPage = accessScreen(user, initialTab);

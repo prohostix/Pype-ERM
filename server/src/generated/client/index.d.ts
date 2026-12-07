@@ -84,6 +84,11 @@ export type Lead = $Result.DefaultSelection<Prisma.$LeadPayload>
  */
 export type Complaint = $Result.DefaultSelection<Prisma.$ComplaintPayload>
 /**
+ * Model ComplaintEvent
+ * 
+ */
+export type ComplaintEvent = $Result.DefaultSelection<Prisma.$ComplaintEventPayload>
+/**
  * Model Notification
  * 
  */
@@ -1200,6 +1205,16 @@ export class PrismaClient<
     * ```
     */
   get complaint(): Prisma.ComplaintDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.complaintEvent`: Exposes CRUD operations for the **ComplaintEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ComplaintEvents
+    * const complaintEvents = await prisma.complaintEvent.findMany()
+    * ```
+    */
+  get complaintEvent(): Prisma.ComplaintEventDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
@@ -2558,6 +2573,7 @@ export namespace Prisma {
     Invoice: 'Invoice',
     Lead: 'Lead',
     Complaint: 'Complaint',
+    ComplaintEvent: 'ComplaintEvent',
     Notification: 'Notification',
     AuditLog: 'AuditLog',
     Announcement: 'Announcement',
@@ -2664,7 +2680,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration"
+      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "complaintEvent" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3701,6 +3717,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ComplaintCountArgs<ExtArgs>
             result: $Utils.Optional<ComplaintCountAggregateOutputType> | number
+          }
+        }
+      }
+      ComplaintEvent: {
+        payload: Prisma.$ComplaintEventPayload<ExtArgs>
+        fields: Prisma.ComplaintEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ComplaintEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ComplaintEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>
+          }
+          findFirst: {
+            args: Prisma.ComplaintEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ComplaintEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>
+          }
+          findMany: {
+            args: Prisma.ComplaintEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>[]
+          }
+          create: {
+            args: Prisma.ComplaintEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>
+          }
+          createMany: {
+            args: Prisma.ComplaintEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ComplaintEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>[]
+          }
+          delete: {
+            args: Prisma.ComplaintEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>
+          }
+          update: {
+            args: Prisma.ComplaintEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.ComplaintEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ComplaintEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ComplaintEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.ComplaintEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ComplaintEventPayload>
+          }
+          aggregate: {
+            args: Prisma.ComplaintEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateComplaintEvent>
+          }
+          groupBy: {
+            args: Prisma.ComplaintEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ComplaintEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ComplaintEventCountArgs<ExtArgs>
+            result: $Utils.Optional<ComplaintEventCountAggregateOutputType> | number
           }
         }
       }
@@ -10560,6 +10650,7 @@ export namespace Prisma {
     invoice?: InvoiceOmit
     lead?: LeadOmit
     complaint?: ComplaintOmit
+    complaintEvent?: ComplaintEventOmit
     notification?: NotificationOmit
     auditLog?: AuditLogOmit
     announcement?: AnnouncementOmit
@@ -13040,6 +13131,37 @@ export namespace Prisma {
    */
   export type InvoiceCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PaymentEntryWhereInput
+  }
+
+
+  /**
+   * Count Type ComplaintCountOutputType
+   */
+
+  export type ComplaintCountOutputType = {
+    events: number
+  }
+
+  export type ComplaintCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | ComplaintCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ComplaintCountOutputType without action
+   */
+  export type ComplaintCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintCountOutputType
+     */
+    select?: ComplaintCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ComplaintCountOutputType without action
+   */
+  export type ComplaintCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ComplaintEventWhereInput
   }
 
 
@@ -38052,6 +38174,10 @@ export namespace Prisma {
     submittedAt: Date | null
     resolvedAt: Date | null
     resolution: string | null
+    confidential: boolean | null
+    escalatedToId: string | null
+    escalatedById: string | null
+    escalatedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -38068,6 +38194,10 @@ export namespace Prisma {
     submittedAt: Date | null
     resolvedAt: Date | null
     resolution: string | null
+    confidential: boolean | null
+    escalatedToId: string | null
+    escalatedById: string | null
+    escalatedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -38084,6 +38214,10 @@ export namespace Prisma {
     submittedAt: number
     resolvedAt: number
     resolution: number
+    confidential: number
+    escalatedToId: number
+    escalatedById: number
+    escalatedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -38102,6 +38236,10 @@ export namespace Prisma {
     submittedAt?: true
     resolvedAt?: true
     resolution?: true
+    confidential?: true
+    escalatedToId?: true
+    escalatedById?: true
+    escalatedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -38118,6 +38256,10 @@ export namespace Prisma {
     submittedAt?: true
     resolvedAt?: true
     resolution?: true
+    confidential?: true
+    escalatedToId?: true
+    escalatedById?: true
+    escalatedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -38134,6 +38276,10 @@ export namespace Prisma {
     submittedAt?: true
     resolvedAt?: true
     resolution?: true
+    confidential?: true
+    escalatedToId?: true
+    escalatedById?: true
+    escalatedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -38223,6 +38369,10 @@ export namespace Prisma {
     submittedAt: Date
     resolvedAt: Date | null
     resolution: string | null
+    confidential: boolean
+    escalatedToId: string | null
+    escalatedById: string | null
+    escalatedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: ComplaintCountAggregateOutputType | null
@@ -38256,10 +38406,16 @@ export namespace Prisma {
     submittedAt?: boolean
     resolvedAt?: boolean
     resolution?: boolean
+    confidential?: boolean
+    escalatedToId?: boolean
+    escalatedById?: boolean
+    escalatedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    events?: boolean | Complaint$eventsArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    _count?: boolean | ComplaintCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["complaint"]>
 
   export type ComplaintSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -38274,6 +38430,10 @@ export namespace Prisma {
     submittedAt?: boolean
     resolvedAt?: boolean
     resolution?: boolean
+    confidential?: boolean
+    escalatedToId?: boolean
+    escalatedById?: boolean
+    escalatedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -38292,6 +38452,10 @@ export namespace Prisma {
     submittedAt?: boolean
     resolvedAt?: boolean
     resolution?: boolean
+    confidential?: boolean
+    escalatedToId?: boolean
+    escalatedById?: boolean
+    escalatedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -38310,14 +38474,20 @@ export namespace Prisma {
     submittedAt?: boolean
     resolvedAt?: boolean
     resolution?: boolean
+    confidential?: boolean
+    escalatedToId?: boolean
+    escalatedById?: boolean
+    escalatedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ComplaintOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "employeeId" | "subject" | "description" | "category" | "status" | "priority" | "submittedAt" | "resolvedAt" | "resolution" | "createdAt" | "updatedAt", ExtArgs["result"]["complaint"]>
+  export type ComplaintOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "employeeId" | "subject" | "description" | "category" | "status" | "priority" | "submittedAt" | "resolvedAt" | "resolution" | "confidential" | "escalatedToId" | "escalatedById" | "escalatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["complaint"]>
   export type ComplaintInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    events?: boolean | Complaint$eventsArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    _count?: boolean | ComplaintCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ComplaintIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -38331,6 +38501,7 @@ export namespace Prisma {
   export type $ComplaintPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Complaint"
     objects: {
+      events: Prisma.$ComplaintEventPayload<ExtArgs>[]
       user: Prisma.$UserPayload<ExtArgs>
       organization: Prisma.$OrganizationPayload<ExtArgs>
     }
@@ -38346,6 +38517,16 @@ export namespace Prisma {
       submittedAt: Date
       resolvedAt: Date | null
       resolution: string | null
+      /**
+       * Sent straight to management by the filer: HR does not see it
+       */
+      confidential: boolean
+      /**
+       * The GM, CEO or Branch Manager holding it now; empty while it is with HR
+       */
+      escalatedToId: string | null
+      escalatedById: string | null
+      escalatedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["complaint"]>
@@ -38742,6 +38923,7 @@ export namespace Prisma {
    */
   export interface Prisma__ComplaintClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    events<T extends Complaint$eventsArgs<ExtArgs> = {}>(args?: Subset<T, Complaint$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
@@ -38784,6 +38966,10 @@ export namespace Prisma {
     readonly submittedAt: FieldRef<"Complaint", 'DateTime'>
     readonly resolvedAt: FieldRef<"Complaint", 'DateTime'>
     readonly resolution: FieldRef<"Complaint", 'String'>
+    readonly confidential: FieldRef<"Complaint", 'Boolean'>
+    readonly escalatedToId: FieldRef<"Complaint", 'String'>
+    readonly escalatedById: FieldRef<"Complaint", 'String'>
+    readonly escalatedAt: FieldRef<"Complaint", 'DateTime'>
     readonly createdAt: FieldRef<"Complaint", 'DateTime'>
     readonly updatedAt: FieldRef<"Complaint", 'DateTime'>
   }
@@ -39187,6 +39373,30 @@ export namespace Prisma {
   }
 
   /**
+   * Complaint.events
+   */
+  export type Complaint$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    where?: ComplaintEventWhereInput
+    orderBy?: ComplaintEventOrderByWithRelationInput | ComplaintEventOrderByWithRelationInput[]
+    cursor?: ComplaintEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ComplaintEventScalarFieldEnum | ComplaintEventScalarFieldEnum[]
+  }
+
+  /**
    * Complaint without action
    */
   export type ComplaintDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -39202,6 +39412,1111 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ComplaintInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ComplaintEvent
+   */
+
+  export type AggregateComplaintEvent = {
+    _count: ComplaintEventCountAggregateOutputType | null
+    _min: ComplaintEventMinAggregateOutputType | null
+    _max: ComplaintEventMaxAggregateOutputType | null
+  }
+
+  export type ComplaintEventMinAggregateOutputType = {
+    id: string | null
+    complaintId: string | null
+    actorId: string | null
+    type: string | null
+    note: string | null
+    toUserId: string | null
+    internal: boolean | null
+    createdAt: Date | null
+  }
+
+  export type ComplaintEventMaxAggregateOutputType = {
+    id: string | null
+    complaintId: string | null
+    actorId: string | null
+    type: string | null
+    note: string | null
+    toUserId: string | null
+    internal: boolean | null
+    createdAt: Date | null
+  }
+
+  export type ComplaintEventCountAggregateOutputType = {
+    id: number
+    complaintId: number
+    actorId: number
+    type: number
+    note: number
+    toUserId: number
+    internal: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ComplaintEventMinAggregateInputType = {
+    id?: true
+    complaintId?: true
+    actorId?: true
+    type?: true
+    note?: true
+    toUserId?: true
+    internal?: true
+    createdAt?: true
+  }
+
+  export type ComplaintEventMaxAggregateInputType = {
+    id?: true
+    complaintId?: true
+    actorId?: true
+    type?: true
+    note?: true
+    toUserId?: true
+    internal?: true
+    createdAt?: true
+  }
+
+  export type ComplaintEventCountAggregateInputType = {
+    id?: true
+    complaintId?: true
+    actorId?: true
+    type?: true
+    note?: true
+    toUserId?: true
+    internal?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ComplaintEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ComplaintEvent to aggregate.
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ComplaintEvents to fetch.
+     */
+    orderBy?: ComplaintEventOrderByWithRelationInput | ComplaintEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ComplaintEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ComplaintEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ComplaintEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ComplaintEvents
+    **/
+    _count?: true | ComplaintEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ComplaintEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ComplaintEventMaxAggregateInputType
+  }
+
+  export type GetComplaintEventAggregateType<T extends ComplaintEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateComplaintEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateComplaintEvent[P]>
+      : GetScalarType<T[P], AggregateComplaintEvent[P]>
+  }
+
+
+
+
+  export type ComplaintEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ComplaintEventWhereInput
+    orderBy?: ComplaintEventOrderByWithAggregationInput | ComplaintEventOrderByWithAggregationInput[]
+    by: ComplaintEventScalarFieldEnum[] | ComplaintEventScalarFieldEnum
+    having?: ComplaintEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ComplaintEventCountAggregateInputType | true
+    _min?: ComplaintEventMinAggregateInputType
+    _max?: ComplaintEventMaxAggregateInputType
+  }
+
+  export type ComplaintEventGroupByOutputType = {
+    id: string
+    complaintId: string
+    actorId: string
+    type: string
+    note: string | null
+    toUserId: string | null
+    internal: boolean
+    createdAt: Date
+    _count: ComplaintEventCountAggregateOutputType | null
+    _min: ComplaintEventMinAggregateOutputType | null
+    _max: ComplaintEventMaxAggregateOutputType | null
+  }
+
+  type GetComplaintEventGroupByPayload<T extends ComplaintEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ComplaintEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ComplaintEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ComplaintEventGroupByOutputType[P]>
+            : GetScalarType<T[P], ComplaintEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ComplaintEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    complaintId?: boolean
+    actorId?: boolean
+    type?: boolean
+    note?: boolean
+    toUserId?: boolean
+    internal?: boolean
+    createdAt?: boolean
+    complaint?: boolean | ComplaintDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["complaintEvent"]>
+
+  export type ComplaintEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    complaintId?: boolean
+    actorId?: boolean
+    type?: boolean
+    note?: boolean
+    toUserId?: boolean
+    internal?: boolean
+    createdAt?: boolean
+    complaint?: boolean | ComplaintDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["complaintEvent"]>
+
+  export type ComplaintEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    complaintId?: boolean
+    actorId?: boolean
+    type?: boolean
+    note?: boolean
+    toUserId?: boolean
+    internal?: boolean
+    createdAt?: boolean
+    complaint?: boolean | ComplaintDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["complaintEvent"]>
+
+  export type ComplaintEventSelectScalar = {
+    id?: boolean
+    complaintId?: boolean
+    actorId?: boolean
+    type?: boolean
+    note?: boolean
+    toUserId?: boolean
+    internal?: boolean
+    createdAt?: boolean
+  }
+
+  export type ComplaintEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "complaintId" | "actorId" | "type" | "note" | "toUserId" | "internal" | "createdAt", ExtArgs["result"]["complaintEvent"]>
+  export type ComplaintEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    complaint?: boolean | ComplaintDefaultArgs<ExtArgs>
+  }
+  export type ComplaintEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    complaint?: boolean | ComplaintDefaultArgs<ExtArgs>
+  }
+  export type ComplaintEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    complaint?: boolean | ComplaintDefaultArgs<ExtArgs>
+  }
+
+  export type $ComplaintEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ComplaintEvent"
+    objects: {
+      complaint: Prisma.$ComplaintPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      complaintId: string
+      actorId: string
+      type: string
+      note: string | null
+      toUserId: string | null
+      /**
+       * Hidden from the person who raised the complaint
+       */
+      internal: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["complaintEvent"]>
+    composites: {}
+  }
+
+  type ComplaintEventGetPayload<S extends boolean | null | undefined | ComplaintEventDefaultArgs> = $Result.GetResult<Prisma.$ComplaintEventPayload, S>
+
+  type ComplaintEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ComplaintEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ComplaintEventCountAggregateInputType | true
+    }
+
+  export interface ComplaintEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ComplaintEvent'], meta: { name: 'ComplaintEvent' } }
+    /**
+     * Find zero or one ComplaintEvent that matches the filter.
+     * @param {ComplaintEventFindUniqueArgs} args - Arguments to find a ComplaintEvent
+     * @example
+     * // Get one ComplaintEvent
+     * const complaintEvent = await prisma.complaintEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ComplaintEventFindUniqueArgs>(args: SelectSubset<T, ComplaintEventFindUniqueArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ComplaintEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ComplaintEventFindUniqueOrThrowArgs} args - Arguments to find a ComplaintEvent
+     * @example
+     * // Get one ComplaintEvent
+     * const complaintEvent = await prisma.complaintEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ComplaintEventFindUniqueOrThrowArgs>(args: SelectSubset<T, ComplaintEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ComplaintEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventFindFirstArgs} args - Arguments to find a ComplaintEvent
+     * @example
+     * // Get one ComplaintEvent
+     * const complaintEvent = await prisma.complaintEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ComplaintEventFindFirstArgs>(args?: SelectSubset<T, ComplaintEventFindFirstArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ComplaintEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventFindFirstOrThrowArgs} args - Arguments to find a ComplaintEvent
+     * @example
+     * // Get one ComplaintEvent
+     * const complaintEvent = await prisma.complaintEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ComplaintEventFindFirstOrThrowArgs>(args?: SelectSubset<T, ComplaintEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ComplaintEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ComplaintEvents
+     * const complaintEvents = await prisma.complaintEvent.findMany()
+     * 
+     * // Get first 10 ComplaintEvents
+     * const complaintEvents = await prisma.complaintEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const complaintEventWithIdOnly = await prisma.complaintEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ComplaintEventFindManyArgs>(args?: SelectSubset<T, ComplaintEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ComplaintEvent.
+     * @param {ComplaintEventCreateArgs} args - Arguments to create a ComplaintEvent.
+     * @example
+     * // Create one ComplaintEvent
+     * const ComplaintEvent = await prisma.complaintEvent.create({
+     *   data: {
+     *     // ... data to create a ComplaintEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends ComplaintEventCreateArgs>(args: SelectSubset<T, ComplaintEventCreateArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ComplaintEvents.
+     * @param {ComplaintEventCreateManyArgs} args - Arguments to create many ComplaintEvents.
+     * @example
+     * // Create many ComplaintEvents
+     * const complaintEvent = await prisma.complaintEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ComplaintEventCreateManyArgs>(args?: SelectSubset<T, ComplaintEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ComplaintEvents and returns the data saved in the database.
+     * @param {ComplaintEventCreateManyAndReturnArgs} args - Arguments to create many ComplaintEvents.
+     * @example
+     * // Create many ComplaintEvents
+     * const complaintEvent = await prisma.complaintEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ComplaintEvents and only return the `id`
+     * const complaintEventWithIdOnly = await prisma.complaintEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ComplaintEventCreateManyAndReturnArgs>(args?: SelectSubset<T, ComplaintEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ComplaintEvent.
+     * @param {ComplaintEventDeleteArgs} args - Arguments to delete one ComplaintEvent.
+     * @example
+     * // Delete one ComplaintEvent
+     * const ComplaintEvent = await prisma.complaintEvent.delete({
+     *   where: {
+     *     // ... filter to delete one ComplaintEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ComplaintEventDeleteArgs>(args: SelectSubset<T, ComplaintEventDeleteArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ComplaintEvent.
+     * @param {ComplaintEventUpdateArgs} args - Arguments to update one ComplaintEvent.
+     * @example
+     * // Update one ComplaintEvent
+     * const complaintEvent = await prisma.complaintEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ComplaintEventUpdateArgs>(args: SelectSubset<T, ComplaintEventUpdateArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ComplaintEvents.
+     * @param {ComplaintEventDeleteManyArgs} args - Arguments to filter ComplaintEvents to delete.
+     * @example
+     * // Delete a few ComplaintEvents
+     * const { count } = await prisma.complaintEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ComplaintEventDeleteManyArgs>(args?: SelectSubset<T, ComplaintEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ComplaintEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ComplaintEvents
+     * const complaintEvent = await prisma.complaintEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ComplaintEventUpdateManyArgs>(args: SelectSubset<T, ComplaintEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ComplaintEvents and returns the data updated in the database.
+     * @param {ComplaintEventUpdateManyAndReturnArgs} args - Arguments to update many ComplaintEvents.
+     * @example
+     * // Update many ComplaintEvents
+     * const complaintEvent = await prisma.complaintEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ComplaintEvents and only return the `id`
+     * const complaintEventWithIdOnly = await prisma.complaintEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ComplaintEventUpdateManyAndReturnArgs>(args: SelectSubset<T, ComplaintEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ComplaintEvent.
+     * @param {ComplaintEventUpsertArgs} args - Arguments to update or create a ComplaintEvent.
+     * @example
+     * // Update or create a ComplaintEvent
+     * const complaintEvent = await prisma.complaintEvent.upsert({
+     *   create: {
+     *     // ... data to create a ComplaintEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ComplaintEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ComplaintEventUpsertArgs>(args: SelectSubset<T, ComplaintEventUpsertArgs<ExtArgs>>): Prisma__ComplaintEventClient<$Result.GetResult<Prisma.$ComplaintEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ComplaintEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventCountArgs} args - Arguments to filter ComplaintEvents to count.
+     * @example
+     * // Count the number of ComplaintEvents
+     * const count = await prisma.complaintEvent.count({
+     *   where: {
+     *     // ... the filter for the ComplaintEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends ComplaintEventCountArgs>(
+      args?: Subset<T, ComplaintEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ComplaintEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ComplaintEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ComplaintEventAggregateArgs>(args: Subset<T, ComplaintEventAggregateArgs>): Prisma.PrismaPromise<GetComplaintEventAggregateType<T>>
+
+    /**
+     * Group by ComplaintEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ComplaintEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ComplaintEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ComplaintEventGroupByArgs['orderBy'] }
+        : { orderBy?: ComplaintEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ComplaintEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetComplaintEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ComplaintEvent model
+   */
+  readonly fields: ComplaintEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ComplaintEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ComplaintEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    complaint<T extends ComplaintDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ComplaintDefaultArgs<ExtArgs>>): Prisma__ComplaintClient<$Result.GetResult<Prisma.$ComplaintPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ComplaintEvent model
+   */
+  interface ComplaintEventFieldRefs {
+    readonly id: FieldRef<"ComplaintEvent", 'String'>
+    readonly complaintId: FieldRef<"ComplaintEvent", 'String'>
+    readonly actorId: FieldRef<"ComplaintEvent", 'String'>
+    readonly type: FieldRef<"ComplaintEvent", 'String'>
+    readonly note: FieldRef<"ComplaintEvent", 'String'>
+    readonly toUserId: FieldRef<"ComplaintEvent", 'String'>
+    readonly internal: FieldRef<"ComplaintEvent", 'Boolean'>
+    readonly createdAt: FieldRef<"ComplaintEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ComplaintEvent findUnique
+   */
+  export type ComplaintEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * Filter, which ComplaintEvent to fetch.
+     */
+    where: ComplaintEventWhereUniqueInput
+  }
+
+  /**
+   * ComplaintEvent findUniqueOrThrow
+   */
+  export type ComplaintEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * Filter, which ComplaintEvent to fetch.
+     */
+    where: ComplaintEventWhereUniqueInput
+  }
+
+  /**
+   * ComplaintEvent findFirst
+   */
+  export type ComplaintEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * Filter, which ComplaintEvent to fetch.
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ComplaintEvents to fetch.
+     */
+    orderBy?: ComplaintEventOrderByWithRelationInput | ComplaintEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ComplaintEvents.
+     */
+    cursor?: ComplaintEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ComplaintEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ComplaintEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ComplaintEvents.
+     */
+    distinct?: ComplaintEventScalarFieldEnum | ComplaintEventScalarFieldEnum[]
+  }
+
+  /**
+   * ComplaintEvent findFirstOrThrow
+   */
+  export type ComplaintEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * Filter, which ComplaintEvent to fetch.
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ComplaintEvents to fetch.
+     */
+    orderBy?: ComplaintEventOrderByWithRelationInput | ComplaintEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ComplaintEvents.
+     */
+    cursor?: ComplaintEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ComplaintEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ComplaintEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ComplaintEvents.
+     */
+    distinct?: ComplaintEventScalarFieldEnum | ComplaintEventScalarFieldEnum[]
+  }
+
+  /**
+   * ComplaintEvent findMany
+   */
+  export type ComplaintEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * Filter, which ComplaintEvents to fetch.
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ComplaintEvents to fetch.
+     */
+    orderBy?: ComplaintEventOrderByWithRelationInput | ComplaintEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ComplaintEvents.
+     */
+    cursor?: ComplaintEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ComplaintEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ComplaintEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ComplaintEvents.
+     */
+    distinct?: ComplaintEventScalarFieldEnum | ComplaintEventScalarFieldEnum[]
+  }
+
+  /**
+   * ComplaintEvent create
+   */
+  export type ComplaintEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ComplaintEvent.
+     */
+    data: XOR<ComplaintEventCreateInput, ComplaintEventUncheckedCreateInput>
+  }
+
+  /**
+   * ComplaintEvent createMany
+   */
+  export type ComplaintEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ComplaintEvents.
+     */
+    data: ComplaintEventCreateManyInput | ComplaintEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ComplaintEvent createManyAndReturn
+   */
+  export type ComplaintEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many ComplaintEvents.
+     */
+    data: ComplaintEventCreateManyInput | ComplaintEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ComplaintEvent update
+   */
+  export type ComplaintEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ComplaintEvent.
+     */
+    data: XOR<ComplaintEventUpdateInput, ComplaintEventUncheckedUpdateInput>
+    /**
+     * Choose, which ComplaintEvent to update.
+     */
+    where: ComplaintEventWhereUniqueInput
+  }
+
+  /**
+   * ComplaintEvent updateMany
+   */
+  export type ComplaintEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ComplaintEvents.
+     */
+    data: XOR<ComplaintEventUpdateManyMutationInput, ComplaintEventUncheckedUpdateManyInput>
+    /**
+     * Filter which ComplaintEvents to update
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * Limit how many ComplaintEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ComplaintEvent updateManyAndReturn
+   */
+  export type ComplaintEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * The data used to update ComplaintEvents.
+     */
+    data: XOR<ComplaintEventUpdateManyMutationInput, ComplaintEventUncheckedUpdateManyInput>
+    /**
+     * Filter which ComplaintEvents to update
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * Limit how many ComplaintEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ComplaintEvent upsert
+   */
+  export type ComplaintEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ComplaintEvent to update in case it exists.
+     */
+    where: ComplaintEventWhereUniqueInput
+    /**
+     * In case the ComplaintEvent found by the `where` argument doesn't exist, create a new ComplaintEvent with this data.
+     */
+    create: XOR<ComplaintEventCreateInput, ComplaintEventUncheckedCreateInput>
+    /**
+     * In case the ComplaintEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ComplaintEventUpdateInput, ComplaintEventUncheckedUpdateInput>
+  }
+
+  /**
+   * ComplaintEvent delete
+   */
+  export type ComplaintEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
+    /**
+     * Filter which ComplaintEvent to delete.
+     */
+    where: ComplaintEventWhereUniqueInput
+  }
+
+  /**
+   * ComplaintEvent deleteMany
+   */
+  export type ComplaintEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ComplaintEvents to delete
+     */
+    where?: ComplaintEventWhereInput
+    /**
+     * Limit how many ComplaintEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ComplaintEvent without action
+   */
+  export type ComplaintEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ComplaintEvent
+     */
+    select?: ComplaintEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ComplaintEvent
+     */
+    omit?: ComplaintEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ComplaintEventInclude<ExtArgs> | null
   }
 
 
@@ -151200,11 +152515,29 @@ export namespace Prisma {
     submittedAt: 'submittedAt',
     resolvedAt: 'resolvedAt',
     resolution: 'resolution',
+    confidential: 'confidential',
+    escalatedToId: 'escalatedToId',
+    escalatedById: 'escalatedById',
+    escalatedAt: 'escalatedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type ComplaintScalarFieldEnum = (typeof ComplaintScalarFieldEnum)[keyof typeof ComplaintScalarFieldEnum]
+
+
+  export const ComplaintEventScalarFieldEnum: {
+    id: 'id',
+    complaintId: 'complaintId',
+    actorId: 'actorId',
+    type: 'type',
+    note: 'note',
+    toUserId: 'toUserId',
+    internal: 'internal',
+    createdAt: 'createdAt'
+  };
+
+  export type ComplaintEventScalarFieldEnum = (typeof ComplaintEventScalarFieldEnum)[keyof typeof ComplaintEventScalarFieldEnum]
 
 
   export const NotificationScalarFieldEnum: {
@@ -155872,8 +157205,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFilter<"Complaint"> | Date | string
     resolvedAt?: DateTimeNullableFilter<"Complaint"> | Date | string | null
     resolution?: StringNullableFilter<"Complaint"> | string | null
+    confidential?: BoolFilter<"Complaint"> | boolean
+    escalatedToId?: StringNullableFilter<"Complaint"> | string | null
+    escalatedById?: StringNullableFilter<"Complaint"> | string | null
+    escalatedAt?: DateTimeNullableFilter<"Complaint"> | Date | string | null
     createdAt?: DateTimeFilter<"Complaint"> | Date | string
     updatedAt?: DateTimeFilter<"Complaint"> | Date | string
+    events?: ComplaintEventListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
   }
@@ -155890,8 +157228,13 @@ export namespace Prisma {
     submittedAt?: SortOrder
     resolvedAt?: SortOrderInput | SortOrder
     resolution?: SortOrderInput | SortOrder
+    confidential?: SortOrder
+    escalatedToId?: SortOrderInput | SortOrder
+    escalatedById?: SortOrderInput | SortOrder
+    escalatedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    events?: ComplaintEventOrderByRelationAggregateInput
     user?: UserOrderByWithRelationInput
     organization?: OrganizationOrderByWithRelationInput
   }
@@ -155911,8 +157254,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFilter<"Complaint"> | Date | string
     resolvedAt?: DateTimeNullableFilter<"Complaint"> | Date | string | null
     resolution?: StringNullableFilter<"Complaint"> | string | null
+    confidential?: BoolFilter<"Complaint"> | boolean
+    escalatedToId?: StringNullableFilter<"Complaint"> | string | null
+    escalatedById?: StringNullableFilter<"Complaint"> | string | null
+    escalatedAt?: DateTimeNullableFilter<"Complaint"> | Date | string | null
     createdAt?: DateTimeFilter<"Complaint"> | Date | string
     updatedAt?: DateTimeFilter<"Complaint"> | Date | string
+    events?: ComplaintEventListRelationFilter
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
   }, "id">
@@ -155929,6 +157277,10 @@ export namespace Prisma {
     submittedAt?: SortOrder
     resolvedAt?: SortOrderInput | SortOrder
     resolution?: SortOrderInput | SortOrder
+    confidential?: SortOrder
+    escalatedToId?: SortOrderInput | SortOrder
+    escalatedById?: SortOrderInput | SortOrder
+    escalatedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ComplaintCountOrderByAggregateInput
@@ -155951,8 +157303,82 @@ export namespace Prisma {
     submittedAt?: DateTimeWithAggregatesFilter<"Complaint"> | Date | string
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"Complaint"> | Date | string | null
     resolution?: StringNullableWithAggregatesFilter<"Complaint"> | string | null
+    confidential?: BoolWithAggregatesFilter<"Complaint"> | boolean
+    escalatedToId?: StringNullableWithAggregatesFilter<"Complaint"> | string | null
+    escalatedById?: StringNullableWithAggregatesFilter<"Complaint"> | string | null
+    escalatedAt?: DateTimeNullableWithAggregatesFilter<"Complaint"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Complaint"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Complaint"> | Date | string
+  }
+
+  export type ComplaintEventWhereInput = {
+    AND?: ComplaintEventWhereInput | ComplaintEventWhereInput[]
+    OR?: ComplaintEventWhereInput[]
+    NOT?: ComplaintEventWhereInput | ComplaintEventWhereInput[]
+    id?: StringFilter<"ComplaintEvent"> | string
+    complaintId?: StringFilter<"ComplaintEvent"> | string
+    actorId?: StringFilter<"ComplaintEvent"> | string
+    type?: StringFilter<"ComplaintEvent"> | string
+    note?: StringNullableFilter<"ComplaintEvent"> | string | null
+    toUserId?: StringNullableFilter<"ComplaintEvent"> | string | null
+    internal?: BoolFilter<"ComplaintEvent"> | boolean
+    createdAt?: DateTimeFilter<"ComplaintEvent"> | Date | string
+    complaint?: XOR<ComplaintScalarRelationFilter, ComplaintWhereInput>
+  }
+
+  export type ComplaintEventOrderByWithRelationInput = {
+    id?: SortOrder
+    complaintId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    note?: SortOrderInput | SortOrder
+    toUserId?: SortOrderInput | SortOrder
+    internal?: SortOrder
+    createdAt?: SortOrder
+    complaint?: ComplaintOrderByWithRelationInput
+  }
+
+  export type ComplaintEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ComplaintEventWhereInput | ComplaintEventWhereInput[]
+    OR?: ComplaintEventWhereInput[]
+    NOT?: ComplaintEventWhereInput | ComplaintEventWhereInput[]
+    complaintId?: StringFilter<"ComplaintEvent"> | string
+    actorId?: StringFilter<"ComplaintEvent"> | string
+    type?: StringFilter<"ComplaintEvent"> | string
+    note?: StringNullableFilter<"ComplaintEvent"> | string | null
+    toUserId?: StringNullableFilter<"ComplaintEvent"> | string | null
+    internal?: BoolFilter<"ComplaintEvent"> | boolean
+    createdAt?: DateTimeFilter<"ComplaintEvent"> | Date | string
+    complaint?: XOR<ComplaintScalarRelationFilter, ComplaintWhereInput>
+  }, "id">
+
+  export type ComplaintEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    complaintId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    note?: SortOrderInput | SortOrder
+    toUserId?: SortOrderInput | SortOrder
+    internal?: SortOrder
+    createdAt?: SortOrder
+    _count?: ComplaintEventCountOrderByAggregateInput
+    _max?: ComplaintEventMaxOrderByAggregateInput
+    _min?: ComplaintEventMinOrderByAggregateInput
+  }
+
+  export type ComplaintEventScalarWhereWithAggregatesInput = {
+    AND?: ComplaintEventScalarWhereWithAggregatesInput | ComplaintEventScalarWhereWithAggregatesInput[]
+    OR?: ComplaintEventScalarWhereWithAggregatesInput[]
+    NOT?: ComplaintEventScalarWhereWithAggregatesInput | ComplaintEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ComplaintEvent"> | string
+    complaintId?: StringWithAggregatesFilter<"ComplaintEvent"> | string
+    actorId?: StringWithAggregatesFilter<"ComplaintEvent"> | string
+    type?: StringWithAggregatesFilter<"ComplaintEvent"> | string
+    note?: StringNullableWithAggregatesFilter<"ComplaintEvent"> | string | null
+    toUserId?: StringNullableWithAggregatesFilter<"ComplaintEvent"> | string | null
+    internal?: BoolWithAggregatesFilter<"ComplaintEvent"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"ComplaintEvent"> | Date | string
   }
 
   export type NotificationWhereInput = {
@@ -168076,8 +169502,13 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    events?: ComplaintEventCreateNestedManyWithoutComplaintInput
     user: UserCreateNestedOneWithoutComplaintsInput
     organization: OrganizationCreateNestedOneWithoutComplaintsInput
   }
@@ -168094,8 +169525,13 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    events?: ComplaintEventUncheckedCreateNestedManyWithoutComplaintInput
   }
 
   export type ComplaintUpdateInput = {
@@ -168108,8 +169544,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: ComplaintEventUpdateManyWithoutComplaintNestedInput
     user?: UserUpdateOneRequiredWithoutComplaintsNestedInput
     organization?: OrganizationUpdateOneRequiredWithoutComplaintsNestedInput
   }
@@ -168126,8 +169567,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: ComplaintEventUncheckedUpdateManyWithoutComplaintNestedInput
   }
 
   export type ComplaintCreateManyInput = {
@@ -168142,6 +169588,10 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -168156,6 +169606,10 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -168172,8 +169626,88 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ComplaintEventCreateInput = {
+    id?: string
+    actorId: string
+    type: string
+    note?: string | null
+    toUserId?: string | null
+    internal?: boolean
+    createdAt?: Date | string
+    complaint: ComplaintCreateNestedOneWithoutEventsInput
+  }
+
+  export type ComplaintEventUncheckedCreateInput = {
+    id?: string
+    complaintId: string
+    actorId: string
+    type: string
+    note?: string | null
+    toUserId?: string | null
+    internal?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ComplaintEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    complaint?: ComplaintUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type ComplaintEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    complaintId?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ComplaintEventCreateManyInput = {
+    id?: string
+    complaintId: string
+    actorId: string
+    type: string
+    note?: string | null
+    toUserId?: string | null
+    internal?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ComplaintEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ComplaintEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    complaintId?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type NotificationCreateInput = {
@@ -180449,6 +181983,16 @@ export namespace Prisma {
     not?: NestedEnumComplaintPriorityFilter<$PrismaModel> | $Enums.ComplaintPriority
   }
 
+  export type ComplaintEventListRelationFilter = {
+    every?: ComplaintEventWhereInput
+    some?: ComplaintEventWhereInput
+    none?: ComplaintEventWhereInput
+  }
+
+  export type ComplaintEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ComplaintCountOrderByAggregateInput = {
     id?: SortOrder
     organizationId?: SortOrder
@@ -180461,6 +182005,10 @@ export namespace Prisma {
     submittedAt?: SortOrder
     resolvedAt?: SortOrder
     resolution?: SortOrder
+    confidential?: SortOrder
+    escalatedToId?: SortOrder
+    escalatedById?: SortOrder
+    escalatedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -180477,6 +182025,10 @@ export namespace Prisma {
     submittedAt?: SortOrder
     resolvedAt?: SortOrder
     resolution?: SortOrder
+    confidential?: SortOrder
+    escalatedToId?: SortOrder
+    escalatedById?: SortOrder
+    escalatedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -180493,6 +182045,10 @@ export namespace Prisma {
     submittedAt?: SortOrder
     resolvedAt?: SortOrder
     resolution?: SortOrder
+    confidential?: SortOrder
+    escalatedToId?: SortOrder
+    escalatedById?: SortOrder
+    escalatedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -180515,6 +182071,44 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumComplaintPriorityFilter<$PrismaModel>
     _max?: NestedEnumComplaintPriorityFilter<$PrismaModel>
+  }
+
+  export type ComplaintScalarRelationFilter = {
+    is?: ComplaintWhereInput
+    isNot?: ComplaintWhereInput
+  }
+
+  export type ComplaintEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    complaintId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    note?: SortOrder
+    toUserId?: SortOrder
+    internal?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ComplaintEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    complaintId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    note?: SortOrder
+    toUserId?: SortOrder
+    internal?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ComplaintEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    complaintId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    note?: SortOrder
+    toUserId?: SortOrder
+    internal?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type EnumNotificationTypeFilter<$PrismaModel = never> = {
@@ -196447,6 +198041,13 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReferredLeadsInput, UserUpdateWithoutReferredLeadsInput>, UserUncheckedUpdateWithoutReferredLeadsInput>
   }
 
+  export type ComplaintEventCreateNestedManyWithoutComplaintInput = {
+    create?: XOR<ComplaintEventCreateWithoutComplaintInput, ComplaintEventUncheckedCreateWithoutComplaintInput> | ComplaintEventCreateWithoutComplaintInput[] | ComplaintEventUncheckedCreateWithoutComplaintInput[]
+    connectOrCreate?: ComplaintEventCreateOrConnectWithoutComplaintInput | ComplaintEventCreateOrConnectWithoutComplaintInput[]
+    createMany?: ComplaintEventCreateManyComplaintInputEnvelope
+    connect?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+  }
+
   export type UserCreateNestedOneWithoutComplaintsInput = {
     create?: XOR<UserCreateWithoutComplaintsInput, UserUncheckedCreateWithoutComplaintsInput>
     connectOrCreate?: UserCreateOrConnectWithoutComplaintsInput
@@ -196459,12 +198060,33 @@ export namespace Prisma {
     connect?: OrganizationWhereUniqueInput
   }
 
+  export type ComplaintEventUncheckedCreateNestedManyWithoutComplaintInput = {
+    create?: XOR<ComplaintEventCreateWithoutComplaintInput, ComplaintEventUncheckedCreateWithoutComplaintInput> | ComplaintEventCreateWithoutComplaintInput[] | ComplaintEventUncheckedCreateWithoutComplaintInput[]
+    connectOrCreate?: ComplaintEventCreateOrConnectWithoutComplaintInput | ComplaintEventCreateOrConnectWithoutComplaintInput[]
+    createMany?: ComplaintEventCreateManyComplaintInputEnvelope
+    connect?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+  }
+
   export type EnumComplaintStatusFieldUpdateOperationsInput = {
     set?: $Enums.ComplaintStatus
   }
 
   export type EnumComplaintPriorityFieldUpdateOperationsInput = {
     set?: $Enums.ComplaintPriority
+  }
+
+  export type ComplaintEventUpdateManyWithoutComplaintNestedInput = {
+    create?: XOR<ComplaintEventCreateWithoutComplaintInput, ComplaintEventUncheckedCreateWithoutComplaintInput> | ComplaintEventCreateWithoutComplaintInput[] | ComplaintEventUncheckedCreateWithoutComplaintInput[]
+    connectOrCreate?: ComplaintEventCreateOrConnectWithoutComplaintInput | ComplaintEventCreateOrConnectWithoutComplaintInput[]
+    upsert?: ComplaintEventUpsertWithWhereUniqueWithoutComplaintInput | ComplaintEventUpsertWithWhereUniqueWithoutComplaintInput[]
+    createMany?: ComplaintEventCreateManyComplaintInputEnvelope
+    set?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    disconnect?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    delete?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    connect?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    update?: ComplaintEventUpdateWithWhereUniqueWithoutComplaintInput | ComplaintEventUpdateWithWhereUniqueWithoutComplaintInput[]
+    updateMany?: ComplaintEventUpdateManyWithWhereWithoutComplaintInput | ComplaintEventUpdateManyWithWhereWithoutComplaintInput[]
+    deleteMany?: ComplaintEventScalarWhereInput | ComplaintEventScalarWhereInput[]
   }
 
   export type UserUpdateOneRequiredWithoutComplaintsNestedInput = {
@@ -196481,6 +198103,34 @@ export namespace Prisma {
     upsert?: OrganizationUpsertWithoutComplaintsInput
     connect?: OrganizationWhereUniqueInput
     update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutComplaintsInput, OrganizationUpdateWithoutComplaintsInput>, OrganizationUncheckedUpdateWithoutComplaintsInput>
+  }
+
+  export type ComplaintEventUncheckedUpdateManyWithoutComplaintNestedInput = {
+    create?: XOR<ComplaintEventCreateWithoutComplaintInput, ComplaintEventUncheckedCreateWithoutComplaintInput> | ComplaintEventCreateWithoutComplaintInput[] | ComplaintEventUncheckedCreateWithoutComplaintInput[]
+    connectOrCreate?: ComplaintEventCreateOrConnectWithoutComplaintInput | ComplaintEventCreateOrConnectWithoutComplaintInput[]
+    upsert?: ComplaintEventUpsertWithWhereUniqueWithoutComplaintInput | ComplaintEventUpsertWithWhereUniqueWithoutComplaintInput[]
+    createMany?: ComplaintEventCreateManyComplaintInputEnvelope
+    set?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    disconnect?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    delete?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    connect?: ComplaintEventWhereUniqueInput | ComplaintEventWhereUniqueInput[]
+    update?: ComplaintEventUpdateWithWhereUniqueWithoutComplaintInput | ComplaintEventUpdateWithWhereUniqueWithoutComplaintInput[]
+    updateMany?: ComplaintEventUpdateManyWithWhereWithoutComplaintInput | ComplaintEventUpdateManyWithWhereWithoutComplaintInput[]
+    deleteMany?: ComplaintEventScalarWhereInput | ComplaintEventScalarWhereInput[]
+  }
+
+  export type ComplaintCreateNestedOneWithoutEventsInput = {
+    create?: XOR<ComplaintCreateWithoutEventsInput, ComplaintUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: ComplaintCreateOrConnectWithoutEventsInput
+    connect?: ComplaintWhereUniqueInput
+  }
+
+  export type ComplaintUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<ComplaintCreateWithoutEventsInput, ComplaintUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: ComplaintCreateOrConnectWithoutEventsInput
+    upsert?: ComplaintUpsertWithoutEventsInput
+    connect?: ComplaintWhereUniqueInput
+    update?: XOR<XOR<ComplaintUpdateToOneWithWhereWithoutEventsInput, ComplaintUpdateWithoutEventsInput>, ComplaintUncheckedUpdateWithoutEventsInput>
   }
 
   export type OrganizationCreateNestedOneWithoutNotificationsInput = {
@@ -204397,8 +206047,13 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    events?: ComplaintEventCreateNestedManyWithoutComplaintInput
     user: UserCreateNestedOneWithoutComplaintsInput
   }
 
@@ -204413,8 +206068,13 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    events?: ComplaintEventUncheckedCreateNestedManyWithoutComplaintInput
   }
 
   export type ComplaintCreateOrConnectWithoutOrganizationInput = {
@@ -208480,6 +210140,10 @@ export namespace Prisma {
     submittedAt?: DateTimeFilter<"Complaint"> | Date | string
     resolvedAt?: DateTimeNullableFilter<"Complaint"> | Date | string | null
     resolution?: StringNullableFilter<"Complaint"> | string | null
+    confidential?: BoolFilter<"Complaint"> | boolean
+    escalatedToId?: StringNullableFilter<"Complaint"> | string | null
+    escalatedById?: StringNullableFilter<"Complaint"> | string | null
+    escalatedAt?: DateTimeNullableFilter<"Complaint"> | Date | string | null
     createdAt?: DateTimeFilter<"Complaint"> | Date | string
     updatedAt?: DateTimeFilter<"Complaint"> | Date | string
   }
@@ -214218,8 +215882,13 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    events?: ComplaintEventCreateNestedManyWithoutComplaintInput
     organization: OrganizationCreateNestedOneWithoutComplaintsInput
   }
 
@@ -214234,8 +215903,13 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    events?: ComplaintEventUncheckedCreateNestedManyWithoutComplaintInput
   }
 
   export type ComplaintCreateOrConnectWithoutUserInput = {
@@ -238220,6 +239894,36 @@ export namespace Prisma {
     createdInvites?: StudyCenterInviteUncheckedUpdateManyWithoutCreatedByNestedInput
   }
 
+  export type ComplaintEventCreateWithoutComplaintInput = {
+    id?: string
+    actorId: string
+    type: string
+    note?: string | null
+    toUserId?: string | null
+    internal?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ComplaintEventUncheckedCreateWithoutComplaintInput = {
+    id?: string
+    actorId: string
+    type: string
+    note?: string | null
+    toUserId?: string | null
+    internal?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ComplaintEventCreateOrConnectWithoutComplaintInput = {
+    where: ComplaintEventWhereUniqueInput
+    create: XOR<ComplaintEventCreateWithoutComplaintInput, ComplaintEventUncheckedCreateWithoutComplaintInput>
+  }
+
+  export type ComplaintEventCreateManyComplaintInputEnvelope = {
+    data: ComplaintEventCreateManyComplaintInput | ComplaintEventCreateManyComplaintInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserCreateWithoutComplaintsInput = {
     id?: string
     userId?: string | null
@@ -238676,6 +240380,36 @@ export namespace Prisma {
   export type OrganizationCreateOrConnectWithoutComplaintsInput = {
     where: OrganizationWhereUniqueInput
     create: XOR<OrganizationCreateWithoutComplaintsInput, OrganizationUncheckedCreateWithoutComplaintsInput>
+  }
+
+  export type ComplaintEventUpsertWithWhereUniqueWithoutComplaintInput = {
+    where: ComplaintEventWhereUniqueInput
+    update: XOR<ComplaintEventUpdateWithoutComplaintInput, ComplaintEventUncheckedUpdateWithoutComplaintInput>
+    create: XOR<ComplaintEventCreateWithoutComplaintInput, ComplaintEventUncheckedCreateWithoutComplaintInput>
+  }
+
+  export type ComplaintEventUpdateWithWhereUniqueWithoutComplaintInput = {
+    where: ComplaintEventWhereUniqueInput
+    data: XOR<ComplaintEventUpdateWithoutComplaintInput, ComplaintEventUncheckedUpdateWithoutComplaintInput>
+  }
+
+  export type ComplaintEventUpdateManyWithWhereWithoutComplaintInput = {
+    where: ComplaintEventScalarWhereInput
+    data: XOR<ComplaintEventUpdateManyMutationInput, ComplaintEventUncheckedUpdateManyWithoutComplaintInput>
+  }
+
+  export type ComplaintEventScalarWhereInput = {
+    AND?: ComplaintEventScalarWhereInput | ComplaintEventScalarWhereInput[]
+    OR?: ComplaintEventScalarWhereInput[]
+    NOT?: ComplaintEventScalarWhereInput | ComplaintEventScalarWhereInput[]
+    id?: StringFilter<"ComplaintEvent"> | string
+    complaintId?: StringFilter<"ComplaintEvent"> | string
+    actorId?: StringFilter<"ComplaintEvent"> | string
+    type?: StringFilter<"ComplaintEvent"> | string
+    note?: StringNullableFilter<"ComplaintEvent"> | string | null
+    toUserId?: StringNullableFilter<"ComplaintEvent"> | string | null
+    internal?: BoolFilter<"ComplaintEvent"> | boolean
+    createdAt?: DateTimeFilter<"ComplaintEvent"> | Date | string
   }
 
   export type UserUpsertWithoutComplaintsInput = {
@@ -239146,6 +240880,102 @@ export namespace Prisma {
     studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
     studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
     usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type ComplaintCreateWithoutEventsInput = {
+    id?: string
+    subject: string
+    description: string
+    category: string
+    status?: $Enums.ComplaintStatus
+    priority?: $Enums.ComplaintPriority
+    submittedAt?: Date | string
+    resolvedAt?: Date | string | null
+    resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutComplaintsInput
+    organization: OrganizationCreateNestedOneWithoutComplaintsInput
+  }
+
+  export type ComplaintUncheckedCreateWithoutEventsInput = {
+    id?: string
+    organizationId: string
+    employeeId: string
+    subject: string
+    description: string
+    category: string
+    status?: $Enums.ComplaintStatus
+    priority?: $Enums.ComplaintPriority
+    submittedAt?: Date | string
+    resolvedAt?: Date | string | null
+    resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ComplaintCreateOrConnectWithoutEventsInput = {
+    where: ComplaintWhereUniqueInput
+    create: XOR<ComplaintCreateWithoutEventsInput, ComplaintUncheckedCreateWithoutEventsInput>
+  }
+
+  export type ComplaintUpsertWithoutEventsInput = {
+    update: XOR<ComplaintUpdateWithoutEventsInput, ComplaintUncheckedUpdateWithoutEventsInput>
+    create: XOR<ComplaintCreateWithoutEventsInput, ComplaintUncheckedCreateWithoutEventsInput>
+    where?: ComplaintWhereInput
+  }
+
+  export type ComplaintUpdateToOneWithWhereWithoutEventsInput = {
+    where?: ComplaintWhereInput
+    data: XOR<ComplaintUpdateWithoutEventsInput, ComplaintUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type ComplaintUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: EnumComplaintStatusFieldUpdateOperationsInput | $Enums.ComplaintStatus
+    priority?: EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutComplaintsNestedInput
+    organization?: OrganizationUpdateOneRequiredWithoutComplaintsNestedInput
+  }
+
+  export type ComplaintUncheckedUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: EnumComplaintStatusFieldUpdateOperationsInput | $Enums.ComplaintStatus
+    priority?: EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrganizationCreateWithoutNotificationsInput = {
@@ -327510,6 +329340,10 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -329289,8 +331123,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: ComplaintEventUpdateManyWithoutComplaintNestedInput
     user?: UserUpdateOneRequiredWithoutComplaintsNestedInput
   }
 
@@ -329305,8 +331144,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: ComplaintEventUncheckedUpdateManyWithoutComplaintNestedInput
   }
 
   export type ComplaintUncheckedUpdateManyWithoutOrganizationInput = {
@@ -329320,6 +331164,10 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -334830,6 +336678,10 @@ export namespace Prisma {
     submittedAt?: Date | string
     resolvedAt?: Date | string | null
     resolution?: string | null
+    confidential?: boolean
+    escalatedToId?: string | null
+    escalatedById?: string | null
+    escalatedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -336867,8 +338719,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: ComplaintEventUpdateManyWithoutComplaintNestedInput
     organization?: OrganizationUpdateOneRequiredWithoutComplaintsNestedInput
   }
 
@@ -336883,8 +338740,13 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: ComplaintEventUncheckedUpdateManyWithoutComplaintNestedInput
   }
 
   export type ComplaintUncheckedUpdateManyWithoutUserInput = {
@@ -336898,6 +338760,10 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolution?: NullableStringFieldUpdateOperationsInput | string | null
+    confidential?: BoolFieldUpdateOperationsInput | boolean
+    escalatedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    escalatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -347271,6 +349137,46 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ComplaintEventCreateManyComplaintInput = {
+    id?: string
+    actorId: string
+    type: string
+    note?: string | null
+    toUserId?: string | null
+    internal?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ComplaintEventUpdateWithoutComplaintInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ComplaintEventUncheckedUpdateWithoutComplaintInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ComplaintEventUncheckedUpdateManyWithoutComplaintInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    toUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    internal?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DesignationCreateManyBranchInput = {

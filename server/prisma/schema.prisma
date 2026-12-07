@@ -639,13 +639,37 @@ model Complaint {
   submittedAt    DateTime          @default(now())
   resolvedAt     DateTime?
   resolution     String?
+  /// Sent straight to management by the filer: HR does not see it
+  confidential   Boolean           @default(false)
+  /// The GM, CEO or Branch Manager holding it now; empty while it is with HR
+  escalatedToId  String?
+  escalatedById  String?
+  escalatedAt    DateTime?
   createdAt      DateTime          @default(now())
   updatedAt      DateTime          @updatedAt
+  events         ComplaintEvent[]
   user           User              @relation(fields: [employeeId], references: [id])
   organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@index([organizationId, status])
   @@index([employeeId])
+  @@index([escalatedToId])
+}
+
+model ComplaintEvent {
+  id          String    @id @default(uuid())
+  complaintId String
+  actorId     String
+  type        String
+  note        String?
+  toUserId    String?
+  /// Hidden from the person who raised the complaint
+  internal    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+
+  @@index([complaintId])
+  @@index([toUserId])
 }
 
 model Notification {
