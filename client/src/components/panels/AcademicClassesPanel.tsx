@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Edit, Trash2, ArrowLeft, Layers, MoreVertical, BookOpen, Users, VideoOff, Video, FolderOpen, Search } from 'lucide-react';
+import { Plus, Edit, Trash2, ArrowLeft, Layers, MoreVertical, BookOpen, Users, FolderOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -7,11 +7,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Textarea } from '@/components/ui/textarea';
 import api from '@/lib/api';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { AcademicBatchesPanel } from './AcademicBatchesPanel';
+import { ClassVideoAccessDialog } from './ClassVideoAccessDialog';
 import { ClassContentViewer } from './ClassContentViewer';
 import { isGiven, mayOn } from '@/lib/access';
 
@@ -32,45 +32,6 @@ export function AcademicClassesPanel({ center, onBack }: { center: any; onBack: 
 
   // Online classes: list the class's students so an admin can block or restore their videos
   const [studentsClass, setStudentsClass] = useState<any | null>(null);
-  const [classStudents, setClassStudents] = useState<any[]>([]);
-  const [loadingStudents, setLoadingStudents] = useState(false);
-  const [studentSearch, setStudentSearch] = useState('');
-  const [blockTarget, setBlockTarget] = useState<any | null>(null);
-  const [blockReason, setBlockReason] = useState('');
-  const [savingBlock, setSavingBlock] = useState(false);
-
-  const openStudents = async (cls: any) => {
-    setStudentsClass(cls);
-    setStudentSearch('');
-    setClassStudents([]);
-    setLoadingStudents(true);
-    try {
-      const res = await api.get(`/academic-classes/${cls.id}/students`);
-      setClassStudents(res.data.data || []);
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to load students');
-    } finally {
-      setLoadingStudents(false);
-    }
-  };
-
-  const handleVideoBlock = async (blocked: boolean) => {
-    if (!blockTarget) return;
-    setSavingBlock(true);
-    try {
-      await api.put(`/students/${blockTarget.id}/video-block`, { blocked, reason: blockReason });
-      toast.success(blocked ? 'Video lectures blocked for this student' : 'Video lectures restored');
-      setClassStudents(prev => prev.map(st =>
-        st.id === blockTarget.id ? { ...st, videoBlocked: blocked, videoBlockReason: blocked ? (blockReason.trim() || null) : null } : st
-      ));
-      setBlockTarget(null);
-      setBlockReason('');
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to update video access');
-    } finally {
-      setSavingBlock(false);
-    }
-  };
   const [activeClass, setActiveClass] = useState<any | null>(null);
   
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -323,7 +284,7 @@ export function AcademicClassesPanel({ center, onBack }: { center: any; onBack: 
                       <FolderOpen className="w-4 h-4" /> Faculty Content
                     </Button>
                     {isOnline && mayEdit && (
-                      <Button variant="outline" onClick={() => openStudents(c)} className="h-10 px-5 rounded-full bg-white border-slate-200 text-sm font-semibold gap-1.5 hover:bg-[#eaf6e6] hover:text-[#256c1d]">
+                      <Button variant="outline" onClick={() => setStudentsClass(c)} className="h-10 px-5 rounded-full bg-white border-slate-200 text-sm font-semibold gap-1.5 hover:bg-[#eaf6e6] hover:text-[#256c1d]">
                         <Users className="w-4 h-4" /> Students &amp; Video Access
                       </Button>
                     )}
@@ -338,92 +299,7 @@ export function AcademicClassesPanel({ center, onBack }: { center: any; onBack: 
       <ClassContentViewer academicClass={contentClass} onClose={() => setContentClass(null)} />
 
       {/* Students & video access (online classes) */}
-      <Dialog open={!!studentsClass} onOpenChange={(o) => { if (!o) { setStudentsClass(null); setBlockTarget(null); } }}>
-        <DialogContent className={`${SHELL} sm:max-w-2xl`} style={FONT}>
-          <div className="flex items-start gap-4 px-6 sm:px-8 pt-7 pb-4 shrink-0">
-            <div className="w-12 h-12 rounded-2xl bg-[#eaf6e6] text-[#256c1d] flex items-center justify-center shrink-0"><Users className="w-5 h-5" /></div>
-            <DialogHeader className="space-y-1 text-left">
-              <DialogTitle className="text-2xl font-semibold tracking-tight text-left">Students: {studentsClass?.name}</DialogTitle>
-              <DialogDescription className="text-sm text-muted-foreground text-left">Block or restore access to online class videos for each student.</DialogDescription>
-            </DialogHeader>
-          </div>
-          <div className="px-6 sm:px-8 pb-3 shrink-0">
-            <div className="relative">
-              <Search className="absolute left-4 top-3.5 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Search by name, email or enrollment no..."
-                value={studentSearch}
-                onChange={(e) => setStudentSearch(e.target.value)}
-                className="pl-11 h-11 rounded-full bg-[#f4f6f3] border-transparent text-sm focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20"
-              />
-            </div>
-          </div>
-          <div className="flex-1 overflow-y-auto px-6 sm:px-8 pb-6 space-y-2">
-            {loadingStudents ? (
-              <p className="p-8 text-center text-sm text-muted-foreground">Loading students...</p>
-            ) : (() => {
-              const q = studentSearch.toLowerCase();
-              const rows = classStudents.filter(st =>
-                (st.name || '').toLowerCase().includes(q) || (st.email || '').toLowerCase().includes(q) || (st.enrollmentNo || '').toLowerCase().includes(q)
-              );
-              if (rows.length === 0) return <p className="p-8 text-center text-sm text-muted-foreground">No students found for this class.</p>;
-              return rows.map(st => (
-                <div key={st.id} className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#f4f6f3] dark:bg-muted/30">
-                  <div className="w-10 h-10 rounded-full bg-white text-[#256c1d] flex items-center justify-center font-semibold shrink-0">{(st.name || '?').charAt(0).toUpperCase()}</div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold truncate">{st.name}</p>
-                    <p className="text-xs text-muted-foreground truncate">{st.enrollmentNo || 'No enrollment no'} · {st.program?.name || 'N/A'}</p>
-                  </div>
-                  {st.videoBlocked && <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 shrink-0" title={st.videoBlockReason || undefined}>Videos blocked</span>}
-                  <Button
-                    variant={st.videoBlocked ? 'default' : 'outline'}
-                    className={cn('h-9 px-4 rounded-full text-xs font-semibold shrink-0 gap-1.5', st.videoBlocked ? 'bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14]' : 'bg-white border-slate-200 hover:bg-rose-50 hover:text-rose-600')}
-                    onClick={() => { setBlockTarget(st); setBlockReason(st.videoBlockReason || ''); }}
-                  >
-                    {st.videoBlocked ? <Video className="w-3.5 h-3.5" /> : <VideoOff className="w-3.5 h-3.5" />}
-                    {st.videoBlocked ? 'Unblock' : 'Block videos'}
-                  </Button>
-                </div>
-              ));
-            })()}
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={!!blockTarget} onOpenChange={(o) => { if (!o) { setBlockTarget(null); setBlockReason(''); } }}>
-        <DialogContent className={`${SHELL} sm:max-w-md`} style={FONT}>
-          <div className="flex items-start gap-4 px-6 sm:px-8 pt-7 pb-4 shrink-0">
-            <div className={cn('w-12 h-12 rounded-2xl flex items-center justify-center shrink-0', blockTarget?.videoBlocked ? 'bg-[#eaf6e6] text-[#256c1d]' : 'bg-rose-50 text-rose-600')}>
-              {blockTarget?.videoBlocked ? <Video className="w-5 h-5" /> : <VideoOff className="w-5 h-5" />}
-            </div>
-            <DialogHeader className="space-y-1 text-left">
-              <DialogTitle className="text-2xl font-semibold tracking-tight text-left">{blockTarget?.videoBlocked ? 'Restore video lectures' : 'Block video lectures'}</DialogTitle>
-              <DialogDescription className="text-sm text-muted-foreground text-left">{blockTarget?.name}</DialogDescription>
-            </DialogHeader>
-          </div>
-          <div className="px-6 sm:px-8 pb-5 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              {blockTarget?.videoBlocked
-                ? 'The student will be able to watch their online class videos again (fee rules still apply).'
-                : 'The student can still sign in and see fees and profile, but every online class video is locked until you unblock them.'}
-            </p>
-            {!blockTarget?.videoBlocked && (
-              <div className="space-y-1.5">
-                <Label className="text-sm font-semibold">Reason <span className="font-normal text-muted-foreground">(shown to the student)</span></Label>
-                <Textarea rows={3} value={blockReason} onChange={(e) => setBlockReason(e.target.value)} maxLength={300} placeholder="e.g. Pending dues, disciplinary action…" className="resize-none rounded-2xl bg-[#f4f6f3] border-transparent px-4 py-3 focus:bg-white focus:border-[#54b947] focus:ring-4 focus:ring-[#54b947]/20" />
-              </div>
-            )}
-          </div>
-          <DialogFooter className="px-6 sm:px-8 py-5 border-t border-slate-100 gap-2 sm:gap-2 flex-col-reverse sm:flex-row">
-            <Button variant="ghost" onClick={() => setBlockTarget(null)} disabled={savingBlock} className="h-11 rounded-full px-6 text-slate-600 hover:text-slate-900 font-semibold">Cancel</Button>
-            {blockTarget?.videoBlocked ? (
-              <Button onClick={() => handleVideoBlock(false)} disabled={savingBlock} className="h-11 rounded-full px-8 bg-slate-900 hover:bg-slate-800 text-white font-semibold">{savingBlock ? 'Saving...' : 'Unblock Videos'}</Button>
-            ) : (
-              <Button onClick={() => handleVideoBlock(true)} disabled={savingBlock} className="h-11 rounded-full px-8 bg-rose-600 hover:bg-rose-700 text-white font-semibold">{savingBlock ? 'Saving...' : 'Block Videos'}</Button>
-            )}
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ClassVideoAccessDialog academicClass={studentsClass} onClose={() => setStudentsClass(null)} />
 
       {/* Create / Edit Modal */}
       <Dialog open={dialogOpen} onOpenChange={(open) => { setDialogOpen(open); if (!open) resetForm(); }}>

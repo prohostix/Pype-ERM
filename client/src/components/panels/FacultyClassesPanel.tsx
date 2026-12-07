@@ -12,7 +12,8 @@ import {
   Star,
   BarChart2,
   MessageCircle,
-  TrendingUp
+  TrendingUp,
+  VideoOff
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -28,6 +29,7 @@ import { AcademicBatchesPanel } from './AcademicBatchesPanel';
 import { FacultyAttendanceApproval } from './FacultyAttendanceApproval';
 import { FacultyClassReviews } from './FacultyClassReviews';
 import OnlineClassAnalyticsPanel from './OnlineClassAnalyticsPanel';
+import { ClassVideoAccessDialog } from './ClassVideoAccessDialog';
 
 export function FacultyClassesPanel() {
   const [view, setView] = useState<string>('classes');
@@ -37,6 +39,8 @@ export function FacultyClassesPanel() {
   
   const [selectedClass, setSelectedClass] = useState<any | null>(null);
   const [selectedBatch, setSelectedBatch] = useState<any | null>(null);
+  // Online class whose students' video access is open
+  const [videoClass, setVideoClass] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
 
   // Sessions Modal
@@ -411,6 +415,17 @@ export function FacultyClassesPanel() {
                       <Button
                         variant="outline"
                         size="sm"
+                        className="h-9 px-4 rounded-full text-rose-700 bg-rose-50 border-rose-200 hover:bg-rose-600 hover:text-white hover:border-rose-600 shadow-sm transition-all duration-300"
+                        onClick={(e) => { e.stopPropagation(); setVideoClass(c); }}
+                      >
+                        <VideoOff className="w-4 h-4 mr-2" />
+                        <span className="font-semibold text-xs tracking-wide">Video Access</span>
+                      </Button>
+                    )}
+                    {c.academicCenter?.type === 'online' && (
+                      <Button
+                        variant="outline"
+                        size="sm"
                         className="h-9 px-4 rounded-full text-emerald-700 bg-emerald-50 border-emerald-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 shadow-sm transition-all duration-300"
                         onClick={(e) => { e.stopPropagation(); setView('progress'); setSelectedClass(c); }}
                       >
@@ -451,6 +466,8 @@ export function FacultyClassesPanel() {
           </div>
         )}
       </div>
+
+      <ClassVideoAccessDialog academicClass={videoClass} asFaculty onClose={() => setVideoClass(null)} />
     </div>
   );
 }

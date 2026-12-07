@@ -6,6 +6,7 @@ import {
   deleteClass,
   getTransferHistory,
   getClassStudents,
+  setClassStudentVideoBlock,
   getClassContent
 } from '../controllers/academicClassController.js';
 import { protect, authorize } from '../middleware/auth.js';
@@ -30,7 +31,10 @@ router.put('/:id', may('edit'), updateClass);
 router.delete('/:id', may('delete'), deleteClass);
 
 // Students of a class (used for blocking video access in online classes)
-router.get('/:id/students', may('view'), getClassStudents);
+// A principal in charge reaches only their own online class; the controller checks that
+const adminView = may('view');
+router.get('/:id/students', (req, res, next) => ((req as any).user.role === 'faculty' ? next() : adminView(req as any, res, next)), getClassStudents);
+router.put('/:id/students/:studentId/video-block', authorize('faculty'), setClassStudentVideoBlock);
 
 // Everything faculty uploaded to a class (read-only view for admins)
 router.get('/:id/content', may('view'), getClassContent);

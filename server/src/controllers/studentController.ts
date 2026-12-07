@@ -3,6 +3,7 @@ import { readCustomFieldDefinitions, validateCustomFieldAnswers, mergeCustomFiel
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
+import { setVideoBlock } from '../utils/videoBlock.js';
 import { Prisma } from '../generated/client/index.js';
 import { asyncHandler, asyncHandlerWithoutDeleteApproval } from '../utils/asyncHandler.js';
 import { hashPassword, generateUserId } from '../utils/authUtils.js';
@@ -1776,40 +1777,15 @@ export const checkStudentUniqueness = asyncHandler(async (req: AuthRequest, res:
 
 // PUT /students/:id/video-block  { blocked: boolean, reason?: string }  (org admin only)
 export const setStudentVideoBlock = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const blocked = req.body?.blocked === true;
-  const reason = typeof req.body?.reason === 'string' ? req.body.reason.trim().slice(0, 300) : '';
-
   const student = await prisma.student.findFirst({
     where: { id: req.params.id, organizationId: req.user.organizationId },
-    select: { id: true, name: true, videoBlocked: true }
+    select: { id: true, videoBlocked: true }
   });
   if (!student) {
     res.status(404).json({ success: false, message: 'Student not found' });
     return;
   }
-
-  const updated = await prisma.student.update({
-    where: { id: student.id },
-    data: blocked
-      ? { videoBlocked: true, videoBlockReason: reason || null, videoBlockedAt: new Date(), videoBlockedBy: req.user.id }
-      : { videoBlocked: false, videoBlockReason: null, videoBlockedAt: null, videoBlockedBy: null },
-    select: { id: true, videoBlocked: true, videoBlockReason: true, videoBlockedAt: true, videoBlockedBy: true }
-  });
-
-  prisma.auditLog.create({
-    data: {
-      organizationId: req.user.organizationId,
-      userId: req.user.id,
-      action: blocked ? 'STUDENT_VIDEO_BLOCKED' : 'STUDENT_VIDEO_UNBLOCKED',
-      entityType: 'student',
-      entityId: student.id,
-      oldValue: { videoBlocked: student.videoBlocked },
-      newValue: { videoBlocked: blocked, reason: reason || null },
-      ipAddress: req.ip || '0.0.0.0',
-    },
-  }).catch((e) => console.error('[students] video block audit error', e));
-
-  res.json({ success: true, data: updated, message: blocked ? 'Video access blocked' : 'Video access restored' });
+  res.json({ success: true, ...(await setVideoBlock(student, req.user, req.body, req.ip)) });
 });
 
 

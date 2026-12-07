@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import prisma from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { setVideoBlock } from '../utils/videoBlock.js';
 import { isIncharge, parseInchargeIds } from '../utils/incharge.js';
 
 export const getClassesByCenter = asyncHandler(async (req: Request, res: Response) => {
@@ -223,40 +224,93 @@ export const getTransferHistory = asyncHandler(async (req: Request, res: Respons
 });
 
 
-// @desc    Students of an online class: allocated to one of its batches, or enrolled in one of its programs
-// @route   GET /api/v1/academic-classes/:id/students
-// @access  Private (org admin)
-export const getClassStudents = asyncHandler(async (req: Request, res: Response) => {
-  const { id } = req.params;
-  const organizationId = (req as any).user.organizationId;
+/** A class's students: allocated to one of its batches, or enrolled in one of its programs */
+const classStudentsWhere = (organizationId: string, cls: { programIds: string[]; batches: { id: string }[] }) => ({
+  organizationId,
+  status: { not: 'rejected' },
+  OR: [
+    { programId: { in: cls.programIds } },
+    { academicBatchId: { in: cls.batches.map((b) => b.id) } }
+  ]
+});
 
-  const academicClass = await prisma.academicClass.findFirst({
-    where: { id, organizationId },
-    select: { programIds: true, batches: { select: { id: true } } }
+/** The class, if the caller may manage its students' videos: faculty must be in charge of an online class */
+const videoClass = async (req: Request) => {
+  const user = (req as any).user;
+  const cls = await prisma.academicClass.findFirst({
+    where: { id: req.params.id, organizationId: user.organizationId },
+    select: { programIds: true, inchargeId: true, inchargeIds: true, batches: { select: { id: true } }, academicCenter: { select: { type: true } } }
   });
+  if (!cls) return null;
+  if (user.role === 'faculty' && (cls.academicCenter?.type !== 'online' || !isIncharge(cls, user.id))) return null;
+  return cls;
+};
+
+/** Of these people, the ones who are faculty: a block placed by anyone else is an admin's */
+const facultyAmong = async (ids: (string | null)[]) => {
+  const wanted = ids.filter(Boolean) as string[];
+  const found = wanted.length ? await prisma.faculty.findMany({ where: { id: { in: wanted } }, select: { id: true } }) : [];
+  return new Set(found.map((f) => f.id));
+};
+
+// @desc    Students of an online class, a page at a time
+// @route   GET /api/v1/academic-classes/:id/students?page=&limit=&search=
+// @access  Private (org admin, or the class's principal in charge)
+export const getClassStudents = asyncHandler(async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const academicClass = await videoClass(req);
   if (!academicClass) {
     return res.status(404).json({ success: false, message: 'Academic class not found' });
   }
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 10));
+  const search = String(req.query.search || '').trim();
+  const where = {
+    AND: [
+      classStudentsWhere(user.organizationId, academicClass),
+      ...(search ? [{ OR: ['name', 'email', 'enrollmentNo'].map((field) => ({ [field]: { contains: search, mode: 'insensitive' as const } })) }] : [])
+    ]
+  };
 
-  const students = await prisma.student.findMany({
-    where: {
-      organizationId,
-      status: { not: 'rejected' },
-      OR: [
-        { programId: { in: academicClass.programIds } },
-        { academicBatchId: { in: academicClass.batches.map((b) => b.id) } }
-      ]
-    },
-    select: {
-      id: true, name: true, email: true, enrollmentNo: true,
-      program: { select: { name: true } },
-      videoBlocked: true, videoBlockReason: true
-    },
-    orderBy: { name: 'asc' },
-    take: 2000
+  const [students, total] = await Promise.all([
+    prisma.student.findMany({
+      where,
+      select: {
+        id: true, name: true, enrollmentNo: true,
+        program: { select: { name: true } },
+        videoBlocked: true, videoBlockReason: true, videoBlockedBy: true
+      },
+      orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      skip: (page - 1) * limit,
+      take: limit
+    }),
+    prisma.student.count({ where })
+  ]);
+
+  const faculty = user.role === 'faculty' ? await facultyAmong(students.map((s) => s.videoBlockedBy)) : null;
+  const data = students.map(({ videoBlockedBy, ...s }) => ({
+    ...s,
+    adminBlocked: Boolean(faculty && s.videoBlocked && !faculty.has(videoBlockedBy || ''))
+  }));
+  res.json({ success: true, data, total });
+});
+
+// @route   PUT /api/v1/academic-classes/:id/students/:studentId/video-block  { blocked, reason? }
+// @access  Private (the class's principal in charge)
+export const setClassStudentVideoBlock = asyncHandler(async (req: Request, res: Response) => {
+  const user = (req as any).user;
+  const academicClass = await videoClass(req);
+  const student = academicClass && await prisma.student.findFirst({
+    where: { AND: [classStudentsWhere(user.organizationId, academicClass), { id: req.params.studentId }] },
+    select: { id: true, videoBlocked: true, videoBlockedBy: true }
   });
-
-  res.json({ success: true, data: students });
+  if (!student) {
+    return res.status(404).json({ success: false, message: 'Student not found in your class' });
+  }
+  if (student.videoBlocked && !(await facultyAmong([student.videoBlockedBy])).size) {
+    return res.status(403).json({ success: false, message: 'This student was blocked by an administrator, who must change it' });
+  }
+  res.json({ success: true, ...(await setVideoBlock(student, user, req.body, req.ip)) });
 });
 
 
