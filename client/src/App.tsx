@@ -14,6 +14,7 @@ import { ApkDownloadRedirect, apkPlatformForPath } from '@/pages/ApkDownloadRedi
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage';
 import { getOpsNavItems } from '@/pages/ModernOpsDashboard';
 import { canRaiseComplaints, COMPLAINT_TABS } from '@/lib/complaints';
+import { WORK_REPORT_TAB, MY_PERFORMANCE_TAB, hasMyPerformance } from '@/lib/workReport';
 import { getHRNavItems } from '@/pages/ModernHRDashboard';
 import { getFinanceNavItems } from '@/pages/ModernFinanceDashboard';
 import { getSalesNavItems } from '@/pages/ModernSalesDashboard';
@@ -354,7 +355,7 @@ function App() {
       isCollectionsOverseer && !list.some((t) => t.id === 'collections' || t.id === 'student_collections')
         ? [...list, { id: 'collections', label: 'Collections' }]
         : list;
-    const items = withMyProfile(withComplaints(applyAccessToMenu(user, withAIReports(withCollections(getAvailableTables())))));
+    const items = withMyProfile(withComplaints(withWorkReport(applyAccessToMenu(user, withAIReports(withCollections(getAvailableTables()))))));
     const orgFeatures = getOrgFeatures(user);
     const isSuper = user?.role === 'superadmin';
     // Feature not granted to this organization: drop the menu entry (and its now-empty section header).
@@ -433,6 +434,18 @@ function App() {
     const first = items.findIndex((t) => !t.isSection);
     const at = first === -1 ? items.length : first + 1;
     return [...items.slice(0, at), { id: 'ai_reports', label: '✨ AI Reports' }, ...items.slice(at)];
+  }
+
+  /** Management get the Work Report; sales, operations and finance staff see their own figures. */
+  function withWorkReport(items: TableItem[]): TableItem[] {
+    if (!user || items.length === 0) return items;
+    const manages = ['ceo', 'general_manager', 'branch_manager'].includes(user.role) || Boolean((user as any).isBranchManager);
+    const entry = manages ? { id: WORK_REPORT_TAB, label: 'Work Report' }
+      : hasMyPerformance(user.role) ? { id: MY_PERFORMANCE_TAB, label: 'My Performance' } : null;
+    if (!entry) return items;
+    // Right after the first page of the menu
+    const first = items.findIndex((t) => !t.isSection);
+    return [...items.slice(0, first + 1), entry, ...items.slice(first + 1)];
   }
 
   /** All staff can raise a complaint. Menus that already have the screen keep their own entry. */

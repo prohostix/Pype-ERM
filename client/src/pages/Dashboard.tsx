@@ -22,6 +22,8 @@ import { ModernStudentPortal } from './ModernStudentPortal';
 import { ModernFacultyPortal } from './ModernFacultyPortal';
 import { AIReportBuilder } from '@/components/ai-reports/AIReportBuilder';
 import { accessScreen } from '@/lib/accessPages';
+import { WorkReportPanel, MyPerformancePanel } from '@/components/panels/WorkReportPanel';
+import { WORK_REPORT_TAB, MY_PERFORMANCE_TAB } from '@/lib/workReport';
 import { ComplaintsPanel } from '@/components/panels/ComplaintsPanel';
 import { canRaiseComplaints, COMPLAINT_TABS } from '@/lib/complaints';
 
@@ -115,6 +117,10 @@ export function Dashboard({ onNavigateToTable, useDepartmentDashboard, initialTa
 
   // All staff can raise a complaint, so this comes before the page blocks; the server decides who handles them
   if (initialTab && COMPLAINT_TABS.includes(initialTab) && canRaiseComplaints(user?.role)) return <ComplaintsPanel />;
+
+  // The server decides who may see whose figures
+  if (initialTab === WORK_REPORT_TAB) return <WorkReportPanel />;
+  if (initialTab === MY_PERFORMANCE_TAB) return <MyPerformancePanel />;
 
   // A page added for this person, or one blocked for them, whatever their dashboard
   const accessPage = accessScreen(user, initialTab);

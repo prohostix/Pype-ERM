@@ -1,5 +1,7 @@
 import cron from 'node-cron';
 import prisma from '../lib/prisma.js';
+import { attention } from './workReport.js';
+import { sendPushNotification } from './notification.service.js';
 import { startEscalationCron } from './escalationService.js';
 import { halfDayLeaveType } from '../utils/autoPunchOutLeave.js';
 import { createAbsenceLeave } from '../utils/absenceLeave.js';
@@ -11,7 +13,28 @@ export const startAllCronJobs = () => {
   startEscalationCron();
   startAutoPunchOutCron();
   startAutoAbsentCron();
+  startWorkSummaryCron();
   console.log('✅ All cron jobs started');
+};
+
+/** Monday morning: tell the CEO and General Manager what is waiting */
+const startWorkSummaryCron = () => {
+  cron.schedule('0 8 * * 1', async () => {
+    try {
+      const leaders = await prisma.user.findMany({ where: { role: { in: ['ceo', 'general_manager'] }, status: 'active' }, select: { id: true, organizationId: true } });
+      const byOrg = new Map<string, string[]>();
+      for (const u of leaders) if (u.organizationId) byOrg.set(u.organizationId, [...(byOrg.get(u.organizationId) || []), u.id]);
+      for (const [organizationId, userIds] of byOrg) {
+        const { items } = await attention(organizationId);
+        if (!items.length) continue;
+        const message = items.map((i) => i.text).join('. ');
+        await prisma.notification.createMany({ data: userIds.map((userId) => ({ organizationId, userId, title: 'Weekly work summary', message, type: 'system' as const })) });
+        userIds.forEach((id) => sendPushNotification(id, 'Weekly work summary', message, { type: 'work_report' }).catch(console.error));
+      }
+    } catch (error) {
+      console.error('❌ Work summary cron error:', error);
+    }
+  }, { timezone: 'Asia/Kolkata' });
 };
 
 const startInviteExpiryCron = () => {

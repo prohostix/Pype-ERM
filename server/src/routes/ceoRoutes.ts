@@ -20,6 +20,7 @@ import {
   getPendingInvoicesList,
   getExecutiveOverview,
 } from '../controllers/ceoController.js';
+import { getWorkReport, getWorkReportOverview, getMyWorkReport, getWorkReportPerson, getWorkReportWaiting, getWorkReportInsights, nudgeWorkReport } from '../controllers/workReportController.js';
 import { protect, authorize } from '../middleware/auth.js';
 import { pageAction } from '../access/pageGuard.js';
 
@@ -27,6 +28,15 @@ const router = express.Router();
 
 router.use(protect);
 // router.use(authorize('ceo')); // Removed global restrict to allow specific roles on specific endpoints
+
+// Work report: the controller decides who may see whom
+router.get('/work-report', getWorkReport);
+router.get('/work-report/overview', getWorkReportOverview);
+router.get('/work-report/me', getMyWorkReport);
+router.get('/work-report/waiting', getWorkReportWaiting);
+router.get('/work-report/insights', getWorkReportInsights);
+router.post('/work-report/nudge', nudgeWorkReport);
+router.get('/work-report/person/:id', getWorkReportPerson);
 
 // Metrics routes
 router.get('/overview', authorize('ceo', 'general_manager'), getExecutiveOverview);
