@@ -316,9 +316,13 @@ export const createPayment = asyncHandler(async (req: PageRequest, res: Response
       }
     }
 
-    // Attempt to resolve program fee structure from db
+    // The invoice covers the money received. Only an instalment sets its own amount.
     let invoiceTotal = Number(req.body.amount);
-    let feeDescription = 'Program Admission Fees / Custom Invoice Item';
+    if (!Number.isFinite(invoiceTotal) || invoiceTotal <= 0) {
+      res.status(400).json({ success: false, message: 'Enter the amount received' });
+      return;
+    }
+    let feeDescription = student.program?.name ? `Fee payment for ${student.program.name}` : 'Fee payment';
     let targetScheduleId: string | undefined = undefined;
 
     if (scheduleId) {
@@ -327,26 +331,6 @@ export const createPayment = asyncHandler(async (req: PageRequest, res: Response
         invoiceTotal = schedule.amount;
         feeDescription = schedule.title;
         targetScheduleId = schedule.id;
-      }
-    } else if (student.programId) {
-      let feeStructure = await prisma.feeStructure.findFirst({
-        where: { programId: student.programId, sessionId: student.sessionId || undefined, specialisation: student.specialisation || null }
-      });
-      if (!feeStructure && student.specialisation) {
-        feeStructure = await prisma.feeStructure.findFirst({
-          where: { programId: student.programId, sessionId: student.sessionId || undefined, specialisation: null }
-        });
-      }
-      if (!feeStructure) {
-        feeStructure = await prisma.feeStructure.findFirst({
-          where: { programId: student.programId }
-        });
-      }
-      if (feeStructure) {
-        const base = (feeStructure.registrationFee || 0) + (feeStructure.tuitionFee || 0) + (feeStructure.examFee || 0);
-        const gst = feeStructure.gstPercentage || 0;
-        invoiceTotal = base + Math.round((base * gst) / 100);
-        feeDescription = `Admission Fees for ${student.program?.name || 'Program'}`;
       }
     }
 
