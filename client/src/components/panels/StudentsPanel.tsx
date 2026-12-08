@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { MoreHorizontal, Plus, Edit, Trash2, Mail, Phone, GraduationCap, Upload, Bell, CalendarDays, Calendar, ExternalLink, MessageSquare, Key, Download, User, Users, BookOpen, Building2, FileText, ChevronRight, Search, Eye, TrendingUp, History, CreditCard, CheckSquare, Square, DollarSign, RefreshCw, X, RotateCcw, Filter, ChevronDown, Check, UserCheck, XCircle, AlertCircle, AlertTriangle, CheckCircle2, UserX } from 'lucide-react';
+import { MoreHorizontal, Plus, Edit, Trash2, Mail, Phone, GraduationCap, Upload, Bell, CalendarDays, Calendar, ExternalLink, MessageSquare, Key, Download, User, Users, BookOpen, Building2, FileText, ChevronRight, Search, Eye, TrendingUp, History, CreditCard, CheckSquare, Square, DollarSign, RefreshCw, X, RotateCcw, Filter, ChevronDown, Check, UserCheck, XCircle, AlertCircle, AlertTriangle, CheckCircle2, UserX, IdCard } from 'lucide-react';
 import { StudentProgressTab } from '@/components/panels/StudentProgressTab';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,6 +22,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { uploadFormFile } from '@/lib/uploadFile';
 import { StudentProfilePanel } from './StudentProfilePanel';
+import { StudentIdCard } from './StudentIdCard';
 import { StudentReportDialog } from './StudentReportDialog';
 import { visibleDocTypes } from '@/lib/enrollmentDocs';
 
@@ -432,6 +433,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [viewingProfileStudent, setViewingProfileStudent] = useState<any>(null);
+  const [idCardStudent, setIdCardStudent] = useState<any>(null);
   const [tourProfile, setTourProfile] = useState(false); // play the profile demo on arrival
 
   useEffect(() => {
@@ -4980,6 +4982,7 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
                           {!feesHidden && !salesUser && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenSchedule(student)}><CalendarDays className="w-4 h-4" />Payment schedule</DropdownMenuItem>}
                           {canEdit && !salesUser && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenCredentials(student)}><Key className="w-4 h-4" />Login credentials</DropdownMenuItem>}
                           <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => handleOpenEnrollHistory(student)}><History className="w-4 h-4" />Enrollment history</DropdownMenuItem>
+                          {user?.role !== 'sales_entry' && (student.university || student.program?.university)?.idCardEnabled && <DropdownMenuItem className="rounded-xl cursor-pointer gap-2.5 py-2.5" onClick={() => setIdCardStudent(student)}><IdCard className="w-4 h-4" />ID card</DropdownMenuItem>}
                           {canDelete && (
                             <>
                               <DropdownMenuSeparator />
@@ -5110,6 +5113,16 @@ export function StudentsPanel({ triggerOpen, onOpenChange, isSalesMode, completi
           )}
         </CardContent>
       </Card>
+
+      {/* ID Card Dialog */}
+      <Dialog open={!!idCardStudent} onOpenChange={(open) => { if (!open) setIdCardStudent(null); }}>
+        <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>ID card - {idCardStudent?.name}</DialogTitle>
+          </DialogHeader>
+          {idCardStudent && <StudentIdCard studentId={idCardStudent.id} />}
+        </DialogContent>
+      </Dialog>
 
       {/* Bulk Import Dialog */}
       <Dialog open={bulkDialogOpen} onOpenChange={setBulkDialogOpen}>

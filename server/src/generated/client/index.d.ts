@@ -28451,6 +28451,7 @@ export namespace Prisma {
     status: string | null
     logo: string | null
     isAcademicPartnerOnly: boolean | null
+    idCardEnabled: boolean | null
   }
 
   export type UniversityMaxAggregateOutputType = {
@@ -28465,6 +28466,7 @@ export namespace Prisma {
     status: string | null
     logo: string | null
     isAcademicPartnerOnly: boolean | null
+    idCardEnabled: boolean | null
   }
 
   export type UniversityCountAggregateOutputType = {
@@ -28480,6 +28482,7 @@ export namespace Prisma {
     logo: number
     enrollmentFormConfig: number
     isAcademicPartnerOnly: number
+    idCardEnabled: number
     _all: number
   }
 
@@ -28496,6 +28499,7 @@ export namespace Prisma {
     status?: true
     logo?: true
     isAcademicPartnerOnly?: true
+    idCardEnabled?: true
   }
 
   export type UniversityMaxAggregateInputType = {
@@ -28510,6 +28514,7 @@ export namespace Prisma {
     status?: true
     logo?: true
     isAcademicPartnerOnly?: true
+    idCardEnabled?: true
   }
 
   export type UniversityCountAggregateInputType = {
@@ -28525,6 +28530,7 @@ export namespace Prisma {
     logo?: true
     enrollmentFormConfig?: true
     isAcademicPartnerOnly?: true
+    idCardEnabled?: true
     _all?: true
   }
 
@@ -28613,6 +28619,7 @@ export namespace Prisma {
     logo: string | null
     enrollmentFormConfig: JsonValue | null
     isAcademicPartnerOnly: boolean
+    idCardEnabled: boolean
     _count: UniversityCountAggregateOutputType | null
     _min: UniversityMinAggregateOutputType | null
     _max: UniversityMaxAggregateOutputType | null
@@ -28645,6 +28652,7 @@ export namespace Prisma {
     logo?: boolean
     enrollmentFormConfig?: boolean
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: boolean | University$admissionSessionsArgs<ExtArgs>
     feeStructures?: boolean | University$feeStructuresArgs<ExtArgs>
     programs?: boolean | University$programsArgs<ExtArgs>
@@ -28673,6 +28681,7 @@ export namespace Prisma {
     logo?: boolean
     enrollmentFormConfig?: boolean
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["university"]>
 
@@ -28689,6 +28698,7 @@ export namespace Prisma {
     logo?: boolean
     enrollmentFormConfig?: boolean
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     organization?: boolean | OrganizationDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["university"]>
 
@@ -28705,9 +28715,10 @@ export namespace Prisma {
     logo?: boolean
     enrollmentFormConfig?: boolean
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
   }
 
-  export type UniversityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "subDepartmentId" | "name" | "code" | "address" | "contact" | "country" | "status" | "logo" | "enrollmentFormConfig" | "isAcademicPartnerOnly", ExtArgs["result"]["university"]>
+  export type UniversityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "subDepartmentId" | "name" | "code" | "address" | "contact" | "country" | "status" | "logo" | "enrollmentFormConfig" | "isAcademicPartnerOnly" | "idCardEnabled", ExtArgs["result"]["university"]>
   export type UniversityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     admissionSessions?: boolean | University$admissionSessionsArgs<ExtArgs>
     feeStructures?: boolean | University$feeStructuresArgs<ExtArgs>
@@ -28759,6 +28770,7 @@ export namespace Prisma {
       logo: string | null
       enrollmentFormConfig: Prisma.JsonValue | null
       isAcademicPartnerOnly: boolean
+      idCardEnabled: boolean
     }, ExtArgs["result"]["university"]>
     composites: {}
   }
@@ -29206,6 +29218,7 @@ export namespace Prisma {
     readonly logo: FieldRef<"University", 'String'>
     readonly enrollmentFormConfig: FieldRef<"University", 'Json'>
     readonly isAcademicPartnerOnly: FieldRef<"University", 'Boolean'>
+    readonly idCardEnabled: FieldRef<"University", 'Boolean'>
   }
     
 
@@ -33183,6 +33196,8 @@ export namespace Prisma {
     videoBlockReason: string | null
     videoBlockedAt: Date | null
     videoBlockedBy: string | null
+    idCardNo: string | null
+    idCardIssuedAt: Date | null
     name: string | null
     email: string | null
     phone: string | null
@@ -33233,6 +33248,8 @@ export namespace Prisma {
     videoBlockReason: string | null
     videoBlockedAt: Date | null
     videoBlockedBy: string | null
+    idCardNo: string | null
+    idCardIssuedAt: Date | null
     name: string | null
     email: string | null
     phone: string | null
@@ -33283,6 +33300,8 @@ export namespace Prisma {
     videoBlockReason: number
     videoBlockedAt: number
     videoBlockedBy: number
+    idCardNo: number
+    idCardIssuedAt: number
     name: number
     email: number
     phone: number
@@ -33349,6 +33368,8 @@ export namespace Prisma {
     videoBlockReason?: true
     videoBlockedAt?: true
     videoBlockedBy?: true
+    idCardNo?: true
+    idCardIssuedAt?: true
     name?: true
     email?: true
     phone?: true
@@ -33399,6 +33420,8 @@ export namespace Prisma {
     videoBlockReason?: true
     videoBlockedAt?: true
     videoBlockedBy?: true
+    idCardNo?: true
+    idCardIssuedAt?: true
     name?: true
     email?: true
     phone?: true
@@ -33449,6 +33472,8 @@ export namespace Prisma {
     videoBlockReason?: true
     videoBlockedAt?: true
     videoBlockedBy?: true
+    idCardNo?: true
+    idCardIssuedAt?: true
     name?: true
     email?: true
     phone?: true
@@ -33592,6 +33617,8 @@ export namespace Prisma {
     videoBlockReason: string | null
     videoBlockedAt: Date | null
     videoBlockedBy: string | null
+    idCardNo: string | null
+    idCardIssuedAt: Date | null
     name: string
     email: string
     phone: string
@@ -33667,6 +33694,8 @@ export namespace Prisma {
     videoBlockReason?: boolean
     videoBlockedAt?: boolean
     videoBlockedBy?: boolean
+    idCardNo?: boolean
+    idCardIssuedAt?: boolean
     name?: boolean
     email?: boolean
     phone?: boolean
@@ -33753,6 +33782,8 @@ export namespace Prisma {
     videoBlockReason?: boolean
     videoBlockedAt?: boolean
     videoBlockedBy?: boolean
+    idCardNo?: boolean
+    idCardIssuedAt?: boolean
     name?: boolean
     email?: boolean
     phone?: boolean
@@ -33819,6 +33850,8 @@ export namespace Prisma {
     videoBlockReason?: boolean
     videoBlockedAt?: boolean
     videoBlockedBy?: boolean
+    idCardNo?: boolean
+    idCardIssuedAt?: boolean
     name?: boolean
     email?: boolean
     phone?: boolean
@@ -33885,6 +33918,8 @@ export namespace Prisma {
     videoBlockReason?: boolean
     videoBlockedAt?: boolean
     videoBlockedBy?: boolean
+    idCardNo?: boolean
+    idCardIssuedAt?: boolean
     name?: boolean
     email?: boolean
     phone?: boolean
@@ -33932,7 +33967,7 @@ export namespace Prisma {
     discountReason?: boolean
   }
 
-  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "centerId" | "organizationId" | "enrollmentNo" | "videoBlocked" | "videoBlockReason" | "videoBlockedAt" | "videoBlockedBy" | "name" | "email" | "phone" | "address" | "programId" | "specialisation" | "sessionId" | "status" | "joinDate" | "enrolledAt" | "reregStatus" | "academicBatchId" | "createdAt" | "updatedAt" | "referredBy" | "isPrevious" | "credentials" | "altPhone" | "dob" | "fatherName" | "pinCode" | "documents" | "customFields" | "admissionDate" | "admissionNo" | "branchId" | "caste" | "fatherPhone" | "motherName" | "motherPhone" | "photo" | "religion" | "gender" | "category" | "maritalStatus" | "employmentStatus" | "guardianName" | "familyPhone" | "universityId" | "enrolledBy" | "source" | "academicProgress" | "admissionProgress" | "discountAmount" | "discountReason", ExtArgs["result"]["student"]>
+  export type StudentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "centerId" | "organizationId" | "enrollmentNo" | "videoBlocked" | "videoBlockReason" | "videoBlockedAt" | "videoBlockedBy" | "idCardNo" | "idCardIssuedAt" | "name" | "email" | "phone" | "address" | "programId" | "specialisation" | "sessionId" | "status" | "joinDate" | "enrolledAt" | "reregStatus" | "academicBatchId" | "createdAt" | "updatedAt" | "referredBy" | "isPrevious" | "credentials" | "altPhone" | "dob" | "fatherName" | "pinCode" | "documents" | "customFields" | "admissionDate" | "admissionNo" | "branchId" | "caste" | "fatherPhone" | "motherName" | "motherPhone" | "photo" | "religion" | "gender" | "category" | "maritalStatus" | "employmentStatus" | "guardianName" | "familyPhone" | "universityId" | "enrolledBy" | "source" | "academicProgress" | "admissionProgress" | "discountAmount" | "discountReason", ExtArgs["result"]["student"]>
   export type StudentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     studentBatchTransfers?: boolean | Student$studentBatchTransfersArgs<ExtArgs>
     academicBatch?: boolean | Student$academicBatchArgs<ExtArgs>
@@ -34032,6 +34067,8 @@ export namespace Prisma {
       videoBlockReason: string | null
       videoBlockedAt: Date | null
       videoBlockedBy: string | null
+      idCardNo: string | null
+      idCardIssuedAt: Date | null
       name: string
       email: string
       phone: string
@@ -34537,6 +34574,8 @@ export namespace Prisma {
     readonly videoBlockReason: FieldRef<"Student", 'String'>
     readonly videoBlockedAt: FieldRef<"Student", 'DateTime'>
     readonly videoBlockedBy: FieldRef<"Student", 'String'>
+    readonly idCardNo: FieldRef<"Student", 'String'>
+    readonly idCardIssuedAt: FieldRef<"Student", 'DateTime'>
     readonly name: FieldRef<"Student", 'String'>
     readonly email: FieldRef<"Student", 'String'>
     readonly phone: FieldRef<"Student", 'String'>
@@ -152345,7 +152384,8 @@ export namespace Prisma {
     status: 'status',
     logo: 'logo',
     enrollmentFormConfig: 'enrollmentFormConfig',
-    isAcademicPartnerOnly: 'isAcademicPartnerOnly'
+    isAcademicPartnerOnly: 'isAcademicPartnerOnly',
+    idCardEnabled: 'idCardEnabled'
   };
 
   export type UniversityScalarFieldEnum = (typeof UniversityScalarFieldEnum)[keyof typeof UniversityScalarFieldEnum]
@@ -152411,6 +152451,8 @@ export namespace Prisma {
     videoBlockReason: 'videoBlockReason',
     videoBlockedAt: 'videoBlockedAt',
     videoBlockedBy: 'videoBlockedBy',
+    idCardNo: 'idCardNo',
+    idCardIssuedAt: 'idCardIssuedAt',
     name: 'name',
     email: 'email',
     phone: 'phone',
@@ -156132,6 +156174,7 @@ export namespace Prisma {
     logo?: StringNullableFilter<"University"> | string | null
     enrollmentFormConfig?: JsonNullableFilter<"University">
     isAcademicPartnerOnly?: BoolFilter<"University"> | boolean
+    idCardEnabled?: BoolFilter<"University"> | boolean
     admissionSessions?: AdmissionSessionListRelationFilter
     feeStructures?: FeeStructureListRelationFilter
     programs?: ProgramListRelationFilter
@@ -156159,6 +156202,7 @@ export namespace Prisma {
     logo?: SortOrderInput | SortOrder
     enrollmentFormConfig?: SortOrderInput | SortOrder
     isAcademicPartnerOnly?: SortOrder
+    idCardEnabled?: SortOrder
     admissionSessions?: AdmissionSessionOrderByRelationAggregateInput
     feeStructures?: FeeStructureOrderByRelationAggregateInput
     programs?: ProgramOrderByRelationAggregateInput
@@ -156190,6 +156234,7 @@ export namespace Prisma {
     logo?: StringNullableFilter<"University"> | string | null
     enrollmentFormConfig?: JsonNullableFilter<"University">
     isAcademicPartnerOnly?: BoolFilter<"University"> | boolean
+    idCardEnabled?: BoolFilter<"University"> | boolean
     admissionSessions?: AdmissionSessionListRelationFilter
     feeStructures?: FeeStructureListRelationFilter
     programs?: ProgramListRelationFilter
@@ -156217,6 +156262,7 @@ export namespace Prisma {
     logo?: SortOrderInput | SortOrder
     enrollmentFormConfig?: SortOrderInput | SortOrder
     isAcademicPartnerOnly?: SortOrder
+    idCardEnabled?: SortOrder
     _count?: UniversityCountOrderByAggregateInput
     _max?: UniversityMaxOrderByAggregateInput
     _min?: UniversityMinOrderByAggregateInput
@@ -156238,6 +156284,7 @@ export namespace Prisma {
     logo?: StringNullableWithAggregatesFilter<"University"> | string | null
     enrollmentFormConfig?: JsonNullableWithAggregatesFilter<"University">
     isAcademicPartnerOnly?: BoolWithAggregatesFilter<"University"> | boolean
+    idCardEnabled?: BoolWithAggregatesFilter<"University"> | boolean
   }
 
   export type ProgramWhereInput = {
@@ -156594,6 +156641,8 @@ export namespace Prisma {
     videoBlockReason?: StringNullableFilter<"Student"> | string | null
     videoBlockedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     videoBlockedBy?: StringNullableFilter<"Student"> | string | null
+    idCardNo?: StringNullableFilter<"Student"> | string | null
+    idCardIssuedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     name?: StringFilter<"Student"> | string
     email?: StringFilter<"Student"> | string
     phone?: StringFilter<"Student"> | string
@@ -156679,6 +156728,8 @@ export namespace Prisma {
     videoBlockReason?: SortOrderInput | SortOrder
     videoBlockedAt?: SortOrderInput | SortOrder
     videoBlockedBy?: SortOrderInput | SortOrder
+    idCardNo?: SortOrderInput | SortOrder
+    idCardIssuedAt?: SortOrderInput | SortOrder
     name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -156759,6 +156810,7 @@ export namespace Prisma {
     id?: string
     enrollmentNo?: string
     email?: string
+    organizationId_idCardNo?: StudentOrganizationIdIdCardNoCompoundUniqueInput
     AND?: StudentWhereInput | StudentWhereInput[]
     OR?: StudentWhereInput[]
     NOT?: StudentWhereInput | StudentWhereInput[]
@@ -156768,6 +156820,8 @@ export namespace Prisma {
     videoBlockReason?: StringNullableFilter<"Student"> | string | null
     videoBlockedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     videoBlockedBy?: StringNullableFilter<"Student"> | string | null
+    idCardNo?: StringNullableFilter<"Student"> | string | null
+    idCardIssuedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     name?: StringFilter<"Student"> | string
     phone?: StringFilter<"Student"> | string
     address?: StringFilter<"Student"> | string
@@ -156841,7 +156895,7 @@ export namespace Prisma {
     filterValues?: StudentFilterValueListRelationFilter
     reregistrations?: StudentReregistrationListRelationFilter
     filterHistory?: StudentFilterHistoryListRelationFilter
-  }, "id" | "enrollmentNo" | "email">
+  }, "id" | "enrollmentNo" | "email" | "organizationId_idCardNo">
 
   export type StudentOrderByWithAggregationInput = {
     id?: SortOrder
@@ -156852,6 +156906,8 @@ export namespace Prisma {
     videoBlockReason?: SortOrderInput | SortOrder
     videoBlockedAt?: SortOrderInput | SortOrder
     videoBlockedBy?: SortOrderInput | SortOrder
+    idCardNo?: SortOrderInput | SortOrder
+    idCardIssuedAt?: SortOrderInput | SortOrder
     name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -156916,6 +156972,8 @@ export namespace Prisma {
     videoBlockReason?: StringNullableWithAggregatesFilter<"Student"> | string | null
     videoBlockedAt?: DateTimeNullableWithAggregatesFilter<"Student"> | Date | string | null
     videoBlockedBy?: StringNullableWithAggregatesFilter<"Student"> | string | null
+    idCardNo?: StringNullableWithAggregatesFilter<"Student"> | string | null
+    idCardIssuedAt?: DateTimeNullableWithAggregatesFilter<"Student"> | Date | string | null
     name?: StringWithAggregatesFilter<"Student"> | string
     email?: StringWithAggregatesFilter<"Student"> | string
     phone?: StringWithAggregatesFilter<"Student"> | string
@@ -168243,6 +168301,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -168270,6 +168329,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -168295,6 +168355,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -168322,6 +168383,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -168348,6 +168410,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
   }
 
   export type UniversityUpdateManyMutationInput = {
@@ -168362,6 +168425,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UniversityUncheckedUpdateManyInput = {
@@ -168377,6 +168441,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type ProgramCreateInput = {
@@ -168791,6 +168856,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -168868,6 +168935,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -168941,6 +169010,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -169018,6 +169089,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -169093,6 +169166,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -169147,6 +169222,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -169195,6 +169272,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -181420,6 +181499,7 @@ export namespace Prisma {
     logo?: SortOrder
     enrollmentFormConfig?: SortOrder
     isAcademicPartnerOnly?: SortOrder
+    idCardEnabled?: SortOrder
   }
 
   export type UniversityMaxOrderByAggregateInput = {
@@ -181434,6 +181514,7 @@ export namespace Prisma {
     status?: SortOrder
     logo?: SortOrder
     isAcademicPartnerOnly?: SortOrder
+    idCardEnabled?: SortOrder
   }
 
   export type UniversityMinOrderByAggregateInput = {
@@ -181448,6 +181529,7 @@ export namespace Prisma {
     status?: SortOrder
     logo?: SortOrder
     isAcademicPartnerOnly?: SortOrder
+    idCardEnabled?: SortOrder
   }
 
   export type EnumCourseTypeFilter<$PrismaModel = never> = {
@@ -181682,6 +181764,11 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type StudentOrganizationIdIdCardNoCompoundUniqueInput = {
+    organizationId: string
+    idCardNo: string
+  }
+
   export type StudentCountOrderByAggregateInput = {
     id?: SortOrder
     centerId?: SortOrder
@@ -181691,6 +181778,8 @@ export namespace Prisma {
     videoBlockReason?: SortOrder
     videoBlockedAt?: SortOrder
     videoBlockedBy?: SortOrder
+    idCardNo?: SortOrder
+    idCardIssuedAt?: SortOrder
     name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -181751,6 +181840,8 @@ export namespace Prisma {
     videoBlockReason?: SortOrder
     videoBlockedAt?: SortOrder
     videoBlockedBy?: SortOrder
+    idCardNo?: SortOrder
+    idCardIssuedAt?: SortOrder
     name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -181801,6 +181892,8 @@ export namespace Prisma {
     videoBlockReason?: SortOrder
     videoBlockedAt?: SortOrder
     videoBlockedBy?: SortOrder
+    idCardNo?: SortOrder
+    idCardIssuedAt?: SortOrder
     name?: SortOrder
     email?: SortOrder
     phone?: SortOrder
@@ -208022,6 +208115,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -208097,6 +208192,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -208497,6 +208594,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -208522,6 +208620,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -211769,6 +211868,8 @@ export namespace Prisma {
     videoBlockReason?: StringNullableFilter<"Student"> | string | null
     videoBlockedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     videoBlockedBy?: StringNullableFilter<"Student"> | string | null
+    idCardNo?: StringNullableFilter<"Student"> | string | null
+    idCardIssuedAt?: DateTimeNullableFilter<"Student"> | Date | string | null
     name?: StringFilter<"Student"> | string
     email?: StringFilter<"Student"> | string
     phone?: StringFilter<"Student"> | string
@@ -212071,6 +212172,7 @@ export namespace Prisma {
     logo?: StringNullableFilter<"University"> | string | null
     enrollmentFormConfig?: JsonNullableFilter<"University">
     isAcademicPartnerOnly?: BoolFilter<"University"> | boolean
+    idCardEnabled?: BoolFilter<"University"> | boolean
   }
 
   export type UniversityAuthFeeUpsertWithWhereUniqueWithoutOrganizationInput = {
@@ -218817,6 +218919,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -218893,6 +218997,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -218970,6 +219076,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -219046,6 +219154,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -219128,6 +219238,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -219204,6 +219316,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -220952,6 +221066,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -220978,6 +221093,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -222739,6 +222855,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -222815,6 +222933,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -223912,6 +224032,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -223938,6 +224059,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -228255,6 +228377,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -228331,6 +228455,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -230036,6 +230162,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     students?: StudentCreateNestedManyWithoutUniversityInput
@@ -230062,6 +230189,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     students?: StudentUncheckedCreateNestedManyWithoutUniversityInput
@@ -230182,6 +230310,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -230258,6 +230388,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -230755,6 +230887,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     students?: StudentUpdateManyWithoutUniversityNestedInput
@@ -230781,6 +230914,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     students?: StudentUncheckedUpdateManyWithoutUniversityNestedInput
@@ -231276,6 +231410,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -231351,6 +231487,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -232836,6 +232974,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -232862,6 +233001,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -235829,6 +235969,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -235855,6 +235996,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -237640,6 +237782,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -237666,6 +237809,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -238244,6 +238388,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -238320,6 +238466,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -238809,6 +238957,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -238885,6 +239035,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -251811,6 +251963,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -251887,6 +252041,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -252268,6 +252424,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -252294,6 +252451,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -254060,6 +254218,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -254086,6 +254245,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -258699,6 +258859,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
     students?: StudentCreateNestedManyWithoutUniversityInput
@@ -258725,6 +258886,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
     students?: StudentUncheckedCreateNestedManyWithoutUniversityInput
@@ -258955,6 +259117,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -259031,6 +259195,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -260053,6 +260219,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
     students?: StudentUpdateManyWithoutUniversityNestedInput
@@ -260079,6 +260246,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
     students?: StudentUncheckedUpdateManyWithoutUniversityNestedInput
@@ -261688,6 +261856,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -261764,6 +261934,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -263803,6 +263975,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -263879,6 +264053,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -278292,6 +278468,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -278368,6 +278546,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -279017,6 +279197,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -279093,6 +279275,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -292497,6 +292681,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -292523,6 +292708,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -293033,6 +293219,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -293059,6 +293246,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -293645,6 +293833,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
     students?: StudentCreateNestedManyWithoutUniversityInput
@@ -293671,6 +293860,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
     students?: StudentUncheckedCreateNestedManyWithoutUniversityInput
@@ -294297,6 +294487,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
     students?: StudentUpdateManyWithoutUniversityNestedInput
@@ -294323,6 +294514,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
     students?: StudentUncheckedUpdateManyWithoutUniversityNestedInput
@@ -294555,6 +294747,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -294631,6 +294825,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -294713,6 +294909,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -294739,6 +294936,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -294993,6 +295191,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -295069,6 +295269,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -295157,6 +295359,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -295183,6 +295386,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -298489,6 +298693,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -298565,6 +298771,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -298904,6 +299112,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -298980,6 +299190,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -299551,6 +299763,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -299627,6 +299841,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -300232,6 +300448,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -300308,6 +300526,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -301521,6 +301741,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -301597,6 +301819,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -301679,6 +301903,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureCreateNestedManyWithoutUniversityInput
     programs?: ProgramCreateNestedManyWithoutUniversityInput
@@ -301705,6 +301930,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
     admissionSessions?: AdmissionSessionUncheckedCreateNestedManyWithoutUniversityInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutUniversityInput
     programs?: ProgramUncheckedCreateNestedManyWithoutUniversityInput
@@ -301959,6 +302185,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -302035,6 +302263,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -302123,6 +302353,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -302149,6 +302380,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -302909,6 +303141,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -302985,6 +303219,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -303324,6 +303560,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -303400,6 +303638,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -304221,6 +304461,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -304297,6 +304539,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -304604,6 +304848,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -304680,6 +304926,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -311803,6 +312051,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -311879,6 +312129,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -312000,6 +312252,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -312076,6 +312330,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -312148,6 +312404,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -312224,6 +312482,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -312572,6 +312832,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -312648,6 +312910,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -313039,6 +313303,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -313115,6 +313381,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -313497,6 +313765,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -313573,6 +313843,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -313907,6 +314179,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -313983,6 +314257,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -314372,6 +314648,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -314448,6 +314726,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -314847,6 +315127,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -314923,6 +315205,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -315277,6 +315561,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -315353,6 +315639,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -317542,6 +317830,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -317618,6 +317908,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -318072,6 +318364,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -318148,6 +318442,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -318653,6 +318949,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -318729,6 +319027,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -321075,6 +321375,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -321151,6 +321453,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -321503,6 +321807,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -321579,6 +321885,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -326156,6 +326464,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -326232,6 +326542,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -326376,6 +326688,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -326452,6 +326766,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -326592,6 +326908,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -326668,6 +326986,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -326756,6 +327076,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -326832,6 +327154,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -328850,6 +329174,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     phone: string
     address: string
@@ -328926,6 +329252,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -329014,6 +329342,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -329090,6 +329420,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -330051,6 +330383,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -330213,6 +330547,7 @@ export namespace Prisma {
     logo?: string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: boolean
+    idCardEnabled?: boolean
   }
 
   export type UniversityAuthFeeCreateManyOrganizationInput = {
@@ -333326,6 +333661,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -333401,6 +333738,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -333475,6 +333814,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -333889,6 +334230,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -333914,6 +334256,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -333939,6 +334282,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type UniversityAuthFeeUpdateWithoutOrganizationInput = {
@@ -337790,6 +338134,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -337845,6 +338191,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -342102,6 +342450,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -342178,6 +342528,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -342252,6 +342604,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -342305,6 +342659,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -342381,6 +342737,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -342455,6 +342813,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -344285,6 +344645,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -344617,6 +344979,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -344693,6 +345057,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -344767,6 +345133,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -345575,6 +345943,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -346071,6 +346441,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -346147,6 +346519,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -346221,6 +346595,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -346589,6 +346965,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -347166,6 +347544,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -347241,6 +347621,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -347315,6 +347697,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -347852,6 +348236,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -347878,6 +348263,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -347903,6 +348289,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type StudentBatchTransferCreateManyStudentInput = {
@@ -349204,6 +349591,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -349370,6 +349759,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -349446,6 +349837,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -349520,6 +349913,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -349901,6 +350296,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -349927,6 +350323,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -349952,6 +350349,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type BiometricDeviceUpdateWithoutBranchInput = {
@@ -350639,6 +351037,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUpdateManyWithoutUniversityNestedInput
@@ -350665,6 +351064,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
     admissionSessions?: AdmissionSessionUncheckedUpdateManyWithoutUniversityNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutUniversityNestedInput
     programs?: ProgramUncheckedUpdateManyWithoutUniversityNestedInput
@@ -350690,6 +351090,7 @@ export namespace Prisma {
     logo?: NullableStringFieldUpdateOperationsInput | string | null
     enrollmentFormConfig?: NullableJsonNullValueInput | InputJsonValue
     isAcademicPartnerOnly?: BoolFieldUpdateOperationsInput | boolean
+    idCardEnabled?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type DesignationCreateManyParentDesignationInput = {
@@ -351134,6 +351535,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -351465,6 +351868,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -351541,6 +351946,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -351615,6 +352022,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -353613,6 +354022,8 @@ export namespace Prisma {
     videoBlockReason?: string | null
     videoBlockedAt?: Date | string | null
     videoBlockedBy?: string | null
+    idCardNo?: string | null
+    idCardIssuedAt?: Date | string | null
     name: string
     email: string
     phone: string
@@ -353806,6 +354217,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
     address?: StringFieldUpdateOperationsInput | string
@@ -353882,6 +354295,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -353956,6 +354371,8 @@ export namespace Prisma {
     videoBlockReason?: NullableStringFieldUpdateOperationsInput | string | null
     videoBlockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     videoBlockedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardNo?: NullableStringFieldUpdateOperationsInput | string | null
+    idCardIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string

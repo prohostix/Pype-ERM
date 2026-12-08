@@ -388,6 +388,7 @@ model University {
   logo                  String?
   enrollmentFormConfig  Json?                  @default("{}")
   isAcademicPartnerOnly Boolean                @default(false)
+  idCardEnabled         Boolean                @default(false)
   admissionSessions     AdmissionSession[]
   feeStructures         FeeStructure[]
   programs              Program[]
@@ -497,6 +498,9 @@ model Student {
   videoBlockReason      String?
   videoBlockedAt        DateTime?
   videoBlockedBy        String?
+  // Issued the first time the ID card is opened
+  idCardNo              String?
+  idCardIssuedAt        DateTime?
   name                  String
   email                 String                      @unique
   phone                 String
@@ -571,6 +575,7 @@ model Student {
   reregistrations       StudentReregistration[]
   filterHistory         StudentFilterHistory[]
 
+  @@unique([organizationId, idCardNo])
   @@index([organizationId, status])
   @@index([centerId])
   @@index([branchId])

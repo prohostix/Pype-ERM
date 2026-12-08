@@ -270,7 +270,8 @@ exports.Prisma.UniversityScalarFieldEnum = {
   status: 'status',
   logo: 'logo',
   enrollmentFormConfig: 'enrollmentFormConfig',
-  isAcademicPartnerOnly: 'isAcademicPartnerOnly'
+  isAcademicPartnerOnly: 'isAcademicPartnerOnly',
+  idCardEnabled: 'idCardEnabled'
 };
 
 exports.Prisma.ProgramScalarFieldEnum = {
@@ -327,6 +328,8 @@ exports.Prisma.StudentScalarFieldEnum = {
   videoBlockReason: 'videoBlockReason',
   videoBlockedAt: 'videoBlockedAt',
   videoBlockedBy: 'videoBlockedBy',
+  idCardNo: 'idCardNo',
+  idCardIssuedAt: 'idCardIssuedAt',
   name: 'name',
   email: 'email',
   phone: 'phone',

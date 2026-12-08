@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/useAuth';
@@ -27,6 +28,7 @@ interface University {
   allowedBranchIds: Branch[];
   enrollmentFormConfig?: any;
   isAcademicPartnerOnly?: boolean;
+  idCardEnabled?: boolean;
 }
 
 export function UniversitiesPanel() {
@@ -45,7 +47,7 @@ export function UniversitiesPanel() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({
-    name: '', code: '', address: '', contact: '', country: '', status: 'active', logo: '',
+    name: '', code: '', address: '', contact: '', country: '', status: 'active', logo: '', idCardEnabled: false,
     enrollmentFormConfig: {
       requiredFields: ['email', 'dob', 'address', 'pinCode', 'fatherName', 'photo'] as string[],
       requiredDocuments: ['Aadhaar Card', 'SSLC Certificate', 'Plus Two Certificate'] as string[],
@@ -172,6 +174,7 @@ export function UniversitiesPanel() {
       country: u.country || '',
       status: u.status,
       logo: u.logo || '',
+      idCardEnabled: !!u.idCardEnabled,
       enrollmentFormConfig: {
         requiredFields: conf.requiredFields || defaultConf.requiredFields,
         requiredDocuments: conf.requiredDocuments || defaultConf.requiredDocuments,
@@ -204,7 +207,7 @@ export function UniversitiesPanel() {
     setAddingCountry(false);
     setNewCountry('');
     setFormData({
-      name: '', code: '', address: '', contact: '', country: '', status: 'active', logo: '',
+      name: '', code: '', address: '', contact: '', country: '', status: 'active', logo: '', idCardEnabled: false,
       enrollmentFormConfig: {
         requiredFields: ['email', 'dob', 'address', 'pinCode', 'fatherName', 'photo'],
         requiredDocuments: ['Aadhaar Card', 'SSLC Certificate', 'Plus Two Certificate'],
@@ -356,6 +359,13 @@ export function UniversitiesPanel() {
                     <SelectItem value="inactive">Inactive</SelectItem>
                   </SelectContent>
                 </Select>
+              </div>
+              <div className="flex items-center justify-between gap-4 rounded-2xl border p-4">
+                <div>
+                  <Label htmlFor="idCardEnabled" className="font-semibold">Generate student ID cards</Label>
+                  <p className="text-xs text-muted-foreground mt-0.5">Students with a photo get a downloadable ID card.</p>
+                </div>
+                <Switch id="idCardEnabled" checked={formData.idCardEnabled} onCheckedChange={(idCardEnabled) => setFormData(prev => ({ ...prev, idCardEnabled }))} />
               </div>
 
               </div>

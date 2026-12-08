@@ -39,6 +39,7 @@ import { getPortalAccessList, sendPortalCredentials } from '../controllers/stude
 import { forOverseers } from '../access/collectionsOverseer.js';
 import { studentAction, studentContext, studentNotify, studentRead, studentUpdate, type StudentRequest, enrollmentNumberUpdate } from '../access/studentGuard.js';
 import { pageAction } from '../access/pageGuard.js';
+import { getStudentIdCard } from '../controllers/studentIdCardController.js';
 
 const router = express.Router();
 const noEntryList = (req: AuthRequest, res: express.Response, next: express.NextFunction) => {
@@ -99,6 +100,7 @@ router.get('/:id/video-unlock', authorize('org_admin', 'superadmin'), getStudent
 router.put('/:id/video-unlock', authorize('org_admin', 'superadmin'), unlockStudentNextVideo);
 router.put('/:id/approve', authorize('finance_admin', 'finance_sub_admin', 'ops_admin'), approveStudent);
 router.get('/:id/enrollments', studentRead, getStudentEnrollments);
+router.get('/:id/id-card', noEntryList, studentRead, getStudentIdCard);
 const REMARK_ROLES = ['org_admin', 'superadmin', 'ceo', 'general_manager', 'branch_manager', 'center_admin', 'sales_admin', 'sales_sub_admin', 'ops_admin', 'ops_sub_admin', 'finance_admin', 'finance_sub_admin', 'hr_admin', 'hr_sub_admin', 'employee'];
 router.get('/:id/communications', authorize(...REMARK_ROLES), studentRead, getStudentCommunications);
 router.route('/:id/remarks').get(authorize(...REMARK_ROLES), studentRead, getStudentRemarks).post(studentAction('edit', REMARK_ROLES), addStudentRemark);

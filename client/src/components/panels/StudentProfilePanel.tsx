@@ -24,6 +24,7 @@ import {
   StickyNote,
   Hash,
   Calendar
+  , IdCard
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -36,6 +37,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
+import { StudentIdCard } from '@/components/panels/StudentIdCard';
 import { StudentProgressTab } from '@/components/panels/StudentProgressTab';
 import { StudentFeesTab, StudentCommunicationTab, StudentRemarksTab, StudentCustomFilters } from '@/components/panels/StudentProfileTabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -316,6 +318,11 @@ export function StudentProfilePanel({ student: initialStudent, onBack, autoTour 
                   <TabsTrigger data-tour="tab-university" value="university" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                     <Building2 className="w-4 h-4" /> University
                   </TabsTrigger>
+                  {(student.university || student.program?.university)?.idCardEnabled && (
+                    <TabsTrigger value="idcard" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
+                      <IdCard className="w-4 h-4" /> ID Card
+                    </TabsTrigger>
+                  )}
                   {!salesUser && (
                     <TabsTrigger data-tour="tab-portal" value="portal" className="flex-none lg:w-full justify-start gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-[#f4f6f3] data-[state=active]:bg-[#0b1d14] data-[state=active]:text-white data-[state=active]:shadow-none whitespace-nowrap">
                       <KeyRound className="w-4 h-4" /> Portal access
@@ -382,6 +389,10 @@ export function StudentProfilePanel({ student: initialStudent, onBack, autoTour 
                     <Field label="Admission Date" value={fmt(joined)} />
                     <Field label="Enrolled At" value={fmt(student.enrolledAt, 'dd MMM yyyy, hh:mm a')} />
                   </Section>
+                </TabsContent>
+
+                <TabsContent value="idcard" className="mt-0">
+                  <StudentIdCard studentId={student.id} />
                 </TabsContent>
 
                 {/* Fees Tab */}

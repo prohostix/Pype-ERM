@@ -152,7 +152,7 @@ export const getStudents = asyncHandler(async (req: StudentRequest, res: Respons
       // Only what the screens show: never the whole account, which holds the password hash
       enrolledByUser: { select: { id: true, name: true, email: true, role: true, branchId: true } },
       enrollments: { include: { payment: true } },
-      program: { include: { feeStructures: true } },
+      program: { include: { feeStructures: true, university: { select: { idCardEnabled: true } } } },
       center: true,
       university: { include: { feeStructures: true } },
       session: true,
@@ -229,7 +229,7 @@ export const getStudent = asyncHandler(async (req: StudentRequest, res: Response
 
   const student = await prisma.student.findFirst({
     where: whereClause,
-    include: { enrollments: { include: { payment: true } }, program: { include: { feeStructures: true } }, center: true, university: { include: { feeStructures: true } }, session: true, branch: true, paymentSchedules: { orderBy: { dueDate: 'asc' } }, invoices: { include: { payments: true }, orderBy: { createdAt: 'asc' } } }
+    include: { enrollments: { include: { payment: true } }, program: { include: { feeStructures: true, university: { select: { idCardEnabled: true } } } }, center: true, university: { include: { feeStructures: true } }, session: true, branch: true, paymentSchedules: { orderBy: { dueDate: 'asc' } }, invoices: { include: { payments: true }, orderBy: { createdAt: 'asc' } } }
   });
   if (!student) {
     res.status(404).json({ success: false, message: 'Student not found' });
