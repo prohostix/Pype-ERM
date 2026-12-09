@@ -58,7 +58,7 @@ export async function studentFeeRows(ctx: AccessContext, _range: { from: Date; t
       invoices: { select: { invoiceNo: true, notes: true, status: true, total: true, amount: true, dueDate: true, scheduleId: true, payments: { select: { amount: true } } } },
       enrollments: {
         where: { status: { notIn: ['rejected', 'ops_rejected', 'cancelled'] } },
-        select: { initialPaymentAmount: true },
+        select: { initialPaymentAmount: true, specialisation: true },
         orderBy: { createdAt: 'desc' },
         take: 1,
       },
@@ -92,7 +92,8 @@ export async function studentFeeRows(ctx: AccessContext, _range: { from: Date; t
 
     // Total
     const scheduled = schedules.reduce((t, p) => t + num(p.amount), 0);
-    const structure = pickStructureTotal(s);
+    // A student saved without a specialisation uses the one on their enrollment
+    const structure = pickStructureTotal({ ...s, specialisation: s.specialisation || s.enrollments?.[0]?.specialisation || null });
     const invoiced = billedInvoices.filter((inv) => !inv.scheduleId).reduce((t, inv) => t + num(inv.total ?? inv.amount), 0);
     const feeKnown = structure !== null || scheduled > 0 || invoiced > 0;
     const gross = Math.max(scheduled, structure ?? 0, invoiced);

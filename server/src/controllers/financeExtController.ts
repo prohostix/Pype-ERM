@@ -842,6 +842,7 @@ export const getStudentPaymentsLog = asyncHandler(async (req: PageRequest, res: 
         select: {
           paymentPlan: true,
           initialPaymentAmount: true,
+          specialisation: true,
           program: {
             select: {
               name: true,
@@ -902,7 +903,8 @@ export const getStudentPaymentsLog = asyncHandler(async (req: PageRequest, res: 
     let breakdown: any[] = [];
     
     // Program structures narrowed by university, session and specialisation (see pickFeeStructure)
-    const feeSt: any = pickFeeStructure(student) || undefined;
+    // A student saved without a specialisation uses the one on their enrollment
+    const feeSt: any = pickFeeStructure({ ...student, specialisation: student.specialisation || enrollment?.specialisation || null }) || undefined;
     
     if (feeSt) {
       let baseTotal = (feeSt.registrationFee || 0) + (feeSt.tuitionFee || 0) + (feeSt.examFee || 0);
