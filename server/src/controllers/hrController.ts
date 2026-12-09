@@ -369,11 +369,22 @@ export const hrApproveLeave = asyncHandler(async (req: PageRequest, res: Respons
   if (!currentLeave) return res.status(404).json({ success: false, message: 'Not found' });
   if (refuseOwnRecord(req, res, currentLeave.employeeId, 'leave')) return;
 
-  // A branch manager can only decide leaves of employees in their own branch.
+  // A branch manager can decide leaves of employees in their own branch, and of the people they manage
+  // (reporting manager, department or sub-department manager), even when no branch is set.
   if (req.user.role === 'branch_manager') {
-    const emp = await prisma.user.findUnique({ where: { id: currentLeave.employeeId }, select: { branchId: true, organizationId: true } });
-    if (!req.user.branchId || !emp || emp.organizationId !== req.user.organizationId || emp.branchId !== req.user.branchId) {
-      return res.status(403).json({ success: false, message: 'You can only approve leave requests from your own branch.' });
+    const emp = await prisma.user.findUnique({
+      where: { id: currentLeave.employeeId },
+      select: {
+        branchId: true, organizationId: true, reportingTo: true,
+        department: { select: { managerId: true } }, subDepartment: { select: { managerId: true } },
+      },
+    });
+    const inOwnBranch = !!req.user.branchId && emp?.branchId === req.user.branchId;
+    const managesThem = emp?.reportingTo === req.user.id
+      || emp?.department?.managerId === req.user.id
+      || emp?.subDepartment?.managerId === req.user.id;
+    if (!emp || emp.organizationId !== req.user.organizationId || !(inOwnBranch || managesThem)) {
+      return res.status(403).json({ success: false, message: 'You can only approve leave requests from your own branch or your team.' });
     }
   }
 
