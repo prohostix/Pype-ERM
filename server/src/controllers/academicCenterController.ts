@@ -24,6 +24,8 @@ export interface AcademicCenterAccessConfig {
 export interface ProgramAccessConfig {
   dailyClassLimitEnabled: boolean;
   dailyClassLimit: number;
+  weeklyClassLimitEnabled: boolean;
+  weeklyClassLimit: number;
   unlockGapEnabled: boolean;
   unlockGapDays: number;
   feeLocking: {
@@ -38,6 +40,8 @@ export interface ProgramAccessConfig {
 export const DEFAULT_PROGRAM_ACCESS_CONFIG: ProgramAccessConfig = {
   dailyClassLimitEnabled: false,
   dailyClassLimit: 2,
+  weeklyClassLimitEnabled: false,
+  weeklyClassLimit: 5,
   unlockGapEnabled: false,
   unlockGapDays: 1,
   feeLocking: {
@@ -71,6 +75,8 @@ function sanitizeProgramAccessConfig(config: any): ProgramAccessConfig {
   return {
     dailyClassLimitEnabled: config?.dailyClassLimitEnabled === true,
     dailyClassLimit: clampInt(config?.dailyClassLimit, 1, 50, defaults.dailyClassLimit),
+    weeklyClassLimitEnabled: config?.weeklyClassLimitEnabled === true,
+    weeklyClassLimit: clampInt(config?.weeklyClassLimit, 1, 200, defaults.weeklyClassLimit),
     unlockGapEnabled: config?.unlockGapEnabled === true,
     unlockGapDays: clampInt(config?.unlockGapDays, 1, 365, defaults.unlockGapDays),
     feeLocking: {

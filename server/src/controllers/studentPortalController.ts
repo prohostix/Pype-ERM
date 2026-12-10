@@ -7,6 +7,9 @@ import {
   computeVideoProgress,
   evaluateFeeLock,
   getDailyLimit,
+  getWeeklyLimit,
+  getStartOfIstWeek,
+  isWeeklyQuotaFree,
   getResumePosition,
   getStartOfIstDay,
   isDailyQuotaFree,
@@ -15,7 +18,8 @@ import {
   rankVideoLessons,
   youtubeThumbnail,
 } from '../utils/videoAccess.js';
-import { getOnlineClassesForRanking, loadGapStatuses, gapMessage, getUnlockGapDays, computeGapStatuses, orderedVideoIds } from '../utils/videoGap.js';
+import { getOnlineClassesForRanking, loadGapStatuses, getUnlockGapDays, computeGapStatuses, orderedVideoIds } from '../utils/videoGap.js';
+import { evaluatePacing } from '../utils/videoPacing.js';
 
 // Helper: get the Student record linked to the logged-in user (via email or direct ID)
 async function getLinkedStudent(userId: string) {
@@ -127,6 +131,19 @@ async function getTodayOnlineVideoLogs(studentId: string) {
   return logs.filter(log => !isDailyQuotaFree(log));
 }
 
+// Videos that use up this week's quota (Monday 12:00 AM IST on). Replays of videos finished in an earlier week are left out.
+async function getWeekOnlineVideoLogs(studentId: string) {
+  const logs = await prisma.studentVideoLog.findMany({
+    where: {
+      studentId,
+      lastWatchedAt: { gte: getStartOfIstWeek() },
+      watchDuration: { gt: 0 },
+      moduleLesson: ONLINE_LESSON_FILTER
+    }
+  });
+  return logs.filter(log => !isWeeklyQuotaFree(log));
+}
+
 // For logs with no completedAt: save the earlier watch date before a replay moves lastWatchedAt.
 function keepFirstWatchedDate(log: any) {
   return !log.completedAt && isDailyQuotaFree(log) ? { completedAt: log.lastWatchedAt } : {};
@@ -154,10 +171,6 @@ function getStudentFeeRecords(student: any) {
 function getVideoBlockMessage(student: any) {
   const reason = typeof student.videoBlockReason === 'string' ? student.videoBlockReason.trim() : '';
   return `Your access to video lectures has been blocked by the administration.${reason ? ` Reason: ${reason}.` : ''} Please contact the office.`;
-}
-
-function getDailyLimitMessage(limit: number, watchedCount: number) {
-  return `Daily viewing limit of ${limit} classes reached for today (${watchedCount}/${limit} watched). New classes unlock tomorrow at 12:00 AM.`;
 }
 
 // Helper: check access to a lesson before recording a view or watch time.
@@ -209,29 +222,24 @@ async function checkLessonAccessForStudent(student: any, moduleLessonId: string)
     }
   }
 
-  // The gap is checked before the daily limit so the student sees the date it actually opens.
+  // Unlock gap, daily limit and weekly limit are judged together; the student sees the one that opens last.
   const gap = await loadGapStatuses(student, activeConfig);
-  const gapStatus = gap?.statuses.get(moduleLessonId);
-  if (gap && gapStatus?.locked) {
-    return { allowed: false, status: 403, reason: 'unlock_gap', message: gapMessage(gapStatus, gap.gapDays) };
-  }
-
   const dailyLimit = getDailyLimit(activeConfig);
-  if (dailyLimit !== null) {
-    const log = await prisma.studentVideoLog.findUnique({
-      where: { studentId_moduleLessonId: { studentId: student.id, moduleLessonId } }
+  const weeklyLimit = getWeeklyLimit(activeConfig);
+  if (gap || dailyLimit !== null || weeklyLimit !== null) {
+    const [log, dailyLogs, weeklyLogs] = await Promise.all([
+      prisma.studentVideoLog.findUnique({ where: { studentId_moduleLessonId: { studentId: student.id, moduleLessonId } } }),
+      dailyLimit !== null ? getTodayOnlineVideoLogs(student.id) : [],
+      weeklyLimit !== null ? getWeekOnlineVideoLogs(student.id) : []
+    ]);
+    const dailyIds = new Set(dailyLogs.map(l => l.moduleLessonId));
+    const weeklyIds = new Set(weeklyLogs.map(l => l.moduleLessonId));
+    const lock = evaluatePacing({
+      gapStatus: gap?.statuses.get(moduleLessonId), gapDays: gap?.gapDays ?? null,
+      dailyLimit, dailyCount: dailyIds.size, dailyExempt: dailyIds.has(moduleLessonId) || isDailyQuotaFree(log),
+      weeklyLimit, weeklyCount: weeklyIds.size, weeklyExempt: weeklyIds.has(moduleLessonId) || isWeeklyQuotaFree(log)
     });
-    if (isDailyQuotaFree(log)) return { allowed: true };
-
-    const watchedTodayIds = new Set((await getTodayOnlineVideoLogs(student.id)).map(l => l.moduleLessonId));
-    if (!watchedTodayIds.has(moduleLessonId) && watchedTodayIds.size >= dailyLimit) {
-      return {
-        allowed: false,
-        status: 403,
-        reason: 'daily_limit',
-        message: getDailyLimitMessage(dailyLimit, watchedTodayIds.size)
-      };
-    }
+    if (lock) return { allowed: false, status: 403, reason: lock.reason, message: lock.message };
   }
 
   return { allowed: true };
@@ -358,7 +366,7 @@ export const getStudentClasses = asyncHandler(async (req: AuthRequest, res: Resp
   });
 
   // 3. Fetch program access rules, video logs and fee records
-  const [org, allVideoLogs, todayVideoLogs, [studentInvoices, studentSchedules, studentFeeStructures]] = await Promise.all([
+  const [org, allVideoLogs, todayVideoLogs, weekVideoLogs, [studentInvoices, studentSchedules, studentFeeStructures]] = await Promise.all([
     prisma.organization.findUnique({
       where: { id: student.organizationId },
       select: { metadata: true }
@@ -367,18 +375,21 @@ export const getStudentClasses = asyncHandler(async (req: AuthRequest, res: Resp
       where: { studentId: student.id }
     }),
     getTodayOnlineVideoLogs(student.id),
+    getWeekOnlineVideoLogs(student.id),
     getStudentFeeRecords(student)
   ]);
 
   const programAccessConfig = (org?.metadata as any)?.programAccessConfigs?.[student.programId];
   const watchedLessonsToday = new Set(todayVideoLogs.map(l => l.moduleLessonId));
   const watchedCountToday = watchedLessonsToday.size;
+  const watchedLessonsWeek = new Set(weekVideoLogs.map(l => l.moduleLessonId));
+  const watchedCountWeek = watchedLessonsWeek.size;
   const feeStatus = evaluateFeeLock(programAccessConfig, studentInvoices, studentSchedules, studentFeeStructures, student, new Date(), await getOrgCurrencyCode(student.organizationId));
   const videoRank = rankVideoLessons(onlineClasses);
   const isBeyondFeeQuota = (lessonId: string) =>
     feeStatus.videoQuota !== null && (videoRank.get(lessonId) ?? Infinity) >= feeStatus.videoQuota;
   const dailyLimit = getDailyLimit(programAccessConfig);
-  const isDailyLimitReached = dailyLimit !== null && watchedCountToday >= dailyLimit;
+  const weeklyLimit = getWeeklyLimit(programAccessConfig);
   const gapDays = getUnlockGapDays(programAccessConfig);
   const gapStatuses = gapDays === null ? null : computeGapStatuses(orderedVideoIds(onlineClasses), new Map(allVideoLogs.map(l => [l.moduleLessonId, l])), gapDays);
 
@@ -442,6 +453,7 @@ export const getStudentClasses = asyncHandler(async (req: AuthRequest, res: Resp
       const isCompleted = isVideoWatched && assessmentPassed;
       // Also true for replays, which stay open when the limit is reached
       const watchedToday = watchedLessonsToday.has(lesson.id) || isDailyQuotaFree(log);
+      const watchedThisWeek = watchedLessonsWeek.has(lesson.id) || isWeeklyQuotaFree(log);
 
       let isFeeLocked = false;
       let isDailyLimitLocked = false;
@@ -458,19 +470,21 @@ export const getStudentClasses = asyncHandler(async (req: AuthRequest, res: Resp
         isFeeLocked = true;
         lockReason = 'fee_overdue';
         lockMessage = feeStatus.message;
-      } else if (lesson.videoUrl && gapDays !== null && gapStatuses?.get(lesson.id)?.locked) {
-        // The gap is checked before the daily limit: when both hold, its unlock date is the one that matters.
-        // Shown like the daily limit on screen: the lesson is closed for now, and the video link is withheld.
-        const gs: any = gapStatuses!.get(lesson.id);
-        isDailyLimitLocked = true;
-        isGapLocked = true;
-        unlockAt = gs.unlockAt;
-        lockReason = 'unlock_gap';
-        lockMessage = gapMessage(gs, gapDays);
-      } else if (lesson.videoUrl && dailyLimit !== null && isDailyLimitReached && !watchedToday) {
-        isDailyLimitLocked = true;
-        lockReason = 'daily_limit';
-        lockMessage = getDailyLimitMessage(dailyLimit, watchedCountToday);
+      } else if (lesson.videoUrl) {
+        // Unlock gap, daily limit and weekly limit together. The lesson is shown closed for now and its video link
+        // is withheld; the student is told about the rule that opens last.
+        const lock = evaluatePacing({
+          gapStatus: gapStatuses?.get(lesson.id), gapDays,
+          dailyLimit, dailyCount: watchedCountToday, dailyExempt: watchedToday,
+          weeklyLimit, weeklyCount: watchedCountWeek, weeklyExempt: watchedThisWeek
+        });
+        if (lock) {
+          isDailyLimitLocked = true;
+          isGapLocked = lock.reason === 'unlock_gap';
+          unlockAt = lock.unlockAt;
+          lockReason = lock.reason;
+          lockMessage = lock.message;
+        }
       }
 
       return {
@@ -507,6 +521,8 @@ export const getStudentClasses = asyncHandler(async (req: AuthRequest, res: Resp
         lockMessage,
         dailyLimit,
         watchedTodayCount: watchedCountToday,
+        weeklyLimit,
+        watchedThisWeekCount: watchedCountWeek,
         totalFee: feeStatus.totalFee,
         paidFee: feeStatus.paidFee,
         paidPercentage: feeStatus.paidPercentage,
@@ -536,6 +552,8 @@ export const getStudentClasses = asyncHandler(async (req: AuthRequest, res: Resp
       centerName: classData.academicCenter?.name,
       dailyLimit,
       watchedTodayCount: watchedCountToday,
+      weeklyLimit,
+      watchedThisWeekCount: watchedCountWeek,
       isFeeLocked: feeStatus.isFeeLocked || !!student.videoBlocked,
       feeLockMessage: student.videoBlocked ? getVideoBlockMessage(student) : feeStatus.message,
       totalFee: feeStatus.totalFee,

@@ -10,6 +10,23 @@ export function getStartOfIstDay(now: Date = new Date()): Date {
   return new Date(Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - IST_OFFSET_MS);
 }
 
+/** The week runs Monday 12:00 AM to the next Monday 12:00 AM, IST. */
+export function getStartOfIstWeek(now: Date = new Date()): Date {
+  const dayStart = getStartOfIstDay(now);
+  const ist = new Date(dayStart.getTime() + IST_OFFSET_MS);
+  const daysSinceMonday = (ist.getUTCDay() + 6) % 7; // Sunday is 0
+  return new Date(dayStart.getTime() - daysSinceMonday * 86_400_000);
+}
+
+export const getNextIstDayStart = (now: Date = new Date()) => new Date(getStartOfIstDay(now).getTime() + 86_400_000);
+export const getNextIstWeekStart = (now: Date = new Date()) => new Date(getStartOfIstWeek(now).getTime() + 7 * 86_400_000);
+
+export function getWeeklyLimit(config: any): number | null {
+  if (!config?.weeklyClassLimitEnabled) return null;
+  const limit = Number(config.weeklyClassLimit);
+  return Number.isFinite(limit) && limit > 0 ? limit : null;
+}
+
 export function getDailyLimit(config: any): number | null {
   if (!config?.dailyClassLimitEnabled) return null;
   const limit = Number(config.dailyClassLimit);
@@ -195,6 +212,13 @@ export function isDailyQuotaFree(log: any, now: Date = new Date()): boolean {
   if (!log) return false;
   const watchedAt = log.completedAt || (isVideoLogWatched(log) ? log.lastWatchedAt : null);
   return !!watchedAt && new Date(watchedAt) < getStartOfIstDay(now);
+}
+
+/** Like isDailyQuotaFree, for the weekly quota: the video was already watched in an earlier week. */
+export function isWeeklyQuotaFree(log: any, now: Date = new Date()): boolean {
+  if (!log) return false;
+  const watchedAt = log.completedAt || (isVideoLogWatched(log) ? log.lastWatchedAt : null);
+  return !!watchedAt && new Date(watchedAt) < getStartOfIstWeek(now);
 }
 
 export function getResumePosition(log: any): number {

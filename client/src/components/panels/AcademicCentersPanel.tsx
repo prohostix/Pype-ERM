@@ -51,6 +51,8 @@ import { mayOn } from '@/lib/access';
 export interface ProgramAccessConfig {
   dailyClassLimitEnabled: boolean;
   dailyClassLimit: number;
+  weeklyClassLimitEnabled?: boolean;
+  weeklyClassLimit?: number;
   /** Next video opens this many days after the previous one was completed. */
   unlockGapEnabled?: boolean;
   unlockGapDays?: number;
@@ -64,9 +66,46 @@ export interface ProgramAccessConfig {
   };
 }
 
+/**
+ * What the pacing rules mean together, in words, and settings that cancel each other out.
+ * The gap lets a student open at most one new video every `gapDays` days, so with a gap the limits
+ * only matter for videos opened another way (already started, or unlocked by an admin).
+ */
+export function pacingAdvice(c: ProgramAccessConfig) {
+  const gap = c.unlockGapEnabled ? Math.max(1, c.unlockGapDays ?? 1) : null;
+  const daily = c.dailyClassLimitEnabled ? Math.max(1, c.dailyClassLimit) : null;
+  const weekly = c.weeklyClassLimitEnabled ? Math.max(1, c.weeklyClassLimit ?? 5) : null;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+  const parts: string[] = [];
+  if (gap) parts.push(`Videos open in course order, ${plural(gap, 'day')} after the previous one is completed.`);
+  if (daily) parts.push(`At most ${plural(daily, 'different video')} per day.`);
+  if (weekly) parts.push(`At most ${plural(weekly, 'different video')} per week (Monday 12:00 AM to Monday 12:00 AM IST).`);
+  if (daily || weekly) parts.push('Replaying a video finished earlier does not use the limit.');
+  const summary = parts.length ? parts.join(' ') : '';
+
+  const warnings: string[] = [];
+  if (gap && daily) {
+    warnings.push(`The daily limit (${daily}/day) has no effect on new videos: the unlock gap already opens at most one new video a day. It only caps videos the student already started or an admin unlocked.`);
+  }
+  if (gap && weekly) {
+    const gapMax = Math.ceil(7 / gap);
+    if (weekly >= gapMax) {
+      warnings.push(`The weekly limit (${weekly}/week) has no effect on new videos: a ${plural(gap, 'day')} gap opens at most ${gapMax} a week.`);
+    }
+  }
+  if (daily && weekly && !gap) {
+    if (weekly < daily) warnings.push(`The daily limit (${daily}/day) can never be reached: the weekly limit of ${weekly} is lower.`);
+    else if (weekly >= daily * 7) warnings.push(`The weekly limit (${weekly}/week) has no effect: ${daily}/day is at most ${daily * 7} a week.`);
+  }
+  return { summary, warnings };
+}
+
 export const DEFAULT_PROGRAM_CONFIG: ProgramAccessConfig = {
   dailyClassLimitEnabled: false,
   dailyClassLimit: 2,
+  weeklyClassLimitEnabled: false,
+  weeklyClassLimit: 5,
   unlockGapEnabled: false,
   unlockGapDays: 1,
   feeLocking: {
@@ -304,10 +343,10 @@ export function AcademicCentersPanel() {
   const onlineUniversities = universities.filter(u => onlinePrograms.some(p => p.universityId === u.id));
 
   // Computed summary metrics for common area
-  const programsWithDailyLimit = onlinePrograms.filter(p => programConfigs[p.id]?.dailyClassLimitEnabled).length;
+  const programsWithDailyLimit = onlinePrograms.filter(p => programConfigs[p.id]?.dailyClassLimitEnabled || programConfigs[p.id]?.weeklyClassLimitEnabled).length;
   const programsWithFeeLock = onlinePrograms.filter(p => programConfigs[p.id]?.feeLocking?.enabled).length;
   const configuredProgramsCount = onlinePrograms.filter(p => 
-    programConfigs[p.id]?.dailyClassLimitEnabled || programConfigs[p.id]?.feeLocking?.enabled
+    programConfigs[p.id]?.dailyClassLimitEnabled || programConfigs[p.id]?.weeklyClassLimitEnabled || programConfigs[p.id]?.feeLocking?.enabled
   ).length;
 
   // Filtered programs for modal
@@ -562,7 +601,7 @@ export function AcademicCentersPanel() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
         {[
           { icon: GraduationCap, label: 'Online programs', value: `${onlinePrograms.length}`, hint: 'offerings' },
-          { icon: Clock, label: 'Daily viewing quotas', value: `${programsWithDailyLimit}`, hint: 'programs restricted' },
+          { icon: Clock, label: 'Viewing quotas', value: `${programsWithDailyLimit}`, hint: 'programs restricted' },
           { icon: ShieldCheck, label: 'Fee-paid video locking', value: `${programsWithFeeLock}`, hint: 'programs gated' },
         ].map(({ icon: Icon, label, value, hint }) => (
           <div key={label} className="rounded-3xl bg-card p-6 flex items-center justify-between gap-4 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_28px_-14px_rgba(16,24,40,0.10)]">
@@ -802,6 +841,11 @@ export function AcademicCentersPanel() {
                           ) : (
                             <span className="text-muted-foreground/60 text-[9px]">No daily limit</span>
                           )}
+                          {conf.weeklyClassLimitEnabled && (
+                            <Badge variant="outline" className="text-[9px] py-0 px-1 border-emerald-300 text-emerald-700 dark:border-emerald-800 dark:text-emerald-300 bg-emerald-50/60 font-semibold gap-0.5">
+                              <Clock className="w-2.5 h-2.5 text-emerald-600" /> {conf.weeklyClassLimit ?? 5}/week
+                            </Badge>
+                          )}
 
                           <span className="text-muted-foreground/30">&bull;</span>
 
@@ -872,7 +916,7 @@ export function AcademicCentersPanel() {
                           />
                         </div>
                         <div className="text-xs text-muted-foreground bg-background/60 p-3 rounded-lg border border-border/40">
-                          <span className="font-semibold text-foreground">Rule:</span> A student in this program can watch up to <span className="font-bold text-green-600 dark:text-green-400">{activeSelectedConfig.dailyClassLimit}</span> different lessons/day, including lessons they rewatch. Unlocks reset at 12:00 AM IST.
+                          <span className="font-semibold text-foreground">Rule:</span> A student in this program can watch up to <span className="font-bold text-green-600 dark:text-green-400">{activeSelectedConfig.dailyClassLimit}</span> different lessons/day. Replaying a lesson finished on an earlier day is free. The count resets at 12:00 AM IST.
                         </div>
                       </div>
                     )}
@@ -919,13 +963,76 @@ export function AcademicCentersPanel() {
                         </div>
                         <p className="text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 leading-relaxed">
                           Applies to every student in this program straight away. Videos a student has already started or completed stay open; only videos they have not started wait for the gap.
-                          {activeSelectedConfig.dailyClassLimitEnabled && (activeSelectedConfig.unlockGapDays ?? 1) >= 1 && activeSelectedConfig.dailyClassLimit > 1
-                            ? ' The daily limit is higher than one class a day, but the gap allows only one new video per gap, so the gap decides.' : ''}
                           {' '}Use "Unlock Next Video" in Student Portal Management to skip the wait for one student.
                         </p>
                       </div>
                     )}
                   </div>
+
+                  {/* Weekly class limit: Monday 12:00 AM to Monday 12:00 AM IST */}
+                  <div className="p-5 rounded-xl border border-border/60 bg-muted/20 space-y-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-teal-600" />
+                          <h4 className="text-sm font-semibold">Weekly Class Viewing Limit</h4>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">
+                          Restrict how many different video lessons students enrolled in <span className="font-semibold text-foreground">{activeSelectedProgram.name}</span> can view per week. The week resets every Monday at 12:00 AM IST.
+                        </p>
+                      </div>
+                      <Switch
+                        checked={!!activeSelectedConfig.weeklyClassLimitEnabled}
+                        onCheckedChange={(checked) => updateProgramConfig(activeSelectedProgram.id, { weeklyClassLimitEnabled: checked })}
+                      />
+                    </div>
+
+                    {activeSelectedConfig.weeklyClassLimitEnabled && (
+                      <div className="pt-3 border-t border-border/50 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                        <div className="space-y-1.5">
+                          <Label className="text-xs font-medium">Classes per Week Quota</Label>
+                          <Input
+                            type="number"
+                            min={1}
+                            max={200}
+                            value={activeSelectedConfig.weeklyClassLimit ?? 5}
+                            onChange={(e) => {
+                              const val = parseInt(e.target.value) || 1;
+                              updateProgramConfig(activeSelectedProgram.id, { weeklyClassLimit: Math.min(200, Math.max(1, val)) });
+                            }}
+                            className="bg-background h-9 text-sm"
+                          />
+                        </div>
+                        <div className="text-xs text-muted-foreground bg-background/60 p-3 rounded-lg border border-border/40">
+                          <span className="font-semibold text-foreground">Rule:</span> A student in this program can watch up to <span className="font-bold text-teal-600 dark:text-teal-400">{activeSelectedConfig.weeklyClassLimit ?? 5}</span> different lessons/week. Replaying a lesson finished in an earlier week is free. The count resets every Monday at 12:00 AM IST.
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* How the pacing rules work together, and settings that cancel each other out */}
+                  {(() => {
+                    const { summary, warnings } = pacingAdvice(activeSelectedConfig);
+                    if (!summary) return null;
+                    return (
+                      <div className="p-4 rounded-xl border border-border/60 bg-background space-y-3">
+                        <div className="space-y-1">
+                          <h4 className="text-sm font-semibold">How these rules work together</h4>
+                          <p className="text-xs text-muted-foreground leading-relaxed">{summary}</p>
+                          <p className="text-xs text-muted-foreground leading-relaxed">A video plays only when every rule allows it. If more than one rule is closing a video, the student sees the date the last one opens.</p>
+                        </div>
+                        {warnings.length > 0 && (
+                          <ul className="space-y-1.5">
+                            {warnings.map((w) => (
+                              <li key={w} className="flex gap-2 text-xs text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 leading-relaxed">
+                                <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" /> <span>{w}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* 2. Fee-Paid Based Video Locking for this Program */}
                   <div className="p-5 rounded-xl border border-border/60 bg-muted/20 space-y-4">
