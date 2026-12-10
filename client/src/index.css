@@ -415,3 +415,18 @@ body[data-scroll-locked] {
 @media (prefers-reduced-motion: reduce) {
   .login-link span { animation: none !important; }
 }
+
+
+/* ── App-like behaviour on phones ─────────────────────────────── */
+.safe-area-pb { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-area-pt { padding-top: env(safe-area-inset-top, 0px); }
+html { -webkit-tap-highlight-color: transparent; }
+body { overscroll-behavior-y: none; }
+@media (max-width: 1023px) {
+  /* 16px inputs stop iOS from zooming the page when a field is focused */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px; }
+  /* A comfortable tap target for the portal's buttons and tabs */
+  .app-tap { min-height: 44px; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

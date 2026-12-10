@@ -68,6 +68,8 @@ import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import ReactPlayer from 'react-player';
 import { Slider } from '@/components/ui/slider';
+import { MobileNav } from '@/components/student/MobileNav';
+import { PullToRefresh } from '@/components/student/PullToRefresh';
 import { CustomYouTubePlayer, type YouTubePlayerControl } from '@/components/CustomYouTubePlayer';
 
 import { CS, numLocale } from '@/lib/currency';
@@ -209,7 +211,9 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
   // LMS Classroom Experience State
   const [lmsActiveTab, setLmsActiveTab] = useState<'overview' | 'quiz' | 'resources' | 'feedback' | 'doubts' | 'notes'>('overview');
   const [curriculumSearch, setCurriculumSearch] = useState('');
-  const [isSidebarVisible, setIsSidebarVisible] = useState(true);
+  // On a phone the syllabus is a sheet that opens on demand; on a wide screen it sits beside the video
+  const isPhoneScreen = () => typeof window !== 'undefined' && window.innerWidth < 1024;
+  const [isSidebarVisible, setIsSidebarVisible] = useState(() => !isPhoneScreen());
 
   // Flat list of all curriculum lessons in sequential order
   const allCurriculumLessons = useMemo(() => {
@@ -254,6 +258,10 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
     }
     setActiveTrialVideoId(null);
     setSelectedCurriculumLesson({ cls: item.cls, mod: item.mod, subMod: item.subMod, lesson: item.lesson });
+    if (isPhoneScreen()) {
+      setIsSidebarVisible(false);
+      document.querySelector('[data-page-content]')?.closest('section')?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleNextLesson = () => {
@@ -431,7 +439,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
   // The server blocked this video (fee lock or daily quota): swap the player for the lock screen.
   const handleVideoAccessDenied = (err: any) => {
     const reason = err?.response?.data?.reason;
-    if (reason !== 'fee_overdue' && reason !== 'daily_limit') return false;
+    if (!['fee_overdue', 'daily_limit', 'weekly_limit', 'unlock_gap'].includes(reason)) return false;
     toast.error(err.response.data.message || 'This video is locked.');
     fetchStudentData({ silent: true });
     return true;
@@ -568,7 +576,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               lesson.lockReason = lesson.lockReason === 'admin_blocked' ? 'admin_blocked' : 'fee_overdue';
             } else if (lesson.isDailyLimitLocked) {
               lesson.isLocked = true;
-              lesson.lockReason = 'daily_limit';
+              lesson.lockReason = lesson.lockReason || 'daily_limit';
             } else {
               lesson.isLocked = !previousLessonCompleted;
               if (lesson.isLocked) {
@@ -593,7 +601,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                   lesson.lockReason = lesson.lockReason === 'admin_blocked' ? 'admin_blocked' : 'fee_overdue';
                 } else if (lesson.isDailyLimitLocked) {
                   lesson.isLocked = true;
-                  lesson.lockReason = 'daily_limit';
+                  lesson.lockReason = lesson.lockReason || 'daily_limit';
                 } else {
                   lesson.isLocked = !previousLessonCompleted;
                   if (lesson.isLocked) {
@@ -914,22 +922,21 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
   // Nav tabs definition
   const tabs = [
-    { id: 'overview', label: 'Overview', icon: <User className="w-4 h-4" /> },
+    { id: 'overview', label: 'Overview', short: 'Home', icon: <User className="w-4 h-4" /> },
     // { id: 'classes', label: 'Live Classes', icon: <Video className="w-4 h-4" />, count: upcomingClasses.length },
-    { id: 'materials', label: 'Classes & E-Books', icon: <BookOpen className="w-4 h-4" />, count: materials.length },
-    { id: 'fees', label: 'Fee & Invoices', icon: <CreditCard className="w-4 h-4" />, count: pendingPaymentsCount },
-    { id: 'notifications', label: 'Notifications', icon: <Bell className="w-4 h-4" />, count: notifications.length + announcements.length },
+    { id: 'materials', label: 'Classes & E-Books', short: 'Classes', icon: <BookOpen className="w-4 h-4" />, count: materials.length },
+    { id: 'fees', label: 'Fee & Invoices', short: 'Fees', icon: <CreditCard className="w-4 h-4" />, count: pendingPaymentsCount },
+    { id: 'notifications', label: 'Notifications', short: 'Alerts', icon: <Bell className="w-4 h-4" />, count: notifications.length + announcements.length },
     { id: 'meetings', label: 'Meetings', icon: <Video className="w-4 h-4" />, count: classMeetings.filter((m: any) => m.status !== 'cancelled' && new Date(m.startsAt).getTime() + (m.durationMinutes || 60) * 60000 >= Date.now()).length },
     // Refer Admission disabled
     { id: 'terms', label: 'Terms & Conditions', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'help', label: 'Help & Support', icon: <MessageSquare className="w-4 h-4" /> },
   ];
 
-  // Primary tabs shown in bottom nav on mobile (max 5)
-  const primaryTabs = tabs.slice(0, 5);
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto p-3 sm:p-4 md:p-6 pb-24 sm:pb-6 animate-in fade-in duration-500">
+    <PullToRefresh onRefresh={() => fetchStudentData({ silent: true })}>
+    <div className="space-y-4 max-w-7xl mx-auto p-3 sm:p-4 md:p-6 pb-28 lg:pb-6 animate-in fade-in duration-500">
 
       {/* Due Payment Reminder Notification */}
       {nextPayment && (
@@ -963,7 +970,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
       {/* Profile Header */}
       {activeTab === 'overview' && (
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-8 md:p-10 shadow-2xl border border-indigo-500/20 mt-2">
+        <div className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-5 sm:p-8 md:p-10 shadow-2xl border border-indigo-500/20 mt-2">
           {/* Background Decorative Elements */}
           <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3">
             <div className="w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl opacity-50"></div>
@@ -975,19 +982,19 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
             <Sparkles className="w-40 h-40 text-indigo-300 transform rotate-12" />
           </div>
 
-          <div className="relative z-10 flex flex-col lg:flex-row gap-8 items-center justify-between">
-            <div className="flex flex-col md:flex-row gap-8 items-center text-center md:text-left">
+          <div className="relative z-10 flex flex-col lg:flex-row gap-5 sm:gap-8 items-center justify-between">
+            <div className="flex flex-col md:flex-row gap-4 sm:gap-8 items-center text-center md:text-left">
               {/* Avatar / Icon */}
               <div className="relative">
-                <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center border border-white/20 shadow-xl shadow-indigo-500/30">
-                  <User className="w-12 h-12 text-white" />
+                <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center border border-white/20 shadow-xl shadow-indigo-500/30">
+                  <User className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
                 </div>
                 <div className="absolute -bottom-2 -right-2 bg-emerald-500 w-6 h-6 rounded-full border-4 border-slate-900 animate-pulse"></div>
               </div>
 
               <div>
                 <div className="flex flex-col md:flex-row items-center md:items-end gap-3 mb-2">
-                  <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">{profile?.name}</h1>
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white break-words">{profile?.name}</h1>
                   <Badge className="bg-indigo-500/20 text-indigo-200 border-indigo-500/30 hover:bg-indigo-500/30 mb-1 font-bold">
                     Enrolled Student
                   </Badge>
@@ -997,7 +1004,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-2 text-sm">
                   <div className="flex items-center gap-1.5 bg-white/5 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-xl text-white">
                     <BookOpen className="w-4 h-4 text-indigo-400" />
-                    <span className="font-semibold">{profile?.program?.name || 'No Program Enrolled'}</span>
+                    <span className="font-semibold text-left">{profile?.program?.name || 'No Program Enrolled'}</span>
                   </div>
                   <div className="flex items-center gap-1.5 bg-white/5 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded-xl text-white">
                     <MapPin className="w-4 h-4 text-purple-400" />
@@ -1008,16 +1015,16 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
             </div>
 
             {/* Financial Stats Box */}
-            <div className="flex gap-6 w-full lg:w-auto justify-center bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 shadow-inner">
-              <div className="text-center md:text-right border-r border-white/10 pr-6">
+            <div className="flex gap-3 sm:gap-6 w-full lg:w-auto justify-center bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-inner">
+              <div className="text-center md:text-right border-r border-white/10 pr-3 sm:pr-6">
                 <span className="text-[10px] uppercase font-bold text-indigo-300 tracking-widest block mb-1">Total Due</span>
-                <span className="text-3xl font-black text-white flex items-center justify-center md:justify-end gap-1">
+                <span className="text-xl sm:text-3xl font-black text-white flex items-center justify-center md:justify-end gap-1">
                   <span className="text-indigo-400 text-xl">{CS()}</span>{totalDueAmount.toLocaleString(numLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
               <div className="text-center md:text-right pl-2">
                 <span className="text-[10px] uppercase font-bold text-purple-300 tracking-widest block mb-1">Pending Payments</span>
-                <span className="text-3xl font-black text-white">{pendingPaymentsCount}</span>
+                <span className="text-xl sm:text-3xl font-black text-white">{pendingPaymentsCount}</span>
               </div>
             </div>
           </div>
@@ -1025,45 +1032,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
       )}
 
 
-      {/* Mobile Bottom Tab Navigation */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-t border-border flex items-center justify-around px-2 py-1 safe-area-pb">
-        {primaryTabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => handleNavigate(tab.id)}
-            className={cn(
-              "flex flex-col items-center justify-center gap-0.5 flex-1 py-2 rounded-lg transition-all relative",
-              activeTab === tab.id
-                ? "text-primary"
-                : "text-muted-foreground"
-            )}
-          >
-            <div className="relative">
-              <div className={cn("p-1.5 rounded-lg transition-all", activeTab === tab.id ? "bg-primary/10" : "")}>
-                {tab.icon}
-              </div>
-              {tab.count !== undefined && tab.count > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-primary-foreground text-[9px] font-bold rounded-full flex items-center justify-center">
-                  {tab.count > 9 ? '9+' : tab.count}
-                </span>
-              )}
-            </div>
-            <span className={cn("text-[10px] font-medium", activeTab === tab.id ? "text-primary" : "text-muted-foreground")}>
-              {tab.label.split(' ')[0]}
-            </span>
-          </button>
-        ))}
-        {/* More button for overflow tabs */}
-        {tabs.length > 5 && (
-          <button
-            onClick={() => handleNavigate(tabs[5]?.id)}
-            className="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 rounded-lg text-muted-foreground"
-          >
-            <div className="p-1.5"><BookOpen className="w-4 h-4" /></div>
-            <span className="text-[10px] font-medium">More</span>
-          </button>
-        )}
-      </div>
+      {/* Mobile bottom tab bar, with the rest under "More" */}
+      <MobileNav tabs={tabs} activeId={activeTab} onSelect={handleNavigate} maxInBar={4} />
 
       {/* Tab Contents */}
       <div className="space-y-6">
@@ -1073,12 +1043,12 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
           <div className="space-y-6">
 
             {/* Welcome Banner */}
-            {/* <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-8 text-white shadow-xl">
-              <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
+            {/* <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-4 sm:p-8 text-white shadow-xl">
+              <div className="absolute top-0 right-0 p-4 sm:p-8 opacity-10 pointer-events-none">
                 <Sparkles className="w-64 h-64 transform rotate-12 translate-x-12 -translate-y-12" />
               </div>
 
-              <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+              <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 sm:gap-6">
                 <div className="space-y-2">
                   <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
                     Welcome back, {profile?.name?.split(' ')[0] || 'Student'}!
@@ -1090,10 +1060,10 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </div>
             </div> */}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {/* Education Profile Card */}
-              <Card className="md:col-span-2 border border-slate-200/60 dark:border-slate-800/60 shadow-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-[2rem] overflow-hidden transition-all duration-300">
-                <CardHeader className="bg-gradient-to-r from-slate-50/50 to-white/50 dark:from-slate-900/50 dark:to-slate-800/50 border-b border-slate-100 dark:border-slate-800 pb-5 pt-6 px-8">
+              <Card className="md:col-span-2 border border-slate-200/60 dark:border-slate-800/60 shadow-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl sm:rounded-[2rem] overflow-hidden transition-all duration-300">
+                <CardHeader className="bg-gradient-to-r from-slate-50/50 to-white/50 dark:from-slate-900/50 dark:to-slate-800/50 border-b border-slate-100 dark:border-slate-800 pb-5 pt-6 px-4 sm:px-8">
                   <CardTitle className="text-xl font-extrabold flex items-center gap-3 text-slate-800 dark:text-slate-100">
                     <div className="p-2 bg-indigo-500/10 rounded-xl">
                       <User className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -1101,8 +1071,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                     My Education Profile
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="p-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <CardContent className="p-4 sm:p-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div className="group bg-slate-50/50 dark:bg-slate-900/50 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-800 hover:border-indigo-200 dark:hover:border-indigo-800 transition-all duration-300 shadow-sm">
                       <div className="flex items-center gap-3 mb-2">
                         <BookOpen className="w-4 h-4 text-indigo-500/70" />
@@ -1140,8 +1110,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </Card>
 
               {/* Next Installment Card */}
-              <Card className="border border-emerald-200/50 dark:border-emerald-800/50 shadow-sm bg-gradient-to-b from-white to-emerald-50/30 dark:from-slate-900 dark:to-emerald-950/20 rounded-[2rem] overflow-hidden flex flex-col justify-between transition-all duration-300">
-                <CardHeader className="bg-gradient-to-r from-emerald-50/50 to-teal-50/50 dark:from-emerald-900/30 dark:to-teal-900/30 border-b border-emerald-100/50 dark:border-emerald-800/50 pb-5 pt-6 px-8">
+              <Card className="border border-emerald-200/50 dark:border-emerald-800/50 shadow-sm bg-gradient-to-b from-white to-emerald-50/30 dark:from-slate-900 dark:to-emerald-950/20 rounded-2xl sm:rounded-[2rem] overflow-hidden flex flex-col justify-between transition-all duration-300">
+                <CardHeader className="bg-gradient-to-r from-emerald-50/50 to-teal-50/50 dark:from-emerald-900/30 dark:to-teal-900/30 border-b border-emerald-100/50 dark:border-emerald-800/50 pb-5 pt-6 px-4 sm:px-8">
                   <CardTitle className="text-xl font-extrabold flex items-center gap-3 text-emerald-800 dark:text-emerald-400">
                     <div className="p-2 bg-emerald-500/10 rounded-xl">
                       <CreditCard className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -1149,15 +1119,15 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                     Financial Overview
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="p-8 flex-grow flex flex-col justify-between">
+                <CardContent className="p-4 sm:p-8 flex-grow flex flex-col justify-between">
                   {nextPayment ? (
                     <div className="space-y-6">
-                      <div className="relative bg-emerald-500/5 dark:bg-emerald-500/10 p-6 rounded-3xl border border-emerald-500/10 dark:border-emerald-500/20 text-center overflow-hidden">
+                      <div className="relative bg-emerald-500/5 dark:bg-emerald-500/10 p-4 sm:p-6 rounded-3xl border border-emerald-500/10 dark:border-emerald-500/20 text-center overflow-hidden">
                         <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
                           <CreditCard className="w-24 h-24 text-emerald-500 transform rotate-12" />
                         </div>
                         <span className="relative z-10 text-[10px] font-bold text-emerald-600/70 dark:text-emerald-400/70 uppercase tracking-widest">Next Installment</span>
-                        <div className="relative z-10 text-5xl font-black text-emerald-600 dark:text-emerald-400 mt-2 tracking-tight">{CS()}{nextPayment.balanceAmount ?? nextPayment.amount}</div>
+                        <div className="relative z-10 text-3xl sm:text-5xl font-black text-emerald-600 dark:text-emerald-400 mt-2 tracking-tight">{CS()}{nextPayment.balanceAmount ?? nextPayment.amount}</div>
                       </div>
                       <div className="flex items-center justify-between text-sm px-4 py-3 bg-white/50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
                         <span className="font-bold text-slate-500 dark:text-slate-400">{nextPayment.title || 'Due Date'}</span>
@@ -1200,8 +1170,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       )}
                     </div>
                   ) : (
-                    <div className="text-center py-8 flex flex-col items-center justify-center h-full">
-                      <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-500 rounded-[2rem] flex items-center justify-center mb-6 shadow-inner">
+                    <div className="text-center py-5 sm:py-8 flex flex-col items-center justify-center h-full">
+                      <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-500 rounded-2xl sm:rounded-[2rem] flex items-center justify-center mb-6 shadow-inner">
                         <CheckCircle className="w-10 h-10" />
                       </div>
                       {nothingBilled ? (
@@ -1230,8 +1200,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </Card>
 
               {/* UPCOMING CLASSES WIDGET */}
-              <Card className="md:col-span-3 border border-slate-200/60 dark:border-slate-800/60 shadow-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-[2rem] overflow-hidden mt-4 transition-all duration-300">
-                <CardHeader className="bg-gradient-to-r from-slate-50/50 to-white/50 dark:from-slate-900/50 dark:to-slate-800/50 border-b border-slate-100 dark:border-slate-800 pb-5 pt-6 px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <Card className="md:col-span-3 border border-slate-200/60 dark:border-slate-800/60 shadow-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-2xl sm:rounded-[2rem] overflow-hidden mt-4 transition-all duration-300">
+                <CardHeader className="bg-gradient-to-r from-slate-50/50 to-white/50 dark:from-slate-900/50 dark:to-slate-800/50 border-b border-slate-100 dark:border-slate-800 pb-5 pt-6 px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div>
                     <CardTitle className="text-xl font-extrabold flex items-center gap-3 text-slate-800 dark:text-slate-100">
                       <div className="p-2 bg-pink-500/10 rounded-xl">
@@ -1252,7 +1222,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                     </Button>
                   )}
                 </CardHeader>
-                <CardContent className="p-8">
+                <CardContent className="p-4 sm:p-8">
                   {upcomingClasses.length === 0 ? (
                     <div className="text-center py-16 flex flex-col items-center">
                       <div className="w-24 h-24 bg-slate-50 dark:bg-slate-800 text-slate-300 dark:text-slate-600 rounded-[2.5rem] flex items-center justify-center mb-6 shadow-inner">
@@ -1262,12 +1232,12 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       <p className="text-base font-medium text-slate-400">Take a well-deserved break and relax!</p>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                       {upcomingClasses.slice(0, 3).map((cls) => {
                         const live = isClassLive(cls);
                         const isOnline = cls.type === 'ONLINE' || Boolean(cls.meetingLink);
                         return (
-                          <div key={cls.id} className="group relative rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-pink-300 dark:hover:border-pink-700 transition-all duration-500 shadow-sm hover:shadow-md hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                          <div key={cls.id} className="group relative rounded-3xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 hover:border-pink-300 dark:hover:border-pink-700 transition-all duration-500 shadow-sm hover:shadow-md hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
                             {live && (
                               <div className="absolute -top-3 -right-3">
                                 <span className="relative flex h-10 w-10 items-center justify-center">
@@ -1414,7 +1384,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
             );
           };
           return (
-            <div className="space-y-8 animate-in fade-in duration-500 max-w-4xl mx-auto">
+            <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-500 max-w-4xl mx-auto">
               <div>
                 <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3"><Video className="w-7 h-7 text-primary" /> Meetings</h1>
                 <p className="text-muted-foreground mt-1">Meetings scheduled by your principal for your classes.</p>
@@ -1435,7 +1405,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
         {/* NOTIFICATIONS & ANNOUNCEMENTS */}
         {activeTab === 'notifications' && (
-          <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
+          <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-border/50">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
@@ -1455,10 +1425,10 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </Badge>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
               {/* Direct Notifications */}
               <Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden flex flex-col h-full">
-                <CardHeader className="border-b border-border bg-transparent px-8 py-5">
+                <CardHeader className="border-b border-border bg-transparent px-4 sm:px-8 py-5">
                   <CardTitle className="text-lg font-semibold flex items-center gap-2 text-foreground">
                     <Bell className="w-5 h-5 text-primary" /> My Notifications
                   </CardTitle>
@@ -1472,7 +1442,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                   ) : (
                     <div className="divide-y divide-border/50">
                       {notifications.map((notif) => (
-                        <div key={notif.id} className="flex gap-4 p-6 hover:bg-muted/30 transition-colors group">
+                        <div key={notif.id} className="flex gap-4 p-4 sm:p-6 hover:bg-muted/30 transition-colors group">
                           <div className="p-2.5 bg-primary/10 text-primary rounded-xl h-fit border border-primary/20 shadow-sm flex-shrink-0">
                             <Bell className="w-5 h-5" />
                           </div>
@@ -1492,7 +1462,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
               {/* Org-wide Announcements */}
               <Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden flex flex-col h-full">
-                <CardHeader className="border-b border-border bg-transparent px-8 py-5">
+                <CardHeader className="border-b border-border bg-transparent px-4 sm:px-8 py-5">
                   <CardTitle className="text-lg font-semibold flex items-center gap-2 text-foreground">
                     <Award className="w-5 h-5 text-amber-500" /> Institution Announcements
                   </CardTitle>
@@ -1506,7 +1476,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                   ) : (
                     <div className="divide-y divide-border/50">
                       {announcements.map((ann) => (
-                        <div key={ann.id} className="flex gap-4 p-6 hover:bg-muted/30 transition-colors group">
+                        <div key={ann.id} className="flex gap-4 p-4 sm:p-6 hover:bg-muted/30 transition-colors group">
                           <div className="p-2.5 bg-amber-500/10 text-amber-600 rounded-xl h-fit border border-amber-500/20 shadow-sm flex-shrink-0">
                             <Award className="w-5 h-5" />
                           </div>
@@ -1598,7 +1568,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
                     {filteredClasses.map((cls) => {
                       const live = isClassLive(cls);
                       const isOnline = cls.type === 'ONLINE' || Boolean(cls.meetingLink);
@@ -1980,13 +1950,13 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 mb-3 shadow-sm">
                               <Clock className="w-6 h-6" />
                             </div>
-                            <span className="text-[10px] uppercase tracking-widest font-bold text-amber-500 mb-1">{selectedCurriculumLesson.lesson.isGapLocked ? 'Unlocks Soon' : 'Daily Limit Reached'}</span>
-                            <h3 className="text-lg sm:text-2xl font-bold text-foreground mb-1.5">{selectedCurriculumLesson.lesson.isGapLocked ? 'Next Video Not Open Yet' : 'Daily Viewing Quota Reached'}</h3>
+                            <span className="text-[10px] uppercase tracking-widest font-bold text-amber-500 mb-1">{selectedCurriculumLesson.lesson.isGapLocked ? 'Unlocks Soon' : selectedCurriculumLesson.lesson.lockReason === 'weekly_limit' ? 'Weekly Limit Reached' : 'Daily Limit Reached'}</span>
+                            <h3 className="text-lg sm:text-2xl font-bold text-foreground mb-1.5">{selectedCurriculumLesson.lesson.isGapLocked ? 'Next Video Not Open Yet' : selectedCurriculumLesson.lesson.lockReason === 'weekly_limit' ? 'Weekly Viewing Quota Reached' : 'Daily Viewing Quota Reached'}</h3>
                             <p className="text-muted-foreground text-xs sm:text-sm max-w-md mb-3 leading-relaxed">
                               {selectedCurriculumLesson.lesson.lockMessage || 'You have reached your daily quota of classes for today. Additional lessons unlock tomorrow.'}
                             </p>
                             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-medium border border-amber-500/20">
-                              <Clock className="w-3 h-3" /> {selectedCurriculumLesson.lesson.isGapLocked ? (selectedCurriculumLesson.lesson.unlockAt ? `Opens ${new Date(selectedCurriculumLesson.lesson.unlockAt).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' })}, 12:00 AM` : 'Opens after the previous video') : 'Resets daily at 12:00 AM midnight'}
+                              <Clock className="w-3 h-3" /> {selectedCurriculumLesson.lesson.unlockAt ? `Opens ${new Date(selectedCurriculumLesson.lesson.unlockAt).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' })}, 12:00 AM` : selectedCurriculumLesson.lesson.isGapLocked ? 'Opens after the previous video' : 'Resets daily at 12:00 AM midnight'}
                             </div>
                           </div>
                         ) : selectedCurriculumLesson.lesson.videoUrl ? (
@@ -2013,7 +1983,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                           </div>
                         ) : (
                           /* 4. Non-Video Lecture Fallback */
-                          <div className="bg-muted/20 w-full aspect-[21/9] min-h-[180px] flex flex-col items-center justify-center border-b border-border/40 p-6 text-center">
+                          <div className="bg-muted/20 w-full aspect-[21/9] min-h-[180px] flex flex-col items-center justify-center border-b border-border/40 p-4 sm:p-6 text-center">
                             <div className="p-3.5 rounded-full bg-card shadow-2xs mb-2 text-muted-foreground">
                               <BookOpen className="w-6 h-6" />
                             </div>
@@ -2107,6 +2077,11 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                                   <Clock className="w-3 h-3" /> Today: {selectedCurriculumLesson.lesson.watchedTodayCount ?? 0}/{selectedCurriculumLesson.lesson.dailyLimit} classes
                                 </span>
                               )}
+                              {selectedCurriculumLesson.lesson.hasVideo && typeof selectedCurriculumLesson.lesson.weeklyLimit === 'number' && (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-muted/40 text-muted-foreground border border-border/40">
+                                  <Clock className="w-3 h-3" /> This week: {selectedCurriculumLesson.lesson.watchedThisWeekCount ?? 0}/{selectedCurriculumLesson.lesson.weeklyLimit} classes
+                                </span>
+                              )}
                               {selectedCurriculumLesson.lesson.isFeeLocked && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
                                   <ShieldAlert className="w-3 h-3" /> {selectedCurriculumLesson.lesson.lockReason === 'admin_blocked' ? 'Blocked by admin' : `Fee Locked (${selectedCurriculumLesson.lesson.paidPercentage ?? 0}% / ${selectedCurriculumLesson.lesson.minPaidPercentage ?? 50}%)`}
@@ -2114,7 +2089,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                               )}
                               {selectedCurriculumLesson.lesson.isDailyLimitLocked && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                                  <Clock className="w-3 h-3" /> {selectedCurriculumLesson.lesson.isGapLocked ? 'Opens later' : 'Daily Limit Reached'}
+                                  <Clock className="w-3 h-3" /> {selectedCurriculumLesson.lesson.isGapLocked ? 'Opens later' : selectedCurriculumLesson.lesson.lockReason === 'weekly_limit' ? 'Weekly Limit Reached' : 'Daily Limit Reached'}
                                 </span>
                               )}
                               {selectedCurriculumLesson.lesson.videoUrl && !selectedCurriculumLesson.lesson.isFeeLocked && !selectedCurriculumLesson.lesson.isDailyLimitLocked && (
@@ -2146,7 +2121,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                           {/* Segmented LMS Tabs */}
                           <Tabs value={lmsActiveTab} onValueChange={(val: any) => setLmsActiveTab(val)} className="w-full pt-1">
-                            <TabsList className="grid w-full grid-cols-6 bg-muted/30 p-1 rounded-xl h-9.5 border border-border/40">
+                            <TabsList className="grid w-full grid-cols-6 bg-muted/30 p-1 rounded-xl h-11 sm:h-9.5 border border-border/40">
                               <TabsTrigger value="overview" className="text-xs font-medium rounded-lg data-[state=active]:bg-card data-[state=active]:shadow-2xs flex items-center justify-center gap-1.5 px-1 sm:px-3 cursor-pointer">
                                 <Info className="w-3.5 h-3.5 text-primary" />
                                 <span className="hidden xs:inline sm:inline">Overview</span>
@@ -2262,7 +2237,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                                   </div>
                                 </div>
                               ) : loadingAssessment ? (
-                                <div className="flex items-center justify-center p-8 text-xs text-muted-foreground">
+                                <div className="flex items-center justify-center p-4 sm:p-8 text-xs text-muted-foreground">
                                   <Loader2 className="w-4 h-4 animate-spin text-primary mr-2" />
                                   Loading quiz...
                                 </div>
@@ -2392,7 +2367,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                                   ) : null}
                                 </div>
                               ) : (
-                                <div className="text-center py-8 border border-dashed rounded-xl bg-muted/10 space-y-1.5">
+                                <div className="text-center py-5 sm:py-8 border border-dashed rounded-xl bg-muted/10 space-y-1.5">
                                   <CheckSquare className="w-8 h-8 text-muted-foreground/30 mx-auto" />
                                   <h5 className="font-semibold text-xs text-foreground">No Quiz for this Lesson</h5>
                                   <p className="text-[11px] text-muted-foreground max-w-xs mx-auto">
@@ -2438,7 +2413,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                                   })}
                                 </div>
                               ) : (
-                                <div className="text-center py-8 border border-dashed rounded-xl bg-muted/10 space-y-1">
+                                <div className="text-center py-5 sm:py-8 border border-dashed rounded-xl bg-muted/10 space-y-1">
                                   <FileText className="w-8 h-8 text-muted-foreground/30 mx-auto" />
                                   <h5 className="font-semibold text-xs text-foreground">No Materials Available</h5>
                                   <p className="text-[11px] text-muted-foreground max-w-xs mx-auto">
@@ -2451,7 +2426,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                             {/* TAB 4: FEEDBACK & REVIEW */}
                             <TabsContent value="feedback" className="mt-4 space-y-3">
                               {!selectedCurriculumLesson.lesson.isCompleted ? (
-                                <div className="text-center py-8 border border-dashed rounded-xl bg-muted/10 space-y-1">
+                                <div className="text-center py-5 sm:py-8 border border-dashed rounded-xl bg-muted/10 space-y-1">
                                   <Star className="w-7 h-7 text-muted-foreground/30 mx-auto" />
                                   <h5 className="font-semibold text-xs text-foreground">Feedback Available After Completion</h5>
                                   <p className="text-[11px] text-muted-foreground max-w-xs mx-auto">Complete this lesson to share your rating with your instructor.</p>
@@ -2536,7 +2511,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       </Card>
                     </div>
                   ) : (
-                    <Card className="h-[calc(100vh-16rem)] min-h-[420px] border border-dashed border-border/60 flex flex-col items-center justify-center p-8 text-center bg-card/30 rounded-2xl shadow-none">
+                    <Card className="h-[calc(100dvh-16rem)] min-h-[420px] border border-dashed border-border/60 flex flex-col items-center justify-center p-4 sm:p-8 text-center bg-card/30 rounded-2xl shadow-none">
                       <BookOpen className="w-10 h-10 text-muted-foreground/30 mb-3" />
                       <h3 className="font-bold text-lg text-foreground mb-1">Select a Lesson to Begin</h3>
                       <p className="text-xs text-muted-foreground max-w-xs">Choose any available topic from the syllabus on the right.</p>
@@ -2546,11 +2521,17 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                 {/* RIGHT SIDE: Minimal LMS Curriculum Syllabus Sidebar */}
                 {isSidebarVisible && (
-                  <div className={cn(
-                    "w-full transition-all duration-300",
-                    isTheaterMode ? "lg:col-span-12" : "lg:col-span-4"
-                  )}>
-                    <Card className="border border-border/50 shadow-2xs bg-card/70 backdrop-blur-md rounded-2xl h-[calc(100vh-14rem)] min-h-[480px] flex flex-col overflow-hidden">
+                  <div
+                    data-no-pull
+                    onClick={(e) => { if (e.target === e.currentTarget && isPhoneScreen()) setIsSidebarVisible(false); }}
+                    className={cn(
+                      // Phone: a bottom sheet over the page. Wide screen: beside the video.
+                      "fixed inset-0 z-[60] flex items-end bg-black/50 animate-in fade-in duration-200",
+                      "lg:static lg:z-auto lg:block lg:bg-transparent lg:animate-none w-full transition-all",
+                      isTheaterMode ? "lg:col-span-12" : "lg:col-span-4"
+                    )}>
+                    <Card className="w-full border border-border/50 shadow-2xs bg-card/95 lg:bg-card/70 backdrop-blur-md rounded-t-3xl rounded-b-none lg:rounded-2xl h-[82dvh] lg:h-[calc(100dvh-14rem)] lg:min-h-[480px] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)] lg:pb-0 animate-in slide-in-from-bottom duration-300 lg:animate-none">
+                      <div className="lg:hidden mx-auto mt-2 h-1.5 w-10 rounded-full bg-muted-foreground/30 shrink-0" />
                       
                       {/* Sidebar Header */}
                       <CardHeader className="bg-muted/20 border-b border-border/40 py-3 px-4 flex-shrink-0 space-y-2.5">
@@ -2562,6 +2543,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                           <span className="text-[10px] font-mono font-medium text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-md border border-border/40">
                             {completedCourseLessons}/{totalCourseLessons} Done
                           </span>
+                          <Button type="button" variant="ghost" size="sm" className="lg:hidden h-8 px-3 -mr-2 text-xs" onClick={() => setIsSidebarVisible(false)}>Close</Button>
                         </div>
 
                         {/* Search Input Filter */}
@@ -2591,7 +2573,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                                 <button
                                   key={video.id}
                                   type="button"
-                                  onClick={() => setActiveTrialVideoId(video.id)}
+                                  onClick={() => { setActiveTrialVideoId(video.id); if (isPhoneScreen()) setIsSidebarVisible(false); }}
                                   className={cn(
                                     "text-left px-2.5 py-1.5 text-xs transition-all flex items-start gap-1.5 w-full rounded-lg cursor-pointer",
                                     activeTrialVideoId === video.id
@@ -2606,7 +2588,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                             </div>
                           )}
                           {filteredCurriculumClasses.length === 0 ? (
-                            filteredTrialVideos.length > 0 ? null : <div className="p-6 text-center text-xs text-muted-foreground space-y-1.5">
+                            filteredTrialVideos.length > 0 ? null : <div className="p-4 sm:p-6 text-center text-xs text-muted-foreground space-y-1.5">
                               <Search className="w-5 h-5 opacity-40 mx-auto" />
                               <p>No lessons match "{curriculumSearch}"</p>
                             </div>
@@ -2818,7 +2800,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
         )}
         {/* FEE DETAILS (PAYMENT SCHEDULES) */}
         {activeTab === 'fees' && (
-          <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
+          <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-border/50">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
@@ -2840,7 +2822,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
             {/* Program Fee Details */}
             {feeStructures.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-8">
                 {feeStructures.map((structure) => {
                   const inr = (n: number) => `${CS()}${Number(n).toLocaleString(numLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                   const additionalFees: { label: string; amount: number }[] = Array.isArray(structure.additionalFees)
@@ -2857,7 +2839,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                   return (
                     <Card key={structure.id} className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden hover:shadow-md transition-shadow">
-                      <div className="p-6 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-b border-border/50">
+                      <div className="p-4 sm:p-6 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-b border-border/50">
                         <div className="flex items-start justify-between gap-4">
                           <div className="min-w-0">
                             <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1.5">Your Program</p>
@@ -2874,10 +2856,10 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                         </div>
                         <div className="mt-5">
                           <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">Total Fee</p>
-                          <p className="text-4xl font-black tracking-tight text-primary">{inr(netFee)}</p>
+                          <p className="text-3xl sm:text-4xl font-black tracking-tight text-primary">{inr(netFee)}</p>
                         </div>
                       </div>
-                      <CardContent className="p-6">
+                      <CardContent className="p-4 sm:p-6">
                         {lineItems.length === 0 ? (
                           <p className="text-sm text-muted-foreground text-center py-4">No fee breakdown available.</p>
                         ) : (
@@ -2909,7 +2891,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                     {schedules.map((sched) => {
                       const isSchedOverdue = sched.status !== 'PAID' && new Date(sched.dueDate) < new Date();
                       return (
-                        <div key={sched.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-6 gap-6 hover:bg-muted/30 transition-colors">
+                        <div key={sched.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-6 gap-4 sm:gap-6 hover:bg-muted/30 transition-colors">
                           <div className="flex items-start gap-4">
                             <div className={cn(
                               "p-3 rounded-xl flex-shrink-0 mt-1 shadow-sm",
@@ -2940,7 +2922,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                               <p className="text-sm font-medium text-muted-foreground mb-4">
                                 Due on <span className={cn(isSchedOverdue && "text-destructive font-bold")}>{new Date(sched.dueDate).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                               </p>
-                              <div className="flex items-center gap-8 text-sm bg-muted/40 px-4 py-2.5 rounded-lg border border-border/50">
+                              <div className="flex items-center gap-4 sm:gap-8 text-sm bg-muted/40 px-4 py-2.5 rounded-lg border border-border/50">
                                 <div>
                                   <span className="text-muted-foreground text-[10px] uppercase tracking-widest font-bold block mb-0.5">Total Amount</span>
                                   <span className="font-semibold text-foreground">{CS()}{sched.amount}</span>
@@ -2957,7 +2939,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                           <div className="flex-shrink-0 sm:self-center w-full sm:w-auto mt-2 sm:mt-0">
                             {sched.status !== 'PAID' && (
                               <Button
-                                className="w-full sm:w-auto font-bold rounded-xl h-11 px-6 shadow-sm"
+                                className="w-full sm:w-auto font-bold rounded-xl h-11 px-4 sm:px-6 shadow-sm"
                                 variant={isSchedOverdue ? "destructive" : "default"}
                                 onClick={() => handlePayNowClick(sched)}
                               >
@@ -2967,7 +2949,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                             {sched.status === 'PAID' && (
                               <Button
                                 variant="outline"
-                                className="w-full sm:w-auto font-semibold rounded-xl h-11 px-6 text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 pointer-events-none"
+                                className="w-full sm:w-auto font-semibold rounded-xl h-11 px-4 sm:px-6 text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 pointer-events-none"
                               >
                                 Paid in Full
                               </Button>
@@ -2982,7 +2964,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
             </Card>
 
             {/* INVOICES SECTION (Merged into Fees) */}
-            <div className="pt-10 mt-10 border-t border-border/50 space-y-8">
+            <div className="pt-10 mt-10 border-t border-border/50 space-y-5 sm:space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-border/50">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
@@ -3016,7 +2998,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       const isPartial = inv.status === 'PARTIALLY_PAID';
 
                       return (
-                        <div key={inv.id} className="flex flex-col md:flex-row md:items-center justify-between p-6 gap-6 hover:bg-muted/30 transition-colors">
+                        <div key={inv.id} className="flex flex-col md:flex-row md:items-center justify-between p-4 sm:p-6 gap-4 sm:gap-6 hover:bg-muted/30 transition-colors">
                           <div className="flex items-start gap-4">
                             <div className={cn(
                               "p-3 rounded-xl flex-shrink-0 mt-1 shadow-sm",
@@ -3046,7 +3028,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                               <p className="text-sm font-medium text-muted-foreground mb-4">
                                 Issued on <span className="text-foreground">{new Date(inv.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                               </p>
-                              <div className="flex items-center gap-8 text-sm bg-muted/40 px-4 py-2.5 rounded-lg border border-border/50">
+                              <div className="flex items-center gap-4 sm:gap-8 text-sm bg-muted/40 px-4 py-2.5 rounded-lg border border-border/50">
                                 <div>
                                   <span className="text-muted-foreground text-[10px] uppercase tracking-widest font-bold block mb-0.5">Total Amount</span>
                                   <span className="font-semibold text-foreground">{CS()}{inv.amount}</span>
@@ -3072,7 +3054,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                             {inv.balanceAmount > 0 ? (
                               <Button
-                                className="w-full sm:w-auto font-bold rounded-xl h-11 px-6 shadow-sm"
+                                className="w-full sm:w-auto font-bold rounded-xl h-11 px-4 sm:px-6 shadow-sm"
                                 variant="premium"
                                 onClick={() => handlePayNowClick(inv)}
                               >
@@ -3081,7 +3063,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                             ) : (
                               <Button
                                 variant="outline"
-                                className="w-full sm:w-auto font-semibold rounded-xl h-11 px-6 text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 pointer-events-none"
+                                className="w-full sm:w-auto font-semibold rounded-xl h-11 px-4 sm:px-6 text-emerald-600 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-700 pointer-events-none"
                               >
                                 Paid in Full
                               </Button>
@@ -3100,7 +3082,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
         {/* REFER ADMISSION */}
         {false && activeTab === 'refer_admission' && (
-          <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
+          <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-border/50">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
@@ -3120,10 +3102,10 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </Badge>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-8">
               <div className="lg:col-span-2 space-y-6">
                 <Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden h-full">
-                  <div className="bg-gradient-to-br from-primary/10 via-background to-background p-8 h-full flex flex-col justify-center items-center text-center">
+                  <div className="bg-gradient-to-br from-primary/10 via-background to-background p-4 sm:p-8 h-full flex flex-col justify-center items-center text-center">
                     <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 border border-primary/20 shadow-inner">
                       <Gift className="w-10 h-10 text-primary" />
                     </div>
@@ -3148,11 +3130,11 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
               <div className="lg:col-span-3">
                 <Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden">
-                  <CardHeader className="border-b border-border bg-transparent px-8 py-5">
+                  <CardHeader className="border-b border-border bg-transparent px-4 sm:px-8 py-5">
                     <CardTitle className="text-lg font-semibold text-foreground">Referral Form</CardTitle>
                     <CardDescription>Fill out the details below to submit a referral.</CardDescription>
                   </CardHeader>
-                  <CardContent className="p-8">
+                  <CardContent className="p-4 sm:p-8">
                     <form
                       onSubmit={async (e) => {
                         e.preventDefault();
@@ -3182,7 +3164,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       }}
                       className="space-y-6"
                     >
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                         <div className="space-y-2">
                           <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Full Name *</label>
                           <input
@@ -3205,7 +3187,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                         <div className="space-y-2">
                           <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Phone Number *</label>
                           <input
@@ -3248,7 +3230,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                       </div>
 
                       <div className="pt-2 border-t border-border/50">
-                        <Button type="submit" className="w-full sm:w-auto font-bold rounded-xl h-11 px-8 shadow-sm">
+                        <Button type="submit" className="w-full sm:w-auto font-bold rounded-xl h-11 px-4 sm:px-8 shadow-sm">
                           Submit Referral
                         </Button>
                       </div>
@@ -3262,7 +3244,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
         {/* TERMS & CONDITIONS */}
         {activeTab === 'terms' && (
-          <div className="space-y-8 animate-in fade-in duration-500 max-w-5xl mx-auto">
+          <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-500 max-w-5xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-border/50">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
@@ -3286,10 +3268,10 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               <CardContent className="p-0">
                 <div className="divide-y divide-border/50">
                   {portalConfig.terms.length === 0 && (
-                    <div className="p-8 text-center text-muted-foreground">Terms & Conditions have not been published by your institution yet.</div>
+                    <div className="p-4 sm:p-8 text-center text-muted-foreground">Terms & Conditions have not been published by your institution yet.</div>
                   )}
                   {portalConfig.terms.map((t, i) => (
-                    <div key={i} className="p-6 md:p-8 hover:bg-muted/30 transition-colors">
+                    <div key={i} className="p-4 sm:p-6 md:p-8 hover:bg-muted/30 transition-colors">
                       <div className="flex gap-4">
                         <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 font-bold text-sm border border-primary/20">{i + 1}</div>
                         <div className="space-y-2">
@@ -3307,7 +3289,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
         {/* HELP & SUPPORT */}
         {activeTab === 'help' && (
-          <div className="space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
+          <div className="space-y-5 sm:space-y-8 animate-in fade-in duration-500 max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-border/50">
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3">
@@ -3327,13 +3309,13 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </Badge>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-8">
               {/* Contact Cards */}
               <div className="lg:col-span-3 space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   {/* Academic Queries */}
                   {portalConfig.academicEmail && (<Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden hover:shadow-md transition-all group">
-                    <CardContent className="p-6">
+                    <CardContent className="p-4 sm:p-6">
                       <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-5 border border-primary/20 group-hover:scale-110 transition-transform">
                         <BookOpen className="w-6 h-6 text-primary" />
                       </div>
@@ -3349,7 +3331,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                   {/* Finance & Billing */}
                   {portalConfig.financeEmail && (<Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden hover:shadow-md transition-all group">
-                    <CardContent className="p-6">
+                    <CardContent className="p-4 sm:p-6">
                       <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-5 border border-emerald-500/20 group-hover:scale-110 transition-transform">
                         <CreditCard className="w-6 h-6 text-emerald-600" />
                       </div>
@@ -3365,7 +3347,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                   {/* Phone Support */}
                   {portalConfig.supportPhone && (<Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden sm:col-span-2 hover:shadow-md transition-all group">
-                    <CardContent className="p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                    <CardContent className="p-4 sm:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center">
                       <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20 flex-shrink-0 group-hover:scale-110 transition-transform">
                         <Phone className="w-6 h-6 text-primary" />
                       </div>
@@ -3383,7 +3365,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
                   {/* General Office */}
                   {portalConfig.generalEmail && (<Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden sm:col-span-2 hover:shadow-md transition-all group">
-                    <CardContent className="p-6 flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                    <CardContent className="p-4 sm:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center">
                       <div className="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20 flex-shrink-0 group-hover:scale-110 transition-transform">
                         <MessageSquare className="w-6 h-6 text-amber-600" />
                       </div>
@@ -3404,7 +3386,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               {/* FAQ Section */}
               <div className="lg:col-span-2">
                 <Card className="border border-border shadow-sm bg-card rounded-2xl overflow-hidden h-full">
-                  <CardHeader className="border-b border-border bg-transparent px-8 py-6">
+                  <CardHeader className="border-b border-border bg-transparent px-4 sm:px-8 py-6">
                     <CardTitle className="text-lg font-semibold text-foreground flex items-center gap-2">
                       <Sparkles className="w-5 h-5 text-primary" /> FAQ
                     </CardTitle>
@@ -3412,11 +3394,11 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
                   </CardHeader>
                   <CardContent className="p-0">
                     <div className="divide-y divide-border/50">
-                      <div className="p-6 hover:bg-muted/30 transition-colors">
+                      <div className="p-4 sm:p-6 hover:bg-muted/30 transition-colors">
                         <h5 className="font-medium text-foreground mb-2">How can I print my invoice?</h5>
                         <p className="text-sm text-muted-foreground leading-relaxed">Go to the "Invoices" tab and click the printer icon next to the record you wish to download or print.</p>
                       </div>
-                      <div className="p-6 hover:bg-muted/30 transition-colors">
+                      <div className="p-4 sm:p-6 hover:bg-muted/30 transition-colors">
                         <h5 className="font-medium text-foreground mb-2">Where can I access study materials?</h5>
                         <p className="text-sm text-muted-foreground leading-relaxed">Select the "Curriculum" tab in your sidebar. All videos and PDFs will be available there.</p>
                       </div>
@@ -3432,7 +3414,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
       {/* MOCK PAYMENT GATEWAY DIALOG/MODAL */}
       {showPaymentGateway && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-2xl p-6 relative overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-2xl p-4 sm:p-6 relative overflow-hidden animate-in zoom-in-95 duration-200">
             <h3 className="text-xl font-bold text-foreground flex items-center gap-2 mb-2">
               <CreditCard className="w-5 h-5 text-primary" /> Mock Payment Gateway
             </h3>
@@ -3506,7 +3488,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
               </div>
             )}
           </div>
-          <div className="p-6 bg-slate-950 text-slate-200">
+          <div className="p-4 sm:p-6 bg-slate-950 text-slate-200">
             <h3 className="text-xl font-bold text-white mb-2">{activeVideoLesson?.title}</h3>
             {activeVideoLesson?.description && (
               <p className="text-sm text-slate-400">{activeVideoLesson?.description}</p>
@@ -3519,5 +3501,6 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
         </DialogContent>
       </Dialog>
     </div>
+    </PullToRefresh>
   );
 }

@@ -254,7 +254,7 @@ export function PrismaLayout({
   const activeTableItem = normalizedTables.find(t => !t.isSection && t.id === activeTable) || normalizedTables.find(t => !t.isSection);
 
   return (
-    <div className="h-screen flex bg-[#f2f4f0] dark:bg-background font-sans overflow-hidden relative">
+    <div className="h-dvh flex bg-[#f2f4f0] dark:bg-background font-sans overflow-hidden relative">
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div
@@ -379,12 +379,16 @@ export function PrismaLayout({
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-hidden relative min-w-0 bg-transparent">
-        <header className="h-14 sm:h-[72px] flex items-center px-4 lg:px-8 gap-3 sm:gap-4 bg-transparent sticky top-0 z-20 transition-all">
+        <header className={cn(
+          "h-14 sm:h-[72px] flex items-center px-4 lg:px-8 gap-3 sm:gap-4 sticky top-0 z-20 transition-all safe-area-pt",
+          // Students on a phone get an app-style bar: solid, with the notch kept clear
+          userRole === 'student' ? "bg-[#f2f4f0]/95 dark:bg-background/95 backdrop-blur-md border-b border-border/40 lg:border-0 lg:bg-transparent" : "bg-transparent"
+        )}>
 
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden hover:bg-muted/80 rounded-xl transition-all"
+            className={cn("lg:hidden hover:bg-muted/80 rounded-xl transition-all", userRole === 'student' && "hidden")}
             onClick={() => setIsSidebarOpen(true)}
           >
             <Menu className="w-5 h-5" />
@@ -393,7 +397,7 @@ export function PrismaLayout({
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
-              className="h-11 w-11 shrink-0 rounded-full bg-white dark:bg-card shadow-sm border border-slate-200/70 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-muted-foreground hover:bg-slate-50 hover:border-slate-300 dark:hover:bg-muted hover:text-foreground transition-all group outline-none focus-visible:ring-2 focus-visible:ring-[#54b947]/50 "
+              className={cn("h-11 w-11 shrink-0 rounded-full bg-white dark:bg-card shadow-sm border border-slate-200/70 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-muted-foreground hover:bg-slate-50 hover:border-slate-300 dark:hover:bg-muted hover:text-foreground transition-all group outline-none focus-visible:ring-2 focus-visible:ring-[#54b947]/50", userRole === 'student' && activeTable === 'dashboard' && "hidden lg:flex")}
               onClick={() => window.history.back()}
               title="Go Back"
               aria-label="Go back"
