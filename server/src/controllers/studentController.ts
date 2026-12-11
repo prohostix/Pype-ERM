@@ -3,6 +3,7 @@ import { readCustomFieldDefinitions, validateCustomFieldAnswers, mergeCustomFiel
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
+import { appendHistory } from '../utils/statusHistory.js';
 import { setVideoBlock } from '../utils/videoBlock.js';
 import { Prisma } from '../generated/client/index.js';
 import { asyncHandler, asyncHandlerWithoutDeleteApproval } from '../utils/asyncHandler.js';
@@ -1734,7 +1735,7 @@ export const bulkRecordPayment = asyncHandler(async (req: AuthRequest, res: Resp
     await prisma.enrollment.update({
       where: { id: enrollment.id },
       data: {
-        statusHistory: { push: historyEntry }
+        statusHistory: appendHistory(enrollment.statusHistory, historyEntry)
       }
     });
 

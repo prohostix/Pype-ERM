@@ -1,6 +1,7 @@
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
+import { appendHistory } from '../utils/statusHistory.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { enrollmentBranchWhere, type PageRequest } from '../access/pageGuard.js';
 import { restrictEnrollment, restrictStudent } from '../access/studentRules.js';
@@ -276,8 +277,7 @@ export const rejectDeptEnrollment = asyncHandler(async (req: AuthRequest, res: R
       departmentReviewedBy: req.user.id,
       departmentReviewedAt: new Date(),
       departmentRemarks: remarksText,
-      statusHistory: {
-        push: {
+      statusHistory: appendHistory(existing.statusHistory, {
           status: 'ops_rejected',
           changedAt: new Date().toISOString(),
           changedBy: req.user.id,
@@ -285,8 +285,7 @@ export const rejectDeptEnrollment = asyncHandler(async (req: AuthRequest, res: R
           actorRole: req.user.role,
           remarks: remarksText,
           note: isUpgrade ? 'Operations rejected upgrade application due to missing/invalid documents. Returned to Sales.' : undefined
-        }
-      }
+        })
     }
   });
 
@@ -327,8 +326,7 @@ export const resubmitUpgradeEnrollment = asyncHandler(async (req: AuthRequest, r
       departmentRemarks: null,
       ...(documents ? { documents } : {}),
       ...(photo ? { photo } : {}),
-      statusHistory: {
-        push: {
+      statusHistory: appendHistory(existing.statusHistory, {
           status: 'ops_upgrade_verification',
           changedAt: new Date().toISOString(),
           changedBy: req.user.id,
@@ -336,8 +334,7 @@ export const resubmitUpgradeEnrollment = asyncHandler(async (req: AuthRequest, r
           actorRole: req.user.role,
           remarks: remarks || 'Documents updated and resubmitted for Operations verification',
           note: 'Resubmitted to Operations by Sales'
-        }
-      }
+        })
     }
   });
 

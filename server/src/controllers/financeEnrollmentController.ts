@@ -230,9 +230,7 @@ export const approveFinanceEnrollment = asyncHandler(async (req: AuthRequest, re
       enrolledAt: (existingEnrollment as any).enrolledAt ?? new Date(),
       financeReviewedBy: req.user.id, 
       financeReviewedAt: new Date(),
-      statusHistory: {
-        push: { status: 'enrolled', changedAt: new Date().toISOString(), changedBy: req.user.id, actorName: req.user.name, actorRole: req.user.role }
-      }
+      statusHistory: appendHistory(existingEnrollment.statusHistory, { status: 'enrolled', changedAt: new Date().toISOString(), changedBy: req.user.id, actorName: req.user.name, actorRole: req.user.role })
     }
   });
 
@@ -318,9 +316,7 @@ export const rejectFinanceEnrollment = asyncHandler(async (req: AuthRequest, res
       financeReviewedBy: req.user.id, 
       financeReviewedAt: new Date(), 
       financeRemarks: req.body.remarks,
-      statusHistory: {
-        push: { status: 'rejected', changedAt: new Date().toISOString(), changedBy: req.user.id, actorName: req.user.name, actorRole: req.user.role, remarks: req.body.remarks }
-      }
+      statusHistory: appendHistory(existingEnrollment.statusHistory, { status: 'rejected', changedAt: new Date().toISOString(), changedBy: req.user.id, actorName: req.user.name, actorRole: req.user.role, remarks: req.body.remarks })
     }
   });
 
@@ -381,6 +377,14 @@ export const verifyReceipt = asyncHandler(async (req: AuthRequest, res: Response
   if (enrollment.receiptVerified) {
     res.status(400);
     throw new Error('Receipt already verified');
+  }
+
+  // Finance verifies only after Operations has approved the documents. Both Operations approval
+  // paths (and a Finance rejection that Sales fixes) move the enrollment to finance_review, which
+  // is also the only status the Finance screen lists.
+  if (enrollment.status !== 'finance_review') {
+    res.status(409);
+    throw new Error(`Operations must verify this enrollment before Finance can. Current status: ${enrollment.status}`);
   }
 
   // Calculate amount paid based on billing cycle
@@ -496,9 +500,7 @@ export const verifyReceipt = asyncHandler(async (req: AuthRequest, res: Response
       enrolledAt: now,
       financeReviewedBy: req.user.id,
       financeReviewedAt: now,
-      statusHistory: {
-        push: historyEntry
-      }
+      statusHistory: appendHistory(enrollment.statusHistory, historyEntry)
     }
   });
 

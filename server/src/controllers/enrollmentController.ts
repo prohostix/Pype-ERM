@@ -2,6 +2,7 @@ import { mergeCustomFieldAnswers, loadUniversityCustomFields } from '../utils/cu
 import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
+import { appendHistory } from '../utils/statusHistory.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { hashPassword, generateUserId } from '../utils/authUtils.js';
 import { normalizeEmail, normalizePhone, checkStudentOrEnrollmentExists } from '../utils/studentValidation.js';
@@ -407,9 +408,7 @@ export const uploadReceipt = asyncHandler(async (req: AuthRequest, res: Response
       receiptUrl: fileUrl,
       receiptVerified: false,
       status: enrollment.isProvisional ? enrollment.status : 'receipt_submitted',
-      statusHistory: {
-        push: historyEntry
-      }
+      statusHistory: appendHistory(enrollment.statusHistory, historyEntry)
     }
   });
 
