@@ -1519,12 +1519,19 @@ export const getSalesAdminReviews = asyncHandler(async (req: PageRequest, res: R
     let subordinateUserIds: string[] = [];
 
     if (designationIds.length > 0) {
-      // Step 2: Find all designations whose parent is one of the sales_admin's designations
-      const childDesignations = await prisma.designation.findMany({
-        where: { parentDesignationId: { in: designationIds } },
-        select: { id: true }
-      });
-      const childDesignationIds = childDesignations.map(d => d.id);
+      // Step 2: Find every designation below the sales_admin's own, however many levels down
+      // (Branch manager -> Team Leader -> Student Relation Executive), one level per query.
+      const seen = new Set<string>(designationIds);
+      const childDesignationIds: string[] = [];
+      let frontier: string[] = designationIds;
+      while (frontier.length > 0) {
+        const children = await prisma.designation.findMany({
+          where: { parentDesignationId: { in: frontier } },
+          select: { id: true }
+        });
+        frontier = children.map(d => d.id).filter(id => !seen.has(id));
+        frontier.forEach(id => { seen.add(id); childDesignationIds.push(id); });
+      }
 
       if (childDesignationIds.length > 0) {
         // Step 3: Find all users assigned to those child designations
