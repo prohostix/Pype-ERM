@@ -27,6 +27,17 @@ interface StudentProgressTabProps {
   onUpdate?: () => void;
 }
 
+// Opens after the course is marked completed; each step is saved like an admission step
+const CERTIFICATE_STEPS_CONFIG = [
+  { id: 'cert_result', label: 'Final result verified', proofHint: '' },
+  { id: 'cert_requested', label: 'Certificate requested from university', proofHint: 'request copy or email' },
+  { id: 'cert_received', label: 'Certificate received from university', proofHint: 'photo or scan of the certificate' },
+  { id: 'cert_verified', label: 'Certificate verified (name, DOB, course)', proofHint: '' },
+  { id: 'cert_dispatched', label: 'Dispatched to student or center', proofHint: 'courier receipt or tracking proof' },
+  { id: 'cert_handed_over', label: 'Handed over to student', proofHint: 'signed acknowledgement' },
+];
+const CERTIFICATE_STEP_ROLES = ['org_admin', 'superadmin', 'ops_admin', 'ops_sub_admin'];
+
 const ADMISSION_STEPS_CONFIG = [
   { id: 'portal', label: 'Student Portal Activated', tag: 'Operation Steps' },
   { id: 'verification', label: 'Student Verification', tag: 'Operation Steps' },
@@ -136,6 +147,27 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
   };
 
   const [admissionSteps, setAdmissionSteps] = useState(computeAdmissionSteps());
+  const isCourseCompleted = selectedEnrollment ? selectedEnrollment.status === 'completed' : Boolean(student?.isPrevious);
+  const isCourseDropped = selectedEnrollment ? selectedEnrollment.status === 'dropped' : student?.status === 'dropped';
+  const canEditCertificate = CERTIFICATE_STEP_ROLES.includes(user?.role || '');
+
+  // Certificate steps belong to one enrollment, so read them from it alone; the student-level
+  // copy also carries the steps of other enrollments.
+  const computeCertificateSteps = () => {
+    const source = selectedEnrollment ? selectedEnrollment.admissionProgress : student?.admissionProgress;
+    const progressObj: Record<string, any> = typeof source === 'string' ? JSON.parse(source || '{}') : (source || {});
+    return CERTIFICATE_STEPS_CONFIG.map(config => {
+      const dbData = progressObj[config.id] || {};
+      return {
+        id: config.id,
+        label: config.label,
+        proofHint: config.proofHint,
+        completed: dbData.completed === true,
+        proofUrl: dbData.proofUrl || null
+      };
+    });
+  };
+  const [certificateSteps, setCertificateSteps] = useState(computeCertificateSteps());
 
   // Program duration and terms calculation
   const isPgCourse = activeProgram?.name?.toLowerCase().includes('pg');
@@ -176,6 +208,7 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
   // Re-sync states when selected enrollment or student changes
   useEffect(() => {
     setAdmissionSteps(computeAdmissionSteps());
+    setCertificateSteps(computeCertificateSteps());
     setAcademicTerms(computeAcademicTerms());
   }, [selectedEnrollmentId, student, loadedEnrollments]);
 
@@ -230,7 +263,7 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
           ? JSON.parse(updatedSource)
           : (updatedSource || {});
 
-        setAdmissionSteps(steps => steps.map(s => {
+        const applyStep = (s: any) => {
           if (s.id === stepId) {
             const dbData = updatedProgressObj[stepId] || {};
             return {
@@ -240,7 +273,9 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
             };
           }
           return s;
-        }));
+        };
+        setAdmissionSteps(steps => steps.map(applyStep));
+        setCertificateSteps(steps => steps.map(applyStep));
 
         // Also update loaded enrollments list
         if (selectedEnrollment?.id && res.enrollment) {
@@ -317,6 +352,37 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
       setAcademicTerms(academicTerms);
     }
   };
+
+  const renderStepRow = (step: any, locked: boolean) => (
+    <div key={step.id} className="flex items-center justify-between p-4 hover:bg-muted/30 transition-colors">
+      <div className="flex items-center gap-3">
+        {step.completed ? (
+          <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+        ) : (
+          <Circle className="w-5 h-5 text-muted-foreground/30" />
+        )}
+        <span className="font-medium text-sm">{step.label}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        {step.completed && step.proofUrl && (
+          <a href={api.getFileUrl(step.proofUrl)} target="_blank" rel="noreferrer">
+            <Button variant="ghost" size="sm" className="h-7 text-xs flex items-center gap-1 text-blue-600 hover:text-blue-700 hover:bg-blue-50">
+              <Eye className="w-3 h-3" /> View Proof
+            </Button>
+          </a>
+        )}
+        <Button
+          variant={step.completed ? "outline" : "default"}
+          size="sm"
+          className="h-7 text-xs"
+          onClick={() => handleToggleClick(step)}
+          disabled={isSubmitting || locked}
+        >
+          {step.completed ? 'Completed' : 'Pending'}
+        </Button>
+      </div>
+    </div>
+  );
 
   const markAsCompleted = async () => {
     try {
@@ -514,40 +580,7 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
                     <span className="font-bold text-sm text-muted-foreground">{group}</span>
                   </div>
                   <div className="divide-y divide-border">
-                    {steps.map((step: any) => (
-                      <div key={step.id} className="flex items-center justify-between p-4 hover:bg-muted/30 transition-colors">
-                        <div className="flex items-center gap-3">
-                          {step.completed ? (
-                            <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                          ) : (
-                            <Circle className="w-5 h-5 text-muted-foreground/30" />
-                          )}
-                          <span className="font-medium text-sm">{step.label}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {step.completed && step.proofUrl && (
-                            <a 
-                              href={api.getFileUrl(step.proofUrl)} 
-                              target="_blank" 
-                              rel="noreferrer"
-                            >
-                              <Button variant="ghost" size="sm" className="h-7 text-xs flex items-center gap-1 text-blue-600 hover:text-blue-700 hover:bg-blue-50">
-                                <Eye className="w-3 h-3" /> View Proof
-                              </Button>
-                            </a>
-                          )}
-                          <Button 
-                            variant={step.completed ? "outline" : "default"} 
-                            size="sm" 
-                            className="h-7 text-xs"
-                            onClick={() => handleToggleClick(step)}
-                            disabled={isSubmitting}
-                          >
-                            {step.completed ? 'Completed' : 'Pending'}
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
+                    {steps.map((step: any) => renderStepRow(step, false))}
                   </div>
                 </div>
               ))}
@@ -744,13 +777,13 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
             );
           })}
 
-          {/* Mark as Completed */}
+          {/* Course completion */}
           <Card className="shadow-sm border-border bg-emerald-50 dark:bg-emerald-950/20">
             <CardContent className="p-4">
               <div className="flex flex-col sm:flex-row items-center gap-4 justify-between">
                 <div className="flex items-center gap-3">
                   <FileText className="w-5 h-5 text-emerald-600" />
-                  <span className="font-semibold text-emerald-900 dark:text-emerald-100">Certificate Process & Course Completed</span>
+                  <span className="font-semibold text-emerald-900 dark:text-emerald-100">Course Completion</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {isOrgAdmin && (
@@ -807,6 +840,35 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
               </div>
             </CardContent>
           </Card>
+
+          {/* Certificate process: opens once the course is completed */}
+          {!isCourseDropped && (
+            <Card className="shadow-sm border-border">
+              <CardContent className="p-0">
+                <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border bg-muted/50">
+                  <div className="flex items-center gap-3">
+                    <GraduationCap className="w-5 h-5 text-primary" />
+                    <span className="font-semibold">Certificate Process</span>
+                  </div>
+                  <span className="text-xs text-muted-foreground">
+                    {certificateSteps.filter(st => st.completed).length}/{certificateSteps.length} done
+                  </span>
+                </div>
+                {!isCourseCompleted ? (
+                  <p className="p-4 text-sm text-muted-foreground">Certificate steps open after the course is marked as completed.</p>
+                ) : (
+                  <>
+                    {!canEditCertificate && (
+                      <p className="px-4 pt-3 text-xs text-muted-foreground">Only Organization Admins and Operations can update these steps.</p>
+                    )}
+                    <div className="divide-y divide-border">
+                      {certificateSteps.map(step => renderStepRow(step, !canEditCertificate))}
+                    </div>
+                  </>
+                )}
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
 
@@ -836,6 +898,7 @@ export function StudentProgressTab({ student, enrollments: initialEnrollments, o
               <div className="border-2 border-dashed border-border rounded-lg p-6 flex flex-col items-center justify-center text-center">
                 <UploadCloud className="w-10 h-10 text-muted-foreground mb-2" />
                 <p className="text-sm font-medium mb-1">Upload Proof Document (Optional)</p>
+                {selectedStep?.proofHint && <p className="text-xs text-muted-foreground mb-1">Suggested: {selectedStep.proofHint}</p>}
                 <p className="text-xs text-muted-foreground mb-4">Supported formats: PDF, JPG, PNG (Max 10MB). You can also complete without a file.</p>
                 <Input 
                   type="file" 

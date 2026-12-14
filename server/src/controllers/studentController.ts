@@ -1392,9 +1392,24 @@ export const bulkEnrollmentUpdate = asyncHandler(async (req: AuthRequest, res: R
   res.status(200).json({ success: true, count: updatedCount, message: 'Enrollment numbers updated' });
 });
 
+// Steps the progress tab may write. The certificate steps open only after the course is
+// completed and are limited to the roles that handle certificates.
+const ADMISSION_STEP_IDS = ['portal', 'verification', 'docs', 'uni_sub', 'enroll_no', 'batch', 'uni_portal'];
+const CERTIFICATE_STEP_IDS = ['cert_result', 'cert_requested', 'cert_received', 'cert_verified', 'cert_dispatched', 'cert_handed_over'];
+const CERTIFICATE_STEP_ROLES = ['org_admin', 'superadmin', 'ops_admin', 'ops_sub_admin'];
+
 export const updateAdmissionProgress = asyncHandler(async (req: AuthRequest, res: Response) => {
   const { id, stepId } = req.params;
   const { status, enrollmentId } = req.body; // 'completed' or 'pending'
+  const isCertificateStep = CERTIFICATE_STEP_IDS.includes(stepId);
+  if (!isCertificateStep && !ADMISSION_STEP_IDS.includes(stepId)) {
+    res.status(400).json({ success: false, message: 'Unknown progress step' });
+    return;
+  }
+  if (isCertificateStep && !CERTIFICATE_STEP_ROLES.includes(req.user.role)) {
+    res.status(403).json({ success: false, message: 'Only Organization Admins and Operations can update certificate steps.' });
+    return;
+  }
   const targetEnrollmentId = (enrollmentId || req.query.enrollmentId) as string | undefined;
   
   let whereClause: any = { id, organizationId: req.user.organizationId };
@@ -1434,6 +1449,14 @@ export const updateAdmissionProgress = asyncHandler(async (req: AuthRequest, res
       } catch (e) {
         console.error('Failed to parse admissionProgress', e);
       }
+    }
+  }
+
+  if (isCertificateStep) {
+    const courseCompleted = targetEnrollment ? targetEnrollment.status === 'completed' : student.isPrevious === true;
+    if (!courseCompleted) {
+      res.status(400).json({ success: false, message: 'Certificate steps open after the course is marked completed.' });
+      return;
     }
   }
 
