@@ -267,25 +267,44 @@ export function UniversitiesPanel() {
               <div className="rounded-3xl bg-[#f4f6f3] dark:bg-slate-900 p-5">
                 <Label className="font-semibold">University logo</Label>
                 <div className="mt-2 flex items-center gap-4">
-                  <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center overflow-hidden">
-                    {formData.logo ? (
-                      <img src={api.getFileUrl(formData.logo)} alt="Logo" className="w-full h-full object-contain" />
-                    ) : (
-                      <Building2 className="h-6 w-6 text-slate-300" />
-                    )}
+                  <div className="shrink-0 text-center">
+                    {/* Same proportions as the logo area on the ID card */}
+                    <div className="w-[114px] h-[94px] rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden">
+                      {formData.logo ? (
+                        <img src={api.getFileUrl(formData.logo)} alt="Logo" className="w-full h-full object-contain" />
+                      ) : (
+                        <Building2 className="h-6 w-6 text-slate-300" />
+                      )}
+                    </div>
+                    <p className="mt-1 text-[10px] text-slate-400">Preview on ID card</p>
                   </div>
                   <div>
                     <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById('uni-logo-input')?.click()}>
                       Upload Logo
                     </Button>
+                    <p className="mt-2 text-xs text-slate-500 max-w-xs">
+                      Use a square PNG with a transparent background, 500 × 500 px or more, under 2 MB. It is shown on the student ID card.
+                    </p>
                     <input
                       id="uni-logo-input"
                       type="file"
                       className="hidden"
-                      accept="image/*"
+                      accept="image/png,image/jpeg,image/webp"
                       onChange={async (e) => {
                         const file = e.target.files?.[0];
+                        e.target.value = '';
                         if (!file) return;
+                        // Warn only; the upload always goes ahead
+                        const warnings: string[] = [];
+                        if (file.size > 2 * 1024 * 1024) warnings.push('the file is over 2 MB');
+                        const bitmap = await createImageBitmap(file).catch(() => null);
+                        if (bitmap) {
+                          if (Math.min(bitmap.width, bitmap.height) < 300) warnings.push('it is smaller than 300 px and may look blurry');
+                          const ratio = Math.max(bitmap.width, bitmap.height) / Math.min(bitmap.width, bitmap.height);
+                          if (ratio > 2) warnings.push('it is very wide or tall and will print small on the card');
+                          bitmap.close();
+                        }
+                        if (warnings.length) toast.warning(`Logo check: ${warnings.join(' and ')}. Use a square PNG, 500 × 500 px or more.`, { duration: 8000 });
                         const toastId = toast.loading('Compressing & uploading logo...');
                         try {
                           const url = await uploadFormFile(file);

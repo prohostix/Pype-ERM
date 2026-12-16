@@ -18,7 +18,6 @@ const FONT = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
 interface Card {
   cardNo: string;
   validUntil: string | null;
-  feePending: boolean;
   university: { name: string; logo?: string | null; address?: string | null; contact?: string | null };
   student: { name: string; photo: string; dob?: string | null; phone?: string | null; enrollmentNo?: string | null };
   program: { name?: string; specialisation?: string | null; session?: string | null; duration?: number | null };
@@ -64,7 +63,7 @@ const newSide = () => {
 
 const day = (value?: string | null) => (value ? format(new Date(value), 'dd MMM yyyy') : '—');
 
-async function drawCard({ university, student, program, cardNo, validUntil, feePending }: Card) {
+async function drawCard({ university, student, program, cardNo, validUntil }: Card) {
   const [logo, photo] = await Promise.all([loadImage(university.logo), loadImage(student.photo)]);
   if (!photo) throw new Error('The student photo could not be loaded. Upload it again as a JPG or PNG.');
 
@@ -92,12 +91,6 @@ async function drawCard({ university, student, program, cardNo, validUntil, feeP
   y = text(ctx, [program.name, program.specialisation].filter(Boolean).join(' - '), W / 2, y + 8, 25, { color: GREY });
   y = text(ctx, `ID No: ${cardNo}`, W / 2, y + 14, 28, { weight: 700 });
   if (student.enrollmentNo) text(ctx, `Enrollment No: ${student.enrollmentNo}`, W / 2, y + 4, 23);
-  if (feePending) {
-    ctx.strokeStyle = RED;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(W / 2 - 120, H - 126, 240, 48);
-    text(ctx, 'FEE PENDING', W / 2, H - 115, 26, { weight: 700, color: RED });
-  }
   ctx.fillStyle = LINE;
   ctx.fillRect(40, H - 62, W - 80, 2);
   text(ctx, 'STUDENT ID CARD', W / 2, H - 45, 24, { weight: 700, color: GREY });

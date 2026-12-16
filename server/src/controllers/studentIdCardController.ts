@@ -17,29 +17,6 @@ const cardProblem = (student: any, university: any): string | null => {
   return null;
 };
 
-/** Whether a balance is left, worked out the same way as the profile's Fees tab */
-const hasFeeBalance = (student: any): boolean => {
-  const payments: number[] = student.invoices.flatMap((i: any) => i.payments.map((p: any) => p.amount || 0));
-  // Admission payments recorded only on the enrollment of the current program
-  for (const e of student.enrollments) {
-    if (!(e.initialPaymentAmount > 0) || ['dropped', 'rejected', 'cancelled'].includes(e.status)) continue;
-    if (e.programId && e.programId !== student.programId) continue;
-    if (payments.some((paid) => Math.abs(paid - e.initialPaymentAmount) < 0.01)) continue;
-    payments.push(e.initialPaymentAmount);
-  }
-
-  const score = (f: any) =>
-    (f.specialisation && f.specialisation === student.specialisation ? 2 : f.specialisation ? -2 : 0) +
-    (f.sessionId && f.sessionId === student.sessionId ? 2 : f.sessionId ? -2 : 0) +
-    (f.universityId && f.universityId === student.universityId ? 1 : 0);
-  const fee = [...(student.program?.feeStructures || [])].sort((a, b) => score(b) - score(a))[0];
-  const additional = Array.isArray(fee?.additionalFees) ? fee.additionalFees.reduce((sum: number, f: any) => sum + (Number(f?.amount) || 0), 0) : 0;
-  const structureTotal = fee ? (fee.registrationFee || 0) + (fee.tuitionFee || 0) + (fee.examFee || 0) + additional : 0;
-  const gross = structureTotal || student.paymentSchedules.reduce((sum: number, s: any) => sum + (s.amount || 0), 0);
-  const total = Math.max(gross - (Number(student.discountAmount) || 0), 0);
-  return total - payments.reduce((sum, paid) => sum + paid, 0) >= 0.01;
-};
-
 /** Gives the student the next number for their university and year, once */
 const issueNumber = async (studentId: string, organizationId: string, universityCode: string) => {
   const prefix = `${universityCode}-${new Date().getFullYear()}-`;
@@ -77,17 +54,13 @@ export const getStudentIdCard = asyncHandler(async (req: StudentRequest, res: Re
       specialisation: true, admissionProgress: true, enrolledAt: true, admissionDate: true,
       idCardNo: true, idCardIssuedAt: true,
       university: { select: universitySelect },
-      programId: true, sessionId: true, universityId: true, discountAmount: true,
       program: {
         select: {
           name: true, duration: true, university: { select: universitySelect },
-          feeStructures: { select: { specialisation: true, sessionId: true, universityId: true, registrationFee: true, tuitionFee: true, examFee: true, additionalFees: true } },
         },
       },
-      invoices: { select: { payments: { select: { amount: true } } } },
-      paymentSchedules: { select: { amount: true } },
       session: { select: { name: true } },
-      enrollments: { select: { status: true, enrolledAt: true, programId: true, initialPaymentAmount: true } },
+      enrollments: { select: { status: true, enrolledAt: true, programId: true } },
     },
   });
   if (!student) {
@@ -117,7 +90,6 @@ export const getStudentIdCard = asyncHandler(async (req: StudentRequest, res: Re
       available: true,
       card: {
         cardNo: issued.idCardNo,
-        feePending: hasFeeBalance(student),
         validUntil: student.program?.duration ? validUntil : null,
         university: { name: university!.name, logo: university!.logo, address: university!.address, contact: university!.contact },
         student: { name: student.name, photo: student.photo, dob: student.dob, phone: student.phone, enrollmentNo: student.enrollmentNo },
