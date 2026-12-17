@@ -269,7 +269,7 @@ export function UniversitiesPanel() {
                 <div className="mt-2 flex items-center gap-4">
                   <div className="shrink-0 text-center">
                     {/* Same proportions as the logo area on the ID card */}
-                    <div className="w-[114px] h-[94px] rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden">
+                    <div className="w-[290px] h-[82px] rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden">
                       {formData.logo ? (
                         <img src={api.getFileUrl(formData.logo)} alt="Logo" className="w-full h-full object-contain" />
                       ) : (
@@ -283,7 +283,7 @@ export function UniversitiesPanel() {
                       Upload Logo
                     </Button>
                     <p className="mt-2 text-xs text-slate-500 max-w-xs">
-                      Use a square PNG with a transparent background, 500 × 500 px or more, under 2 MB. It is shown on the student ID card.
+                      Use a PNG with a transparent background, at least 500 px on the longer side, under 2 MB. Wide logos print largest. It is shown on the student ID card.
                     </p>
                     <input
                       id="uni-logo-input"

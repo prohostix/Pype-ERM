@@ -70,15 +70,16 @@ async function drawCard({ university, student, program, cardNo, validUntil }: Ca
   const front = newSide();
   let { ctx } = front;
   if (logo) {
-    const scale = Math.min(114 / logo.width, 94 / logo.height);
-    ctx.drawImage(logo, W / 2 - (logo.width * scale) / 2, 79 - (logo.height * scale) / 2, logo.width * scale, logo.height * scale);
+    // Fits a box of 580 x 165, so wide logos get much larger than before
+    const scale = Math.min(580 / logo.width, 165 / logo.height);
+    ctx.drawImage(logo, W / 2 - (logo.width * scale) / 2, 95 - (logo.height * scale) / 2, logo.width * scale, logo.height * scale);
   }
-  text(ctx, university.name, W / 2, logo ? 150 : 90, 34, { weight: 700 });
+  text(ctx, university.name, W / 2, logo ? 186 : 90, 34, { weight: 700 });
   ctx.fillStyle = LINE;
-  ctx.fillRect(40, 255, W - 80, 2);
+  ctx.fillRect(40, 285, W - 80, 2);
 
   // Photo, cropped to fill the frame
-  const box = { x: W / 2 - 140, y: 280, w: 280, h: 340 };
+  const box = { x: W / 2 - 140, y: 310, w: 280, h: 340 };
   const scale = Math.max(box.w / photo.width, box.h / photo.height);
   const sw = box.w / scale;
   const sh = box.h / scale;
@@ -87,7 +88,7 @@ async function drawCard({ university, student, program, cardNo, validUntil }: Ca
   ctx.lineWidth = 4;
   ctx.strokeRect(box.x, box.y, box.w, box.h);
 
-  let y = text(ctx, student.name, W / 2, 632, 38, { weight: 700 });
+  let y = text(ctx, student.name, W / 2, 662, 38, { weight: 700 });
   y = text(ctx, [program.name, program.specialisation].filter(Boolean).join(' - '), W / 2, y + 8, 25, { color: GREY });
   y = text(ctx, `ID No: ${cardNo}`, W / 2, y + 14, 28, { weight: 700 });
   if (student.enrollmentNo) text(ctx, `Enrollment No: ${student.enrollmentNo}`, W / 2, y + 4, 23);
