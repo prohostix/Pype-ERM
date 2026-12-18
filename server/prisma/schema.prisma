@@ -93,6 +93,8 @@ model Organization {
   users                      User[]
   bankAccounts               OrgBankAccount[]
   bankLedgerEntries          BankLedgerEntry[]
+  financeHeads               FinanceHead[]
+  incomeEntries              IncomeEntry[]
   vacancies                  Vacancy[]
   walletTopUps               WalletTopUp[]
   biometricDevices           BiometricDevice[]
@@ -2897,4 +2899,49 @@ model StudentReregistration {
 
   @@unique([studentId, semester])
   @@index([organizationId, completedAt])
+}
+
+/// A named income or expense head that money is filed under. Used heads are deactivated, never deleted.
+model FinanceHead {
+  id             String         @id @default(uuid())
+  organizationId String
+  name           String
+  // income | expense
+  type           String
+  // One level of sub-heads: the parent is always a top-level head of the same type
+  parentId       String?
+  isActive       Boolean        @default(true)
+  createdBy      String
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  organization   Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parent         FinanceHead?   @relation("HeadChildren", fields: [parentId], references: [id])
+  children       FinanceHead[]  @relation("HeadChildren")
+  incomes        IncomeEntry[]
+
+  @@unique([organizationId, type, name])
+  @@index([organizationId, type, isActive])
+}
+
+/// Money received that is not a student or university payment (interest, rent received, sponsorship...).
+/// Each one has a matching live line in the bank ledger (sourceType income).
+model IncomeEntry {
+  id             String       @id @default(uuid())
+  organizationId String
+  headId         String
+  accountId      String
+  amount         Float
+  receivedOn     DateTime
+  payerName      String?
+  reference      String?
+  notes          String?
+  attachment     String?
+  createdBy      String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  head           FinanceHead  @relation(fields: [headId], references: [id])
+
+  @@index([organizationId, receivedOn, id])
+  @@index([organizationId, headId])
 }

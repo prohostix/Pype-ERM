@@ -78,7 +78,7 @@ interface Post {
   entryDate: Date;
   description: string;
   reference?: string | null;
-  sourceType: 'payment' | 'expense' | 'manual' | 'transfer' | 'adjustment' | 'university';
+  sourceType: 'payment' | 'expense' | 'manual' | 'transfer' | 'adjustment' | 'university' | 'income';
   sourceId?: string | null;
   transferId?: string | null;
   userId: string;

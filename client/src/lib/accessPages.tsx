@@ -20,6 +20,8 @@ import { FeeStructuresPanel } from '@/components/panels/FeeStructuresPanel';
 import { DiscountsPanel } from '@/components/panels/DiscountsPanel';
 import { FinanceCenterVerificationPanel } from '@/components/panels/FinanceCenterVerificationPanel';
 import { ProvisionalFinancePanel } from '@/components/panels/ProvisionalFinancePanel';
+import { IncomePanel } from '@/components/panels/IncomePanel';
+import { FinanceHeadsPanel } from '@/components/panels/FinanceHeadsPanel';
 import { FinanceEnrollmentsPanel } from '@/components/panels/FinanceEnrollmentsPanel';
 import { WalletTopUpsPanel } from '@/components/panels/WalletTopUpsPanel';
 import { StudentPaymentsLogPanel } from '@/components/panels/StudentPaymentsLogPanel';
@@ -114,6 +116,8 @@ const PAGES: AccessPage[] = [
   { key: 'student_portal_management', label: 'Student Portal Management', menuIds: ['student_portal_management'], render: () => <StudentPortalManagementPanel /> },
   { key: 'payments', label: 'Payments', menuIds: ['payments', 'payment_status', 'pending_payment', 'payment'], render: () => <PaymentsPanel /> },
   { key: 'expenses', label: 'Expenses', menuIds: ['expenses'], render: () => <ExpensesPanel /> },
+  { key: 'income', label: 'Income', menuIds: ['income'], render: () => <IncomePanel /> },
+  { key: 'finance_heads', label: 'Finance Heads', menuIds: ['finance_heads'], render: () => <FinanceHeadsPanel /> },
   { key: 'fee_structures', label: 'Fee Structures', menuIds: ['fee_structures', 'fees', 'fee_structure', 'fee_structure_res'], render: () => <FeeStructuresPanel /> },
   { key: 'discounts', label: 'Discounts', menuIds: ['discounts'], render: () => <DiscountsPanel /> },
   { key: 'pending_payments', label: 'Pending Payments', menuIds: ['pending_payments'], render: () => <FinanceCenterVerificationPanel /> },

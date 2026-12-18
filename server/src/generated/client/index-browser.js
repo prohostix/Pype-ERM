@@ -1839,6 +1839,34 @@ exports.Prisma.StudentReregistrationScalarFieldEnum = {
   completedBy: 'completedBy'
 };
 
+exports.Prisma.FinanceHeadScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  type: 'type',
+  parentId: 'parentId',
+  isActive: 'isActive',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.IncomeEntryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  headId: 'headId',
+  accountId: 'accountId',
+  amount: 'amount',
+  receivedOn: 'receivedOn',
+  payerName: 'payerName',
+  reference: 'reference',
+  notes: 'notes',
+  attachment: 'attachment',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2188,7 +2216,9 @@ exports.Prisma.ModelName = {
   UserAccessOverride: 'UserAccessOverride',
   OrgBankAccount: 'OrgBankAccount',
   BankLedgerEntry: 'BankLedgerEntry',
-  StudentReregistration: 'StudentReregistration'
+  StudentReregistration: 'StudentReregistration',
+  FinanceHead: 'FinanceHead',
+  IncomeEntry: 'IncomeEntry'
 };
 
 /**

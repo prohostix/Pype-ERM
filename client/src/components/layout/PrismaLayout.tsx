@@ -236,6 +236,8 @@ export function PrismaLayout({
       case 'wallet_topup':
       case 'university_fee':
       case 'university_commissions':
+      case 'income':
+      case 'finance_heads':
       case 'payments': return <Wallet className={iconClass} />;
       case 'refer_admission': return <TrendingUp className={iconClass} />;
       case 'terms': return <ShieldCheck className={iconClass} />;

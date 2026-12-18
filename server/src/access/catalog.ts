@@ -238,6 +238,8 @@ const GRANTABLE: Feature[] = [
   financePage('payment_gateway', 'Payment Gateway', ['create']),
   financePage('university_fee', 'University Fee', ['create']),
   financePage('university_commissions', 'University Commissions', ['create'], ['executive']),
+  financePage('income', 'Income', ['create', 'edit', 'delete']),
+  financePage('finance_heads', 'Finance Heads', ['create', 'edit']),
   financePage('sales_targets', 'Finance Sales Target', ['create', 'edit', 'delete']),
   {
     key: 'collections',

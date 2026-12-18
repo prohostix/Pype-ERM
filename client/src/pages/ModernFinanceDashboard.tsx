@@ -24,6 +24,8 @@ import { FinanceCenterVerificationPanel } from '@/components/panels/FinanceCente
 import { WalletTopUpsPanel } from '@/components/panels/WalletTopUpsPanel';
 import { FinanceEnrollmentsPanel } from '@/components/panels/FinanceEnrollmentsPanel';
 import { ProvisionalFinancePanel } from '@/components/panels/ProvisionalFinancePanel';
+import { IncomePanel } from '@/components/panels/IncomePanel';
+import { FinanceHeadsPanel } from '@/components/panels/FinanceHeadsPanel';
 import { IncomeExpenditurePanel } from '@/components/panels/IncomeExpenditurePanel';
 import { ProfitLossPanel } from '@/components/panels/ProfitLossPanel';
 import { FinanceSalaryApprovalPanel } from '@/components/panels/FinanceSalaryApprovalPanel';
@@ -81,6 +83,8 @@ export function ModernFinanceDashboard({ initialTab, onNavigate }: { initialTab?
       case 'discounts': return <DiscountsPanel />;
       
       case 'expenses': return <ExpensesPanel />;
+      case 'income': return <IncomePanel />;
+      case 'finance_heads': return <FinanceHeadsPanel />;
       case 'university_fee': return <UniversityPaymentsPanel />;
       case 'university_commissions': return <UniversityCommissionsPanel />;
       case 'payroll': return <PayrollPanel />;
@@ -141,7 +145,9 @@ export function getFinanceNavItems() {
     { id: 'discounts', label: 'Discounts' },
     
     { id: '__finance_ops_section', label: '💰 Finance', isSection: true },
+    { id: 'income', label: 'Income' },
     { id: 'expenses', label: 'Expenses' },
+    { id: 'finance_heads', label: 'Finance Heads' },
     { id: 'university_fee', label: 'University Fee' },
     { id: 'university_commissions', label: 'University Commissions' },
     { id: 'payroll', label: 'Payroll' },

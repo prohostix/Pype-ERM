@@ -1,3 +1,5 @@
+import { getHeads, getHeadOptions, createHead, updateHead } from '../controllers/financeHeadController.js';
+import { getIncomes, createIncome, updateIncome, deleteIncome } from '../controllers/incomeController.js';
 import { getUniversityCommissions, getUniversityPayments, recordUniversityPayment, recordUniversityCommission } from '../controllers/universityLedgerController.js';
 import { uploadBill, getExpenseBill } from '../controllers/expenseBillController.js';
 import { billUpload } from '../middleware/upload.js';
@@ -147,7 +149,21 @@ router.route('/expenses/:id')
   .delete(pageAction('expenses', 'delete', FINANCE_CHANGERS, { inBranch: expenseInBranch }), deleteExpense);
 router.post('/bank-accounts/:id/balance', authorize('finance_admin', 'org_admin', 'superadmin'), setBankBalance);
 router.get('/collection-agents', pageAction('payments', 'view', null, { alsoAllows: ['student_payment_log', 'view'] }), getCollectionAgentOptions);
-router.get('/posting-accounts', pageAction('payments', 'view', null), getPostingAccounts);
+router.get('/posting-accounts', anyPageAction(['payments', 'income'], 'view', null), getPostingAccounts);
+
+// Income received outside student and university payments, and the heads money is filed under
+const FINANCE_WRITERS = ['finance_admin', 'finance_sub_admin', 'org_admin', 'superadmin'];
+router.get('/heads/options', anyPageAction(['finance_heads', 'income', 'expenses'], 'view', null), getHeadOptions);
+router.route('/heads')
+  .get(pageAction('finance_heads', 'view', null), getHeads)
+  .post(pageAction('finance_heads', 'create', FINANCE_WRITERS), createHead);
+router.put('/heads/:id', pageAction('finance_heads', 'edit', FINANCE_WRITERS), updateHead);
+router.route('/income')
+  .get(pageAction('income', 'view', null), getIncomes)
+  .post(pageAction('income', 'create', FINANCE_WRITERS), createIncome);
+router.route('/income/:id')
+  .put(pageAction('income', 'edit', FINANCE_WRITERS), updateIncome)
+  .delete(pageAction('income', 'delete', FINANCE_WRITERS), deleteIncome);
 router.put('/expenses/:id/pay', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), payExpense);
 router.put('/expenses/:id/unpay', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), unpayExpense);
 router.put('/expenses/:id/approve', pageAction('expenses', 'approve', FINANCE_CHANGERS, { inBranch: expenseInBranch }), approveExpense);

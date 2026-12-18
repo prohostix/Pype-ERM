@@ -7,7 +7,7 @@ import {
 } from '../utils/expenseCategories.js';
 
 /** The organization's own list, or the common categories until it has saved one. */
-const storedEntries = (metadata: unknown): CategoryEntry[] => {
+export const storedEntries = (metadata: unknown): CategoryEntry[] => {
   const saved = (metadata as any)?.expenseCategories;
   if (Array.isArray(saved)) {
     return saved.filter((e) => e && typeof e.name === 'string').map((e) => ({ name: e.name, active: e.active !== false, expenseType: e.expenseType || null }));

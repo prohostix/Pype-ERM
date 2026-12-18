@@ -111,6 +111,8 @@ const HINTS: Record<string, string> = {
   collections: 'See outstanding fees, follow up on pending instalments and log what you collect.',
   student_collections: 'See outstanding fees, follow up on pending instalments and log what you collect.',
   expenses: 'Track and approve expense claims.',
+  income: 'Record money received besides student and university payments.',
+  finance_heads: 'Manage the income and expense heads that money is filed under.',
   bank_accounts: 'Add and manage the organisation’s bank accounts.',
   wallet_topup: 'Approve or reject wallet top-up requests from academic partners.',
   university_fee: 'Log and track payments made to universities for admitted students.',

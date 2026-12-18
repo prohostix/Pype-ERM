@@ -543,6 +543,17 @@ export type BankLedgerEntry = $Result.DefaultSelection<Prisma.$BankLedgerEntryPa
  * One row per semester a student has re-registered into (semester 1 is the admission itself).
  */
 export type StudentReregistration = $Result.DefaultSelection<Prisma.$StudentReregistrationPayload>
+/**
+ * Model FinanceHead
+ * A named income or expense head that money is filed under. Used heads are deactivated, never deleted.
+ */
+export type FinanceHead = $Result.DefaultSelection<Prisma.$FinanceHeadPayload>
+/**
+ * Model IncomeEntry
+ * Money received that is not a student or university payment (interest, rent received, sponsorship...).
+ * Each one has a matching live line in the bank ledger (sourceType income).
+ */
+export type IncomeEntry = $Result.DefaultSelection<Prisma.$IncomeEntryPayload>
 
 /**
  * Enums
@@ -2125,6 +2136,26 @@ export class PrismaClient<
     * ```
     */
   get studentReregistration(): Prisma.StudentReregistrationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.financeHead`: Exposes CRUD operations for the **FinanceHead** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FinanceHeads
+    * const financeHeads = await prisma.financeHead.findMany()
+    * ```
+    */
+  get financeHead(): Prisma.FinanceHeadDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.incomeEntry`: Exposes CRUD operations for the **IncomeEntry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IncomeEntries
+    * const incomeEntries = await prisma.incomeEntry.findMany()
+    * ```
+    */
+  get incomeEntry(): Prisma.IncomeEntryDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -2664,7 +2695,9 @@ export namespace Prisma {
     UserAccessOverride: 'UserAccessOverride',
     OrgBankAccount: 'OrgBankAccount',
     BankLedgerEntry: 'BankLedgerEntry',
-    StudentReregistration: 'StudentReregistration'
+    StudentReregistration: 'StudentReregistration',
+    FinanceHead: 'FinanceHead',
+    IncomeEntry: 'IncomeEntry'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -2680,7 +2713,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "complaintEvent" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration"
+      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "complaintEvent" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration" | "financeHead" | "incomeEntry"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -10528,6 +10561,154 @@ export namespace Prisma {
           }
         }
       }
+      FinanceHead: {
+        payload: Prisma.$FinanceHeadPayload<ExtArgs>
+        fields: Prisma.FinanceHeadFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FinanceHeadFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FinanceHeadFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>
+          }
+          findFirst: {
+            args: Prisma.FinanceHeadFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FinanceHeadFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>
+          }
+          findMany: {
+            args: Prisma.FinanceHeadFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>[]
+          }
+          create: {
+            args: Prisma.FinanceHeadCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>
+          }
+          createMany: {
+            args: Prisma.FinanceHeadCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FinanceHeadCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>[]
+          }
+          delete: {
+            args: Prisma.FinanceHeadDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>
+          }
+          update: {
+            args: Prisma.FinanceHeadUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>
+          }
+          deleteMany: {
+            args: Prisma.FinanceHeadDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FinanceHeadUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FinanceHeadUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>[]
+          }
+          upsert: {
+            args: Prisma.FinanceHeadUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FinanceHeadPayload>
+          }
+          aggregate: {
+            args: Prisma.FinanceHeadAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFinanceHead>
+          }
+          groupBy: {
+            args: Prisma.FinanceHeadGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FinanceHeadGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FinanceHeadCountArgs<ExtArgs>
+            result: $Utils.Optional<FinanceHeadCountAggregateOutputType> | number
+          }
+        }
+      }
+      IncomeEntry: {
+        payload: Prisma.$IncomeEntryPayload<ExtArgs>
+        fields: Prisma.IncomeEntryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IncomeEntryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IncomeEntryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>
+          }
+          findFirst: {
+            args: Prisma.IncomeEntryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IncomeEntryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>
+          }
+          findMany: {
+            args: Prisma.IncomeEntryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>[]
+          }
+          create: {
+            args: Prisma.IncomeEntryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>
+          }
+          createMany: {
+            args: Prisma.IncomeEntryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IncomeEntryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>[]
+          }
+          delete: {
+            args: Prisma.IncomeEntryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>
+          }
+          update: {
+            args: Prisma.IncomeEntryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>
+          }
+          deleteMany: {
+            args: Prisma.IncomeEntryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IncomeEntryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IncomeEntryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>[]
+          }
+          upsert: {
+            args: Prisma.IncomeEntryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IncomeEntryPayload>
+          }
+          aggregate: {
+            args: Prisma.IncomeEntryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIncomeEntry>
+          }
+          groupBy: {
+            args: Prisma.IncomeEntryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IncomeEntryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IncomeEntryCountArgs<ExtArgs>
+            result: $Utils.Optional<IncomeEntryCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -10742,6 +10923,8 @@ export namespace Prisma {
     orgBankAccount?: OrgBankAccountOmit
     bankLedgerEntry?: BankLedgerEntryOmit
     studentReregistration?: StudentReregistrationOmit
+    financeHead?: FinanceHeadOmit
+    incomeEntry?: IncomeEntryOmit
   }
 
   /* Types for Logging */
@@ -10890,6 +11073,8 @@ export namespace Prisma {
     users: number
     bankAccounts: number
     bankLedgerEntries: number
+    financeHeads: number
+    incomeEntries: number
     vacancies: number
     walletTopUps: number
     biometricDevices: number
@@ -10980,6 +11165,8 @@ export namespace Prisma {
     users?: boolean | OrganizationCountOutputTypeCountUsersArgs
     bankAccounts?: boolean | OrganizationCountOutputTypeCountBankAccountsArgs
     bankLedgerEntries?: boolean | OrganizationCountOutputTypeCountBankLedgerEntriesArgs
+    financeHeads?: boolean | OrganizationCountOutputTypeCountFinanceHeadsArgs
+    incomeEntries?: boolean | OrganizationCountOutputTypeCountIncomeEntriesArgs
     vacancies?: boolean | OrganizationCountOutputTypeCountVacanciesArgs
     walletTopUps?: boolean | OrganizationCountOutputTypeCountWalletTopUpsArgs
     biometricDevices?: boolean | OrganizationCountOutputTypeCountBiometricDevicesArgs
@@ -11486,6 +11673,20 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountBankLedgerEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BankLedgerEntryWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountFinanceHeadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FinanceHeadWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountIncomeEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IncomeEntryWhereInput
   }
 
   /**
@@ -14244,6 +14445,46 @@ export namespace Prisma {
 
 
   /**
+   * Count Type FinanceHeadCountOutputType
+   */
+
+  export type FinanceHeadCountOutputType = {
+    children: number
+    incomes: number
+  }
+
+  export type FinanceHeadCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | FinanceHeadCountOutputTypeCountChildrenArgs
+    incomes?: boolean | FinanceHeadCountOutputTypeCountIncomesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * FinanceHeadCountOutputType without action
+   */
+  export type FinanceHeadCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHeadCountOutputType
+     */
+    select?: FinanceHeadCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FinanceHeadCountOutputType without action
+   */
+  export type FinanceHeadCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FinanceHeadWhereInput
+  }
+
+  /**
+   * FinanceHeadCountOutputType without action
+   */
+  export type FinanceHeadCountOutputTypeCountIncomesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IncomeEntryWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -14545,6 +14786,8 @@ export namespace Prisma {
     users?: boolean | Organization$usersArgs<ExtArgs>
     bankAccounts?: boolean | Organization$bankAccountsArgs<ExtArgs>
     bankLedgerEntries?: boolean | Organization$bankLedgerEntriesArgs<ExtArgs>
+    financeHeads?: boolean | Organization$financeHeadsArgs<ExtArgs>
+    incomeEntries?: boolean | Organization$incomeEntriesArgs<ExtArgs>
     vacancies?: boolean | Organization$vacanciesArgs<ExtArgs>
     walletTopUps?: boolean | Organization$walletTopUpsArgs<ExtArgs>
     biometricDevices?: boolean | Organization$biometricDevicesArgs<ExtArgs>
@@ -14692,6 +14935,8 @@ export namespace Prisma {
     users?: boolean | Organization$usersArgs<ExtArgs>
     bankAccounts?: boolean | Organization$bankAccountsArgs<ExtArgs>
     bankLedgerEntries?: boolean | Organization$bankLedgerEntriesArgs<ExtArgs>
+    financeHeads?: boolean | Organization$financeHeadsArgs<ExtArgs>
+    incomeEntries?: boolean | Organization$incomeEntriesArgs<ExtArgs>
     vacancies?: boolean | Organization$vacanciesArgs<ExtArgs>
     walletTopUps?: boolean | Organization$walletTopUpsArgs<ExtArgs>
     biometricDevices?: boolean | Organization$biometricDevicesArgs<ExtArgs>
@@ -14793,6 +15038,8 @@ export namespace Prisma {
       users: Prisma.$UserPayload<ExtArgs>[]
       bankAccounts: Prisma.$OrgBankAccountPayload<ExtArgs>[]
       bankLedgerEntries: Prisma.$BankLedgerEntryPayload<ExtArgs>[]
+      financeHeads: Prisma.$FinanceHeadPayload<ExtArgs>[]
+      incomeEntries: Prisma.$IncomeEntryPayload<ExtArgs>[]
       vacancies: Prisma.$VacancyPayload<ExtArgs>[]
       walletTopUps: Prisma.$WalletTopUpPayload<ExtArgs>[]
       biometricDevices: Prisma.$BiometricDevicePayload<ExtArgs>[]
@@ -15292,6 +15539,8 @@ export namespace Prisma {
     users<T extends Organization$usersArgs<ExtArgs> = {}>(args?: Subset<T, Organization$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bankAccounts<T extends Organization$bankAccountsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgBankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bankLedgerEntries<T extends Organization$bankLedgerEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$bankLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    financeHeads<T extends Organization$financeHeadsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$financeHeadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    incomeEntries<T extends Organization$incomeEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$incomeEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     vacancies<T extends Organization$vacanciesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$vacanciesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VacancyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     walletTopUps<T extends Organization$walletTopUpsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$walletTopUpsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WalletTopUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     biometricDevices<T extends Organization$biometricDevicesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$biometricDevicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BiometricDevicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -17422,6 +17671,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BankLedgerEntryScalarFieldEnum | BankLedgerEntryScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.financeHeads
+   */
+  export type Organization$financeHeadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    where?: FinanceHeadWhereInput
+    orderBy?: FinanceHeadOrderByWithRelationInput | FinanceHeadOrderByWithRelationInput[]
+    cursor?: FinanceHeadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FinanceHeadScalarFieldEnum | FinanceHeadScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.incomeEntries
+   */
+  export type Organization$incomeEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    where?: IncomeEntryWhereInput
+    orderBy?: IncomeEntryOrderByWithRelationInput | IncomeEntryOrderByWithRelationInput[]
+    cursor?: IncomeEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: IncomeEntryScalarFieldEnum | IncomeEntryScalarFieldEnum[]
   }
 
   /**
@@ -152200,6 +152497,2415 @@ export namespace Prisma {
 
 
   /**
+   * Model FinanceHead
+   */
+
+  export type AggregateFinanceHead = {
+    _count: FinanceHeadCountAggregateOutputType | null
+    _min: FinanceHeadMinAggregateOutputType | null
+    _max: FinanceHeadMaxAggregateOutputType | null
+  }
+
+  export type FinanceHeadMinAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    name: string | null
+    type: string | null
+    parentId: string | null
+    isActive: boolean | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FinanceHeadMaxAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    name: string | null
+    type: string | null
+    parentId: string | null
+    isActive: boolean | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FinanceHeadCountAggregateOutputType = {
+    id: number
+    organizationId: number
+    name: number
+    type: number
+    parentId: number
+    isActive: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type FinanceHeadMinAggregateInputType = {
+    id?: true
+    organizationId?: true
+    name?: true
+    type?: true
+    parentId?: true
+    isActive?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FinanceHeadMaxAggregateInputType = {
+    id?: true
+    organizationId?: true
+    name?: true
+    type?: true
+    parentId?: true
+    isActive?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FinanceHeadCountAggregateInputType = {
+    id?: true
+    organizationId?: true
+    name?: true
+    type?: true
+    parentId?: true
+    isActive?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type FinanceHeadAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FinanceHead to aggregate.
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FinanceHeads to fetch.
+     */
+    orderBy?: FinanceHeadOrderByWithRelationInput | FinanceHeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FinanceHeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FinanceHeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FinanceHeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FinanceHeads
+    **/
+    _count?: true | FinanceHeadCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FinanceHeadMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FinanceHeadMaxAggregateInputType
+  }
+
+  export type GetFinanceHeadAggregateType<T extends FinanceHeadAggregateArgs> = {
+        [P in keyof T & keyof AggregateFinanceHead]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFinanceHead[P]>
+      : GetScalarType<T[P], AggregateFinanceHead[P]>
+  }
+
+
+
+
+  export type FinanceHeadGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FinanceHeadWhereInput
+    orderBy?: FinanceHeadOrderByWithAggregationInput | FinanceHeadOrderByWithAggregationInput[]
+    by: FinanceHeadScalarFieldEnum[] | FinanceHeadScalarFieldEnum
+    having?: FinanceHeadScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FinanceHeadCountAggregateInputType | true
+    _min?: FinanceHeadMinAggregateInputType
+    _max?: FinanceHeadMaxAggregateInputType
+  }
+
+  export type FinanceHeadGroupByOutputType = {
+    id: string
+    organizationId: string
+    name: string
+    type: string
+    parentId: string | null
+    isActive: boolean
+    createdBy: string
+    createdAt: Date
+    updatedAt: Date
+    _count: FinanceHeadCountAggregateOutputType | null
+    _min: FinanceHeadMinAggregateOutputType | null
+    _max: FinanceHeadMaxAggregateOutputType | null
+  }
+
+  type GetFinanceHeadGroupByPayload<T extends FinanceHeadGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FinanceHeadGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FinanceHeadGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FinanceHeadGroupByOutputType[P]>
+            : GetScalarType<T[P], FinanceHeadGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FinanceHeadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    name?: boolean
+    type?: boolean
+    parentId?: boolean
+    isActive?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    parent?: boolean | FinanceHead$parentArgs<ExtArgs>
+    children?: boolean | FinanceHead$childrenArgs<ExtArgs>
+    incomes?: boolean | FinanceHead$incomesArgs<ExtArgs>
+    _count?: boolean | FinanceHeadCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["financeHead"]>
+
+  export type FinanceHeadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    name?: boolean
+    type?: boolean
+    parentId?: boolean
+    isActive?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    parent?: boolean | FinanceHead$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["financeHead"]>
+
+  export type FinanceHeadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    name?: boolean
+    type?: boolean
+    parentId?: boolean
+    isActive?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    parent?: boolean | FinanceHead$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["financeHead"]>
+
+  export type FinanceHeadSelectScalar = {
+    id?: boolean
+    organizationId?: boolean
+    name?: boolean
+    type?: boolean
+    parentId?: boolean
+    isActive?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type FinanceHeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "name" | "type" | "parentId" | "isActive" | "createdBy" | "createdAt" | "updatedAt", ExtArgs["result"]["financeHead"]>
+  export type FinanceHeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    parent?: boolean | FinanceHead$parentArgs<ExtArgs>
+    children?: boolean | FinanceHead$childrenArgs<ExtArgs>
+    incomes?: boolean | FinanceHead$incomesArgs<ExtArgs>
+    _count?: boolean | FinanceHeadCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type FinanceHeadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    parent?: boolean | FinanceHead$parentArgs<ExtArgs>
+  }
+  export type FinanceHeadIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    parent?: boolean | FinanceHead$parentArgs<ExtArgs>
+  }
+
+  export type $FinanceHeadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FinanceHead"
+    objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs>
+      parent: Prisma.$FinanceHeadPayload<ExtArgs> | null
+      children: Prisma.$FinanceHeadPayload<ExtArgs>[]
+      incomes: Prisma.$IncomeEntryPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationId: string
+      name: string
+      type: string
+      parentId: string | null
+      isActive: boolean
+      createdBy: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["financeHead"]>
+    composites: {}
+  }
+
+  type FinanceHeadGetPayload<S extends boolean | null | undefined | FinanceHeadDefaultArgs> = $Result.GetResult<Prisma.$FinanceHeadPayload, S>
+
+  type FinanceHeadCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FinanceHeadFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FinanceHeadCountAggregateInputType | true
+    }
+
+  export interface FinanceHeadDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FinanceHead'], meta: { name: 'FinanceHead' } }
+    /**
+     * Find zero or one FinanceHead that matches the filter.
+     * @param {FinanceHeadFindUniqueArgs} args - Arguments to find a FinanceHead
+     * @example
+     * // Get one FinanceHead
+     * const financeHead = await prisma.financeHead.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FinanceHeadFindUniqueArgs>(args: SelectSubset<T, FinanceHeadFindUniqueArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FinanceHead that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FinanceHeadFindUniqueOrThrowArgs} args - Arguments to find a FinanceHead
+     * @example
+     * // Get one FinanceHead
+     * const financeHead = await prisma.financeHead.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FinanceHeadFindUniqueOrThrowArgs>(args: SelectSubset<T, FinanceHeadFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FinanceHead that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadFindFirstArgs} args - Arguments to find a FinanceHead
+     * @example
+     * // Get one FinanceHead
+     * const financeHead = await prisma.financeHead.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FinanceHeadFindFirstArgs>(args?: SelectSubset<T, FinanceHeadFindFirstArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FinanceHead that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadFindFirstOrThrowArgs} args - Arguments to find a FinanceHead
+     * @example
+     * // Get one FinanceHead
+     * const financeHead = await prisma.financeHead.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FinanceHeadFindFirstOrThrowArgs>(args?: SelectSubset<T, FinanceHeadFindFirstOrThrowArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FinanceHeads that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FinanceHeads
+     * const financeHeads = await prisma.financeHead.findMany()
+     * 
+     * // Get first 10 FinanceHeads
+     * const financeHeads = await prisma.financeHead.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const financeHeadWithIdOnly = await prisma.financeHead.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FinanceHeadFindManyArgs>(args?: SelectSubset<T, FinanceHeadFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FinanceHead.
+     * @param {FinanceHeadCreateArgs} args - Arguments to create a FinanceHead.
+     * @example
+     * // Create one FinanceHead
+     * const FinanceHead = await prisma.financeHead.create({
+     *   data: {
+     *     // ... data to create a FinanceHead
+     *   }
+     * })
+     * 
+     */
+    create<T extends FinanceHeadCreateArgs>(args: SelectSubset<T, FinanceHeadCreateArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FinanceHeads.
+     * @param {FinanceHeadCreateManyArgs} args - Arguments to create many FinanceHeads.
+     * @example
+     * // Create many FinanceHeads
+     * const financeHead = await prisma.financeHead.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FinanceHeadCreateManyArgs>(args?: SelectSubset<T, FinanceHeadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many FinanceHeads and returns the data saved in the database.
+     * @param {FinanceHeadCreateManyAndReturnArgs} args - Arguments to create many FinanceHeads.
+     * @example
+     * // Create many FinanceHeads
+     * const financeHead = await prisma.financeHead.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many FinanceHeads and only return the `id`
+     * const financeHeadWithIdOnly = await prisma.financeHead.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FinanceHeadCreateManyAndReturnArgs>(args?: SelectSubset<T, FinanceHeadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a FinanceHead.
+     * @param {FinanceHeadDeleteArgs} args - Arguments to delete one FinanceHead.
+     * @example
+     * // Delete one FinanceHead
+     * const FinanceHead = await prisma.financeHead.delete({
+     *   where: {
+     *     // ... filter to delete one FinanceHead
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FinanceHeadDeleteArgs>(args: SelectSubset<T, FinanceHeadDeleteArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FinanceHead.
+     * @param {FinanceHeadUpdateArgs} args - Arguments to update one FinanceHead.
+     * @example
+     * // Update one FinanceHead
+     * const financeHead = await prisma.financeHead.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FinanceHeadUpdateArgs>(args: SelectSubset<T, FinanceHeadUpdateArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FinanceHeads.
+     * @param {FinanceHeadDeleteManyArgs} args - Arguments to filter FinanceHeads to delete.
+     * @example
+     * // Delete a few FinanceHeads
+     * const { count } = await prisma.financeHead.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FinanceHeadDeleteManyArgs>(args?: SelectSubset<T, FinanceHeadDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FinanceHeads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FinanceHeads
+     * const financeHead = await prisma.financeHead.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FinanceHeadUpdateManyArgs>(args: SelectSubset<T, FinanceHeadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FinanceHeads and returns the data updated in the database.
+     * @param {FinanceHeadUpdateManyAndReturnArgs} args - Arguments to update many FinanceHeads.
+     * @example
+     * // Update many FinanceHeads
+     * const financeHead = await prisma.financeHead.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more FinanceHeads and only return the `id`
+     * const financeHeadWithIdOnly = await prisma.financeHead.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FinanceHeadUpdateManyAndReturnArgs>(args: SelectSubset<T, FinanceHeadUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one FinanceHead.
+     * @param {FinanceHeadUpsertArgs} args - Arguments to update or create a FinanceHead.
+     * @example
+     * // Update or create a FinanceHead
+     * const financeHead = await prisma.financeHead.upsert({
+     *   create: {
+     *     // ... data to create a FinanceHead
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FinanceHead we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FinanceHeadUpsertArgs>(args: SelectSubset<T, FinanceHeadUpsertArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FinanceHeads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadCountArgs} args - Arguments to filter FinanceHeads to count.
+     * @example
+     * // Count the number of FinanceHeads
+     * const count = await prisma.financeHead.count({
+     *   where: {
+     *     // ... the filter for the FinanceHeads we want to count
+     *   }
+     * })
+    **/
+    count<T extends FinanceHeadCountArgs>(
+      args?: Subset<T, FinanceHeadCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FinanceHeadCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FinanceHead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FinanceHeadAggregateArgs>(args: Subset<T, FinanceHeadAggregateArgs>): Prisma.PrismaPromise<GetFinanceHeadAggregateType<T>>
+
+    /**
+     * Group by FinanceHead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinanceHeadGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FinanceHeadGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FinanceHeadGroupByArgs['orderBy'] }
+        : { orderBy?: FinanceHeadGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FinanceHeadGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFinanceHeadGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FinanceHead model
+   */
+  readonly fields: FinanceHeadFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FinanceHead.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FinanceHeadClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    parent<T extends FinanceHead$parentArgs<ExtArgs> = {}>(args?: Subset<T, FinanceHead$parentArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends FinanceHead$childrenArgs<ExtArgs> = {}>(args?: Subset<T, FinanceHead$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    incomes<T extends FinanceHead$incomesArgs<ExtArgs> = {}>(args?: Subset<T, FinanceHead$incomesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FinanceHead model
+   */
+  interface FinanceHeadFieldRefs {
+    readonly id: FieldRef<"FinanceHead", 'String'>
+    readonly organizationId: FieldRef<"FinanceHead", 'String'>
+    readonly name: FieldRef<"FinanceHead", 'String'>
+    readonly type: FieldRef<"FinanceHead", 'String'>
+    readonly parentId: FieldRef<"FinanceHead", 'String'>
+    readonly isActive: FieldRef<"FinanceHead", 'Boolean'>
+    readonly createdBy: FieldRef<"FinanceHead", 'String'>
+    readonly createdAt: FieldRef<"FinanceHead", 'DateTime'>
+    readonly updatedAt: FieldRef<"FinanceHead", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FinanceHead findUnique
+   */
+  export type FinanceHeadFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * Filter, which FinanceHead to fetch.
+     */
+    where: FinanceHeadWhereUniqueInput
+  }
+
+  /**
+   * FinanceHead findUniqueOrThrow
+   */
+  export type FinanceHeadFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * Filter, which FinanceHead to fetch.
+     */
+    where: FinanceHeadWhereUniqueInput
+  }
+
+  /**
+   * FinanceHead findFirst
+   */
+  export type FinanceHeadFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * Filter, which FinanceHead to fetch.
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FinanceHeads to fetch.
+     */
+    orderBy?: FinanceHeadOrderByWithRelationInput | FinanceHeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FinanceHeads.
+     */
+    cursor?: FinanceHeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FinanceHeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FinanceHeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FinanceHeads.
+     */
+    distinct?: FinanceHeadScalarFieldEnum | FinanceHeadScalarFieldEnum[]
+  }
+
+  /**
+   * FinanceHead findFirstOrThrow
+   */
+  export type FinanceHeadFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * Filter, which FinanceHead to fetch.
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FinanceHeads to fetch.
+     */
+    orderBy?: FinanceHeadOrderByWithRelationInput | FinanceHeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FinanceHeads.
+     */
+    cursor?: FinanceHeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FinanceHeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FinanceHeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FinanceHeads.
+     */
+    distinct?: FinanceHeadScalarFieldEnum | FinanceHeadScalarFieldEnum[]
+  }
+
+  /**
+   * FinanceHead findMany
+   */
+  export type FinanceHeadFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * Filter, which FinanceHeads to fetch.
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FinanceHeads to fetch.
+     */
+    orderBy?: FinanceHeadOrderByWithRelationInput | FinanceHeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FinanceHeads.
+     */
+    cursor?: FinanceHeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FinanceHeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FinanceHeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FinanceHeads.
+     */
+    distinct?: FinanceHeadScalarFieldEnum | FinanceHeadScalarFieldEnum[]
+  }
+
+  /**
+   * FinanceHead create
+   */
+  export type FinanceHeadCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FinanceHead.
+     */
+    data: XOR<FinanceHeadCreateInput, FinanceHeadUncheckedCreateInput>
+  }
+
+  /**
+   * FinanceHead createMany
+   */
+  export type FinanceHeadCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FinanceHeads.
+     */
+    data: FinanceHeadCreateManyInput | FinanceHeadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FinanceHead createManyAndReturn
+   */
+  export type FinanceHeadCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * The data used to create many FinanceHeads.
+     */
+    data: FinanceHeadCreateManyInput | FinanceHeadCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FinanceHead update
+   */
+  export type FinanceHeadUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FinanceHead.
+     */
+    data: XOR<FinanceHeadUpdateInput, FinanceHeadUncheckedUpdateInput>
+    /**
+     * Choose, which FinanceHead to update.
+     */
+    where: FinanceHeadWhereUniqueInput
+  }
+
+  /**
+   * FinanceHead updateMany
+   */
+  export type FinanceHeadUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FinanceHeads.
+     */
+    data: XOR<FinanceHeadUpdateManyMutationInput, FinanceHeadUncheckedUpdateManyInput>
+    /**
+     * Filter which FinanceHeads to update
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * Limit how many FinanceHeads to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * FinanceHead updateManyAndReturn
+   */
+  export type FinanceHeadUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * The data used to update FinanceHeads.
+     */
+    data: XOR<FinanceHeadUpdateManyMutationInput, FinanceHeadUncheckedUpdateManyInput>
+    /**
+     * Filter which FinanceHeads to update
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * Limit how many FinanceHeads to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * FinanceHead upsert
+   */
+  export type FinanceHeadUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FinanceHead to update in case it exists.
+     */
+    where: FinanceHeadWhereUniqueInput
+    /**
+     * In case the FinanceHead found by the `where` argument doesn't exist, create a new FinanceHead with this data.
+     */
+    create: XOR<FinanceHeadCreateInput, FinanceHeadUncheckedCreateInput>
+    /**
+     * In case the FinanceHead was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FinanceHeadUpdateInput, FinanceHeadUncheckedUpdateInput>
+  }
+
+  /**
+   * FinanceHead delete
+   */
+  export type FinanceHeadDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    /**
+     * Filter which FinanceHead to delete.
+     */
+    where: FinanceHeadWhereUniqueInput
+  }
+
+  /**
+   * FinanceHead deleteMany
+   */
+  export type FinanceHeadDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FinanceHeads to delete
+     */
+    where?: FinanceHeadWhereInput
+    /**
+     * Limit how many FinanceHeads to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * FinanceHead.parent
+   */
+  export type FinanceHead$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    where?: FinanceHeadWhereInput
+  }
+
+  /**
+   * FinanceHead.children
+   */
+  export type FinanceHead$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+    where?: FinanceHeadWhereInput
+    orderBy?: FinanceHeadOrderByWithRelationInput | FinanceHeadOrderByWithRelationInput[]
+    cursor?: FinanceHeadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FinanceHeadScalarFieldEnum | FinanceHeadScalarFieldEnum[]
+  }
+
+  /**
+   * FinanceHead.incomes
+   */
+  export type FinanceHead$incomesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    where?: IncomeEntryWhereInput
+    orderBy?: IncomeEntryOrderByWithRelationInput | IncomeEntryOrderByWithRelationInput[]
+    cursor?: IncomeEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: IncomeEntryScalarFieldEnum | IncomeEntryScalarFieldEnum[]
+  }
+
+  /**
+   * FinanceHead without action
+   */
+  export type FinanceHeadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FinanceHead
+     */
+    select?: FinanceHeadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FinanceHead
+     */
+    omit?: FinanceHeadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FinanceHeadInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model IncomeEntry
+   */
+
+  export type AggregateIncomeEntry = {
+    _count: IncomeEntryCountAggregateOutputType | null
+    _avg: IncomeEntryAvgAggregateOutputType | null
+    _sum: IncomeEntrySumAggregateOutputType | null
+    _min: IncomeEntryMinAggregateOutputType | null
+    _max: IncomeEntryMaxAggregateOutputType | null
+  }
+
+  export type IncomeEntryAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type IncomeEntrySumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type IncomeEntryMinAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    headId: string | null
+    accountId: string | null
+    amount: number | null
+    receivedOn: Date | null
+    payerName: string | null
+    reference: string | null
+    notes: string | null
+    attachment: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type IncomeEntryMaxAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    headId: string | null
+    accountId: string | null
+    amount: number | null
+    receivedOn: Date | null
+    payerName: string | null
+    reference: string | null
+    notes: string | null
+    attachment: string | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type IncomeEntryCountAggregateOutputType = {
+    id: number
+    organizationId: number
+    headId: number
+    accountId: number
+    amount: number
+    receivedOn: number
+    payerName: number
+    reference: number
+    notes: number
+    attachment: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type IncomeEntryAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type IncomeEntrySumAggregateInputType = {
+    amount?: true
+  }
+
+  export type IncomeEntryMinAggregateInputType = {
+    id?: true
+    organizationId?: true
+    headId?: true
+    accountId?: true
+    amount?: true
+    receivedOn?: true
+    payerName?: true
+    reference?: true
+    notes?: true
+    attachment?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type IncomeEntryMaxAggregateInputType = {
+    id?: true
+    organizationId?: true
+    headId?: true
+    accountId?: true
+    amount?: true
+    receivedOn?: true
+    payerName?: true
+    reference?: true
+    notes?: true
+    attachment?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type IncomeEntryCountAggregateInputType = {
+    id?: true
+    organizationId?: true
+    headId?: true
+    accountId?: true
+    amount?: true
+    receivedOn?: true
+    payerName?: true
+    reference?: true
+    notes?: true
+    attachment?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type IncomeEntryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IncomeEntry to aggregate.
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IncomeEntries to fetch.
+     */
+    orderBy?: IncomeEntryOrderByWithRelationInput | IncomeEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: IncomeEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IncomeEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IncomeEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned IncomeEntries
+    **/
+    _count?: true | IncomeEntryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: IncomeEntryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IncomeEntrySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IncomeEntryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IncomeEntryMaxAggregateInputType
+  }
+
+  export type GetIncomeEntryAggregateType<T extends IncomeEntryAggregateArgs> = {
+        [P in keyof T & keyof AggregateIncomeEntry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIncomeEntry[P]>
+      : GetScalarType<T[P], AggregateIncomeEntry[P]>
+  }
+
+
+
+
+  export type IncomeEntryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IncomeEntryWhereInput
+    orderBy?: IncomeEntryOrderByWithAggregationInput | IncomeEntryOrderByWithAggregationInput[]
+    by: IncomeEntryScalarFieldEnum[] | IncomeEntryScalarFieldEnum
+    having?: IncomeEntryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IncomeEntryCountAggregateInputType | true
+    _avg?: IncomeEntryAvgAggregateInputType
+    _sum?: IncomeEntrySumAggregateInputType
+    _min?: IncomeEntryMinAggregateInputType
+    _max?: IncomeEntryMaxAggregateInputType
+  }
+
+  export type IncomeEntryGroupByOutputType = {
+    id: string
+    organizationId: string
+    headId: string
+    accountId: string
+    amount: number
+    receivedOn: Date
+    payerName: string | null
+    reference: string | null
+    notes: string | null
+    attachment: string | null
+    createdBy: string
+    createdAt: Date
+    updatedAt: Date
+    _count: IncomeEntryCountAggregateOutputType | null
+    _avg: IncomeEntryAvgAggregateOutputType | null
+    _sum: IncomeEntrySumAggregateOutputType | null
+    _min: IncomeEntryMinAggregateOutputType | null
+    _max: IncomeEntryMaxAggregateOutputType | null
+  }
+
+  type GetIncomeEntryGroupByPayload<T extends IncomeEntryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IncomeEntryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IncomeEntryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IncomeEntryGroupByOutputType[P]>
+            : GetScalarType<T[P], IncomeEntryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IncomeEntrySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    headId?: boolean
+    accountId?: boolean
+    amount?: boolean
+    receivedOn?: boolean
+    payerName?: boolean
+    reference?: boolean
+    notes?: boolean
+    attachment?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    head?: boolean | FinanceHeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["incomeEntry"]>
+
+  export type IncomeEntrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    headId?: boolean
+    accountId?: boolean
+    amount?: boolean
+    receivedOn?: boolean
+    payerName?: boolean
+    reference?: boolean
+    notes?: boolean
+    attachment?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    head?: boolean | FinanceHeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["incomeEntry"]>
+
+  export type IncomeEntrySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    headId?: boolean
+    accountId?: boolean
+    amount?: boolean
+    receivedOn?: boolean
+    payerName?: boolean
+    reference?: boolean
+    notes?: boolean
+    attachment?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    head?: boolean | FinanceHeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["incomeEntry"]>
+
+  export type IncomeEntrySelectScalar = {
+    id?: boolean
+    organizationId?: boolean
+    headId?: boolean
+    accountId?: boolean
+    amount?: boolean
+    receivedOn?: boolean
+    payerName?: boolean
+    reference?: boolean
+    notes?: boolean
+    attachment?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type IncomeEntryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "headId" | "accountId" | "amount" | "receivedOn" | "payerName" | "reference" | "notes" | "attachment" | "createdBy" | "createdAt" | "updatedAt", ExtArgs["result"]["incomeEntry"]>
+  export type IncomeEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    head?: boolean | FinanceHeadDefaultArgs<ExtArgs>
+  }
+  export type IncomeEntryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    head?: boolean | FinanceHeadDefaultArgs<ExtArgs>
+  }
+  export type IncomeEntryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+    head?: boolean | FinanceHeadDefaultArgs<ExtArgs>
+  }
+
+  export type $IncomeEntryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IncomeEntry"
+    objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs>
+      head: Prisma.$FinanceHeadPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationId: string
+      headId: string
+      accountId: string
+      amount: number
+      receivedOn: Date
+      payerName: string | null
+      reference: string | null
+      notes: string | null
+      attachment: string | null
+      createdBy: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["incomeEntry"]>
+    composites: {}
+  }
+
+  type IncomeEntryGetPayload<S extends boolean | null | undefined | IncomeEntryDefaultArgs> = $Result.GetResult<Prisma.$IncomeEntryPayload, S>
+
+  type IncomeEntryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IncomeEntryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IncomeEntryCountAggregateInputType | true
+    }
+
+  export interface IncomeEntryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IncomeEntry'], meta: { name: 'IncomeEntry' } }
+    /**
+     * Find zero or one IncomeEntry that matches the filter.
+     * @param {IncomeEntryFindUniqueArgs} args - Arguments to find a IncomeEntry
+     * @example
+     * // Get one IncomeEntry
+     * const incomeEntry = await prisma.incomeEntry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IncomeEntryFindUniqueArgs>(args: SelectSubset<T, IncomeEntryFindUniqueArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one IncomeEntry that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IncomeEntryFindUniqueOrThrowArgs} args - Arguments to find a IncomeEntry
+     * @example
+     * // Get one IncomeEntry
+     * const incomeEntry = await prisma.incomeEntry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IncomeEntryFindUniqueOrThrowArgs>(args: SelectSubset<T, IncomeEntryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IncomeEntry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryFindFirstArgs} args - Arguments to find a IncomeEntry
+     * @example
+     * // Get one IncomeEntry
+     * const incomeEntry = await prisma.incomeEntry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IncomeEntryFindFirstArgs>(args?: SelectSubset<T, IncomeEntryFindFirstArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IncomeEntry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryFindFirstOrThrowArgs} args - Arguments to find a IncomeEntry
+     * @example
+     * // Get one IncomeEntry
+     * const incomeEntry = await prisma.incomeEntry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IncomeEntryFindFirstOrThrowArgs>(args?: SelectSubset<T, IncomeEntryFindFirstOrThrowArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more IncomeEntries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IncomeEntries
+     * const incomeEntries = await prisma.incomeEntry.findMany()
+     * 
+     * // Get first 10 IncomeEntries
+     * const incomeEntries = await prisma.incomeEntry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const incomeEntryWithIdOnly = await prisma.incomeEntry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends IncomeEntryFindManyArgs>(args?: SelectSubset<T, IncomeEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a IncomeEntry.
+     * @param {IncomeEntryCreateArgs} args - Arguments to create a IncomeEntry.
+     * @example
+     * // Create one IncomeEntry
+     * const IncomeEntry = await prisma.incomeEntry.create({
+     *   data: {
+     *     // ... data to create a IncomeEntry
+     *   }
+     * })
+     * 
+     */
+    create<T extends IncomeEntryCreateArgs>(args: SelectSubset<T, IncomeEntryCreateArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many IncomeEntries.
+     * @param {IncomeEntryCreateManyArgs} args - Arguments to create many IncomeEntries.
+     * @example
+     * // Create many IncomeEntries
+     * const incomeEntry = await prisma.incomeEntry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends IncomeEntryCreateManyArgs>(args?: SelectSubset<T, IncomeEntryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IncomeEntries and returns the data saved in the database.
+     * @param {IncomeEntryCreateManyAndReturnArgs} args - Arguments to create many IncomeEntries.
+     * @example
+     * // Create many IncomeEntries
+     * const incomeEntry = await prisma.incomeEntry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many IncomeEntries and only return the `id`
+     * const incomeEntryWithIdOnly = await prisma.incomeEntry.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends IncomeEntryCreateManyAndReturnArgs>(args?: SelectSubset<T, IncomeEntryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a IncomeEntry.
+     * @param {IncomeEntryDeleteArgs} args - Arguments to delete one IncomeEntry.
+     * @example
+     * // Delete one IncomeEntry
+     * const IncomeEntry = await prisma.incomeEntry.delete({
+     *   where: {
+     *     // ... filter to delete one IncomeEntry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends IncomeEntryDeleteArgs>(args: SelectSubset<T, IncomeEntryDeleteArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one IncomeEntry.
+     * @param {IncomeEntryUpdateArgs} args - Arguments to update one IncomeEntry.
+     * @example
+     * // Update one IncomeEntry
+     * const incomeEntry = await prisma.incomeEntry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends IncomeEntryUpdateArgs>(args: SelectSubset<T, IncomeEntryUpdateArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more IncomeEntries.
+     * @param {IncomeEntryDeleteManyArgs} args - Arguments to filter IncomeEntries to delete.
+     * @example
+     * // Delete a few IncomeEntries
+     * const { count } = await prisma.incomeEntry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends IncomeEntryDeleteManyArgs>(args?: SelectSubset<T, IncomeEntryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IncomeEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IncomeEntries
+     * const incomeEntry = await prisma.incomeEntry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends IncomeEntryUpdateManyArgs>(args: SelectSubset<T, IncomeEntryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IncomeEntries and returns the data updated in the database.
+     * @param {IncomeEntryUpdateManyAndReturnArgs} args - Arguments to update many IncomeEntries.
+     * @example
+     * // Update many IncomeEntries
+     * const incomeEntry = await prisma.incomeEntry.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more IncomeEntries and only return the `id`
+     * const incomeEntryWithIdOnly = await prisma.incomeEntry.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends IncomeEntryUpdateManyAndReturnArgs>(args: SelectSubset<T, IncomeEntryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one IncomeEntry.
+     * @param {IncomeEntryUpsertArgs} args - Arguments to update or create a IncomeEntry.
+     * @example
+     * // Update or create a IncomeEntry
+     * const incomeEntry = await prisma.incomeEntry.upsert({
+     *   create: {
+     *     // ... data to create a IncomeEntry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IncomeEntry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IncomeEntryUpsertArgs>(args: SelectSubset<T, IncomeEntryUpsertArgs<ExtArgs>>): Prisma__IncomeEntryClient<$Result.GetResult<Prisma.$IncomeEntryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of IncomeEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryCountArgs} args - Arguments to filter IncomeEntries to count.
+     * @example
+     * // Count the number of IncomeEntries
+     * const count = await prisma.incomeEntry.count({
+     *   where: {
+     *     // ... the filter for the IncomeEntries we want to count
+     *   }
+     * })
+    **/
+    count<T extends IncomeEntryCountArgs>(
+      args?: Subset<T, IncomeEntryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IncomeEntryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IncomeEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IncomeEntryAggregateArgs>(args: Subset<T, IncomeEntryAggregateArgs>): Prisma.PrismaPromise<GetIncomeEntryAggregateType<T>>
+
+    /**
+     * Group by IncomeEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IncomeEntryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends IncomeEntryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IncomeEntryGroupByArgs['orderBy'] }
+        : { orderBy?: IncomeEntryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IncomeEntryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIncomeEntryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IncomeEntry model
+   */
+  readonly fields: IncomeEntryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IncomeEntry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IncomeEntryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    head<T extends FinanceHeadDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FinanceHeadDefaultArgs<ExtArgs>>): Prisma__FinanceHeadClient<$Result.GetResult<Prisma.$FinanceHeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IncomeEntry model
+   */
+  interface IncomeEntryFieldRefs {
+    readonly id: FieldRef<"IncomeEntry", 'String'>
+    readonly organizationId: FieldRef<"IncomeEntry", 'String'>
+    readonly headId: FieldRef<"IncomeEntry", 'String'>
+    readonly accountId: FieldRef<"IncomeEntry", 'String'>
+    readonly amount: FieldRef<"IncomeEntry", 'Float'>
+    readonly receivedOn: FieldRef<"IncomeEntry", 'DateTime'>
+    readonly payerName: FieldRef<"IncomeEntry", 'String'>
+    readonly reference: FieldRef<"IncomeEntry", 'String'>
+    readonly notes: FieldRef<"IncomeEntry", 'String'>
+    readonly attachment: FieldRef<"IncomeEntry", 'String'>
+    readonly createdBy: FieldRef<"IncomeEntry", 'String'>
+    readonly createdAt: FieldRef<"IncomeEntry", 'DateTime'>
+    readonly updatedAt: FieldRef<"IncomeEntry", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * IncomeEntry findUnique
+   */
+  export type IncomeEntryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which IncomeEntry to fetch.
+     */
+    where: IncomeEntryWhereUniqueInput
+  }
+
+  /**
+   * IncomeEntry findUniqueOrThrow
+   */
+  export type IncomeEntryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which IncomeEntry to fetch.
+     */
+    where: IncomeEntryWhereUniqueInput
+  }
+
+  /**
+   * IncomeEntry findFirst
+   */
+  export type IncomeEntryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which IncomeEntry to fetch.
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IncomeEntries to fetch.
+     */
+    orderBy?: IncomeEntryOrderByWithRelationInput | IncomeEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IncomeEntries.
+     */
+    cursor?: IncomeEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IncomeEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IncomeEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IncomeEntries.
+     */
+    distinct?: IncomeEntryScalarFieldEnum | IncomeEntryScalarFieldEnum[]
+  }
+
+  /**
+   * IncomeEntry findFirstOrThrow
+   */
+  export type IncomeEntryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which IncomeEntry to fetch.
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IncomeEntries to fetch.
+     */
+    orderBy?: IncomeEntryOrderByWithRelationInput | IncomeEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IncomeEntries.
+     */
+    cursor?: IncomeEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IncomeEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IncomeEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IncomeEntries.
+     */
+    distinct?: IncomeEntryScalarFieldEnum | IncomeEntryScalarFieldEnum[]
+  }
+
+  /**
+   * IncomeEntry findMany
+   */
+  export type IncomeEntryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which IncomeEntries to fetch.
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IncomeEntries to fetch.
+     */
+    orderBy?: IncomeEntryOrderByWithRelationInput | IncomeEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing IncomeEntries.
+     */
+    cursor?: IncomeEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IncomeEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IncomeEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IncomeEntries.
+     */
+    distinct?: IncomeEntryScalarFieldEnum | IncomeEntryScalarFieldEnum[]
+  }
+
+  /**
+   * IncomeEntry create
+   */
+  export type IncomeEntryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a IncomeEntry.
+     */
+    data: XOR<IncomeEntryCreateInput, IncomeEntryUncheckedCreateInput>
+  }
+
+  /**
+   * IncomeEntry createMany
+   */
+  export type IncomeEntryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IncomeEntries.
+     */
+    data: IncomeEntryCreateManyInput | IncomeEntryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IncomeEntry createManyAndReturn
+   */
+  export type IncomeEntryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * The data used to create many IncomeEntries.
+     */
+    data: IncomeEntryCreateManyInput | IncomeEntryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * IncomeEntry update
+   */
+  export type IncomeEntryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a IncomeEntry.
+     */
+    data: XOR<IncomeEntryUpdateInput, IncomeEntryUncheckedUpdateInput>
+    /**
+     * Choose, which IncomeEntry to update.
+     */
+    where: IncomeEntryWhereUniqueInput
+  }
+
+  /**
+   * IncomeEntry updateMany
+   */
+  export type IncomeEntryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IncomeEntries.
+     */
+    data: XOR<IncomeEntryUpdateManyMutationInput, IncomeEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which IncomeEntries to update
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * Limit how many IncomeEntries to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IncomeEntry updateManyAndReturn
+   */
+  export type IncomeEntryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * The data used to update IncomeEntries.
+     */
+    data: XOR<IncomeEntryUpdateManyMutationInput, IncomeEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which IncomeEntries to update
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * Limit how many IncomeEntries to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * IncomeEntry upsert
+   */
+  export type IncomeEntryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the IncomeEntry to update in case it exists.
+     */
+    where: IncomeEntryWhereUniqueInput
+    /**
+     * In case the IncomeEntry found by the `where` argument doesn't exist, create a new IncomeEntry with this data.
+     */
+    create: XOR<IncomeEntryCreateInput, IncomeEntryUncheckedCreateInput>
+    /**
+     * In case the IncomeEntry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IncomeEntryUpdateInput, IncomeEntryUncheckedUpdateInput>
+  }
+
+  /**
+   * IncomeEntry delete
+   */
+  export type IncomeEntryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+    /**
+     * Filter which IncomeEntry to delete.
+     */
+    where: IncomeEntryWhereUniqueInput
+  }
+
+  /**
+   * IncomeEntry deleteMany
+   */
+  export type IncomeEntryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IncomeEntries to delete
+     */
+    where?: IncomeEntryWhereInput
+    /**
+     * Limit how many IncomeEntries to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * IncomeEntry without action
+   */
+  export type IncomeEntryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IncomeEntry
+     */
+    select?: IncomeEntrySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IncomeEntry
+     */
+    omit?: IncomeEntryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: IncomeEntryInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -154250,6 +156956,40 @@ export namespace Prisma {
   export type StudentReregistrationScalarFieldEnum = (typeof StudentReregistrationScalarFieldEnum)[keyof typeof StudentReregistrationScalarFieldEnum]
 
 
+  export const FinanceHeadScalarFieldEnum: {
+    id: 'id',
+    organizationId: 'organizationId',
+    name: 'name',
+    type: 'type',
+    parentId: 'parentId',
+    isActive: 'isActive',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type FinanceHeadScalarFieldEnum = (typeof FinanceHeadScalarFieldEnum)[keyof typeof FinanceHeadScalarFieldEnum]
+
+
+  export const IncomeEntryScalarFieldEnum: {
+    id: 'id',
+    organizationId: 'organizationId',
+    headId: 'headId',
+    accountId: 'accountId',
+    amount: 'amount',
+    receivedOn: 'receivedOn',
+    payerName: 'payerName',
+    reference: 'reference',
+    notes: 'notes',
+    attachment: 'attachment',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type IncomeEntryScalarFieldEnum = (typeof IncomeEntryScalarFieldEnum)[keyof typeof IncomeEntryScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -154835,6 +157575,8 @@ export namespace Prisma {
     users?: UserListRelationFilter
     bankAccounts?: OrgBankAccountListRelationFilter
     bankLedgerEntries?: BankLedgerEntryListRelationFilter
+    financeHeads?: FinanceHeadListRelationFilter
+    incomeEntries?: IncomeEntryListRelationFilter
     vacancies?: VacancyListRelationFilter
     walletTopUps?: WalletTopUpListRelationFilter
     biometricDevices?: BiometricDeviceListRelationFilter
@@ -154941,6 +157683,8 @@ export namespace Prisma {
     users?: UserOrderByRelationAggregateInput
     bankAccounts?: OrgBankAccountOrderByRelationAggregateInput
     bankLedgerEntries?: BankLedgerEntryOrderByRelationAggregateInput
+    financeHeads?: FinanceHeadOrderByRelationAggregateInput
+    incomeEntries?: IncomeEntryOrderByRelationAggregateInput
     vacancies?: VacancyOrderByRelationAggregateInput
     walletTopUps?: WalletTopUpOrderByRelationAggregateInput
     biometricDevices?: BiometricDeviceOrderByRelationAggregateInput
@@ -155050,6 +157794,8 @@ export namespace Prisma {
     users?: UserListRelationFilter
     bankAccounts?: OrgBankAccountListRelationFilter
     bankLedgerEntries?: BankLedgerEntryListRelationFilter
+    financeHeads?: FinanceHeadListRelationFilter
+    incomeEntries?: IncomeEntryListRelationFilter
     vacancies?: VacancyListRelationFilter
     walletTopUps?: WalletTopUpListRelationFilter
     biometricDevices?: BiometricDeviceListRelationFilter
@@ -166583,6 +169329,191 @@ export namespace Prisma {
     completedBy?: StringNullableWithAggregatesFilter<"StudentReregistration"> | string | null
   }
 
+  export type FinanceHeadWhereInput = {
+    AND?: FinanceHeadWhereInput | FinanceHeadWhereInput[]
+    OR?: FinanceHeadWhereInput[]
+    NOT?: FinanceHeadWhereInput | FinanceHeadWhereInput[]
+    id?: StringFilter<"FinanceHead"> | string
+    organizationId?: StringFilter<"FinanceHead"> | string
+    name?: StringFilter<"FinanceHead"> | string
+    type?: StringFilter<"FinanceHead"> | string
+    parentId?: StringNullableFilter<"FinanceHead"> | string | null
+    isActive?: BoolFilter<"FinanceHead"> | boolean
+    createdBy?: StringFilter<"FinanceHead"> | string
+    createdAt?: DateTimeFilter<"FinanceHead"> | Date | string
+    updatedAt?: DateTimeFilter<"FinanceHead"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    parent?: XOR<FinanceHeadNullableScalarRelationFilter, FinanceHeadWhereInput> | null
+    children?: FinanceHeadListRelationFilter
+    incomes?: IncomeEntryListRelationFilter
+  }
+
+  export type FinanceHeadOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    organization?: OrganizationOrderByWithRelationInput
+    parent?: FinanceHeadOrderByWithRelationInput
+    children?: FinanceHeadOrderByRelationAggregateInput
+    incomes?: IncomeEntryOrderByRelationAggregateInput
+  }
+
+  export type FinanceHeadWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    organizationId_type_name?: FinanceHeadOrganizationIdTypeNameCompoundUniqueInput
+    AND?: FinanceHeadWhereInput | FinanceHeadWhereInput[]
+    OR?: FinanceHeadWhereInput[]
+    NOT?: FinanceHeadWhereInput | FinanceHeadWhereInput[]
+    organizationId?: StringFilter<"FinanceHead"> | string
+    name?: StringFilter<"FinanceHead"> | string
+    type?: StringFilter<"FinanceHead"> | string
+    parentId?: StringNullableFilter<"FinanceHead"> | string | null
+    isActive?: BoolFilter<"FinanceHead"> | boolean
+    createdBy?: StringFilter<"FinanceHead"> | string
+    createdAt?: DateTimeFilter<"FinanceHead"> | Date | string
+    updatedAt?: DateTimeFilter<"FinanceHead"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    parent?: XOR<FinanceHeadNullableScalarRelationFilter, FinanceHeadWhereInput> | null
+    children?: FinanceHeadListRelationFilter
+    incomes?: IncomeEntryListRelationFilter
+  }, "id" | "organizationId_type_name">
+
+  export type FinanceHeadOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: FinanceHeadCountOrderByAggregateInput
+    _max?: FinanceHeadMaxOrderByAggregateInput
+    _min?: FinanceHeadMinOrderByAggregateInput
+  }
+
+  export type FinanceHeadScalarWhereWithAggregatesInput = {
+    AND?: FinanceHeadScalarWhereWithAggregatesInput | FinanceHeadScalarWhereWithAggregatesInput[]
+    OR?: FinanceHeadScalarWhereWithAggregatesInput[]
+    NOT?: FinanceHeadScalarWhereWithAggregatesInput | FinanceHeadScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"FinanceHead"> | string
+    organizationId?: StringWithAggregatesFilter<"FinanceHead"> | string
+    name?: StringWithAggregatesFilter<"FinanceHead"> | string
+    type?: StringWithAggregatesFilter<"FinanceHead"> | string
+    parentId?: StringNullableWithAggregatesFilter<"FinanceHead"> | string | null
+    isActive?: BoolWithAggregatesFilter<"FinanceHead"> | boolean
+    createdBy?: StringWithAggregatesFilter<"FinanceHead"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"FinanceHead"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"FinanceHead"> | Date | string
+  }
+
+  export type IncomeEntryWhereInput = {
+    AND?: IncomeEntryWhereInput | IncomeEntryWhereInput[]
+    OR?: IncomeEntryWhereInput[]
+    NOT?: IncomeEntryWhereInput | IncomeEntryWhereInput[]
+    id?: StringFilter<"IncomeEntry"> | string
+    organizationId?: StringFilter<"IncomeEntry"> | string
+    headId?: StringFilter<"IncomeEntry"> | string
+    accountId?: StringFilter<"IncomeEntry"> | string
+    amount?: FloatFilter<"IncomeEntry"> | number
+    receivedOn?: DateTimeFilter<"IncomeEntry"> | Date | string
+    payerName?: StringNullableFilter<"IncomeEntry"> | string | null
+    reference?: StringNullableFilter<"IncomeEntry"> | string | null
+    notes?: StringNullableFilter<"IncomeEntry"> | string | null
+    attachment?: StringNullableFilter<"IncomeEntry"> | string | null
+    createdBy?: StringFilter<"IncomeEntry"> | string
+    createdAt?: DateTimeFilter<"IncomeEntry"> | Date | string
+    updatedAt?: DateTimeFilter<"IncomeEntry"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    head?: XOR<FinanceHeadScalarRelationFilter, FinanceHeadWhereInput>
+  }
+
+  export type IncomeEntryOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    headId?: SortOrder
+    accountId?: SortOrder
+    amount?: SortOrder
+    receivedOn?: SortOrder
+    payerName?: SortOrderInput | SortOrder
+    reference?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    attachment?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    organization?: OrganizationOrderByWithRelationInput
+    head?: FinanceHeadOrderByWithRelationInput
+  }
+
+  export type IncomeEntryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: IncomeEntryWhereInput | IncomeEntryWhereInput[]
+    OR?: IncomeEntryWhereInput[]
+    NOT?: IncomeEntryWhereInput | IncomeEntryWhereInput[]
+    organizationId?: StringFilter<"IncomeEntry"> | string
+    headId?: StringFilter<"IncomeEntry"> | string
+    accountId?: StringFilter<"IncomeEntry"> | string
+    amount?: FloatFilter<"IncomeEntry"> | number
+    receivedOn?: DateTimeFilter<"IncomeEntry"> | Date | string
+    payerName?: StringNullableFilter<"IncomeEntry"> | string | null
+    reference?: StringNullableFilter<"IncomeEntry"> | string | null
+    notes?: StringNullableFilter<"IncomeEntry"> | string | null
+    attachment?: StringNullableFilter<"IncomeEntry"> | string | null
+    createdBy?: StringFilter<"IncomeEntry"> | string
+    createdAt?: DateTimeFilter<"IncomeEntry"> | Date | string
+    updatedAt?: DateTimeFilter<"IncomeEntry"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+    head?: XOR<FinanceHeadScalarRelationFilter, FinanceHeadWhereInput>
+  }, "id">
+
+  export type IncomeEntryOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    headId?: SortOrder
+    accountId?: SortOrder
+    amount?: SortOrder
+    receivedOn?: SortOrder
+    payerName?: SortOrderInput | SortOrder
+    reference?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    attachment?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: IncomeEntryCountOrderByAggregateInput
+    _avg?: IncomeEntryAvgOrderByAggregateInput
+    _max?: IncomeEntryMaxOrderByAggregateInput
+    _min?: IncomeEntryMinOrderByAggregateInput
+    _sum?: IncomeEntrySumOrderByAggregateInput
+  }
+
+  export type IncomeEntryScalarWhereWithAggregatesInput = {
+    AND?: IncomeEntryScalarWhereWithAggregatesInput | IncomeEntryScalarWhereWithAggregatesInput[]
+    OR?: IncomeEntryScalarWhereWithAggregatesInput[]
+    NOT?: IncomeEntryScalarWhereWithAggregatesInput | IncomeEntryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"IncomeEntry"> | string
+    organizationId?: StringWithAggregatesFilter<"IncomeEntry"> | string
+    headId?: StringWithAggregatesFilter<"IncomeEntry"> | string
+    accountId?: StringWithAggregatesFilter<"IncomeEntry"> | string
+    amount?: FloatWithAggregatesFilter<"IncomeEntry"> | number
+    receivedOn?: DateTimeWithAggregatesFilter<"IncomeEntry"> | Date | string
+    payerName?: StringNullableWithAggregatesFilter<"IncomeEntry"> | string | null
+    reference?: StringNullableWithAggregatesFilter<"IncomeEntry"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"IncomeEntry"> | string | null
+    attachment?: StringNullableWithAggregatesFilter<"IncomeEntry"> | string | null
+    createdBy?: StringWithAggregatesFilter<"IncomeEntry"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"IncomeEntry"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"IncomeEntry"> | Date | string
+  }
+
   export type OrganizationCreateInput = {
     id?: string
     name: string
@@ -166667,6 +169598,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -166772,6 +169705,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -166877,6 +169812,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -166982,6 +169919,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -179574,6 +182513,206 @@ export namespace Prisma {
     completedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type FinanceHeadCreateInput = {
+    id?: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutFinanceHeadsInput
+    parent?: FinanceHeadCreateNestedOneWithoutChildrenInput
+    children?: FinanceHeadCreateNestedManyWithoutParentInput
+    incomes?: IncomeEntryCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadUncheckedCreateInput = {
+    id?: string
+    organizationId: string
+    name: string
+    type: string
+    parentId?: string | null
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: FinanceHeadUncheckedCreateNestedManyWithoutParentInput
+    incomes?: IncomeEntryUncheckedCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutFinanceHeadsNestedInput
+    parent?: FinanceHeadUpdateOneWithoutChildrenNestedInput
+    children?: FinanceHeadUpdateManyWithoutParentNestedInput
+    incomes?: IncomeEntryUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FinanceHeadUncheckedUpdateManyWithoutParentNestedInput
+    incomes?: IncomeEntryUncheckedUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadCreateManyInput = {
+    id?: string
+    organizationId: string
+    name: string
+    type: string
+    parentId?: string | null
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FinanceHeadUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FinanceHeadUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryCreateInput = {
+    id?: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutIncomeEntriesInput
+    head: FinanceHeadCreateNestedOneWithoutIncomesInput
+  }
+
+  export type IncomeEntryUncheckedCreateInput = {
+    id?: string
+    organizationId: string
+    headId: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IncomeEntryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutIncomeEntriesNestedInput
+    head?: FinanceHeadUpdateOneRequiredWithoutIncomesNestedInput
+  }
+
+  export type IncomeEntryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    headId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryCreateManyInput = {
+    id?: string
+    organizationId: string
+    headId: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IncomeEntryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    headId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -180074,6 +183213,18 @@ export namespace Prisma {
     none?: BankLedgerEntryWhereInput
   }
 
+  export type FinanceHeadListRelationFilter = {
+    every?: FinanceHeadWhereInput
+    some?: FinanceHeadWhereInput
+    none?: FinanceHeadWhereInput
+  }
+
+  export type IncomeEntryListRelationFilter = {
+    every?: IncomeEntryWhereInput
+    some?: IncomeEntryWhereInput
+    none?: IncomeEntryWhereInput
+  }
+
   export type VacancyListRelationFilter = {
     every?: VacancyWhereInput
     some?: VacancyWhereInput
@@ -180462,6 +183613,14 @@ export namespace Prisma {
   }
 
   export type BankLedgerEntryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FinanceHeadOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type IncomeEntryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -187243,6 +190402,114 @@ export namespace Prisma {
     semester?: SortOrder
   }
 
+  export type FinanceHeadNullableScalarRelationFilter = {
+    is?: FinanceHeadWhereInput | null
+    isNot?: FinanceHeadWhereInput | null
+  }
+
+  export type FinanceHeadOrganizationIdTypeNameCompoundUniqueInput = {
+    organizationId: string
+    type: string
+    name: string
+  }
+
+  export type FinanceHeadCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    parentId?: SortOrder
+    isActive?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FinanceHeadMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    parentId?: SortOrder
+    isActive?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FinanceHeadMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    parentId?: SortOrder
+    isActive?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FinanceHeadScalarRelationFilter = {
+    is?: FinanceHeadWhereInput
+    isNot?: FinanceHeadWhereInput
+  }
+
+  export type IncomeEntryCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    headId?: SortOrder
+    accountId?: SortOrder
+    amount?: SortOrder
+    receivedOn?: SortOrder
+    payerName?: SortOrder
+    reference?: SortOrder
+    notes?: SortOrder
+    attachment?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IncomeEntryAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type IncomeEntryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    headId?: SortOrder
+    accountId?: SortOrder
+    amount?: SortOrder
+    receivedOn?: SortOrder
+    payerName?: SortOrder
+    reference?: SortOrder
+    notes?: SortOrder
+    attachment?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IncomeEntryMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    headId?: SortOrder
+    accountId?: SortOrder
+    amount?: SortOrder
+    receivedOn?: SortOrder
+    payerName?: SortOrder
+    reference?: SortOrder
+    notes?: SortOrder
+    attachment?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IncomeEntrySumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
   export type AcademicSessionCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<AcademicSessionCreateWithoutOrganizationInput, AcademicSessionUncheckedCreateWithoutOrganizationInput> | AcademicSessionCreateWithoutOrganizationInput[] | AcademicSessionUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: AcademicSessionCreateOrConnectWithoutOrganizationInput | AcademicSessionCreateOrConnectWithoutOrganizationInput[]
@@ -187729,6 +190996,20 @@ export namespace Prisma {
     connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutOrganizationInput | BankLedgerEntryCreateOrConnectWithoutOrganizationInput[]
     createMany?: BankLedgerEntryCreateManyOrganizationInputEnvelope
     connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+  }
+
+  export type FinanceHeadCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<FinanceHeadCreateWithoutOrganizationInput, FinanceHeadUncheckedCreateWithoutOrganizationInput> | FinanceHeadCreateWithoutOrganizationInput[] | FinanceHeadUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutOrganizationInput | FinanceHeadCreateOrConnectWithoutOrganizationInput[]
+    createMany?: FinanceHeadCreateManyOrganizationInputEnvelope
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+  }
+
+  export type IncomeEntryCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<IncomeEntryCreateWithoutOrganizationInput, IncomeEntryUncheckedCreateWithoutOrganizationInput> | IncomeEntryCreateWithoutOrganizationInput[] | IncomeEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutOrganizationInput | IncomeEntryCreateOrConnectWithoutOrganizationInput[]
+    createMany?: IncomeEntryCreateManyOrganizationInputEnvelope
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
   }
 
   export type VacancyCreateNestedManyWithoutOrganizationInput = {
@@ -188344,6 +191625,20 @@ export namespace Prisma {
     connectOrCreate?: BankLedgerEntryCreateOrConnectWithoutOrganizationInput | BankLedgerEntryCreateOrConnectWithoutOrganizationInput[]
     createMany?: BankLedgerEntryCreateManyOrganizationInputEnvelope
     connect?: BankLedgerEntryWhereUniqueInput | BankLedgerEntryWhereUniqueInput[]
+  }
+
+  export type FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<FinanceHeadCreateWithoutOrganizationInput, FinanceHeadUncheckedCreateWithoutOrganizationInput> | FinanceHeadCreateWithoutOrganizationInput[] | FinanceHeadUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutOrganizationInput | FinanceHeadCreateOrConnectWithoutOrganizationInput[]
+    createMany?: FinanceHeadCreateManyOrganizationInputEnvelope
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+  }
+
+  export type IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<IncomeEntryCreateWithoutOrganizationInput, IncomeEntryUncheckedCreateWithoutOrganizationInput> | IncomeEntryCreateWithoutOrganizationInput[] | IncomeEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutOrganizationInput | IncomeEntryCreateOrConnectWithoutOrganizationInput[]
+    createMany?: IncomeEntryCreateManyOrganizationInputEnvelope
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
   }
 
   export type VacancyUncheckedCreateNestedManyWithoutOrganizationInput = {
@@ -189469,6 +192764,34 @@ export namespace Prisma {
     update?: BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput | BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput | BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
+  }
+
+  export type FinanceHeadUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<FinanceHeadCreateWithoutOrganizationInput, FinanceHeadUncheckedCreateWithoutOrganizationInput> | FinanceHeadCreateWithoutOrganizationInput[] | FinanceHeadUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutOrganizationInput | FinanceHeadCreateOrConnectWithoutOrganizationInput[]
+    upsert?: FinanceHeadUpsertWithWhereUniqueWithoutOrganizationInput | FinanceHeadUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: FinanceHeadCreateManyOrganizationInputEnvelope
+    set?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    disconnect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    delete?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    update?: FinanceHeadUpdateWithWhereUniqueWithoutOrganizationInput | FinanceHeadUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: FinanceHeadUpdateManyWithWhereWithoutOrganizationInput | FinanceHeadUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: FinanceHeadScalarWhereInput | FinanceHeadScalarWhereInput[]
+  }
+
+  export type IncomeEntryUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<IncomeEntryCreateWithoutOrganizationInput, IncomeEntryUncheckedCreateWithoutOrganizationInput> | IncomeEntryCreateWithoutOrganizationInput[] | IncomeEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutOrganizationInput | IncomeEntryCreateOrConnectWithoutOrganizationInput[]
+    upsert?: IncomeEntryUpsertWithWhereUniqueWithoutOrganizationInput | IncomeEntryUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: IncomeEntryCreateManyOrganizationInputEnvelope
+    set?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    disconnect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    delete?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    update?: IncomeEntryUpdateWithWhereUniqueWithoutOrganizationInput | IncomeEntryUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: IncomeEntryUpdateManyWithWhereWithoutOrganizationInput | IncomeEntryUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: IncomeEntryScalarWhereInput | IncomeEntryScalarWhereInput[]
   }
 
   export type VacancyUpdateManyWithoutOrganizationNestedInput = {
@@ -190697,6 +194020,34 @@ export namespace Prisma {
     update?: BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput | BankLedgerEntryUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput | BankLedgerEntryUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: BankLedgerEntryScalarWhereInput | BankLedgerEntryScalarWhereInput[]
+  }
+
+  export type FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<FinanceHeadCreateWithoutOrganizationInput, FinanceHeadUncheckedCreateWithoutOrganizationInput> | FinanceHeadCreateWithoutOrganizationInput[] | FinanceHeadUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutOrganizationInput | FinanceHeadCreateOrConnectWithoutOrganizationInput[]
+    upsert?: FinanceHeadUpsertWithWhereUniqueWithoutOrganizationInput | FinanceHeadUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: FinanceHeadCreateManyOrganizationInputEnvelope
+    set?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    disconnect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    delete?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    update?: FinanceHeadUpdateWithWhereUniqueWithoutOrganizationInput | FinanceHeadUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: FinanceHeadUpdateManyWithWhereWithoutOrganizationInput | FinanceHeadUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: FinanceHeadScalarWhereInput | FinanceHeadScalarWhereInput[]
+  }
+
+  export type IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<IncomeEntryCreateWithoutOrganizationInput, IncomeEntryUncheckedCreateWithoutOrganizationInput> | IncomeEntryCreateWithoutOrganizationInput[] | IncomeEntryUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutOrganizationInput | IncomeEntryCreateOrConnectWithoutOrganizationInput[]
+    upsert?: IncomeEntryUpsertWithWhereUniqueWithoutOrganizationInput | IncomeEntryUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: IncomeEntryCreateManyOrganizationInputEnvelope
+    set?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    disconnect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    delete?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    update?: IncomeEntryUpdateWithWhereUniqueWithoutOrganizationInput | IncomeEntryUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: IncomeEntryUpdateManyWithWhereWithoutOrganizationInput | IncomeEntryUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: IncomeEntryScalarWhereInput | IncomeEntryScalarWhereInput[]
   }
 
   export type VacancyUncheckedUpdateManyWithoutOrganizationNestedInput = {
@@ -204899,6 +208250,148 @@ export namespace Prisma {
     update?: XOR<XOR<StudentUpdateToOneWithWhereWithoutReregistrationsInput, StudentUpdateWithoutReregistrationsInput>, StudentUncheckedUpdateWithoutReregistrationsInput>
   }
 
+  export type OrganizationCreateNestedOneWithoutFinanceHeadsInput = {
+    create?: XOR<OrganizationCreateWithoutFinanceHeadsInput, OrganizationUncheckedCreateWithoutFinanceHeadsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutFinanceHeadsInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
+  export type FinanceHeadCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<FinanceHeadCreateWithoutChildrenInput, FinanceHeadUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutChildrenInput
+    connect?: FinanceHeadWhereUniqueInput
+  }
+
+  export type FinanceHeadCreateNestedManyWithoutParentInput = {
+    create?: XOR<FinanceHeadCreateWithoutParentInput, FinanceHeadUncheckedCreateWithoutParentInput> | FinanceHeadCreateWithoutParentInput[] | FinanceHeadUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutParentInput | FinanceHeadCreateOrConnectWithoutParentInput[]
+    createMany?: FinanceHeadCreateManyParentInputEnvelope
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+  }
+
+  export type IncomeEntryCreateNestedManyWithoutHeadInput = {
+    create?: XOR<IncomeEntryCreateWithoutHeadInput, IncomeEntryUncheckedCreateWithoutHeadInput> | IncomeEntryCreateWithoutHeadInput[] | IncomeEntryUncheckedCreateWithoutHeadInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutHeadInput | IncomeEntryCreateOrConnectWithoutHeadInput[]
+    createMany?: IncomeEntryCreateManyHeadInputEnvelope
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+  }
+
+  export type FinanceHeadUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<FinanceHeadCreateWithoutParentInput, FinanceHeadUncheckedCreateWithoutParentInput> | FinanceHeadCreateWithoutParentInput[] | FinanceHeadUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutParentInput | FinanceHeadCreateOrConnectWithoutParentInput[]
+    createMany?: FinanceHeadCreateManyParentInputEnvelope
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+  }
+
+  export type IncomeEntryUncheckedCreateNestedManyWithoutHeadInput = {
+    create?: XOR<IncomeEntryCreateWithoutHeadInput, IncomeEntryUncheckedCreateWithoutHeadInput> | IncomeEntryCreateWithoutHeadInput[] | IncomeEntryUncheckedCreateWithoutHeadInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutHeadInput | IncomeEntryCreateOrConnectWithoutHeadInput[]
+    createMany?: IncomeEntryCreateManyHeadInputEnvelope
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+  }
+
+  export type OrganizationUpdateOneRequiredWithoutFinanceHeadsNestedInput = {
+    create?: XOR<OrganizationCreateWithoutFinanceHeadsInput, OrganizationUncheckedCreateWithoutFinanceHeadsInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutFinanceHeadsInput
+    upsert?: OrganizationUpsertWithoutFinanceHeadsInput
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutFinanceHeadsInput, OrganizationUpdateWithoutFinanceHeadsInput>, OrganizationUncheckedUpdateWithoutFinanceHeadsInput>
+  }
+
+  export type FinanceHeadUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<FinanceHeadCreateWithoutChildrenInput, FinanceHeadUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutChildrenInput
+    upsert?: FinanceHeadUpsertWithoutChildrenInput
+    disconnect?: FinanceHeadWhereInput | boolean
+    delete?: FinanceHeadWhereInput | boolean
+    connect?: FinanceHeadWhereUniqueInput
+    update?: XOR<XOR<FinanceHeadUpdateToOneWithWhereWithoutChildrenInput, FinanceHeadUpdateWithoutChildrenInput>, FinanceHeadUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type FinanceHeadUpdateManyWithoutParentNestedInput = {
+    create?: XOR<FinanceHeadCreateWithoutParentInput, FinanceHeadUncheckedCreateWithoutParentInput> | FinanceHeadCreateWithoutParentInput[] | FinanceHeadUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutParentInput | FinanceHeadCreateOrConnectWithoutParentInput[]
+    upsert?: FinanceHeadUpsertWithWhereUniqueWithoutParentInput | FinanceHeadUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: FinanceHeadCreateManyParentInputEnvelope
+    set?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    disconnect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    delete?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    update?: FinanceHeadUpdateWithWhereUniqueWithoutParentInput | FinanceHeadUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: FinanceHeadUpdateManyWithWhereWithoutParentInput | FinanceHeadUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: FinanceHeadScalarWhereInput | FinanceHeadScalarWhereInput[]
+  }
+
+  export type IncomeEntryUpdateManyWithoutHeadNestedInput = {
+    create?: XOR<IncomeEntryCreateWithoutHeadInput, IncomeEntryUncheckedCreateWithoutHeadInput> | IncomeEntryCreateWithoutHeadInput[] | IncomeEntryUncheckedCreateWithoutHeadInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutHeadInput | IncomeEntryCreateOrConnectWithoutHeadInput[]
+    upsert?: IncomeEntryUpsertWithWhereUniqueWithoutHeadInput | IncomeEntryUpsertWithWhereUniqueWithoutHeadInput[]
+    createMany?: IncomeEntryCreateManyHeadInputEnvelope
+    set?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    disconnect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    delete?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    update?: IncomeEntryUpdateWithWhereUniqueWithoutHeadInput | IncomeEntryUpdateWithWhereUniqueWithoutHeadInput[]
+    updateMany?: IncomeEntryUpdateManyWithWhereWithoutHeadInput | IncomeEntryUpdateManyWithWhereWithoutHeadInput[]
+    deleteMany?: IncomeEntryScalarWhereInput | IncomeEntryScalarWhereInput[]
+  }
+
+  export type FinanceHeadUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<FinanceHeadCreateWithoutParentInput, FinanceHeadUncheckedCreateWithoutParentInput> | FinanceHeadCreateWithoutParentInput[] | FinanceHeadUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutParentInput | FinanceHeadCreateOrConnectWithoutParentInput[]
+    upsert?: FinanceHeadUpsertWithWhereUniqueWithoutParentInput | FinanceHeadUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: FinanceHeadCreateManyParentInputEnvelope
+    set?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    disconnect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    delete?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    connect?: FinanceHeadWhereUniqueInput | FinanceHeadWhereUniqueInput[]
+    update?: FinanceHeadUpdateWithWhereUniqueWithoutParentInput | FinanceHeadUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: FinanceHeadUpdateManyWithWhereWithoutParentInput | FinanceHeadUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: FinanceHeadScalarWhereInput | FinanceHeadScalarWhereInput[]
+  }
+
+  export type IncomeEntryUncheckedUpdateManyWithoutHeadNestedInput = {
+    create?: XOR<IncomeEntryCreateWithoutHeadInput, IncomeEntryUncheckedCreateWithoutHeadInput> | IncomeEntryCreateWithoutHeadInput[] | IncomeEntryUncheckedCreateWithoutHeadInput[]
+    connectOrCreate?: IncomeEntryCreateOrConnectWithoutHeadInput | IncomeEntryCreateOrConnectWithoutHeadInput[]
+    upsert?: IncomeEntryUpsertWithWhereUniqueWithoutHeadInput | IncomeEntryUpsertWithWhereUniqueWithoutHeadInput[]
+    createMany?: IncomeEntryCreateManyHeadInputEnvelope
+    set?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    disconnect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    delete?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    connect?: IncomeEntryWhereUniqueInput | IncomeEntryWhereUniqueInput[]
+    update?: IncomeEntryUpdateWithWhereUniqueWithoutHeadInput | IncomeEntryUpdateWithWhereUniqueWithoutHeadInput[]
+    updateMany?: IncomeEntryUpdateManyWithWhereWithoutHeadInput | IncomeEntryUpdateManyWithWhereWithoutHeadInput[]
+    deleteMany?: IncomeEntryScalarWhereInput | IncomeEntryScalarWhereInput[]
+  }
+
+  export type OrganizationCreateNestedOneWithoutIncomeEntriesInput = {
+    create?: XOR<OrganizationCreateWithoutIncomeEntriesInput, OrganizationUncheckedCreateWithoutIncomeEntriesInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutIncomeEntriesInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
+  export type FinanceHeadCreateNestedOneWithoutIncomesInput = {
+    create?: XOR<FinanceHeadCreateWithoutIncomesInput, FinanceHeadUncheckedCreateWithoutIncomesInput>
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutIncomesInput
+    connect?: FinanceHeadWhereUniqueInput
+  }
+
+  export type OrganizationUpdateOneRequiredWithoutIncomeEntriesNestedInput = {
+    create?: XOR<OrganizationCreateWithoutIncomeEntriesInput, OrganizationUncheckedCreateWithoutIncomeEntriesInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutIncomeEntriesInput
+    upsert?: OrganizationUpsertWithoutIncomeEntriesInput
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutIncomeEntriesInput, OrganizationUpdateWithoutIncomeEntriesInput>, OrganizationUncheckedUpdateWithoutIncomeEntriesInput>
+  }
+
+  export type FinanceHeadUpdateOneRequiredWithoutIncomesNestedInput = {
+    create?: XOR<FinanceHeadCreateWithoutIncomesInput, FinanceHeadUncheckedCreateWithoutIncomesInput>
+    connectOrCreate?: FinanceHeadCreateOrConnectWithoutIncomesInput
+    upsert?: FinanceHeadUpsertWithoutIncomesInput
+    connect?: FinanceHeadWhereUniqueInput
+    update?: XOR<XOR<FinanceHeadUpdateToOneWithWhereWithoutIncomesInput, FinanceHeadUpdateWithoutIncomesInput>, FinanceHeadUncheckedUpdateWithoutIncomesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -209092,6 +212585,82 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type FinanceHeadCreateWithoutOrganizationInput = {
+    id?: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    parent?: FinanceHeadCreateNestedOneWithoutChildrenInput
+    children?: FinanceHeadCreateNestedManyWithoutParentInput
+    incomes?: IncomeEntryCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    name: string
+    type: string
+    parentId?: string | null
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: FinanceHeadUncheckedCreateNestedManyWithoutParentInput
+    incomes?: IncomeEntryUncheckedCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadCreateOrConnectWithoutOrganizationInput = {
+    where: FinanceHeadWhereUniqueInput
+    create: XOR<FinanceHeadCreateWithoutOrganizationInput, FinanceHeadUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type FinanceHeadCreateManyOrganizationInputEnvelope = {
+    data: FinanceHeadCreateManyOrganizationInput | FinanceHeadCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type IncomeEntryCreateWithoutOrganizationInput = {
+    id?: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    head: FinanceHeadCreateNestedOneWithoutIncomesInput
+  }
+
+  export type IncomeEntryUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    headId: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IncomeEntryCreateOrConnectWithoutOrganizationInput = {
+    where: IncomeEntryWhereUniqueInput
+    create: XOR<IncomeEntryCreateWithoutOrganizationInput, IncomeEntryUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type IncomeEntryCreateManyOrganizationInputEnvelope = {
+    data: IncomeEntryCreateManyOrganizationInput | IncomeEntryCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
   export type VacancyCreateWithoutOrganizationInput = {
     id?: string
     designation: string
@@ -212400,6 +215969,72 @@ export namespace Prisma {
     reverseReason?: StringNullableFilter<"BankLedgerEntry"> | string | null
   }
 
+  export type FinanceHeadUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: FinanceHeadWhereUniqueInput
+    update: XOR<FinanceHeadUpdateWithoutOrganizationInput, FinanceHeadUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<FinanceHeadCreateWithoutOrganizationInput, FinanceHeadUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type FinanceHeadUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: FinanceHeadWhereUniqueInput
+    data: XOR<FinanceHeadUpdateWithoutOrganizationInput, FinanceHeadUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type FinanceHeadUpdateManyWithWhereWithoutOrganizationInput = {
+    where: FinanceHeadScalarWhereInput
+    data: XOR<FinanceHeadUpdateManyMutationInput, FinanceHeadUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type FinanceHeadScalarWhereInput = {
+    AND?: FinanceHeadScalarWhereInput | FinanceHeadScalarWhereInput[]
+    OR?: FinanceHeadScalarWhereInput[]
+    NOT?: FinanceHeadScalarWhereInput | FinanceHeadScalarWhereInput[]
+    id?: StringFilter<"FinanceHead"> | string
+    organizationId?: StringFilter<"FinanceHead"> | string
+    name?: StringFilter<"FinanceHead"> | string
+    type?: StringFilter<"FinanceHead"> | string
+    parentId?: StringNullableFilter<"FinanceHead"> | string | null
+    isActive?: BoolFilter<"FinanceHead"> | boolean
+    createdBy?: StringFilter<"FinanceHead"> | string
+    createdAt?: DateTimeFilter<"FinanceHead"> | Date | string
+    updatedAt?: DateTimeFilter<"FinanceHead"> | Date | string
+  }
+
+  export type IncomeEntryUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: IncomeEntryWhereUniqueInput
+    update: XOR<IncomeEntryUpdateWithoutOrganizationInput, IncomeEntryUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<IncomeEntryCreateWithoutOrganizationInput, IncomeEntryUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type IncomeEntryUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: IncomeEntryWhereUniqueInput
+    data: XOR<IncomeEntryUpdateWithoutOrganizationInput, IncomeEntryUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type IncomeEntryUpdateManyWithWhereWithoutOrganizationInput = {
+    where: IncomeEntryScalarWhereInput
+    data: XOR<IncomeEntryUpdateManyMutationInput, IncomeEntryUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type IncomeEntryScalarWhereInput = {
+    AND?: IncomeEntryScalarWhereInput | IncomeEntryScalarWhereInput[]
+    OR?: IncomeEntryScalarWhereInput[]
+    NOT?: IncomeEntryScalarWhereInput | IncomeEntryScalarWhereInput[]
+    id?: StringFilter<"IncomeEntry"> | string
+    organizationId?: StringFilter<"IncomeEntry"> | string
+    headId?: StringFilter<"IncomeEntry"> | string
+    accountId?: StringFilter<"IncomeEntry"> | string
+    amount?: FloatFilter<"IncomeEntry"> | number
+    receivedOn?: DateTimeFilter<"IncomeEntry"> | Date | string
+    payerName?: StringNullableFilter<"IncomeEntry"> | string | null
+    reference?: StringNullableFilter<"IncomeEntry"> | string | null
+    notes?: StringNullableFilter<"IncomeEntry"> | string | null
+    attachment?: StringNullableFilter<"IncomeEntry"> | string | null
+    createdBy?: StringFilter<"IncomeEntry"> | string
+    createdAt?: DateTimeFilter<"IncomeEntry"> | Date | string
+    updatedAt?: DateTimeFilter<"IncomeEntry"> | Date | string
+  }
+
   export type VacancyUpsertWithWhereUniqueWithoutOrganizationInput = {
     where: VacancyWhereUniqueInput
     update: XOR<VacancyUpdateWithoutOrganizationInput, VacancyUncheckedUpdateWithoutOrganizationInput>
@@ -213092,6 +216727,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -213196,6 +216833,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -213727,6 +217366,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -213831,6 +217472,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -215214,6 +218857,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -215318,6 +218963,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -220198,6 +223845,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -220302,6 +223951,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -223404,6 +227055,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -223508,6 +227161,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -224311,6 +227966,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -224415,6 +228072,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -224780,6 +228439,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -224884,6 +228545,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -226083,6 +229746,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -226187,6 +229852,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -227139,6 +230806,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -227243,6 +230912,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -227592,6 +231263,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -227696,6 +231369,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -228067,6 +231742,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -228171,6 +231848,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -228615,6 +232294,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -228719,6 +232400,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -229438,6 +233121,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -229542,6 +233227,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -230020,6 +233707,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -230124,6 +233813,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -230739,6 +234430,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -230843,6 +234536,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -231893,6 +235588,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -231997,6 +235694,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -233506,6 +237205,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -233610,6 +237311,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -235478,6 +239181,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -235582,6 +239287,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -237267,6 +240974,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -237371,6 +241080,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -238210,6 +241921,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -238314,6 +242027,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -238767,6 +242482,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -238871,6 +242588,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -239201,6 +242920,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -239305,6 +243026,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -239670,6 +243393,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -239774,6 +243499,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -240404,6 +244131,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -240508,6 +244237,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -240909,6 +244640,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -241013,6 +244746,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -241213,6 +244948,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -241317,6 +245054,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -241682,6 +245421,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -241786,6 +245527,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -242141,6 +245884,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -242245,6 +245990,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -242610,6 +246357,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -242714,6 +246463,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -243126,6 +246877,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -243230,6 +246983,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -243658,6 +247413,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -243762,6 +247519,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -244117,6 +247876,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -244221,6 +247982,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -244341,6 +248104,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -244445,6 +248210,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -245341,6 +249108,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -245445,6 +249214,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -246381,6 +250152,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -246485,6 +250258,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -247079,6 +250854,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -247183,6 +250960,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -248050,6 +251829,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -248154,6 +251935,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -249244,6 +253027,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -249348,6 +253133,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -250711,6 +254498,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -250815,6 +254604,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -251723,6 +255514,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -251827,6 +255620,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -252911,6 +256706,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -253015,6 +256812,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -253625,6 +257424,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -253729,6 +257530,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -254640,6 +258443,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -254744,6 +258549,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -255081,6 +258888,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -255185,6 +258994,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -255796,6 +259607,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -255900,6 +259713,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -256375,6 +260190,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -256479,6 +260296,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -256850,6 +260669,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -256954,6 +260775,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -257058,6 +260881,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -257162,6 +260987,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -257282,6 +261109,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -257386,6 +261215,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -257548,6 +261379,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
@@ -257652,6 +261485,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -257835,6 +261670,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
@@ -257939,6 +261776,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -258532,6 +262371,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -258636,6 +262477,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -259868,6 +263711,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -259972,6 +263817,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -260880,6 +264727,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -260984,6 +264833,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -262963,6 +266814,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -263067,6 +266920,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -265072,6 +268927,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -265176,6 +269033,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -265798,6 +269657,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -265902,6 +269763,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -266036,6 +269899,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -266140,6 +270005,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -266367,6 +270234,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -266471,6 +270340,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -266673,6 +270544,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
@@ -266777,6 +270650,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -267233,6 +271108,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
@@ -267337,6 +271214,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -267831,6 +271710,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -267935,6 +271816,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -268349,6 +272232,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -268453,6 +272338,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -269053,6 +272940,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -269157,6 +273046,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -269528,6 +273419,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -269632,6 +273525,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -269736,6 +273631,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -269840,6 +273737,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -270205,6 +274104,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -270309,6 +274210,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -270664,6 +274567,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -270768,6 +274673,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -270888,6 +274795,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -270992,6 +274901,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -271096,6 +275007,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -271200,6 +275113,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -271565,6 +275480,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -271669,6 +275586,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -272024,6 +275943,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -272128,6 +276049,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -272738,6 +276661,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -272842,6 +276767,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -273448,6 +277375,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -273552,6 +277481,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -274217,6 +278148,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -274321,6 +278254,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -275723,6 +279658,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -275827,6 +279764,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -277022,6 +280961,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -277126,6 +281067,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -277601,6 +281544,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -277705,6 +281650,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -277878,6 +281825,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -277982,6 +281931,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -278331,6 +282282,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -278435,6 +282388,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -279054,6 +283009,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -279158,6 +283115,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -279767,6 +283726,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -279871,6 +283832,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -280487,6 +284450,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -280591,6 +284556,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -280946,6 +284913,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -281050,6 +285019,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -281415,6 +285386,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -281519,6 +285492,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -282119,6 +286094,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -282223,6 +286200,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -283084,6 +287063,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -283188,6 +287169,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -284039,6 +288022,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -284143,6 +288128,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -284514,6 +288501,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -284618,6 +288607,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -285303,6 +289294,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -285407,6 +289400,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -286179,6 +290174,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -286283,6 +290280,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -286446,6 +290445,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -286550,6 +290551,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -286915,6 +290918,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -287019,6 +291024,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -287374,6 +291381,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -287478,6 +291487,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -287651,6 +291662,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -287755,6 +291768,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -288254,6 +292269,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -288358,6 +292375,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -289071,6 +293090,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -289175,6 +293196,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -289579,6 +293602,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -289683,6 +293708,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -290348,6 +294375,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -290452,6 +294481,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -291451,6 +295482,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -291555,6 +295588,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -292086,6 +296121,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -292190,6 +296227,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -292539,6 +296578,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -292643,6 +296684,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -293071,6 +297114,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -293175,6 +297220,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -293587,6 +297634,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -293691,6 +297740,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -294223,6 +298274,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -294327,6 +298380,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -294610,6 +298665,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -294714,6 +298771,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -295048,6 +299107,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -295152,6 +299213,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -296492,6 +300555,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -296596,6 +300661,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -297218,6 +301285,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -297322,6 +301391,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -297426,6 +301497,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -297530,6 +301603,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -297948,6 +302023,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -298052,6 +302129,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -298556,6 +302635,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -298660,6 +302741,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -298969,6 +303052,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -299073,6 +303158,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -299585,6 +303672,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -299689,6 +303778,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -300258,6 +304349,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -300362,6 +304455,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -300676,6 +304771,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -300780,6 +304877,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -301145,6 +305244,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -301249,6 +305350,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -301604,6 +305707,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -301708,6 +305813,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -302042,6 +306149,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -302146,6 +306255,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -303789,6 +307900,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
@@ -303893,6 +308006,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304062,6 +308177,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
@@ -304166,6 +308283,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -304325,6 +308444,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -304429,6 +308550,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304706,6 +308829,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -304810,6 +308935,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -305077,6 +309204,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -305181,6 +309310,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -305546,6 +309677,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -305650,6 +309783,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -306501,6 +310636,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -306605,6 +310742,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -307179,6 +311318,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -307283,6 +311424,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -307578,6 +311721,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -307682,6 +311827,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -307846,6 +311993,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -307950,6 +312099,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -308188,6 +312339,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -308292,6 +312445,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -308686,6 +312841,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -308790,6 +312947,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -308998,6 +313157,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -309102,6 +313263,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -309267,6 +313430,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -309371,6 +313536,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -309514,6 +313681,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -309618,6 +313787,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -309917,6 +314088,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -310021,6 +314194,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -310204,6 +314379,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -310308,6 +314485,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -310517,6 +314696,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -310621,6 +314802,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -310854,6 +315037,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -310958,6 +315143,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -311484,6 +315671,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -311588,6 +315777,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -312685,6 +316876,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -312789,6 +316982,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -313125,6 +317320,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -313229,6 +317426,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -313537,6 +317736,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -313641,6 +317842,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314005,6 +318208,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -314109,6 +318314,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -314468,6 +318675,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -314572,6 +318781,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314949,6 +319160,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -315053,6 +319266,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -315361,6 +319576,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -315465,6 +319682,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -315801,6 +320020,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -315905,6 +320126,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -316221,6 +320444,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -316325,6 +320550,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -316681,6 +320908,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -316785,6 +321014,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -316991,6 +321222,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -317095,6 +321328,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -317329,6 +321564,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -317433,6 +321670,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -317643,6 +321882,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -317747,6 +321988,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -318184,6 +322427,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -318288,6 +322533,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -319766,6 +324013,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -319870,6 +324119,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -320149,6 +324400,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -320253,6 +324506,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -320622,6 +324877,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -320726,6 +324983,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -321182,6 +325441,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -321286,6 +325547,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -321608,6 +325871,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -321712,6 +325977,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -322046,6 +326313,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -322150,6 +326419,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -322254,6 +326525,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -322358,6 +326631,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -323062,6 +327337,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -323166,6 +327443,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -323804,6 +328083,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -323908,6 +328189,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -324109,6 +328392,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -324213,6 +328498,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -324386,6 +328673,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -324490,6 +328779,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -324610,6 +328901,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -324714,6 +329007,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -324818,6 +329113,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -324922,6 +329219,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -325144,6 +329443,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -325248,6 +329549,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -325466,6 +329769,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -325570,6 +329875,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -325690,6 +329997,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -325794,6 +330103,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -325899,6 +330210,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -326003,6 +330316,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -326181,6 +330496,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -326285,6 +330602,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -327305,6 +331624,8 @@ export namespace Prisma {
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -327409,6 +331730,8 @@ export namespace Prisma {
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -327774,6 +332097,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -327878,6 +332203,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -328232,6 +332559,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -328336,6 +332665,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -328502,6 +332833,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -328606,6 +332939,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -328726,6 +333061,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
     users?: UserCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
@@ -328830,6 +333167,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
     users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
     bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
     vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
     walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
     biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
@@ -328993,6 +333332,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -329097,6 +333438,8 @@ export namespace Prisma {
     universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -329485,6 +333828,1130 @@ export namespace Prisma {
     lessonNotes?: LessonNoteUncheckedUpdateManyWithoutStudentNestedInput
     filterValues?: StudentFilterValueUncheckedUpdateManyWithoutStudentNestedInput
     filterHistory?: StudentFilterHistoryUncheckedUpdateManyWithoutStudentNestedInput
+  }
+
+  export type OrganizationCreateWithoutFinanceHeadsInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrganizationInput
+    branches?: BranchCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
+    leads?: LeadCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationCreateNestedManyWithoutOrganizationInput
+    license?: LicenseCreateNestedOneWithoutOrganizationsInput
+    payments?: PaymentEntryCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionCreateNestedManyWithoutOrganizationInput
+    countries?: CountryCreateNestedManyWithoutOrganizationInput
+    polls?: PollCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestCreateNestedManyWithoutOrganizationInput
+    students?: StudentCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentCreateNestedManyWithoutOrganizationInput
+    targets?: TargetCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
+    users?: UserCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutFinanceHeadsInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseId?: string | null
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+    branches?: BranchUncheckedCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelUncheckedCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerUncheckedCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintUncheckedCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationUncheckedCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeUncheckedCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileUncheckedCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationUncheckedCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingUncheckedCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayUncheckedCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+    leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+    payments?: PaymentEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleUncheckedCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    countries?: CountryUncheckedCreateNestedManyWithoutOrganizationInput
+    polls?: PollUncheckedCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramUncheckedCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleUncheckedCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigUncheckedCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    students?: StudentUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletUncheckedCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    targets?: TargetUncheckedCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityUncheckedCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeUncheckedCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+    users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyUncheckedCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogUncheckedCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeUncheckedCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutFinanceHeadsInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutFinanceHeadsInput, OrganizationUncheckedCreateWithoutFinanceHeadsInput>
+  }
+
+  export type FinanceHeadCreateWithoutChildrenInput = {
+    id?: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutFinanceHeadsInput
+    parent?: FinanceHeadCreateNestedOneWithoutChildrenInput
+    incomes?: IncomeEntryCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    organizationId: string
+    name: string
+    type: string
+    parentId?: string | null
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    incomes?: IncomeEntryUncheckedCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadCreateOrConnectWithoutChildrenInput = {
+    where: FinanceHeadWhereUniqueInput
+    create: XOR<FinanceHeadCreateWithoutChildrenInput, FinanceHeadUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type FinanceHeadCreateWithoutParentInput = {
+    id?: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutFinanceHeadsInput
+    children?: FinanceHeadCreateNestedManyWithoutParentInput
+    incomes?: IncomeEntryCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadUncheckedCreateWithoutParentInput = {
+    id?: string
+    organizationId: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: FinanceHeadUncheckedCreateNestedManyWithoutParentInput
+    incomes?: IncomeEntryUncheckedCreateNestedManyWithoutHeadInput
+  }
+
+  export type FinanceHeadCreateOrConnectWithoutParentInput = {
+    where: FinanceHeadWhereUniqueInput
+    create: XOR<FinanceHeadCreateWithoutParentInput, FinanceHeadUncheckedCreateWithoutParentInput>
+  }
+
+  export type FinanceHeadCreateManyParentInputEnvelope = {
+    data: FinanceHeadCreateManyParentInput | FinanceHeadCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type IncomeEntryCreateWithoutHeadInput = {
+    id?: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutIncomeEntriesInput
+  }
+
+  export type IncomeEntryUncheckedCreateWithoutHeadInput = {
+    id?: string
+    organizationId: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IncomeEntryCreateOrConnectWithoutHeadInput = {
+    where: IncomeEntryWhereUniqueInput
+    create: XOR<IncomeEntryCreateWithoutHeadInput, IncomeEntryUncheckedCreateWithoutHeadInput>
+  }
+
+  export type IncomeEntryCreateManyHeadInputEnvelope = {
+    data: IncomeEntryCreateManyHeadInput | IncomeEntryCreateManyHeadInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizationUpsertWithoutFinanceHeadsInput = {
+    update: XOR<OrganizationUpdateWithoutFinanceHeadsInput, OrganizationUncheckedUpdateWithoutFinanceHeadsInput>
+    create: XOR<OrganizationCreateWithoutFinanceHeadsInput, OrganizationUncheckedCreateWithoutFinanceHeadsInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutFinanceHeadsInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutFinanceHeadsInput, OrganizationUncheckedUpdateWithoutFinanceHeadsInput>
+  }
+
+  export type OrganizationUpdateWithoutFinanceHeadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
+    license?: LicenseUpdateOneWithoutOrganizationsNestedInput
+    payments?: PaymentEntryUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
+    users?: UserUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutFinanceHeadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseId?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUncheckedUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUncheckedUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUncheckedUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUncheckedUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUncheckedUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUncheckedUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+    payments?: PaymentEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUncheckedUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUncheckedUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUncheckedUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUncheckedUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUncheckedUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+    users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUncheckedUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type FinanceHeadUpsertWithoutChildrenInput = {
+    update: XOR<FinanceHeadUpdateWithoutChildrenInput, FinanceHeadUncheckedUpdateWithoutChildrenInput>
+    create: XOR<FinanceHeadCreateWithoutChildrenInput, FinanceHeadUncheckedCreateWithoutChildrenInput>
+    where?: FinanceHeadWhereInput
+  }
+
+  export type FinanceHeadUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: FinanceHeadWhereInput
+    data: XOR<FinanceHeadUpdateWithoutChildrenInput, FinanceHeadUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type FinanceHeadUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutFinanceHeadsNestedInput
+    parent?: FinanceHeadUpdateOneWithoutChildrenNestedInput
+    incomes?: IncomeEntryUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    incomes?: IncomeEntryUncheckedUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUpsertWithWhereUniqueWithoutParentInput = {
+    where: FinanceHeadWhereUniqueInput
+    update: XOR<FinanceHeadUpdateWithoutParentInput, FinanceHeadUncheckedUpdateWithoutParentInput>
+    create: XOR<FinanceHeadCreateWithoutParentInput, FinanceHeadUncheckedCreateWithoutParentInput>
+  }
+
+  export type FinanceHeadUpdateWithWhereUniqueWithoutParentInput = {
+    where: FinanceHeadWhereUniqueInput
+    data: XOR<FinanceHeadUpdateWithoutParentInput, FinanceHeadUncheckedUpdateWithoutParentInput>
+  }
+
+  export type FinanceHeadUpdateManyWithWhereWithoutParentInput = {
+    where: FinanceHeadScalarWhereInput
+    data: XOR<FinanceHeadUpdateManyMutationInput, FinanceHeadUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type IncomeEntryUpsertWithWhereUniqueWithoutHeadInput = {
+    where: IncomeEntryWhereUniqueInput
+    update: XOR<IncomeEntryUpdateWithoutHeadInput, IncomeEntryUncheckedUpdateWithoutHeadInput>
+    create: XOR<IncomeEntryCreateWithoutHeadInput, IncomeEntryUncheckedCreateWithoutHeadInput>
+  }
+
+  export type IncomeEntryUpdateWithWhereUniqueWithoutHeadInput = {
+    where: IncomeEntryWhereUniqueInput
+    data: XOR<IncomeEntryUpdateWithoutHeadInput, IncomeEntryUncheckedUpdateWithoutHeadInput>
+  }
+
+  export type IncomeEntryUpdateManyWithWhereWithoutHeadInput = {
+    where: IncomeEntryScalarWhereInput
+    data: XOR<IncomeEntryUpdateManyMutationInput, IncomeEntryUncheckedUpdateManyWithoutHeadInput>
+  }
+
+  export type OrganizationCreateWithoutIncomeEntriesInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrganizationInput
+    branches?: BranchCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
+    leads?: LeadCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationCreateNestedManyWithoutOrganizationInput
+    license?: LicenseCreateNestedOneWithoutOrganizationsInput
+    payments?: PaymentEntryCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionCreateNestedManyWithoutOrganizationInput
+    countries?: CountryCreateNestedManyWithoutOrganizationInput
+    polls?: PollCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestCreateNestedManyWithoutOrganizationInput
+    students?: StudentCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentCreateNestedManyWithoutOrganizationInput
+    targets?: TargetCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
+    users?: UserCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutIncomeEntriesInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseId?: string | null
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+    branches?: BranchUncheckedCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelUncheckedCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerUncheckedCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintUncheckedCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationUncheckedCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeUncheckedCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileUncheckedCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationUncheckedCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingUncheckedCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayUncheckedCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+    leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+    payments?: PaymentEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleUncheckedCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    countries?: CountryUncheckedCreateNestedManyWithoutOrganizationInput
+    polls?: PollUncheckedCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramUncheckedCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleUncheckedCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigUncheckedCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    students?: StudentUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletUncheckedCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    targets?: TargetUncheckedCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityUncheckedCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeUncheckedCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+    users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyUncheckedCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogUncheckedCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeUncheckedCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutIncomeEntriesInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutIncomeEntriesInput, OrganizationUncheckedCreateWithoutIncomeEntriesInput>
+  }
+
+  export type FinanceHeadCreateWithoutIncomesInput = {
+    id?: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutFinanceHeadsInput
+    parent?: FinanceHeadCreateNestedOneWithoutChildrenInput
+    children?: FinanceHeadCreateNestedManyWithoutParentInput
+  }
+
+  export type FinanceHeadUncheckedCreateWithoutIncomesInput = {
+    id?: string
+    organizationId: string
+    name: string
+    type: string
+    parentId?: string | null
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    children?: FinanceHeadUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type FinanceHeadCreateOrConnectWithoutIncomesInput = {
+    where: FinanceHeadWhereUniqueInput
+    create: XOR<FinanceHeadCreateWithoutIncomesInput, FinanceHeadUncheckedCreateWithoutIncomesInput>
+  }
+
+  export type OrganizationUpsertWithoutIncomeEntriesInput = {
+    update: XOR<OrganizationUpdateWithoutIncomeEntriesInput, OrganizationUncheckedUpdateWithoutIncomeEntriesInput>
+    create: XOR<OrganizationCreateWithoutIncomeEntriesInput, OrganizationUncheckedCreateWithoutIncomeEntriesInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutIncomeEntriesInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutIncomeEntriesInput, OrganizationUncheckedUpdateWithoutIncomeEntriesInput>
+  }
+
+  export type OrganizationUpdateWithoutIncomeEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
+    license?: LicenseUpdateOneWithoutOrganizationsNestedInput
+    payments?: PaymentEntryUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
+    users?: UserUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutIncomeEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseId?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUncheckedUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUncheckedUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUncheckedUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUncheckedUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUncheckedUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUncheckedUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+    payments?: PaymentEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUncheckedUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUncheckedUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUncheckedUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUncheckedUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUncheckedUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+    users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUncheckedUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type FinanceHeadUpsertWithoutIncomesInput = {
+    update: XOR<FinanceHeadUpdateWithoutIncomesInput, FinanceHeadUncheckedUpdateWithoutIncomesInput>
+    create: XOR<FinanceHeadCreateWithoutIncomesInput, FinanceHeadUncheckedCreateWithoutIncomesInput>
+    where?: FinanceHeadWhereInput
+  }
+
+  export type FinanceHeadUpdateToOneWithWhereWithoutIncomesInput = {
+    where?: FinanceHeadWhereInput
+    data: XOR<FinanceHeadUpdateWithoutIncomesInput, FinanceHeadUncheckedUpdateWithoutIncomesInput>
+  }
+
+  export type FinanceHeadUpdateWithoutIncomesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutFinanceHeadsNestedInput
+    parent?: FinanceHeadUpdateOneWithoutChildrenNestedInput
+    children?: FinanceHeadUpdateManyWithoutParentNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateWithoutIncomesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FinanceHeadUncheckedUpdateManyWithoutParentNestedInput
   }
 
   export type AcademicSessionCreateManyOrganizationInput = {
@@ -330653,6 +336120,32 @@ export namespace Prisma {
     reversedAt?: Date | string | null
     reversedBy?: string | null
     reverseReason?: string | null
+  }
+
+  export type FinanceHeadCreateManyOrganizationInput = {
+    id?: string
+    name: string
+    type: string
+    parentId?: string | null
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IncomeEntryCreateManyOrganizationInput = {
+    id?: string
+    headId: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type VacancyCreateManyOrganizationInput = {
@@ -334778,6 +340271,88 @@ export namespace Prisma {
     reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type FinanceHeadUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FinanceHeadUpdateOneWithoutChildrenNestedInput
+    children?: FinanceHeadUpdateManyWithoutParentNestedInput
+    incomes?: IncomeEntryUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FinanceHeadUncheckedUpdateManyWithoutParentNestedInput
+    incomes?: IncomeEntryUncheckedUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    head?: FinanceHeadUpdateOneRequiredWithoutIncomesNestedInput
+  }
+
+  export type IncomeEntryUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    headId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    headId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type VacancyUpdateWithoutOrganizationInput = {
     id?: StringFieldUpdateOperationsInput | string
     designation?: StringFieldUpdateOperationsInput | string
@@ -335618,6 +341193,8 @@ export namespace Prisma {
     users?: UserUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
@@ -335722,6 +341299,8 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
     bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
     bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
     vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
     walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
     biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -354864,6 +360443,114 @@ export namespace Prisma {
     reversedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     reversedBy?: NullableStringFieldUpdateOperationsInput | string | null
     reverseReason?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FinanceHeadCreateManyParentInput = {
+    id?: string
+    organizationId: string
+    name: string
+    type: string
+    isActive?: boolean
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IncomeEntryCreateManyHeadInput = {
+    id?: string
+    organizationId: string
+    accountId: string
+    amount: number
+    receivedOn: Date | string
+    payerName?: string | null
+    reference?: string | null
+    notes?: string | null
+    attachment?: string | null
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FinanceHeadUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutFinanceHeadsNestedInput
+    children?: FinanceHeadUpdateManyWithoutParentNestedInput
+    incomes?: IncomeEntryUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FinanceHeadUncheckedUpdateManyWithoutParentNestedInput
+    incomes?: IncomeEntryUncheckedUpdateManyWithoutHeadNestedInput
+  }
+
+  export type FinanceHeadUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryUpdateWithoutHeadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutIncomeEntriesNestedInput
+  }
+
+  export type IncomeEntryUncheckedUpdateWithoutHeadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IncomeEntryUncheckedUpdateManyWithoutHeadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    receivedOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    payerName?: NullableStringFieldUpdateOperationsInput | string | null
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachment?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
