@@ -5,6 +5,7 @@ import { Download, Printer } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api';
+import { paletteFromLogo, type CardPalette } from '@/lib/idCardColors';
 
 // CR80 card (54 x 85.6 mm), portrait, at 300 dpi
 const W = 638;
@@ -12,7 +13,8 @@ const H = 1011;
 const DARK = '#0b1d14';
 const GREY = '#64748b';
 const LINE = '#e2e8f0';
-const RED = '#dc2626';
+// Used when the logo has no colour to pick up
+const NEUTRAL: CardPalette = { main: '#475569', dark: DARK, tint: '#ffffff', line: LINE };
 const FONT = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
 
 interface Card {
@@ -49,16 +51,31 @@ const text = (ctx: CanvasRenderingContext2D, value: string, x: number, y: number
   return y + shown.length * size * 1.25;
 };
 
-const newSide = () => {
+const newSide = (background: string) => {
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = background;
   ctx.fillRect(0, 0, W, H);
   ctx.textBaseline = 'top';
   ctx.textAlign = 'center';
   return { canvas, ctx };
+};
+
+/** The logo, large and faint, behind everything. Multiply makes a white box around the logo vanish. */
+const watermark = (ctx: CanvasRenderingContext2D, logo: HTMLImageElement) => {
+  const scale = Math.min((W * 0.95) / logo.width, 520 / logo.height);
+  const w = logo.width * scale;
+  const h = logo.height * scale;
+  ctx.save();
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalAlpha = 0.07;
+  // Tilted up to the right, about the exact centre of the card
+  ctx.translate(W / 2, H / 2);
+  ctx.rotate((-45 * Math.PI) / 180);
+  ctx.drawImage(logo, -w / 2, -h / 2, w, h);
+  ctx.restore();
 };
 
 const day = (value?: string | null) => (value ? format(new Date(value), 'dd MMM yyyy') : '—');
@@ -67,16 +84,21 @@ async function drawCard({ university, student, program, cardNo, validUntil }: Ca
   const [logo, photo] = await Promise.all([loadImage(university.logo), loadImage(student.photo)]);
   if (!photo) throw new Error('The student photo could not be loaded. Upload it again as a JPG or PNG.');
 
-  const front = newSide();
+  const colors = (logo && paletteFromLogo(logo)) || NEUTRAL;
+  const front = newSide(colors.tint);
   let { ctx } = front;
+  if (logo) watermark(ctx, logo);
+  // Header panel stays white so the logo reads on any colour
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, 285);
+  ctx.fillStyle = colors.main;
+  ctx.fillRect(0, 285, W, 10);
   if (logo) {
     // Fits a box of 580 x 165, so wide logos get much larger than before
     const scale = Math.min(580 / logo.width, 165 / logo.height);
     ctx.drawImage(logo, W / 2 - (logo.width * scale) / 2, 95 - (logo.height * scale) / 2, logo.width * scale, logo.height * scale);
   }
   text(ctx, university.name, W / 2, logo ? 186 : 90, 34, { weight: 700 });
-  ctx.fillStyle = LINE;
-  ctx.fillRect(40, 285, W - 80, 2);
 
   // Photo, cropped to fill the frame
   const box = { x: W / 2 - 140, y: 310, w: 280, h: 340 };
@@ -84,22 +106,25 @@ async function drawCard({ university, student, program, cardNo, validUntil }: Ca
   const sw = box.w / scale;
   const sh = box.h / scale;
   ctx.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, box.x, box.y, box.w, box.h);
-  ctx.strokeStyle = LINE;
-  ctx.lineWidth = 4;
+  ctx.strokeStyle = colors.main;
+  ctx.lineWidth = 6;
   ctx.strokeRect(box.x, box.y, box.w, box.h);
 
   let y = text(ctx, student.name, W / 2, 662, 38, { weight: 700 });
   y = text(ctx, [program.name, program.specialisation].filter(Boolean).join(' - '), W / 2, y + 8, 25, { color: GREY });
   y = text(ctx, `ID No: ${cardNo}`, W / 2, y + 14, 28, { weight: 700 });
   if (student.enrollmentNo) text(ctx, `Enrollment No: ${student.enrollmentNo}`, W / 2, y + 4, 23);
-  ctx.fillStyle = LINE;
-  ctx.fillRect(40, H - 62, W - 80, 2);
-  text(ctx, 'STUDENT ID CARD', W / 2, H - 45, 24, { weight: 700, color: GREY });
+  ctx.fillStyle = colors.main;
+  ctx.fillRect(0, H - 70, W, 70);
+  text(ctx, 'STUDENT ID CARD', W / 2, H - 47, 24, { weight: 700, color: '#ffffff' });
 
-  const back = newSide();
+  const back = newSide(colors.tint);
   ctx = back.ctx;
+  if (logo) watermark(ctx, logo);
+  ctx.fillStyle = colors.main;
+  ctx.fillRect(0, 0, W, 16);
   ctx.textAlign = 'left';
-  y = 60;
+  y = 70;
   const row = (label: string, value: string) => {
     y = text(ctx, label.toUpperCase(), 40, y, 20, { weight: 700, color: GREY });
     y = text(ctx, value, 40, y + 2, 28) + 20;
@@ -112,8 +137,8 @@ async function drawCard({ university, student, program, cardNo, validUntil }: Ca
   row('Phone', student.phone || '—');
   row('Valid until', day(validUntil));
 
-  ctx.fillStyle = LINE;
-  ctx.fillRect(40, 780, W - 80, 2);
+  ctx.fillStyle = colors.main;
+  ctx.fillRect(40, 780, W - 80, 3);
   y = text(ctx, university.name, 40, 805, 26, { weight: 700 });
   if (university.address) y = text(ctx, university.address, 40, y + 6, 22, { color: GREY, lines: 3 });
   if (university.contact) text(ctx, university.contact, 40, y + 6, 22, { color: GREY });

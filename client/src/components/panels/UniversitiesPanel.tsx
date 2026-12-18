@@ -16,6 +16,7 @@ import { UniversitySessionsDialog } from './UniversitySessionsDialog';
 import { UniversityDetailPanel } from './UniversityDetailPanel';
 import { toast } from 'sonner';
 import { uploadFormFile } from '@/lib/uploadFile';
+import { paletteFromLogo, type CardPalette } from '@/lib/idCardColors';
 import { confirmDialog } from '@/lib/confirm';
 import { mayOn } from '@/lib/access';
 import { CustomFieldsEditor, customFieldListProblem, type EditableCustomField } from '../forms/CustomFieldsEditor';
@@ -46,6 +47,7 @@ export function UniversitiesPanel() {
   const [loading, setLoading] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [logoColors, setLogoColors] = useState<CardPalette | null>(null);
   const [formData, setFormData] = useState({
     name: '', code: '', address: '', contact: '', country: '', status: 'active', logo: '', idCardEnabled: false,
     enrollmentFormConfig: {
@@ -97,6 +99,18 @@ export function UniversitiesPanel() {
   const [addProgramUniId, setAddProgramUniId] = useState<string | null>(null);
   const [manageSessionsUni, setManageSessionsUni] = useState<University | null>(null);
   const [selectedUniversity, setSelectedUniversity] = useState<University | null>(null);
+
+  // The colours the student ID card will use for this logo
+  useEffect(() => {
+    setLogoColors(null);
+    if (!formData.logo) return;
+    let current = true;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { if (current) setLogoColors(paletteFromLogo(img)); };
+    img.src = api.getFileUrl(formData.logo);
+    return () => { current = false; };
+  }, [formData.logo]);
 
   useEffect(() => {
     fetchUniversities();
@@ -276,7 +290,12 @@ export function UniversitiesPanel() {
                         <Building2 className="h-6 w-6 text-slate-300" />
                       )}
                     </div>
-                    <p className="mt-1 text-[10px] text-slate-400">Preview on ID card</p>
+                    <div className="mt-1 flex items-center justify-center gap-1.5">
+                      <p className="text-[10px] text-slate-400">ID card colours</p>
+                      {logoColors ? [logoColors.main, logoColors.dark, logoColors.tint].map((c) => (
+                        <span key={c} className="h-3.5 w-3.5 rounded-full border border-slate-200" style={{ background: c }} />
+                      )) : <span className="text-[10px] text-slate-400">{formData.logo ? 'neutral (no colour found)' : ''}</span>}
+                    </div>
                   </div>
                   <div>
                     <Button type="button" variant="outline" size="sm" onClick={() => document.getElementById('uni-logo-input')?.click()}>
