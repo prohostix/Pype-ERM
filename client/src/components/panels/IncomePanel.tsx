@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ListPagination } from '@/components/ui/list-pagination';
 import { AccountSelect } from '@/components/finance/AccountSelect';
+import { IncomeHeadPicker, type HeadOption } from '@/components/finance/IncomeHeadPicker';
 import api from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { moneyFull, amountInWords } from '@/lib/currency';
@@ -31,7 +32,6 @@ interface IncomeRow {
   head: { id: string; name: string; parent: { name: string } | null };
   account: { accountName: string; bankName: string; accountNumber: string; kind: string } | null;
 }
-interface HeadOption { id: string; name: string; parentId: string | null; isActive: boolean; parent: { name: string } | null }
 
 const today = () => {
   const d = new Date();
@@ -47,6 +47,7 @@ export function IncomePanel() {
   const mayCreate = mayOn(user, 'income', 'create', true);
   const mayEdit = mayOn(user, 'income', 'edit', true);
   const mayDelete = mayOn(user, 'income', 'delete', true);
+  const mayAddHead = mayOn(user, 'finance_heads', 'create', true);
 
   const [headId, setHeadId] = useState('');
   const [from, setFrom] = useState('');
@@ -65,13 +66,48 @@ export function IncomePanel() {
   const fileInput = useRef<HTMLInputElement>(null);
 
   // Heads for the filter and the form (a saved record keeps its head even if it was switched off later)
+  const [headsKey, setHeadsKey] = useState(0);
   useEffect(() => {
     let outdated = false;
     api.get('/finance/heads/options', { params: { type: 'income', include: editing?.headId } })
       .then((res) => { if (!outdated) setHeads(res.data.data || []); })
       .catch(() => {});
     return () => { outdated = true; };
-  }, [editing?.headId, open]);
+  }, [editing?.headId, open, headsKey]);
+
+  // A new head or category, made from this screen
+  const [headOpen, setHeadOpen] = useState(false);
+  const [headKind, setHeadKind] = useState<'head' | 'category'>('head');
+  const [headName, setHeadName] = useState('');
+  const [headParent, setHeadParent] = useState('');
+  const [newCategory, setNewCategory] = useState('');
+  const [headSaving, setHeadSaving] = useState(false);
+  const closeHead = () => { setHeadOpen(false); setHeadKind('head'); setHeadName(''); setHeadParent(''); setNewCategory(''); };
+  const saveHead = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (headKind === 'head' && !headParent) { toast.error('Choose a category for the head'); return; }
+    if (headKind === 'head' && headParent === 'new' && !newCategory.trim()) { toast.error('Enter the new category name'); return; }
+    setHeadSaving(true);
+    let madeCategory = false;
+    try {
+      let parentId: string | null = null;
+      if (headKind === 'head') {
+        parentId = headParent;
+        if (headParent === 'new') {
+          parentId = (await api.post('/finance/heads', { name: newCategory, type: 'income' })).data.data.id;
+          madeCategory = true;
+        }
+      }
+      await api.post('/finance/heads', { name: headName, type: 'income', parentId });
+      toast.success(headKind === 'category' ? 'Category added' : madeCategory ? 'Category and head added' : 'Head added');
+      closeHead();
+    } catch (err: any) {
+      toast.error(`${err.response?.data?.message || 'Failed to save'}${madeCategory ? ` (the category "${newCategory}" was created)` : ''}`);
+    } finally {
+      setHeadSaving(false);
+      setHeadsKey((k) => k + 1);
+    }
+  };
 
   const openNew = () => { setEditing(null); setForm(blank()); setAttachment(''); setOpen(true); };
   const openEdit = (r: IncomeRow) => {
@@ -100,7 +136,7 @@ export function IncomePanel() {
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.headId) { toast.error('Choose an income head'); return; }
+    if (!form.headId) { toast.error('Choose a category and a head'); return; }
     setSaving(true);
     try {
       const body: Record<string, unknown> = { ...form, attachment };
@@ -136,10 +172,57 @@ export function IncomePanel() {
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Income</h2>
           <p className="text-muted-foreground text-sm mt-1.5">Money received besides student and university payments</p>
         </div>
+        <div className="flex items-center gap-2">
+        {mayAddHead && (
+          <Button variant="outline" className="h-11 px-5 rounded-full bg-white" onClick={() => setHeadOpen(true)}><Plus className="w-4 h-4 mr-2" />Add Head</Button>
+        )}
         {mayCreate && (
           <Button onClick={openNew} className="h-11 px-5 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold"><Plus className="w-4 h-4 mr-2" />Add Income</Button>
         )}
+        </div>
       </div>
+
+      <Dialog open={headOpen} onOpenChange={(o) => { if (!o) closeHead(); else setHeadOpen(true); }}>
+        <DialogContent className="sm:max-w-md rounded-[2rem] border-0 bg-white p-6 sm:p-8">
+          <DialogHeader><DialogTitle className="text-xl font-semibold tracking-tight">Add Head or Category</DialogTitle></DialogHeader>
+          <form onSubmit={saveHead} className="space-y-4">
+            <div className="grid grid-cols-2 gap-1 rounded-full bg-[#f4f6f3] p-1">
+              {(['head', 'category'] as const).map((k) => (
+                <button key={k} type="button" onClick={() => setHeadKind(k)}
+                  className={cn('h-9 rounded-full text-sm font-semibold', headKind === k ? 'bg-white shadow-sm text-[#256c1d]' : 'text-slate-500')}>{k === 'head' ? 'Head' : 'Category'}</button>
+              ))}
+            </div>
+            <div>
+              <Label>{headKind === 'head' ? 'Head name' : 'Category name'}</Label>
+              <Input value={headName} maxLength={60} onChange={(e) => setHeadName(e.target.value)} required />
+            </div>
+            {headKind === 'head' && (
+              <div className="space-y-3">
+                <div>
+                  <Label>Category</Label>
+                  <Select value={headParent || undefined} onValueChange={setHeadParent}>
+                    <SelectTrigger><SelectValue placeholder="Choose a category" /></SelectTrigger>
+                    <SelectContent>
+                      {heads.filter((h) => !h.parentId && h.isActive).map((h) => <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>)}
+                      <SelectItem value="new">+ Create new category…</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                {headParent === 'new' && (
+                  <div>
+                    <Label>New category name</Label>
+                    <Input value={newCategory} maxLength={60} onChange={(e) => setNewCategory(e.target.value)} />
+                  </div>
+                )}
+              </div>
+            )}
+            <div className="flex gap-2">
+              <Button type="submit" disabled={headSaving || !headName.trim()} className="flex-1 h-11 rounded-full bg-[#8ae47e] hover:bg-[#7bd96f] text-[#0b1d14] font-semibold">{headSaving ? 'Saving…' : 'Save'}</Button>
+              <Button type="button" variant="outline" className="h-11 px-6 rounded-full" onClick={closeHead}>Cancel</Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       <div className="rounded-3xl bg-white border border-slate-100 overflow-hidden">
         <div className="px-6 py-5 flex items-center justify-between gap-3 flex-wrap border-b border-slate-100">
@@ -197,15 +280,7 @@ export function IncomePanel() {
           <DialogHeader><DialogTitle className="text-xl font-semibold tracking-tight">{editing ? 'Edit Income' : 'Add Income'}</DialogTitle></DialogHeader>
           <form onSubmit={save} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <Label>Income head</Label>
-                <Select value={form.headId || undefined} onValueChange={(v) => setForm({ ...form, headId: v })}>
-                  <SelectTrigger><SelectValue placeholder="Choose a head" /></SelectTrigger>
-                  <SelectContent>
-                    {heads.map((h) => <SelectItem key={h.id} value={h.id}>{headLabel(h)}{h.isActive ? '' : ' (off)'}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </div>
+              <IncomeHeadPicker heads={heads} value={form.headId} onChange={(id) => setForm({ ...form, headId: id })} />
               <div>
                 <Label>Date received</Label>
                 <Input type="date" value={form.receivedOn} max={today()} onChange={(e) => setForm({ ...form, receivedOn: e.target.value })} required />

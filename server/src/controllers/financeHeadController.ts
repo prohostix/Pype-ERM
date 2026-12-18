@@ -6,9 +6,6 @@ import { storedEntries } from './expenseCategoryController.js';
 
 const HEAD_TYPES = ['income', 'expense'];
 
-/** Income heads every organization starts with. Expense heads start as its existing expense categories. */
-const STARTER_INCOME = ['Other Income', 'Interest', 'Rent Received', 'Sponsorship', 'Scrap Sale', 'Miscellaneous Income'];
-
 const paging = (req: PageRequest) => ({
   page: Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1),
   limit: Math.min(100, Math.max(1, parseInt(String(req.query.limit || '10'), 10) || 10)),
@@ -17,14 +14,13 @@ const paging = (req: PageRequest) => ({
 
 const cleanName = (value: unknown) => String(value ?? '').trim().replace(/\s+/g, ' ').slice(0, 60);
 
-/** The first time an organization opens Finance Heads, its heads are filled in once. */
+/** The first time an organization opens Finance Heads, its expense heads start as its existing expense categories. Income heads are made by the organization itself. */
 const seedHeads = async (organizationId: string, userId: string) => {
   if (await prisma.financeHead.count({ where: { organizationId } })) return;
   const org = await prisma.organization.findUnique({ where: { id: organizationId }, select: { metadata: true } });
   const expense = storedEntries(org?.metadata).map((e) => ({ name: cleanName(e.name), isActive: e.active }));
   await prisma.financeHead.createMany({
     data: [
-      ...STARTER_INCOME.map((name) => ({ name, type: 'income', isActive: true })),
       ...expense.filter((e) => e.name).map((e) => ({ name: e.name, type: 'expense', isActive: e.isActive })),
     ].map((h) => ({ ...h, organizationId, createdBy: userId })),
     skipDuplicates: true,
