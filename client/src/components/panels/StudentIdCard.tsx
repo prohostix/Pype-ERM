@@ -71,9 +71,8 @@ const watermark = (ctx: CanvasRenderingContext2D, logo: HTMLImageElement) => {
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   ctx.globalAlpha = 0.07;
-  // Tilted up to the right, about the exact centre of the card
+  // Straight (360 degrees), at the exact centre of the card
   ctx.translate(W / 2, H / 2);
-  ctx.rotate((-45 * Math.PI) / 180);
   ctx.drawImage(logo, -w / 2, -h / 2, w, h);
   ctx.restore();
 };
