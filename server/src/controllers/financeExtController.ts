@@ -155,6 +155,7 @@ export const generateReceipt = asyncHandler(async (req: AccessRequest, res: Resp
     let overallProgramFee = invoice.total;
     let overallPaid = invoice.payments.reduce((sum, p) => sum + p.amount, 0);
     let universityFee = 0;
+    let extraFeesTotal = 0; // extra fees added in the student payment log
 
     let actualStudentId = invoice.studentId;
     let fallbackEnrollment: any = null;
@@ -224,6 +225,7 @@ export const generateReceipt = asyncHandler(async (req: AccessRequest, res: Resp
       const schedules = await prisma.paymentSchedule.findMany({ where: { studentId: actualStudentId } });
       if (schedules.length > 0) {
         overallProgramFee = schedules.reduce((acc, curr) => acc + curr.amount, 0);
+        extraFeesTotal = schedules.filter(s => s.isExtraFee).reduce((acc, curr) => acc + curr.amount, 0);
       }
 
       studentInvoices = await prisma.invoice.findMany({
@@ -423,6 +425,8 @@ export const generateReceipt = asyncHandler(async (req: AccessRequest, res: Resp
     if (!totalFee && overallProgramFee) {
       totalFee = overallProgramFee;
     } else if (totalFee) {
+      // The fee structure has no extra fees; the ones added in the payment log go on top
+      totalFee += extraFeesTotal;
       overallProgramFee = totalFee;
     }
 
