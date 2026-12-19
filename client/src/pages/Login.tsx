@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Eye, EyeOff, ShieldAlert, AlertCircle, ArrowLeft } from 'lucide-react';
 import { RobotVerification } from '@/components/auth/RobotVerification';
 import { BrandLogo } from '@/components/BrandLogo';
+import { SantaHat } from '@/components/Snowfall';
 
 /** A decorative circle that drifts with the cursor (via --mx/--my on the card) and can be dragged; it eases back when released. */
 function DragCircle({ className, style, depth }: { className: string; style?: React.CSSProperties; depth: number }) {
@@ -161,7 +162,10 @@ export function Login() {
 
           <div className="w-full max-w-[440px]">
             <div className="flex flex-col items-center text-center mb-8">
-              <img src="/erm-logo-green.png" alt="PYPE ERM" className="h-20 w-auto mb-4" />
+              <span className="relative inline-block mb-4 pt-5">
+                <img src="/erm-logo-green.png" alt="PYPE ERM" className="h-20 w-auto" />
+                <SantaHat className="w-16 h-[3.25rem] -top-0.5 left-[16%] -rotate-[12deg]" />
+              </span>
               <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-slate-900">Welcome to PYPE ERM</h1>
               <p className="text-slate-500 text-base mt-2">Sign in with your credentials to continue</p>
             </div>
