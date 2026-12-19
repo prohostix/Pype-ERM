@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Eye, EyeOff, ShieldAlert, AlertCircle, ArrowLeft } from 'lucide-react';
 import { RobotVerification } from '@/components/auth/RobotVerification';
 import { BrandLogo } from '@/components/BrandLogo';
-import { SantaHat } from '@/components/Snowfall';
+import { SantaHat } from '@/components/SantaHat';
 
 /** A decorative circle that drifts with the cursor (via --mx/--my on the card) and can be dragged; it eases back when released. */
 function DragCircle({ className, style, depth }: { className: string; style?: React.CSSProperties; depth: number }) {

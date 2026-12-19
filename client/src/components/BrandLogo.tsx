@@ -1,4 +1,4 @@
-import { SantaHat } from '@/components/Snowfall';
+import { SantaHat } from '@/components/SantaHat';
 
 // The pype erm logo: mark and name, used on the public and sign-in pages.
 // Everything is sized in em, so set the size with a text-[..px] class.
