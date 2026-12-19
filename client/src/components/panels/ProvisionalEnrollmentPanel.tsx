@@ -303,6 +303,11 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
       return;
     }
 
+    if (availableSessions.length > 0 && !form.sessionId) {
+      toast.error('Please select the admission session');
+      return;
+    }
+
     if (!receiptFile) {
       toast.error('Please upload a payment receipt');
       return;
@@ -473,7 +478,7 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
 
                 <div data-tour="prov-session" className="space-y-1.5">
                   <Label className="text-sm font-semibold flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#256c1d]" /> Admission session <span className="text-xs text-muted-foreground font-normal">(optional)</span>
+                    <Calendar className="w-3.5 h-3.5 text-[#256c1d]" /> Admission session <span className="text-destructive">*</span>
                   </Label>
                   <Select
                     value={form.sessionId || 'none'}
@@ -484,15 +489,14 @@ export function ProvisionalEnrollmentPanel({ entryEmployee }: { entryEmployee?: 
                       <SelectValue
                         placeholder={
                           !targetUniId
-                            ? "Select a university to view sessions (optional)"
+                            ? "Select a university to view sessions"
                             : availableSessions.length === 0
                               ? "No active sessions found for this university"
-                              : "Select an admission session (optional)"
+                              : "Select an admission session"
                         }
                       />
                     </SelectTrigger>
                     <SelectContent className="rounded-2xl">
-                      <SelectItem value="none">None / Not Specified</SelectItem>
                       {availableSessions.map(s => (
                         <SelectItem key={s.id} value={s.id}>{s.name}</SelectItem>
                       ))}

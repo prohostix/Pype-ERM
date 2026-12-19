@@ -138,6 +138,24 @@ export const createEnrollment = asyncHandler(async (req: PageRequest, res: Respo
     res.status(400).json({ success: false, message: 'Selected Program does not exist' });
     return;
   }
+  // A provisional admission must name its intake, or the fee falls back to the no-session fee structure.
+  // Required only when the university has sessions to choose from (same filter as the form's dropdown).
+  if (rest.isProvisional && !data.sessionId) {
+    const selectable = await prisma.admissionSession.count({
+      where: {
+        organizationId: req.user.organizationId,
+        status: { in: ['active', 'approved'] },
+        AND: [
+          { OR: [{ universityId: null }, ...(programExists.universityId ? [{ universityId: programExists.universityId }] : [])] },
+          { OR: [{ university: { is: null } }, { university: { isAcademicPartnerOnly: false } }] },
+        ],
+      },
+    });
+    if (selectable > 0) {
+      res.status(400).json({ success: false, message: 'Please select the admission session', field: 'sessionId' });
+      return;
+    }
+  }
   if (data.sessionId) {
     const sessionExists = await prisma.admissionSession.findFirst({
       where: { id: data.sessionId, organizationId: req.user.organizationId }
