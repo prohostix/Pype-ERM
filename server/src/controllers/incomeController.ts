@@ -25,11 +25,13 @@ const receivedDay = (value: unknown) => {
 
 const clip = (value: unknown, max: number) => String(value ?? '').trim().slice(0, max) || null;
 
+const FROM_PAYMENT = 'This income comes from a verified student payment. Change or delete the payment instead.';
+
 const MAX_AMOUNT = 1_000_000_000;
 
 const select = {
   id: true, amount: true, receivedOn: true, payerName: true, reference: true, notes: true, attachment: true,
-  accountId: true, headId: true, head: { select: { id: true, name: true, parent: { select: { name: true } } } },
+  accountId: true, headId: true, paymentId: true, head: { select: { id: true, name: true, parent: { select: { name: true } } } },
 } as const;
 
 const fail = (res: Response, err: unknown) => {
@@ -120,9 +122,13 @@ export const createIncome = asyncHandler(async (req: PageRequest, res: Response)
 // PUT /finance/income/:id
 export const updateIncome = asyncHandler(async (req: PageRequest, res: Response) => {
   const organizationId = req.user.organizationId;
-  const existing = await prisma.incomeEntry.findFirst({ where: { id: req.params.id, organizationId }, select: { id: true, headId: true, accountId: true } });
+  const existing = await prisma.incomeEntry.findFirst({ where: { id: req.params.id, organizationId }, select: { id: true, headId: true, accountId: true, paymentId: true } });
   if (!existing) {
     res.status(404).json({ success: false, message: 'Income not found' });
+    return;
+  }
+  if (existing.paymentId) {
+    res.status(409).json({ success: false, message: FROM_PAYMENT });
     return;
   }
   const read = await readIncome(organizationId, req.body, existing);
@@ -151,9 +157,13 @@ export const updateIncome = asyncHandler(async (req: PageRequest, res: Response)
 // DELETE /finance/income/:id
 export const deleteIncome = asyncHandler(async (req: PageRequest, res: Response) => {
   const organizationId = req.user.organizationId;
-  const existing = await prisma.incomeEntry.findFirst({ where: { id: req.params.id, organizationId }, select: { id: true } });
+  const existing = await prisma.incomeEntry.findFirst({ where: { id: req.params.id, organizationId }, select: { id: true, paymentId: true } });
   if (!existing) {
     res.status(404).json({ success: false, message: 'Income not found' });
+    return;
+  }
+  if (existing.paymentId) {
+    res.status(409).json({ success: false, message: FROM_PAYMENT });
     return;
   }
   await prisma.$transaction(async (tx) => {

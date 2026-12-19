@@ -1,4 +1,5 @@
 import prisma from '../lib/prisma.js';
+import { syncPaymentIncome } from './admissionIncome.js';
 
 /** Works with either the shared client or a transaction client. */
 type Db = any;
@@ -149,18 +150,21 @@ export const balancesFor = async (organizationId: string, accounts: { id: string
 export const enrollmentAccount = async (organizationId: string, requestedId: unknown) =>
   resolveAccount(prisma, organizationId, requestedId, 'online');
 
-/** Posts the money-in line for a payment that already exists. Safe to call twice. */
+/** Posts the money-in line for a payment that already exists, with its Income entry. Safe to call twice. */
 export const postPaymentLedger = async (
   db: Db, organizationId: string, paymentId: string | undefined, accountId: string | null | undefined, userId: string, reason: string,
 ) => {
   if (!paymentId || !accountId) return null;
   const payment = await db.paymentEntry.findUnique({ where: { id: paymentId } });
   if (!payment) return null;
-  return syncSourceEntry(db, {
+  const line = await syncSourceEntry(db, {
     organizationId, accountId, direction: 'in', amount: payment.amount, entryDate: payment.receivedAt,
     description: `Enrollment payment ${payment.method}`, reference: payment.referenceNo,
     sourceType: 'payment', sourceId: payment.id, userId, reason,
   });
+  // A verified student payment is income: show it in the Income panel too
+  await syncPaymentIncome(db, payment.id, userId, true);
+  return line;
 };
 
 /** Who last set each account's balance by hand, and when. Taken from the latest live adjustment line. */

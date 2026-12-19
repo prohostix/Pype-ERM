@@ -2936,6 +2936,8 @@ model IncomeEntry {
   reference      String?
   notes          String?
   attachment     String?
+  // Set when the entry was made by the system from a verified student payment; such an entry is read-only
+  paymentId      String?      @unique
   createdBy      String
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt

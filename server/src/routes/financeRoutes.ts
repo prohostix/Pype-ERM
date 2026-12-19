@@ -46,6 +46,7 @@ import {
   financeVerifyCenter,
   createStudyCenter,
   getIncomeExpenditureReport,
+  getBalanceReport,
   getFinanceSalesUsers,
   getCollectionReport,
 } from '../controllers/financeController.js';
@@ -211,6 +212,7 @@ router.post('/enrollments/:id/provisional-verify', pageAction('provisional_verif
 router.post('/enrollments/:id/provisional-reject', pageAction('provisional_verifications', 'approve', ['finance_admin', 'finance_sub_admin', 'org_admin', 'superadmin'], { inOrganization: ownedBy('enrollment'), inBranch: enrollmentInBranch }), rejectProvisionalReceipt);
 
 // Reports
+router.get('/reports/balance', anyPageAction(['income_expense', 'profit_loss'], 'view', ['finance_admin', 'finance_sub_admin']), getBalanceReport);
 router.get('/reports/income-expenditure', anyPageAction(['income_expense', 'profit_loss'], 'view', ['finance_admin', 'finance_sub_admin']), getIncomeExpenditureReport);
 router.get('/reports/collections', pageAction('collection_report', 'view', null), getCollectionReport);
 

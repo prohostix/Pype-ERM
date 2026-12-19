@@ -268,6 +268,7 @@ async function executeApprovedDeletion(entityId: string, organizationId: string,
             where: { sourceType: 'payment', sourceId: id, reversedAt: null },
             data: { reversedAt: new Date(), reverseReason: 'Payment deleted (approved delete request)' },
           });
+          await tx.incomeEntry.deleteMany({ where: { paymentId: id } });
           await tx.paymentEntry.delete({ where: { id } });
         });
       }

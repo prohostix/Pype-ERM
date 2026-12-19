@@ -541,6 +541,8 @@ export const updatePayment = asyncHandler(async (req: AuthRequest, res: Response
         amount: updated.amount, entryDate: updated.receivedAt, description: `Fee payment ${updated.method}`,
         reference: updated.referenceNo, sourceType: 'payment', sourceId: updated.id, userId: req.user.id, reason: 'Payment edited',
       });
+      // A payment that is also an Income entry keeps it in step
+      await syncPaymentIncome(tx, updated.id, req.user.id, false);
       return updated;
     });
     res.json({ success: true, data: payment });
@@ -560,6 +562,7 @@ export const deletePayment = asyncHandler(async (req: AuthRequest, res: Response
   }
   await prisma.$transaction(async (tx) => {
     await reverseEntries(tx, { organizationId: req.user.organizationId, sourceType: 'payment', sourceId: req.params.id }, req.user.id, 'Payment deleted');
+    await removePaymentIncome(tx, req.params.id);
     await tx.paymentEntry.delete({ where: { id: req.params.id } });
   });
   res.json({ success: true, data: {} });
@@ -793,6 +796,8 @@ export const approveExpense = asyncHandler(async (req: PageRequest, res: Respons
   res.json({ success: true, data: expense });
 });
 
+import { syncPaymentIncome, removePaymentIncome } from '../utils/admissionIncome.js';
+import { moneyEvents, isIncome, monthKey, dayKey } from '../utils/incomeExpenditure.js';
 import { BILL_KEY, isKnownType } from '../utils/expenseCategories.js';
 import { categoryAllowed } from './expenseCategoryController.js';
 import { handleTargetRollup, syncParentTargets } from '../utils/targetUtils.js';
@@ -1162,183 +1167,121 @@ export const createStudyCenter = asyncHandler(async (req: AuthRequest, res: Resp
 // Reports
 export const getIncomeExpenditureReport = asyncHandler(async (req: PageRequest, res: Response) => {
   const { from, to } = req.query;
-  const organizationId = req.user.organizationId;
-  
   const fromDate = from ? new Date(from as string) : new Date(new Date().getFullYear(), 3, 1);
   const toDate = to ? new Date(to as string) : new Date();
   toDate.setHours(23, 59, 59, 999);
 
   // Someone given the report sees their own branch, or every branch if they have none
   const branch = req.ownBranchOnly ? req.user.branchId || null : null;
-  const invoiceScoped = branch ? invoiceBranchWhere(req.user, true) : null;
-  const staffScoped = branch ? { user: { branchId: branch } } : {};
+  const events = await moneyEvents(req.user, branch, fromDate, toDate);
 
-  // 1. Get Invoices (billed amount)
-  const invoices = await prisma.invoice.findMany({
-    where: {
-      organizationId,
-      createdAt: { gte: fromDate, lte: toDate },
-      status: { not: 'cancelled' },
-      ...(invoiceScoped && { AND: [invoiceScoped] })
-    }
-  });
-
-  // 2. Get Payments (actual received money)
-  const payments = await prisma.paymentEntry.findMany({
-    where: {
-      organizationId,
-      receivedAt: { gte: fromDate, lte: toDate },
-      ...(invoiceScoped && { invoice: invoiceScoped })
-    }
-  });
-
-  // 3. Get Enrollment Payments
-  const enrollments = await prisma.enrollmentPayment.findMany({
-    where: {
-      enrollment: { organizationId, ...enrollmentBranchWhere(branch) },
-      debitedAt: { gte: fromDate, lte: toDate }
-    },
-    include: { enrollment: true }
-  });
-
-  // 4. Get Expenses
-  const expenses = await prisma.expenseClaim.findMany({
-    where: {
-      organizationId,
-      status: { in: ['approved', 'reimbursed'] },
-      ...staffScoped,
-      createdAt: { gte: fromDate, lte: toDate }
-    }
-  });
-
-  // 5. Get Payrolls
-  const payrolls = await prisma.payroll.findMany({
-    where: {
-      organizationId,
-      status: { in: ['paid', 'transferred_to_finance'] },
-      ...staffScoped,
-      updatedAt: { gte: fromDate, lte: toDate }
-    }
-  });
-
-  // Aggregate by month (YYYY-MM)
   const monthlyData: Record<string, any> = {};
-
-  const getMonthKey = (d: Date | string) => {
-    const dt = new Date(d);
-    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-  };
-
-  const ensureMonth = (key: string) => {
-    if (!monthlyData[key]) {
-      monthlyData[key] = {
-        month: key,
-        income: { invoices: 0, enrollments: 0, payments: 0, total: 0 },
-        expenditure: { expenses: 0, salaries: 0, total: 0 },
-        net: 0
-      };
-    }
-  };
-
-  invoices.forEach(inv => {
-    const m = getMonthKey(inv.createdAt);
-    ensureMonth(m);
-    monthlyData[m].income.invoices += inv.total;
-    monthlyData[m].income.total += inv.total;
-  });
-
-  payments.forEach(pay => {
-    const m = getMonthKey(pay.receivedAt);
-    ensureMonth(m);
-    monthlyData[m].income.payments += pay.amount;
-    monthlyData[m].income.total += pay.amount;
-  });
-
-  enrollments.forEach(enr => {
-    const m = getMonthKey(enr.debitedAt);
-    ensureMonth(m);
-    monthlyData[m].income.enrollments += enr.amount;
-    monthlyData[m].income.total += enr.amount;
-  });
-
-  expenses.forEach(exp => {
-    const m = getMonthKey(exp.createdAt);
-    ensureMonth(m);
-    monthlyData[m].expenditure.expenses += exp.amount;
-    monthlyData[m].expenditure.total += exp.amount;
-  });
-
-  payrolls.forEach(pay => {
-    const m = getMonthKey(pay.updatedAt);
-    ensureMonth(m);
-    monthlyData[m].expenditure.salaries += pay.netSalary;
-    monthlyData[m].expenditure.total += pay.netSalary;
-  });
-
-  const totals = {
-    income: 0,
-    expenditure: 0,
-    netProfit: 0,
-    profitMargin: 0
-  };
-
-  const incomeBreakdown = {
-    invoices: 0,
-    enrollments: 0,
-    payments: 0
-  };
-
-  const expenditureBreakdown = {
-    salaries: 0,
-    expenses: 0,
-    byCategory: [] as any[]
-  };
-
+  const incomeBreakdown = { enrollments: 0, payments: 0, other: 0 };
+  const expenditureBreakdown = { salaries: 0, expenses: 0, byCategory: [] as any[] };
   const expenseCategories: Record<string, { amount: number; count: number }> = {};
 
+  for (const ev of events) {
+    const m = monthKey(ev.at);
+    const row = monthlyData[m] ||= {
+      month: m,
+      income: { enrollments: 0, payments: 0, other: 0, total: 0 },
+      expenditure: { expenses: 0, salaries: 0, total: 0 },
+      net: 0,
+    };
+    if (isIncome(ev.kind)) {
+      row.income[ev.kind] += ev.amount;
+      row.income.total += ev.amount;
+      (incomeBreakdown as any)[ev.kind] += ev.amount;
+    } else {
+      row.expenditure[ev.kind] += ev.amount;
+      row.expenditure.total += ev.amount;
+      (expenditureBreakdown as any)[ev.kind] += ev.amount;
+      if (ev.kind === 'expenses') {
+        const c = expenseCategories[ev.category || 'other'] ||= { amount: 0, count: 0 };
+        c.amount += ev.amount;
+        c.count += 1;
+      }
+    }
+  }
+
+  const totals = { income: 0, expenditure: 0, netProfit: 0, profitMargin: 0 };
   Object.values(monthlyData).forEach((row: any) => {
     row.net = row.income.total - row.expenditure.total;
-    
     totals.income += row.income.total;
     totals.expenditure += row.expenditure.total;
     totals.netProfit += row.net;
-    
-    incomeBreakdown.invoices += row.income.invoices;
-    incomeBreakdown.enrollments += row.income.enrollments;
-    incomeBreakdown.payments += row.income.payments;
-    
-    expenditureBreakdown.salaries += row.expenditure.salaries;
-    expenditureBreakdown.expenses += row.expenditure.expenses;
   });
+  expenditureBreakdown.byCategory = Object.entries(expenseCategories)
+    .map(([id, v]) => ({ id, amount: v.amount, count: v.count }))
+    .sort((a, b) => b.amount - a.amount);
+  if (totals.income > 0) totals.profitMargin = (totals.netProfit / totals.income) * 100;
 
-  expenses.forEach(exp => {
-    if (!expenseCategories[exp.category]) expenseCategories[exp.category] = { amount: 0, count: 0 };
-    expenseCategories[exp.category].amount += exp.amount;
-    expenseCategories[exp.category].count += 1;
-  });
-  
-  expenditureBreakdown.byCategory = Object.keys(expenseCategories).map(k => ({
-    id: k,
-    amount: expenseCategories[k].amount,
-    count: expenseCategories[k].count
-  })).sort((a, b) => b.amount - a.amount);
-
-  if (totals.income > 0) {
-    totals.profitMargin = (totals.netProfit / totals.income) * 100;
-  }
-
-  // Sort monthly
   const monthly = Object.values(monthlyData).sort((a: any, b: any) => a.month.localeCompare(b.month));
-
   res.json({
     success: true,
-    data: {
-      period: { from: fromDate.toISOString(), to: toDate.toISOString() },
-      monthly,
-      totals,
-      incomeBreakdown,
-      expenditureBreakdown
-    }
+    data: { period: { from: fromDate.toISOString(), to: toDate.toISOString() }, monthly, totals, incomeBreakdown, expenditureBreakdown },
+  });
+});
+
+/**
+ * Income, expenditure and the balance left, day by day or month by month.
+ * The balance is everything received minus everything spent since records began, so each row's opening
+ * balance is the previous row's closing balance. Only the requested page of rows is returned; the totals cover the whole period.
+ */
+export const getBalanceReport = asyncHandler(async (req: PageRequest, res: Response) => {
+  const view = req.query.view === 'month' ? 'month' : 'day';
+  const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '31'), 10) || 31));
+  const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(`${v}T00:00:00`) : null);
+  const now = new Date();
+  const fromDate = day(req.query.from) || new Date(now.getFullYear(), now.getMonth(), 1);
+  const toDate = day(req.query.to) || new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  toDate.setHours(23, 59, 59, 999);
+  if (fromDate > toDate) {
+    res.status(400).json({ success: false, message: 'The start date is after the end date' });
+    return;
+  }
+  const branch = req.ownBranchOnly ? req.user.branchId || null : null;
+
+  const [before, within] = await Promise.all([
+    moneyEvents(req.user, branch, null, new Date(fromDate.getTime() - 1)),
+    moneyEvents(req.user, branch, fromDate, toDate),
+  ]);
+  const sum = (list: { amount: number; kind: string }[], income: boolean) =>
+    list.reduce((t, e) => t + (isIncome(e.kind as any) === income ? e.amount : 0), 0);
+  const round = (n: number) => Math.round(n * 100) / 100;
+  const openingBalance = round(sum(before, true) - sum(before, false));
+
+  const key = view === 'month' ? monthKey : dayKey;
+  const buckets = new Map<string, { income: number; expenditure: number }>();
+  for (const ev of within) {
+    const b = buckets.get(key(ev.at)) || { income: 0, expenditure: 0 };
+    if (isIncome(ev.kind)) b.income += ev.amount; else b.expenditure += ev.amount;
+    buckets.set(key(ev.at), b);
+  }
+  // Every day (or month) of the period is a row, even with nothing in it, so the balance reads continuously
+  const keys: string[] = [];
+  const cursor = view === 'month' ? new Date(fromDate.getFullYear(), fromDate.getMonth(), 1) : new Date(fromDate);
+  while (cursor <= toDate) {
+    keys.push(key(cursor));
+    if (view === 'month') cursor.setMonth(cursor.getMonth() + 1); else cursor.setDate(cursor.getDate() + 1);
+  }
+  let running = openingBalance;
+  const rows = keys.map((k) => {
+    const b = buckets.get(k) || { income: 0, expenditure: 0 };
+    const opening = running;
+    running = round(running + b.income - b.expenditure);
+    return { period: k, opening: round(opening), income: round(b.income), expenditure: round(b.expenditure), closing: running };
+  });
+
+  const income = round(sum(within, true));
+  const expenditure = round(sum(within, false));
+  res.json({
+    success: true,
+    view,
+    total: rows.length,
+    summary: { openingBalance, income, expenditure, closingBalance: running },
+    data: rows.slice((page - 1) * limit, page * limit),
   });
 });
 

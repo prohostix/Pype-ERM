@@ -19,7 +19,7 @@ interface ReportData {
   period: { from: string; to: string };
   monthly: MonthlyRow[];
   totals: { income: number; expenditure: number; netProfit: number; profitMargin: number };
-  incomeBreakdown: { invoices: number; enrollments: number; payments: number };
+  incomeBreakdown: { payments: number; enrollments: number; other: number };
   expenditureBreakdown: { salaries: number; expenses: number; byCategory: { id: string; amount: number }[] };
 }
 
@@ -104,9 +104,9 @@ export function ProfitLossPanel() {
             <div className="space-y-0 divide-y divide-slate-100">
               {/* INCOME section */}
               <PLSection title="INCOME" isHeader />
-              <PLRow label="Invoice Revenue" amount={data.incomeBreakdown?.invoices ?? 0} indent={1} />
-              <PLRow label="Enrollment Fees" amount={data.incomeBreakdown?.enrollments ?? 0} indent={1} />
-              <PLRow label="Payment Entries" amount={data.incomeBreakdown?.payments ?? 0} indent={1} />
+              <PLRow label="Student Payments" amount={data.incomeBreakdown?.payments ?? 0} indent={1} />
+              <PLRow label="Enrollment Fees (entered by hand)" amount={data.incomeBreakdown?.enrollments ?? 0} indent={1} />
+              <PLRow label="Other Income" amount={data.incomeBreakdown?.other ?? 0} indent={1} />
               <PLRow label="Gross Income" amount={data.totals?.income ?? 0} bold positive />
 
               {/* EXPENDITURE section */}

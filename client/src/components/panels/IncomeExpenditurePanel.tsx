@@ -9,11 +9,12 @@ import {
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { toast } from 'sonner';
+import { BalanceReportTable } from './BalanceReportTable';
 
 import { CS, numLocale, compactMoney } from '@/lib/currency';
 interface MonthlyRow {
   month: string;
-  income: { invoices: number; enrollments: number; payments: number; total: number };
+  income: { payments: number; enrollments: number; other: number; total: number };
   expenditure: { expenses: number; salaries: number; total: number };
   net: number;
 }
@@ -22,7 +23,7 @@ interface ReportData {
   period: { from: string; to: string };
   monthly: MonthlyRow[];
   totals: { income: number; expenditure: number; netProfit: number; profitMargin: number };
-  incomeBreakdown: { invoices: number; enrollments: number; payments: number };
+  incomeBreakdown: { payments: number; enrollments: number; other: number };
   expenditureBreakdown: { salaries: number; expenses: number; byCategory: { id: string; amount: number; count: number }[] };
 }
 
@@ -49,7 +50,10 @@ export function IncomeExpenditurePanel() {
     return now.toISOString().slice(0, 10);
   });
 
+  // The range the report on screen was loaded for (the date boxes only apply on Apply)
+  const [applied, setApplied] = useState({ from, to });
   const fetchReport = async () => {
+    setApplied({ from, to });
     setLoading(true);
     try {
       const res = await api.get(`/finance/reports/income-expenditure?from=${from}&to=${to}`);
@@ -89,6 +93,8 @@ export function IncomeExpenditurePanel() {
           </Button>
         </div>
       </div>
+
+      <BalanceReportTable from={applied.from} to={applied.to} />
 
       {/* Summary Cards */}
       {data && (
@@ -185,8 +191,9 @@ export function IncomeExpenditurePanel() {
                 <thead className="bg-[#f4f6f3]">
                   <tr>
                     <th className="text-left px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Month</th>
-                    <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Invoices</th>
-                    <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Enrollments</th>
+                    <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Student Payments</th>
+                    <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Enrollment Fees</th>
+                    <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Other Income</th>
                     <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Total Income</th>
                     <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Salaries</th>
                     <th className="text-right px-5 py-3.5 text-xs font-semibold uppercase tracking-wide text-slate-500">Expenses</th>
@@ -198,8 +205,9 @@ export function IncomeExpenditurePanel() {
                   {(data.monthly || []).map(row => (
                     <tr key={row.month} className="hover:bg-[#f7faf6] transition-colors">
                       <td className="px-5 py-3.5 font-medium">{fmtMonth(row.month)}</td>
-                      <td className="px-5 py-3.5 text-right text-muted-foreground">{fmt(row.income?.invoices ?? 0)}</td>
+                      <td className="px-5 py-3.5 text-right text-muted-foreground">{fmt(row.income?.payments ?? 0)}</td>
                       <td className="px-5 py-3.5 text-right text-muted-foreground">{fmt(row.income?.enrollments ?? 0)}</td>
+                      <td className="px-5 py-3.5 text-right text-muted-foreground">{fmt(row.income?.other ?? 0)}</td>
                       <td className="px-5 py-3.5 text-right font-semibold text-[#256c1d]">{fmt(row.income?.total ?? 0)}</td>
                       <td className="px-5 py-3.5 text-right text-muted-foreground">{fmt(row.expenditure?.salaries ?? 0)}</td>
                       <td className="px-5 py-3.5 text-right text-muted-foreground">{fmt(row.expenditure?.expenses ?? 0)}</td>
@@ -213,8 +221,9 @@ export function IncomeExpenditurePanel() {
                 <tfoot className="bg-[#f4f6f3]">
                   <tr>
                     <td className="px-5 py-3.5 font-bold">Total</td>
-                    <td className="px-5 py-3.5 text-right font-bold">{fmt(data.incomeBreakdown?.invoices ?? 0)}</td>
+                    <td className="px-5 py-3.5 text-right font-bold">{fmt(data.incomeBreakdown?.payments ?? 0)}</td>
                     <td className="px-5 py-3.5 text-right font-bold">{fmt(data.incomeBreakdown?.enrollments ?? 0)}</td>
+                    <td className="px-5 py-3.5 text-right font-bold">{fmt(data.incomeBreakdown?.other ?? 0)}</td>
                     <td className="px-5 py-3.5 text-right font-bold text-[#256c1d]">{fmt(data.totals?.income ?? 0)}</td>
                     <td className="px-5 py-3.5 text-right font-bold">{fmt(data.expenditureBreakdown?.salaries ?? 0)}</td>
                     <td className="px-5 py-3.5 text-right font-bold">{fmt(data.expenditureBreakdown?.expenses ?? 0)}</td>
@@ -236,9 +245,9 @@ export function IncomeExpenditurePanel() {
           <Card className="rounded-3xl bg-white border border-slate-100 shadow-none py-7 gap-5">
             <CardHeader className="px-7"><CardTitle className="text-lg font-semibold tracking-tight">Income Sources</CardTitle></CardHeader>
             <CardContent className="space-y-4 px-7">
-              <BreakdownRow label="Invoices" amount={data.incomeBreakdown?.invoices ?? 0} total={data.totals?.income ?? 0} color="bg-[#54b947]" />
-              <BreakdownRow label="Enrollment Fees" amount={data.incomeBreakdown?.enrollments ?? 0} total={data.totals?.income ?? 0} color="bg-[#8ae47e]" />
-              <BreakdownRow label="Payment Entries" amount={data.incomeBreakdown?.payments ?? 0} total={data.totals?.income ?? 0} color="bg-[#cfe9c9]" />
+              <BreakdownRow label="Student Payments" amount={data.incomeBreakdown?.payments ?? 0} total={data.totals?.income ?? 0} color="bg-[#54b947]" />
+              <BreakdownRow label="Enrollment Fees (entered by hand)" amount={data.incomeBreakdown?.enrollments ?? 0} total={data.totals?.income ?? 0} color="bg-[#8ae47e]" />
+              <BreakdownRow label="Other Income" amount={data.incomeBreakdown?.other ?? 0} total={data.totals?.income ?? 0} color="bg-[#cfe9c9]" />
             </CardContent>
           </Card>
           <Card className="rounded-3xl bg-white border border-slate-100 shadow-none py-7 gap-5">

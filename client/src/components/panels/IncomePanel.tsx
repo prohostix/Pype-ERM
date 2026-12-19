@@ -27,6 +27,7 @@ interface IncomeRow {
   reference: string | null;
   notes: string | null;
   attachment: string | null;
+  paymentId: string | null;
   accountId: string;
   headId: string;
   head: { id: string; name: string; parent: { name: string } | null };
@@ -264,8 +265,9 @@ export function IncomePanel() {
                     </div>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">
-                    {mayEdit && <Button variant="ghost" size="sm" className="rounded-full hover:bg-white" onClick={() => openEdit(r)} aria-label="Edit"><Edit className="w-4 h-4" /></Button>}
-                    {mayDelete && <Button variant="ghost" size="sm" className="rounded-full text-red-500 hover:text-red-600 hover:bg-red-50" onClick={() => remove(r)} aria-label="Delete"><Trash2 className="w-4 h-4" /></Button>}
+                    {r.paymentId && <span className="rounded-full bg-white text-slate-500 text-xs font-semibold px-3 py-1">From student payment</span>}
+                    {mayEdit && !r.paymentId && <Button variant="ghost" size="sm" className="rounded-full hover:bg-white" onClick={() => openEdit(r)} aria-label="Edit"><Edit className="w-4 h-4" /></Button>}
+                    {mayDelete && !r.paymentId && <Button variant="ghost" size="sm" className="rounded-full text-red-500 hover:text-red-600 hover:bg-red-50" onClick={() => remove(r)} aria-label="Delete"><Trash2 className="w-4 h-4" /></Button>}
                   </div>
                 </div>
               ))}

@@ -1862,6 +1862,7 @@ exports.Prisma.IncomeEntryScalarFieldEnum = {
   reference: 'reference',
   notes: 'notes',
   attachment: 'attachment',
+  paymentId: 'paymentId',
   createdBy: 'createdBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
