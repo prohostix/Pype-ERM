@@ -268,7 +268,10 @@ export function OrganizationsPanel() {
     status: 'active' as 'active' | 'inactive' | 'suspended',
     licenseId: '',
     licenseExpiry: '',
+    adminName: '',
+    adminEmail: '',
   });
+  const [createdAdmin, setCreatedAdmin] = useState<{ orgName: string; name: string; email: string; password: string } | null>(null);
 
   useEffect(() => {
     fetchInitialData();
@@ -442,6 +445,8 @@ export function OrganizationsPanel() {
       status: 'active',
       licenseId: '',
       licenseExpiry: '',
+      adminName: '',
+      adminEmail: '',
     });
     setIsDialogOpen(true);
   };
@@ -459,6 +464,8 @@ export function OrganizationsPanel() {
       status: org.status || 'active',
       licenseId: typeof org.licenseId === 'string' ? org.licenseId : org.license?.id || '',
       licenseExpiry: org.licenseExpiry ? new Date(org.licenseExpiry).toISOString().slice(0, 10) : '',
+      adminName: '',
+      adminEmail: '',
     });
     setIsDialogOpen(true);
   };
@@ -513,6 +520,11 @@ export function OrganizationsPanel() {
       return;
     }
 
+    if (!editingOrg && !formData.adminName.trim()) {
+      toast.error('Admin name is required');
+      return;
+    }
+
     try {
       setFormSubmitting(true);
       const payload: any = {
@@ -536,7 +548,13 @@ export function OrganizationsPanel() {
         await api.put(`/organizations/${editingOrg.id}`, payload);
         toast.success('Organization updated successfully');
       } else {
-        await api.post('/organizations', payload);
+        payload.adminName = formData.adminName.trim();
+        payload.adminEmail = formData.adminEmail.trim() || formData.email.trim();
+        const res: any = await api.post('/organizations', payload);
+        const admin = res?.data?.admin ?? res?.admin;
+        if (admin?.password) {
+          setCreatedAdmin({ orgName: formData.name.trim(), name: admin.name, email: admin.email, password: admin.password });
+        }
         toast.success('Organization created successfully');
       }
 
@@ -1856,6 +1874,42 @@ export function OrganizationsPanel() {
               </div>
             </div>
 
+            {/* Organization admin: created together with the organization */}
+            {!editingOrg && (
+              <div className="pt-2 border-t space-y-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Organization Admin
+                </h4>
+                <p className="text-[11px] text-muted-foreground">
+                  Creates the admin login with the organization. A password is generated and shown once after saving.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="adminName" className="text-xs font-semibold">Admin Name <span className="text-destructive">*</span></Label>
+                    <Input
+                      id="adminName"
+                      value={formData.adminName}
+                      onChange={(e) => setFormData({ ...formData, adminName: e.target.value })}
+                      placeholder="Full name"
+                      className="rounded-xl text-xs"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="adminEmail" className="text-xs font-semibold">Admin Login Email</Label>
+                    <Input
+                      id="adminEmail"
+                      type="email"
+                      value={formData.adminEmail}
+                      onChange={(e) => setFormData({ ...formData, adminEmail: e.target.value })}
+                      placeholder={formData.email || 'Defaults to contact email'}
+                      className="rounded-xl text-xs"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Section 3: License & Expiration */}
             <div className="pt-2 border-t space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
@@ -1932,6 +1986,35 @@ export function OrganizationsPanel() {
       </Dialog>
 
       {/* Delete Confirmation Alert Dialog */}
+      <Dialog open={!!createdAdmin} onOpenChange={(o) => { if (!o) setCreatedAdmin(null); }}>
+        <DialogContent className="sm:max-w-md rounded-2xl">
+          <DialogHeader>
+            <DialogTitle>Organization admin created</DialogTitle>
+            <DialogDescription>
+              Copy these login details now. The password is shown only once and cannot be viewed again.
+            </DialogDescription>
+          </DialogHeader>
+          {createdAdmin && (
+            <div className="space-y-2 text-xs">
+              <div><span className="text-muted-foreground">Organization:</span> <b>{createdAdmin.orgName}</b></div>
+              <div><span className="text-muted-foreground">Name:</span> {createdAdmin.name}</div>
+              <div><span className="text-muted-foreground">Email:</span> <span className="font-mono">{createdAdmin.email}</span></div>
+              <div><span className="text-muted-foreground">Password:</span> <span className="font-mono font-bold select-all">{createdAdmin.password}</span></div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button
+              variant="outline"
+              className="rounded-xl"
+              onClick={() => createdAdmin && handleCopy(`Email: ${createdAdmin.email}\nPassword: ${createdAdmin.password}`, 'Login details')}
+            >
+              <Copy className="w-3.5 h-3.5 mr-1.5" /> Copy login details
+            </Button>
+            <Button className="rounded-xl" onClick={() => setCreatedAdmin(null)}>Done</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <DialogContent className="sm:max-w-md rounded-3xl p-6">
           <DialogHeader className="space-y-2">

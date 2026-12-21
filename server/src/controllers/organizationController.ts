@@ -2,6 +2,8 @@ import { Response } from 'express';
 import { AuthRequest } from '../middleware/auth.js';
 import prisma from '../lib/prisma.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { hashPassword, generateUserId } from '../utils/authUtils.js';
+import crypto from 'crypto';
 
 /**
  * Helper to determine the exact billing start & end dates (1st to last day of the month).
@@ -228,18 +230,70 @@ export const getOrganization = asyncHandler(async (req: AuthRequest, res: Respon
   res.status(200).json({ success: true, data: organization });
 });
 
+/** Random 12-character password with upper, lower, digit and symbol, so it passes any normal policy. */
+const generateAdminPassword = (): string => {
+  const pick = (chars: string) => chars[crypto.randomInt(chars.length)];
+  const all = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  const chars = [pick('ABCDEFGHJKLMNPQRSTUVWXYZ'), pick('abcdefghijkmnpqrstuvwxyz'), pick('23456789'), pick('@#$%')];
+  while (chars.length < 12) chars.push(pick(all));
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join('');
+};
+
 export const createOrganization = asyncHandler(async (req: AuthRequest, res: Response) => {
-  const { name, email, phone, slug, ...rest } = req.body;
-  
-  const organization = await prisma.organization.create({
-    data: {
-      ...rest,
-      name,
-      email: email || rest.email || rest.contactEmail,
-      phone: phone || rest.phone || rest.contactPhone,
-    }
+  const { name, email, phone, slug, adminName, adminEmail, ...rest } = req.body;
+
+  const orgData = {
+    ...rest,
+    name,
+    email: email || rest.email || rest.contactEmail,
+    phone: phone || rest.phone || rest.contactPhone,
+  };
+
+  if (!adminName || !String(adminName).trim()) {
+    res.status(400).json({ success: false, message: 'Admin name is required to create an organization' });
+    return;
+  }
+
+  const loginEmail = String(adminEmail || orgData.email || '').trim().toLowerCase();
+  if (!loginEmail) {
+    res.status(400).json({ success: false, message: 'Admin email is required' });
+    return;
+  }
+  const taken = await prisma.user.findFirst({ where: { email: { equals: loginEmail, mode: 'insensitive' } }, select: { id: true } });
+  if (taken) {
+    res.status(409).json({ success: false, message: `A user with email ${loginEmail} already exists. Use a different admin email.` });
+    return;
+  }
+
+  const password = generateAdminPassword();
+  const hashed = await hashPassword(password);
+  const userId = await generateUserId();
+
+  // Organization and admin are created together: if either fails, neither is saved.
+  const { organization, admin } = await prisma.$transaction(async (tx) => {
+    const organization = await tx.organization.create({ data: orgData });
+    const admin = await tx.user.create({
+      data: {
+        userId,
+        organizationId: organization.id,
+        email: loginEmail,
+        password: hashed,
+        name: String(adminName).trim(),
+        phone: orgData.phone || undefined,
+        role: 'org_admin',
+        status: 'active',
+      },
+      select: { id: true, userId: true, name: true, email: true },
+    });
+    return { organization, admin };
   });
-  res.status(201).json({ success: true, data: organization });
+
+  // The password is returned this one time only; only its hash is stored.
+  res.status(201).json({ success: true, data: organization, admin: { ...admin, password } });
 });
 
 export const updateOrganization = asyncHandler(async (req: AuthRequest, res: Response) => {
