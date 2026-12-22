@@ -13,6 +13,7 @@ import dotenv from 'dotenv';
 import { refuseOwnRecord, type PageRequest } from '../access/pageGuard.js';
 import { cancelAutoPunchOutLeave } from '../utils/autoPunchOutLeave.js';
 import { cancelAbsenceLeaves } from '../utils/absenceLeave.js';
+import { stampPunchPhoto } from '../utils/stampPhoto.js';
 import { resolveTimezone, localClock, localDayRange, dayRangeFor, monthRange, localDateKey, zonedTimeToInstant, effectiveOfficeHours, detectTimezoneFromSettings, isValidTimezone } from '../utils/orgTime.js';
 
 dotenv.config();
@@ -199,8 +200,11 @@ export const punchIn = asyncHandler(async (req: AuthRequest, res: Response) => {
       return;
     }
     try {
-      const base64Data = photo.replace(/^data:image\/\w+;base64,/, "");
-      const buffer = Buffer.from(base64Data, 'base64');
+      const buffer = await stampPunchPhoto(photo, {
+        employeeName: req.user.name || 'Employee', employeeId: req.user.id, type: 'in',
+        at: new Date(), timezone: await getOrgTimezone(req.user.organizationId),
+        address: address, latitude: latitude, longitude: longitude,
+      });
       const fileName = `selfie-in-${req.user.id}-${Date.now()}.jpg`;
       const command = new PutObjectCommand({
         Bucket: process.env.AWS_S3_BUCKET_NAME || 'pype-erm-uploads',
@@ -498,8 +502,11 @@ export const punchOut = asyncHandler(async (req: AuthRequest, res: Response) => 
       return;
     }
     try {
-      const base64Data = photo.replace(/^data:image\/\w+;base64,/, "");
-      const buffer = Buffer.from(base64Data, 'base64');
+      const buffer = await stampPunchPhoto(photo, {
+        employeeName: req.user.name || 'Employee', employeeId: req.user.id, type: 'out',
+        at: new Date(), timezone: await getOrgTimezone(req.user.organizationId),
+        address: address, latitude: latitude, longitude: longitude,
+      });
       const fileName = `selfie-out-${req.user.id}-${Date.now()}.jpg`;
       const command = new PutObjectCommand({
         Bucket: process.env.AWS_S3_BUCKET_NAME || 'pype-erm-uploads',
@@ -1636,8 +1643,11 @@ export const syncOfflinePunches = asyncHandler(async (req: AuthRequest, res: Res
       
       let photoUrl: string | undefined;
       if (photo) {
-        const base64Data = photo.replace(/^data:image\/\w+;base64,/, "");
-        const buffer = Buffer.from(base64Data, 'base64');
+        const buffer = await stampPunchPhoto(photo, {
+          employeeName: req.user.name || 'Employee', employeeId: req.user.id, type: type === 'out' ? 'out' : 'in',
+          at: punchTime, timezone: await getOrgTimezone(req.user.organizationId),
+          address, latitude, longitude, offline: { syncedAt: new Date() },
+        });
         const fileName = `selfie-${type}-${req.user.id}-${Date.now()}.jpg`;
         
         // This is async inside a loop but needed for S3
