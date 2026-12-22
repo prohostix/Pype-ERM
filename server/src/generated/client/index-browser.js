@@ -1868,6 +1868,91 @@ exports.Prisma.IncomeEntryScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SubjectScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  programId: 'programId',
+  semester: 'semester',
+  name: 'name',
+  code: 'code',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ExamScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  universityId: 'universityId',
+  programId: 'programId',
+  semester: 'semester',
+  title: 'title',
+  status: 'status',
+  publishedAt: 'publishedAt',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ExamPaperScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  subjectId: 'subjectId',
+  startsAt: 'startsAt',
+  durationMinutes: 'durationMinutes',
+  maxMarks: 'maxMarks',
+  passMarks: 'passMarks',
+  internalMaxMarks: 'internalMaxMarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ExamQuestionScalarFieldEnum = {
+  id: 'id',
+  paperId: 'paperId',
+  questionText: 'questionText',
+  options: 'options',
+  correctIndex: 'correctIndex',
+  marks: 'marks',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ExamCandidateScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  studentId: 'studentId',
+  removed: 'removed',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ExamAttemptScalarFieldEnum = {
+  id: 'id',
+  paperId: 'paperId',
+  studentId: 'studentId',
+  sessionKey: 'sessionKey',
+  startedAt: 'startedAt',
+  endsAt: 'endsAt',
+  submittedAt: 'submittedAt',
+  submitReason: 'submitReason',
+  answers: 'answers',
+  score: 'score',
+  warnings: 'warnings',
+  events: 'events'
+};
+
+exports.Prisma.ExamMarkChangeScalarFieldEnum = {
+  id: 'id',
+  paperId: 'paperId',
+  studentId: 'studentId',
+  examMarks: 'examMarks',
+  internalMarks: 'internalMarks',
+  reason: 'reason',
+  changedBy: 'changedBy',
+  changedByName: 'changedByName',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2219,7 +2304,14 @@ exports.Prisma.ModelName = {
   BankLedgerEntry: 'BankLedgerEntry',
   StudentReregistration: 'StudentReregistration',
   FinanceHead: 'FinanceHead',
-  IncomeEntry: 'IncomeEntry'
+  IncomeEntry: 'IncomeEntry',
+  Subject: 'Subject',
+  Exam: 'Exam',
+  ExamPaper: 'ExamPaper',
+  ExamQuestion: 'ExamQuestion',
+  ExamCandidate: 'ExamCandidate',
+  ExamAttempt: 'ExamAttempt',
+  ExamMarkChange: 'ExamMarkChange'
 };
 
 /**

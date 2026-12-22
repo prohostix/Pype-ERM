@@ -8,6 +8,7 @@ import helmet from 'helmet';
 import compression from 'compression';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
+import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import path from 'path';
 import { createServer } from 'http';
@@ -65,6 +66,7 @@ import documentRoutes from './routes/documentRoutes.js';
 import meetingRoutes from './routes/meetingRoutes.js';
 import iclockRoutes from './routes/iclockRoutes.js';
 import examRoutes from './routes/examRoutes.js';
+import examinationRoutes from './routes/examinationRoutes.js';
 import communicationRoutes from './routes/communicationRoutes.js';
 import biometricDeviceRoutes from './routes/biometricDeviceRoutes.js';
 import fcmTokenRoutes from './routes/fcm-token.routes.js';
@@ -175,12 +177,22 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // Rate limiting
+const isSignedInExamRequest = (req: express.Request): boolean => {
+  if (!req.originalUrl.includes('/student-portal/exams')) return false;
+  try {
+    jwt.verify(String(req.headers.authorization || '').replace(/^Bearer /, ''), process.env.JWT_SECRET || '');
+    return true;
+  } catch {
+    return false;
+  }
+};
 const limiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW || '15') * 60 * 1000,
   max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS || '100'),
   message: 'Too many requests from this IP, please try again later.',
   // heartbeats come every 30s from every signed-in user; an office shares one IP, so they must not eat the shared quota
-  skip: (req) => req.originalUrl.includes('/usage/heartbeat'),
+  // Signed-in students writing an exam have their own per-student limit: a study centre shares one IP too
+  skip: (req) => req.originalUrl.includes('/usage/heartbeat') || isSignedInExamRequest(req),
 });
 
 app.use('/api', limiter);
@@ -234,6 +246,7 @@ app.use(`/api/${API_VERSION}/assets`, assetRoutes);
 app.use(`/api/${API_VERSION}/documents`, documentRoutes);
 app.use(`/api/${API_VERSION}/meetings`, meetingRoutes);
 app.use(`/api/${API_VERSION}/exams`, examRoutes);
+app.use(`/api/${API_VERSION}/examinations`, examinationRoutes);
 app.use(`/api/${API_VERSION}/communications`, communicationRoutes);
 app.use(`/api/${API_VERSION}/ai-reports`, aiReportRoutes);
 app.use(`/api/${API_VERSION}/student-reports`, studentReportRoutes);

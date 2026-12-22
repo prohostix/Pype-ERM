@@ -342,6 +342,7 @@ const CONNECTED: Record<string, (user: AccessUser) => Action[]> = {
   enrollment_numbers: forRoles([OPERATIONS, ['view', 'edit']]),
   re_registration: forRoles([OPERATIONS, ['view', 'edit']]),
   exam_registration: forRoles([OPERATIONS, ['view', 'create', 'edit', 'delete']]),
+  examinations: forRoles([OPERATIONS, ['view', 'create', 'edit', 'delete']]),
   document_received: forRoles([OPERATIONS, ['view', 'create']]),
   document_dispatch: forRoles([OPERATIONS, ['view', 'create']]),
   courier_tracking: forRoles([OPERATIONS, ['view']]),

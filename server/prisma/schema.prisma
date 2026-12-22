@@ -112,6 +112,8 @@ model Organization {
   lessonFacultyHistories     LessonFacultyHistory[]
   batchLessonAssignments     BatchLessonAssignment[]
   studentVideoLogs           StudentVideoLog[]
+  subjects Subject[]
+  exams Exam[]
 
   @@index([status])
   studentFilterTypes    StudentFilterType[]
@@ -403,6 +405,7 @@ model University {
   assignedSubDepts     SubDepartment[]        @relation("SubDeptToUniversity")
   allowedBranches      Branch[]               @relation("UniversityToBranch")
   studyCenters         StudyCenter[]          @relation("UniversityToStudyCenter")
+  exams Exam[]
 
   @@unique([organizationId, code])
   @@index([organizationId])
@@ -433,6 +436,8 @@ model Program {
   students           Student[]
   studyCenters       StudyCenter[]       @relation("ProgramToStudyCenter")
   assignedSubDepts   SubDepartment[]     @relation("SubDeptToProgram")
+  subjects Subject[]
+  exams Exam[]
 
   @@index([universityId])
   @@index([organizationId])
@@ -576,6 +581,9 @@ model Student {
   filterValues          StudentFilterValue[]
   reregistrations       StudentReregistration[]
   filterHistory         StudentFilterHistory[]
+  examCandidacies ExamCandidate[]
+  examAttempts ExamAttempt[]
+  examMarkChanges ExamMarkChange[]
 
   @@index([organizationId, status])
   @@index([centerId])
@@ -2946,4 +2954,138 @@ model IncomeEntry {
 
   @@index([organizationId, receivedOn, id])
   @@index([organizationId, headId])
+}
+
+// Online examinations: subjects per program semester, then exam -> papers (one per subject) -> questions
+model Subject {
+  id             String   @id @default(uuid())
+  organizationId String
+  programId      String
+  semester       Int      @default(0) // 0 when the program has no semesters
+  name           String
+  code           String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  program      Program      @relation(fields: [programId], references: [id], onDelete: NoAction)
+  papers       ExamPaper[]
+
+  @@unique([programId, code])
+  @@index([organizationId, programId, semester])
+}
+
+model Exam {
+  id             String   @id @default(uuid())
+  organizationId String
+  universityId   String
+  programId      String
+  semester       Int      @default(0)
+  title          String
+  status         String   @default("draft") // draft, scheduled
+  publishedAt    DateTime? // set while students can see their results
+  createdBy      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  university   University      @relation(fields: [universityId], references: [id], onDelete: NoAction)
+  program      Program         @relation(fields: [programId], references: [id], onDelete: NoAction)
+  papers       ExamPaper[]
+  candidates   ExamCandidate[]
+
+  @@index([organizationId, createdAt])
+  @@index([programId])
+}
+
+model ExamPaper {
+  id              String   @id @default(uuid())
+  examId          String
+  subjectId       String
+  startsAt        DateTime
+  durationMinutes Int
+  maxMarks        Float
+  passMarks       Float // applies to the exam marks, not the internal marks
+  internalMaxMarks Float   @default(0) // 0 when the subject has no internal marks
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  exam      Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject   Subject        @relation(fields: [subjectId], references: [id], onDelete: NoAction)
+  questions ExamQuestion[]
+  attempts  ExamAttempt[]
+  markChanges ExamMarkChange[]
+
+  @@unique([examId, subjectId])
+}
+
+model ExamQuestion {
+  id           String   @id @default(uuid())
+  paperId      String
+  questionText String
+  options      Json
+  correctIndex Int
+  marks        Float    @default(1)
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  paper ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+
+  @@index([paperId, order])
+}
+
+model ExamCandidate {
+  id        String   @id @default(uuid())
+  examId    String
+  studentId String
+  removed   Boolean  @default(false) // kept, so refreshing the list does not add the student back
+  createdAt DateTime @default(now())
+
+  exam    Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, studentId])
+  @@index([studentId])
+}
+
+// One student writing one paper. There is only ever one attempt.
+model ExamAttempt {
+  id           String    @id @default(uuid())
+  paperId      String
+  studentId    String
+  sessionKey   String // changes when the exam is opened again, so only the latest window can write
+  startedAt    DateTime  @default(now())
+  endsAt       DateTime
+  submittedAt  DateTime?
+  submitReason String? // student, time, warnings
+  answers      Json      @default("{}") // questionId -> chosen option
+  score        Float? // set on submission; not shown to students until results are published
+  warnings     Int       @default(0)
+  events       Json      @default("[]") // when the student left the window
+
+  paper   ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  student Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([paperId, studentId])
+  @@index([studentId, submittedAt])
+}
+
+// Marks entered or corrected by staff. Rows are only added, so they are also the history.
+// The latest row for a student and paper applies; a null mark means "use the automatic one".
+model ExamMarkChange {
+  id            String   @id @default(uuid())
+  paperId       String
+  studentId     String
+  examMarks     Float?
+  internalMarks Float?
+  reason        String
+  changedBy     String
+  changedByName String
+  createdAt     DateTime @default(now())
+
+  paper   ExamPaper @relation(fields: [paperId], references: [id], onDelete: Cascade)
+  student Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([paperId, studentId, createdAt])
 }

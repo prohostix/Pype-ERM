@@ -81,6 +81,7 @@ import { UniversitySubmissionPanel } from '@/components/panels/UniversitySubmiss
 import { EnrollmentNumberUpdatePanel } from '@/components/panels/EnrollmentNumberUpdatePanel';
 import { ReRegistrationPanel } from '@/components/panels/ReRegistrationPanel';
 import { ExamRegistrationPanel } from '@/components/panels/ExamRegistrationPanel';
+import { ExaminationsPanel } from '@/components/panels/ExaminationsPanel';
 import { DocumentReceivedPanel } from '@/components/panels/DocumentReceivedPanel';
 import { DocumentDispatchPanel } from '@/components/panels/DocumentDispatchPanel';
 import { CourierTrackingPanel } from '@/components/panels/CourierTrackingPanel';
@@ -181,6 +182,7 @@ const PAGES: AccessPage[] = [
   { key: 'enrollment_numbers', label: 'Enrollment Number Update', menuIds: ['enrollment_number_update'], render: () => <EnrollmentNumberUpdatePanel /> },
   { key: 're_registration', label: 'Re-registration', menuIds: ['re_registration'], render: () => <ReRegistrationPanel /> },
   { key: 'exam_registration', label: 'Exam Registration', menuIds: ['exam_registration'], render: () => <ExamRegistrationPanel /> },
+  { key: 'examinations', label: 'Examinations', menuIds: ['examinations'], render: () => <ExaminationsPanel /> },
   { key: 'document_received', label: 'Document Received', menuIds: ['document_received'], render: () => <DocumentReceivedPanel /> },
   { key: 'document_dispatch', label: 'Document Dispatch', menuIds: ['document_dispatch'], render: () => <DocumentDispatchPanel /> },
   { key: 'courier_tracking', label: 'Courier Tracking', menuIds: ['courier_tracking'], render: () => <CourierTrackingPanel /> },

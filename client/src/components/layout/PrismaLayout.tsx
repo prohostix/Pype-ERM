@@ -143,6 +143,7 @@ export function PrismaLayout({
       case 'classes':
       case 'live_classes': return <Video className={iconClass} />;
       case 'materials': return <BookOpen className={iconClass} />;
+      case 'exams': return <ShieldCheck className={iconClass} />;
       case 'users':
       case 'incentive_approval':
       case 'salary_approval':

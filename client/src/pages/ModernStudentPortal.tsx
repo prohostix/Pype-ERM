@@ -58,6 +58,7 @@ import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { StudentExams } from '@/components/student/exams/StudentExams';
 import { LessonDoubtsTab } from '@/components/lms/LessonDoubtsTab';
 import { LessonNotesTab } from '@/components/lms/LessonNotesTab';
 import { Progress } from '@/components/ui/progress';
@@ -927,6 +928,7 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
     { id: 'materials', label: 'Classes & E-Books', short: 'Classes', icon: <BookOpen className="w-4 h-4" />, count: materials.length },
     { id: 'fees', label: 'Fee & Invoices', short: 'Fees', icon: <CreditCard className="w-4 h-4" />, count: pendingPaymentsCount },
     { id: 'notifications', label: 'Notifications', short: 'Alerts', icon: <Bell className="w-4 h-4" />, count: notifications.length + announcements.length },
+    { id: 'exams', label: 'Exams', icon: <ShieldCheck className="w-4 h-4" /> },
     { id: 'meetings', label: 'Meetings', icon: <Video className="w-4 h-4" />, count: classMeetings.filter((m: any) => m.status !== 'cancelled' && new Date(m.startsAt).getTime() + (m.durationMinutes || 60) * 60000 >= Date.now()).length },
     // Refer Admission disabled
     { id: 'terms', label: 'Terms & Conditions', icon: <ShieldCheck className="w-4 h-4" /> },
@@ -1037,6 +1039,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
 
       {/* Tab Contents */}
       <div className="space-y-6">
+
+        {activeTab === 'exams' && <StudentExams />}
 
         {/* OVERVIEW */}
         {activeTab === 'overview' && (

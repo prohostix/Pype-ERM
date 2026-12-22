@@ -39,6 +39,7 @@ const FEATURES = [
   ['University List', 'Universities and their details.', 'Universities', 'universities'],
   ['Re-registration', 'Students due for their next semester.', 'Universities', 're_registration'],
   ['Exam Registration', 'Student exam applications.', 'Universities', 'exam_registration'],
+  ['Examinations', 'Online exams: subjects, timetable, questions and students.', 'Universities', 'examinations'],
   ['Programs', 'Courses offered.', 'Programs', 'programs'],
   ['Program Allocation', 'Which courses each academic partner can offer.', 'Programs', 'program_allocations'],
   ['Academic Partners', 'Partners and their locations.', 'Academic Partners', 'centers'],

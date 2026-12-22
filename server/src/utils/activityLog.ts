@@ -148,7 +148,7 @@ export const logActivity = (req: Request, input: ActivityInput): void => {
 };
 
 // Routes that are noise, or logged explicitly elsewhere (all methods)
-const SKIP_ROUTES = [/^\/auth\/(login|logout|refresh)/, /^\/fcm-token/, /heartbeat/, /video-log/, /\/progress$/, /^\/attendance\/(punch|sync)/, /^\/iclock/, /^\/health/];
+const SKIP_ROUTES = [/^\/auth\/(login|logout|refresh)/, /^\/fcm-token/, /heartbeat/, /video-log/, /\/progress$/, /^\/attendance\/(punch|sync)/, /^\/iclock/, /^\/health/, /^\/student-portal\/exams\/[^/]+\/(answers|events)$/];
 // Pages poll these every few seconds, which would bury everything else (reads only)
 const SKIP_READ_ROUTES = [/^\/notifications/, /^\/auth\/me/, /unread/, /^\/dashboard\/(live|ticker)/];
 // Set AUDIT_LOG_READS=false to stop logging reads (GET) and keep create / update / delete only

@@ -24,11 +24,23 @@ import {
   getPortalConfig
 } from '../controllers/studentPortalController.js';
 import { protect, authorize } from '../middleware/auth.js';
+import rateLimit from 'express-rate-limit';
+import { getMyExams, startExam, saveAnswer, recordExamEvent, submitExam, getMyResults, getMyMarksheet } from '../controllers/studentExamController.js';
 
 const router = express.Router();
 
 router.use(protect);
 router.use(authorize('student', 'center_student', 'org_admin', 'superadmin'));
+
+// Per student, in place of the shared per-IP limit
+const examLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 1500, keyGenerator: (req: any) => String(req.user.id) });
+router.get('/exams', examLimiter, getMyExams);
+router.get('/results', examLimiter, getMyResults);
+router.get('/results/:examId/marksheet', examLimiter, getMyMarksheet);
+router.post('/exams/:paperId/start', examLimiter, startExam);
+router.put('/exams/:paperId/answers', examLimiter, saveAnswer);
+router.post('/exams/:paperId/events', examLimiter, recordExamEvent);
+router.post('/exams/:paperId/submit', examLimiter, submitExam);
 
 router.get('/profile', getStudentProfile);
 router.get('/config', getPortalConfig);

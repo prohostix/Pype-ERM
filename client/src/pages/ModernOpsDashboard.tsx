@@ -29,6 +29,7 @@ import { EnrollmentNumberUpdatePanel } from '@/components/panels/EnrollmentNumbe
 import { UniversitySubmissionPanel } from '@/components/panels/UniversitySubmissionPanel';
 import { ReRegistrationPanel } from '@/components/panels/ReRegistrationPanel';
 import { ExamRegistrationPanel } from '@/components/panels/ExamRegistrationPanel';
+import { ExaminationsPanel } from '@/components/panels/ExaminationsPanel';
 import { DocumentReceivedPanel } from '@/components/panels/DocumentReceivedPanel';
 import { DocumentDispatchPanel } from '@/components/panels/DocumentDispatchPanel';
 import { CourierTrackingPanel } from '@/components/panels/CourierTrackingPanel';
@@ -82,6 +83,7 @@ export function ModernOpsDashboard({ initialTab, onNavigate }: { initialTab?: st
       case 'enrollment_number_update': return <EnrollmentNumberUpdatePanel />;
       case 're_registration': return <ReRegistrationPanel />;
       case 'exam_registration': return <ExamRegistrationPanel />;
+      case 'examinations': return <ExaminationsPanel />;
 
       case 'programs': return <ProgramsPanel />;
       case 'program_allocations': return <OpsProgramAllocationPanel />;
@@ -146,6 +148,7 @@ export function getOpsNavItems(role?: string) {
     { id: 'enrollment_number_update', label: 'Enrollment Number Update' },
     { id: 're_registration', label: 'Re-registration' },
     { id: 'exam_registration', label: 'Exam Registration' },
+    { id: 'examinations', label: 'Examinations' },
 
     { id: '__programs', label: 'Programs', isSection: true },
     { id: 'programs', label: 'Programs' },
