@@ -26,6 +26,7 @@ model Organization {
   createdAt                  DateTime                    @default(now())
   updatedAt                  DateTime                    @updatedAt
   academicCenters            AcademicCenter[]
+  studentBanners             StudentBanner[]
   academicClasses            AcademicClass[]
   academicBatches            AcademicBatch[]
   sessions                   AdmissionSession[]
@@ -2192,6 +2193,23 @@ model AcademicCenter {
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   classes        AcademicClass[]
+}
+
+// Banner an org admin uploads to show on the student portal. Empty academicCenterIds = every student.
+model StudentBanner {
+  id                String       @id @default(uuid())
+  organizationId    String
+  organization      Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  title             String
+  imageUrl          String
+  linkUrl           String?
+  academicCenterIds String[]     @default([])
+  startDate         String? // YYYY-MM-DD, inclusive
+  endDate           String? // YYYY-MM-DD, inclusive
+  isActive          Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
 }
 
 model AcademicClass {

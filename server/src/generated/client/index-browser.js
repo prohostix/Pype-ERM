@@ -1403,6 +1403,19 @@ exports.Prisma.AcademicCenterScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.StudentBannerScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  title: 'title',
+  imageUrl: 'imageUrl',
+  linkUrl: 'linkUrl',
+  academicCenterIds: 'academicCenterIds',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.AcademicClassScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2270,6 +2283,7 @@ exports.Prisma.ModelName = {
   SystemSetting: 'SystemSetting',
   Faculty: 'Faculty',
   AcademicCenter: 'AcademicCenter',
+  StudentBanner: 'StudentBanner',
   AcademicClass: 'AcademicClass',
   ClassTrialVideo: 'ClassTrialVideo',
   ClassModule: 'ClassModule',

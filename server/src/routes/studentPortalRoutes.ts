@@ -21,7 +21,8 @@ import {
   recordVideoView,
   getLessonAssessmentForStudent,
   submitLessonAssessment,
-  getPortalConfig
+  getPortalConfig,
+  getStudentBanners
 } from '../controllers/studentPortalController.js';
 import { protect, authorize } from '../middleware/auth.js';
 import rateLimit from 'express-rate-limit';
@@ -44,6 +45,7 @@ router.post('/exams/:paperId/submit', examLimiter, submitExam);
 
 router.get('/profile', getStudentProfile);
 router.get('/config', getPortalConfig);
+router.get('/banners', getStudentBanners);
 router.get('/notifications', getStudentNotifications);
 router.get('/materials', getStudentMaterials);
 router.get('/classes', getStudentClasses);

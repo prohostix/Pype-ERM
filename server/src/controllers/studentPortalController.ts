@@ -87,6 +87,40 @@ async function getLinkedStudent(userId: string) {
   return null;
 }
 
+// GET /student-portal/banners: running banners for everyone, plus those for the student's own centers
+export const getStudentBanners = asyncHandler(async (req: AuthRequest, res: Response) => {
+  const student = await getLinkedStudent(req.user.id);
+  if (!student) return res.json({ success: true, data: [] });
+
+  const batches = await prisma.academicBatch.findMany({
+    where: {
+      OR: [
+        { students: { some: { id: student.id } } },
+        ...(student.academicBatchId ? [{ id: student.academicBatchId }] : [])
+      ]
+    },
+    select: { academicClass: { select: { academicCenterId: true } } }
+  });
+  const centerIds = batches.map(b => b.academicClass?.academicCenterId).filter((id): id is string => Boolean(id));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+
+  const banners = await prisma.studentBanner.findMany({
+    where: {
+      organizationId: student.organizationId,
+      isActive: true,
+      AND: [
+        { OR: [{ academicCenterIds: { isEmpty: true } }, { academicCenterIds: { hasSome: centerIds } }] },
+        { OR: [{ startDate: null }, { startDate: { lte: today } }] },
+        { OR: [{ endDate: null }, { endDate: { gte: today } }] }
+      ]
+    },
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    take: 10,
+    select: { id: true, title: true, imageUrl: true, linkUrl: true }
+  });
+  res.json({ success: true, data: banners });
+});
+
 // GET /student-portal/profile
 export const getStudentProfile = asyncHandler(async (req: AuthRequest, res: Response) => {
   const student = await getLinkedStudent(req.user.id);

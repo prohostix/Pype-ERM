@@ -379,6 +379,11 @@ export type Faculty = $Result.DefaultSelection<Prisma.$FacultyPayload>
  */
 export type AcademicCenter = $Result.DefaultSelection<Prisma.$AcademicCenterPayload>
 /**
+ * Model StudentBanner
+ * 
+ */
+export type StudentBanner = $Result.DefaultSelection<Prisma.$StudentBannerPayload>
+/**
  * Model AcademicClass
  * 
  */
@@ -1843,6 +1848,16 @@ export class PrismaClient<
   get academicCenter(): Prisma.AcademicCenterDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.studentBanner`: Exposes CRUD operations for the **StudentBanner** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StudentBanners
+    * const studentBanners = await prisma.studentBanner.findMany()
+    * ```
+    */
+  get studentBanner(): Prisma.StudentBannerDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.academicClass`: Exposes CRUD operations for the **AcademicClass** model.
     * Example usage:
     * ```ts
@@ -2768,6 +2783,7 @@ export namespace Prisma {
     SystemSetting: 'SystemSetting',
     Faculty: 'Faculty',
     AcademicCenter: 'AcademicCenter',
+    StudentBanner: 'StudentBanner',
     AcademicClass: 'AcademicClass',
     ClassTrialVideo: 'ClassTrialVideo',
     ClassModule: 'ClassModule',
@@ -2825,7 +2841,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "complaintEvent" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration" | "financeHead" | "incomeEntry" | "subject" | "exam" | "examPaper" | "examQuestion" | "examCandidate" | "examAttempt" | "examMarkChange"
+      modelProps: "organization" | "license" | "department" | "user" | "employee" | "task" | "attendance" | "university" | "program" | "studyCenter" | "student" | "invoice" | "lead" | "complaint" | "complaintEvent" | "notification" | "auditLog" | "announcement" | "holiday" | "leaveRequest" | "salaryConfig" | "payroll" | "branch" | "subDepartment" | "designation" | "meeting" | "classMeeting" | "vacancy" | "admissionSession" | "enrollment" | "expenseClaim" | "studyCenterWallet" | "walletTopUp" | "paymentEntry" | "gSTSetting" | "employeeProfile" | "hRSettings" | "ceoPanel" | "credentialRequest" | "editDeleteRequest" | "escalation" | "escalationLog" | "internalMark" | "leaveAllocation" | "leaveCarryForward" | "payrollBatch" | "poll" | "programAllocation" | "referralLink" | "reregRule" | "sessionRequest" | "studyCenterInvite" | "target" | "universityAuthFee" | "feeStructure" | "universityCommission" | "enrollmentPayment" | "incentiveStructure" | "programMaterial" | "paymentSchedule" | "paymentLink" | "collectionOverseer" | "orgInquiry" | "universityPayment" | "asset" | "documentLog" | "biometricDevice" | "examRegistration" | "communicationLog" | "userFCMToken" | "systemSetting" | "faculty" | "academicCenter" | "studentBanner" | "academicClass" | "classTrialVideo" | "classModule" | "classSubModule" | "moduleLesson" | "assessment" | "assessmentQuestion" | "studentAssessmentAttempt" | "studentVideoLog" | "lessonDoubt" | "lessonDoubtReply" | "lessonNote" | "lessonFacultyHistory" | "classMaterial" | "academicBatch" | "studentBatchTransfer" | "batchLessonAssignment" | "academicSession" | "studentAcademicAttendance" | "studyAbroadPartner" | "studyAbroadApplication" | "studyAbroadProgramCommission" | "studyAbroadPartnerPayout" | "country" | "studentFilterType" | "studentFilterOption" | "studentFilterValue" | "studentFilterHistory" | "usageDay" | "userAccessOverride" | "orgBankAccount" | "bankLedgerEntry" | "studentReregistration" | "financeHead" | "incomeEntry" | "subject" | "exam" | "examPaper" | "examQuestion" | "examCandidate" | "examAttempt" | "examMarkChange"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -8231,6 +8247,80 @@ export namespace Prisma {
           }
         }
       }
+      StudentBanner: {
+        payload: Prisma.$StudentBannerPayload<ExtArgs>
+        fields: Prisma.StudentBannerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StudentBannerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StudentBannerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>
+          }
+          findFirst: {
+            args: Prisma.StudentBannerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StudentBannerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>
+          }
+          findMany: {
+            args: Prisma.StudentBannerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>[]
+          }
+          create: {
+            args: Prisma.StudentBannerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>
+          }
+          createMany: {
+            args: Prisma.StudentBannerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StudentBannerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>[]
+          }
+          delete: {
+            args: Prisma.StudentBannerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>
+          }
+          update: {
+            args: Prisma.StudentBannerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>
+          }
+          deleteMany: {
+            args: Prisma.StudentBannerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StudentBannerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StudentBannerUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>[]
+          }
+          upsert: {
+            args: Prisma.StudentBannerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StudentBannerPayload>
+          }
+          aggregate: {
+            args: Prisma.StudentBannerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStudentBanner>
+          }
+          groupBy: {
+            args: Prisma.StudentBannerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StudentBannerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StudentBannerCountArgs<ExtArgs>
+            result: $Utils.Optional<StudentBannerCountAggregateOutputType> | number
+          }
+        }
+      }
       AcademicClass: {
         payload: Prisma.$AcademicClassPayload<ExtArgs>
         fields: Prisma.AcademicClassFieldRefs
@@ -11520,6 +11610,7 @@ export namespace Prisma {
     systemSetting?: SystemSettingOmit
     faculty?: FacultyOmit
     academicCenter?: AcademicCenterOmit
+    studentBanner?: StudentBannerOmit
     academicClass?: AcademicClassOmit
     classTrialVideo?: ClassTrialVideoOmit
     classModule?: ClassModuleOmit
@@ -11645,6 +11736,7 @@ export namespace Prisma {
     academicSessions: number
     studentAcademicAttendances: number
     academicCenters: number
+    studentBanners: number
     academicClasses: number
     academicBatches: number
     sessions: number
@@ -11739,6 +11831,7 @@ export namespace Prisma {
     academicSessions?: boolean | OrganizationCountOutputTypeCountAcademicSessionsArgs
     studentAcademicAttendances?: boolean | OrganizationCountOutputTypeCountStudentAcademicAttendancesArgs
     academicCenters?: boolean | OrganizationCountOutputTypeCountAcademicCentersArgs
+    studentBanners?: boolean | OrganizationCountOutputTypeCountStudentBannersArgs
     academicClasses?: boolean | OrganizationCountOutputTypeCountAcademicClassesArgs
     academicBatches?: boolean | OrganizationCountOutputTypeCountAcademicBatchesArgs
     sessions?: boolean | OrganizationCountOutputTypeCountSessionsArgs
@@ -11859,6 +11952,13 @@ export namespace Prisma {
    */
   export type OrganizationCountOutputTypeCountAcademicCentersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AcademicCenterWhereInput
+  }
+
+  /**
+   * OrganizationCountOutputType without action
+   */
+  export type OrganizationCountOutputTypeCountStudentBannersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentBannerWhereInput
   }
 
   /**
@@ -15548,6 +15648,7 @@ export namespace Prisma {
     academicSessions?: boolean | Organization$academicSessionsArgs<ExtArgs>
     studentAcademicAttendances?: boolean | Organization$studentAcademicAttendancesArgs<ExtArgs>
     academicCenters?: boolean | Organization$academicCentersArgs<ExtArgs>
+    studentBanners?: boolean | Organization$studentBannersArgs<ExtArgs>
     academicClasses?: boolean | Organization$academicClassesArgs<ExtArgs>
     academicBatches?: boolean | Organization$academicBatchesArgs<ExtArgs>
     sessions?: boolean | Organization$sessionsArgs<ExtArgs>
@@ -15699,6 +15800,7 @@ export namespace Prisma {
     academicSessions?: boolean | Organization$academicSessionsArgs<ExtArgs>
     studentAcademicAttendances?: boolean | Organization$studentAcademicAttendancesArgs<ExtArgs>
     academicCenters?: boolean | Organization$academicCentersArgs<ExtArgs>
+    studentBanners?: boolean | Organization$studentBannersArgs<ExtArgs>
     academicClasses?: boolean | Organization$academicClassesArgs<ExtArgs>
     academicBatches?: boolean | Organization$academicBatchesArgs<ExtArgs>
     sessions?: boolean | Organization$sessionsArgs<ExtArgs>
@@ -15804,6 +15906,7 @@ export namespace Prisma {
       academicSessions: Prisma.$AcademicSessionPayload<ExtArgs>[]
       studentAcademicAttendances: Prisma.$StudentAcademicAttendancePayload<ExtArgs>[]
       academicCenters: Prisma.$AcademicCenterPayload<ExtArgs>[]
+      studentBanners: Prisma.$StudentBannerPayload<ExtArgs>[]
       academicClasses: Prisma.$AcademicClassPayload<ExtArgs>[]
       academicBatches: Prisma.$AcademicBatchPayload<ExtArgs>[]
       sessions: Prisma.$AdmissionSessionPayload<ExtArgs>[]
@@ -16307,6 +16410,7 @@ export namespace Prisma {
     academicSessions<T extends Organization$academicSessionsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$academicSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     studentAcademicAttendances<T extends Organization$studentAcademicAttendancesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$studentAcademicAttendancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentAcademicAttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     academicCenters<T extends Organization$academicCentersArgs<ExtArgs> = {}>(args?: Subset<T, Organization$academicCentersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicCenterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    studentBanners<T extends Organization$studentBannersArgs<ExtArgs> = {}>(args?: Subset<T, Organization$studentBannersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     academicClasses<T extends Organization$academicClassesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$academicClassesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicClassPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     academicBatches<T extends Organization$academicBatchesArgs<ExtArgs> = {}>(args?: Subset<T, Organization$academicBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sessions<T extends Organization$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, Organization$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AdmissionSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -16910,6 +17014,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AcademicCenterScalarFieldEnum | AcademicCenterScalarFieldEnum[]
+  }
+
+  /**
+   * Organization.studentBanners
+   */
+  export type Organization$studentBannersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    where?: StudentBannerWhereInput
+    orderBy?: StudentBannerOrderByWithRelationInput | StudentBannerOrderByWithRelationInput[]
+    cursor?: StudentBannerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StudentBannerScalarFieldEnum | StudentBannerScalarFieldEnum[]
   }
 
   /**
@@ -114065,6 +114193,1130 @@ export namespace Prisma {
 
 
   /**
+   * Model StudentBanner
+   */
+
+  export type AggregateStudentBanner = {
+    _count: StudentBannerCountAggregateOutputType | null
+    _min: StudentBannerMinAggregateOutputType | null
+    _max: StudentBannerMaxAggregateOutputType | null
+  }
+
+  export type StudentBannerMinAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    title: string | null
+    imageUrl: string | null
+    linkUrl: string | null
+    startDate: string | null
+    endDate: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+  }
+
+  export type StudentBannerMaxAggregateOutputType = {
+    id: string | null
+    organizationId: string | null
+    title: string | null
+    imageUrl: string | null
+    linkUrl: string | null
+    startDate: string | null
+    endDate: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+  }
+
+  export type StudentBannerCountAggregateOutputType = {
+    id: number
+    organizationId: number
+    title: number
+    imageUrl: number
+    linkUrl: number
+    academicCenterIds: number
+    startDate: number
+    endDate: number
+    isActive: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type StudentBannerMinAggregateInputType = {
+    id?: true
+    organizationId?: true
+    title?: true
+    imageUrl?: true
+    linkUrl?: true
+    startDate?: true
+    endDate?: true
+    isActive?: true
+    createdAt?: true
+  }
+
+  export type StudentBannerMaxAggregateInputType = {
+    id?: true
+    organizationId?: true
+    title?: true
+    imageUrl?: true
+    linkUrl?: true
+    startDate?: true
+    endDate?: true
+    isActive?: true
+    createdAt?: true
+  }
+
+  export type StudentBannerCountAggregateInputType = {
+    id?: true
+    organizationId?: true
+    title?: true
+    imageUrl?: true
+    linkUrl?: true
+    academicCenterIds?: true
+    startDate?: true
+    endDate?: true
+    isActive?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type StudentBannerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentBanner to aggregate.
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentBanners to fetch.
+     */
+    orderBy?: StudentBannerOrderByWithRelationInput | StudentBannerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StudentBannerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentBanners from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentBanners.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StudentBanners
+    **/
+    _count?: true | StudentBannerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StudentBannerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StudentBannerMaxAggregateInputType
+  }
+
+  export type GetStudentBannerAggregateType<T extends StudentBannerAggregateArgs> = {
+        [P in keyof T & keyof AggregateStudentBanner]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStudentBanner[P]>
+      : GetScalarType<T[P], AggregateStudentBanner[P]>
+  }
+
+
+
+
+  export type StudentBannerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StudentBannerWhereInput
+    orderBy?: StudentBannerOrderByWithAggregationInput | StudentBannerOrderByWithAggregationInput[]
+    by: StudentBannerScalarFieldEnum[] | StudentBannerScalarFieldEnum
+    having?: StudentBannerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StudentBannerCountAggregateInputType | true
+    _min?: StudentBannerMinAggregateInputType
+    _max?: StudentBannerMaxAggregateInputType
+  }
+
+  export type StudentBannerGroupByOutputType = {
+    id: string
+    organizationId: string
+    title: string
+    imageUrl: string
+    linkUrl: string | null
+    academicCenterIds: string[]
+    startDate: string | null
+    endDate: string | null
+    isActive: boolean
+    createdAt: Date
+    _count: StudentBannerCountAggregateOutputType | null
+    _min: StudentBannerMinAggregateOutputType | null
+    _max: StudentBannerMaxAggregateOutputType | null
+  }
+
+  type GetStudentBannerGroupByPayload<T extends StudentBannerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StudentBannerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StudentBannerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StudentBannerGroupByOutputType[P]>
+            : GetScalarType<T[P], StudentBannerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StudentBannerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    title?: boolean
+    imageUrl?: boolean
+    linkUrl?: boolean
+    academicCenterIds?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentBanner"]>
+
+  export type StudentBannerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    title?: boolean
+    imageUrl?: boolean
+    linkUrl?: boolean
+    academicCenterIds?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentBanner"]>
+
+  export type StudentBannerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationId?: boolean
+    title?: boolean
+    imageUrl?: boolean
+    linkUrl?: boolean
+    academicCenterIds?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["studentBanner"]>
+
+  export type StudentBannerSelectScalar = {
+    id?: boolean
+    organizationId?: boolean
+    title?: boolean
+    imageUrl?: boolean
+    linkUrl?: boolean
+    academicCenterIds?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+  }
+
+  export type StudentBannerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "organizationId" | "title" | "imageUrl" | "linkUrl" | "academicCenterIds" | "startDate" | "endDate" | "isActive" | "createdAt", ExtArgs["result"]["studentBanner"]>
+  export type StudentBannerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+  }
+  export type StudentBannerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+  }
+  export type StudentBannerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    organization?: boolean | OrganizationDefaultArgs<ExtArgs>
+  }
+
+  export type $StudentBannerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StudentBanner"
+    objects: {
+      organization: Prisma.$OrganizationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationId: string
+      title: string
+      imageUrl: string
+      linkUrl: string | null
+      academicCenterIds: string[]
+      startDate: string | null
+      endDate: string | null
+      isActive: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["studentBanner"]>
+    composites: {}
+  }
+
+  type StudentBannerGetPayload<S extends boolean | null | undefined | StudentBannerDefaultArgs> = $Result.GetResult<Prisma.$StudentBannerPayload, S>
+
+  type StudentBannerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StudentBannerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StudentBannerCountAggregateInputType | true
+    }
+
+  export interface StudentBannerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StudentBanner'], meta: { name: 'StudentBanner' } }
+    /**
+     * Find zero or one StudentBanner that matches the filter.
+     * @param {StudentBannerFindUniqueArgs} args - Arguments to find a StudentBanner
+     * @example
+     * // Get one StudentBanner
+     * const studentBanner = await prisma.studentBanner.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StudentBannerFindUniqueArgs>(args: SelectSubset<T, StudentBannerFindUniqueArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StudentBanner that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StudentBannerFindUniqueOrThrowArgs} args - Arguments to find a StudentBanner
+     * @example
+     * // Get one StudentBanner
+     * const studentBanner = await prisma.studentBanner.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StudentBannerFindUniqueOrThrowArgs>(args: SelectSubset<T, StudentBannerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentBanner that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerFindFirstArgs} args - Arguments to find a StudentBanner
+     * @example
+     * // Get one StudentBanner
+     * const studentBanner = await prisma.studentBanner.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StudentBannerFindFirstArgs>(args?: SelectSubset<T, StudentBannerFindFirstArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StudentBanner that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerFindFirstOrThrowArgs} args - Arguments to find a StudentBanner
+     * @example
+     * // Get one StudentBanner
+     * const studentBanner = await prisma.studentBanner.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StudentBannerFindFirstOrThrowArgs>(args?: SelectSubset<T, StudentBannerFindFirstOrThrowArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StudentBanners that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StudentBanners
+     * const studentBanners = await prisma.studentBanner.findMany()
+     * 
+     * // Get first 10 StudentBanners
+     * const studentBanners = await prisma.studentBanner.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const studentBannerWithIdOnly = await prisma.studentBanner.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StudentBannerFindManyArgs>(args?: SelectSubset<T, StudentBannerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StudentBanner.
+     * @param {StudentBannerCreateArgs} args - Arguments to create a StudentBanner.
+     * @example
+     * // Create one StudentBanner
+     * const StudentBanner = await prisma.studentBanner.create({
+     *   data: {
+     *     // ... data to create a StudentBanner
+     *   }
+     * })
+     * 
+     */
+    create<T extends StudentBannerCreateArgs>(args: SelectSubset<T, StudentBannerCreateArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StudentBanners.
+     * @param {StudentBannerCreateManyArgs} args - Arguments to create many StudentBanners.
+     * @example
+     * // Create many StudentBanners
+     * const studentBanner = await prisma.studentBanner.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StudentBannerCreateManyArgs>(args?: SelectSubset<T, StudentBannerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StudentBanners and returns the data saved in the database.
+     * @param {StudentBannerCreateManyAndReturnArgs} args - Arguments to create many StudentBanners.
+     * @example
+     * // Create many StudentBanners
+     * const studentBanner = await prisma.studentBanner.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StudentBanners and only return the `id`
+     * const studentBannerWithIdOnly = await prisma.studentBanner.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StudentBannerCreateManyAndReturnArgs>(args?: SelectSubset<T, StudentBannerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StudentBanner.
+     * @param {StudentBannerDeleteArgs} args - Arguments to delete one StudentBanner.
+     * @example
+     * // Delete one StudentBanner
+     * const StudentBanner = await prisma.studentBanner.delete({
+     *   where: {
+     *     // ... filter to delete one StudentBanner
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StudentBannerDeleteArgs>(args: SelectSubset<T, StudentBannerDeleteArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StudentBanner.
+     * @param {StudentBannerUpdateArgs} args - Arguments to update one StudentBanner.
+     * @example
+     * // Update one StudentBanner
+     * const studentBanner = await prisma.studentBanner.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StudentBannerUpdateArgs>(args: SelectSubset<T, StudentBannerUpdateArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StudentBanners.
+     * @param {StudentBannerDeleteManyArgs} args - Arguments to filter StudentBanners to delete.
+     * @example
+     * // Delete a few StudentBanners
+     * const { count } = await prisma.studentBanner.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StudentBannerDeleteManyArgs>(args?: SelectSubset<T, StudentBannerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentBanners.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StudentBanners
+     * const studentBanner = await prisma.studentBanner.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StudentBannerUpdateManyArgs>(args: SelectSubset<T, StudentBannerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StudentBanners and returns the data updated in the database.
+     * @param {StudentBannerUpdateManyAndReturnArgs} args - Arguments to update many StudentBanners.
+     * @example
+     * // Update many StudentBanners
+     * const studentBanner = await prisma.studentBanner.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StudentBanners and only return the `id`
+     * const studentBannerWithIdOnly = await prisma.studentBanner.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StudentBannerUpdateManyAndReturnArgs>(args: SelectSubset<T, StudentBannerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StudentBanner.
+     * @param {StudentBannerUpsertArgs} args - Arguments to update or create a StudentBanner.
+     * @example
+     * // Update or create a StudentBanner
+     * const studentBanner = await prisma.studentBanner.upsert({
+     *   create: {
+     *     // ... data to create a StudentBanner
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StudentBanner we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StudentBannerUpsertArgs>(args: SelectSubset<T, StudentBannerUpsertArgs<ExtArgs>>): Prisma__StudentBannerClient<$Result.GetResult<Prisma.$StudentBannerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StudentBanners.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerCountArgs} args - Arguments to filter StudentBanners to count.
+     * @example
+     * // Count the number of StudentBanners
+     * const count = await prisma.studentBanner.count({
+     *   where: {
+     *     // ... the filter for the StudentBanners we want to count
+     *   }
+     * })
+    **/
+    count<T extends StudentBannerCountArgs>(
+      args?: Subset<T, StudentBannerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StudentBannerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StudentBanner.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StudentBannerAggregateArgs>(args: Subset<T, StudentBannerAggregateArgs>): Prisma.PrismaPromise<GetStudentBannerAggregateType<T>>
+
+    /**
+     * Group by StudentBanner.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StudentBannerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StudentBannerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StudentBannerGroupByArgs['orderBy'] }
+        : { orderBy?: StudentBannerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StudentBannerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStudentBannerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StudentBanner model
+   */
+  readonly fields: StudentBannerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StudentBanner.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StudentBannerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    organization<T extends OrganizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizationDefaultArgs<ExtArgs>>): Prisma__OrganizationClient<$Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StudentBanner model
+   */
+  interface StudentBannerFieldRefs {
+    readonly id: FieldRef<"StudentBanner", 'String'>
+    readonly organizationId: FieldRef<"StudentBanner", 'String'>
+    readonly title: FieldRef<"StudentBanner", 'String'>
+    readonly imageUrl: FieldRef<"StudentBanner", 'String'>
+    readonly linkUrl: FieldRef<"StudentBanner", 'String'>
+    readonly academicCenterIds: FieldRef<"StudentBanner", 'String[]'>
+    readonly startDate: FieldRef<"StudentBanner", 'String'>
+    readonly endDate: FieldRef<"StudentBanner", 'String'>
+    readonly isActive: FieldRef<"StudentBanner", 'Boolean'>
+    readonly createdAt: FieldRef<"StudentBanner", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StudentBanner findUnique
+   */
+  export type StudentBannerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentBanner to fetch.
+     */
+    where: StudentBannerWhereUniqueInput
+  }
+
+  /**
+   * StudentBanner findUniqueOrThrow
+   */
+  export type StudentBannerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentBanner to fetch.
+     */
+    where: StudentBannerWhereUniqueInput
+  }
+
+  /**
+   * StudentBanner findFirst
+   */
+  export type StudentBannerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentBanner to fetch.
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentBanners to fetch.
+     */
+    orderBy?: StudentBannerOrderByWithRelationInput | StudentBannerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentBanners.
+     */
+    cursor?: StudentBannerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentBanners from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentBanners.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentBanners.
+     */
+    distinct?: StudentBannerScalarFieldEnum | StudentBannerScalarFieldEnum[]
+  }
+
+  /**
+   * StudentBanner findFirstOrThrow
+   */
+  export type StudentBannerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentBanner to fetch.
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentBanners to fetch.
+     */
+    orderBy?: StudentBannerOrderByWithRelationInput | StudentBannerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StudentBanners.
+     */
+    cursor?: StudentBannerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentBanners from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentBanners.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentBanners.
+     */
+    distinct?: StudentBannerScalarFieldEnum | StudentBannerScalarFieldEnum[]
+  }
+
+  /**
+   * StudentBanner findMany
+   */
+  export type StudentBannerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * Filter, which StudentBanners to fetch.
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StudentBanners to fetch.
+     */
+    orderBy?: StudentBannerOrderByWithRelationInput | StudentBannerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StudentBanners.
+     */
+    cursor?: StudentBannerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StudentBanners from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StudentBanners.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StudentBanners.
+     */
+    distinct?: StudentBannerScalarFieldEnum | StudentBannerScalarFieldEnum[]
+  }
+
+  /**
+   * StudentBanner create
+   */
+  export type StudentBannerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StudentBanner.
+     */
+    data: XOR<StudentBannerCreateInput, StudentBannerUncheckedCreateInput>
+  }
+
+  /**
+   * StudentBanner createMany
+   */
+  export type StudentBannerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StudentBanners.
+     */
+    data: StudentBannerCreateManyInput | StudentBannerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StudentBanner createManyAndReturn
+   */
+  export type StudentBannerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * The data used to create many StudentBanners.
+     */
+    data: StudentBannerCreateManyInput | StudentBannerCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentBanner update
+   */
+  export type StudentBannerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StudentBanner.
+     */
+    data: XOR<StudentBannerUpdateInput, StudentBannerUncheckedUpdateInput>
+    /**
+     * Choose, which StudentBanner to update.
+     */
+    where: StudentBannerWhereUniqueInput
+  }
+
+  /**
+   * StudentBanner updateMany
+   */
+  export type StudentBannerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StudentBanners.
+     */
+    data: XOR<StudentBannerUpdateManyMutationInput, StudentBannerUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentBanners to update
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * Limit how many StudentBanners to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentBanner updateManyAndReturn
+   */
+  export type StudentBannerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * The data used to update StudentBanners.
+     */
+    data: XOR<StudentBannerUpdateManyMutationInput, StudentBannerUncheckedUpdateManyInput>
+    /**
+     * Filter which StudentBanners to update
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * Limit how many StudentBanners to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StudentBanner upsert
+   */
+  export type StudentBannerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StudentBanner to update in case it exists.
+     */
+    where: StudentBannerWhereUniqueInput
+    /**
+     * In case the StudentBanner found by the `where` argument doesn't exist, create a new StudentBanner with this data.
+     */
+    create: XOR<StudentBannerCreateInput, StudentBannerUncheckedCreateInput>
+    /**
+     * In case the StudentBanner was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StudentBannerUpdateInput, StudentBannerUncheckedUpdateInput>
+  }
+
+  /**
+   * StudentBanner delete
+   */
+  export type StudentBannerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+    /**
+     * Filter which StudentBanner to delete.
+     */
+    where: StudentBannerWhereUniqueInput
+  }
+
+  /**
+   * StudentBanner deleteMany
+   */
+  export type StudentBannerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StudentBanners to delete
+     */
+    where?: StudentBannerWhereInput
+    /**
+     * Limit how many StudentBanners to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StudentBanner without action
+   */
+  export type StudentBannerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StudentBanner
+     */
+    select?: StudentBannerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StudentBanner
+     */
+    omit?: StudentBannerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StudentBannerInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model AcademicClass
    */
 
@@ -165755,6 +167007,22 @@ export namespace Prisma {
   export type AcademicCenterScalarFieldEnum = (typeof AcademicCenterScalarFieldEnum)[keyof typeof AcademicCenterScalarFieldEnum]
 
 
+  export const StudentBannerScalarFieldEnum: {
+    id: 'id',
+    organizationId: 'organizationId',
+    title: 'title',
+    imageUrl: 'imageUrl',
+    linkUrl: 'linkUrl',
+    academicCenterIds: 'academicCenterIds',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    isActive: 'isActive',
+    createdAt: 'createdAt'
+  };
+
+  export type StudentBannerScalarFieldEnum = (typeof StudentBannerScalarFieldEnum)[keyof typeof StudentBannerScalarFieldEnum]
+
+
   export const AcademicClassScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -166949,6 +168217,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionListRelationFilter
     studentAcademicAttendances?: StudentAcademicAttendanceListRelationFilter
     academicCenters?: AcademicCenterListRelationFilter
+    studentBanners?: StudentBannerListRelationFilter
     academicClasses?: AcademicClassListRelationFilter
     academicBatches?: AcademicBatchListRelationFilter
     sessions?: AdmissionSessionListRelationFilter
@@ -167059,6 +168328,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionOrderByRelationAggregateInput
     studentAcademicAttendances?: StudentAcademicAttendanceOrderByRelationAggregateInput
     academicCenters?: AcademicCenterOrderByRelationAggregateInput
+    studentBanners?: StudentBannerOrderByRelationAggregateInput
     academicClasses?: AcademicClassOrderByRelationAggregateInput
     academicBatches?: AcademicBatchOrderByRelationAggregateInput
     sessions?: AdmissionSessionOrderByRelationAggregateInput
@@ -167172,6 +168442,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionListRelationFilter
     studentAcademicAttendances?: StudentAcademicAttendanceListRelationFilter
     academicCenters?: AcademicCenterListRelationFilter
+    studentBanners?: StudentBannerListRelationFilter
     academicClasses?: AcademicClassListRelationFilter
     academicBatches?: AcademicBatchListRelationFilter
     sessions?: AdmissionSessionListRelationFilter
@@ -175823,6 +177094,86 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"AcademicCenter"> | Date | string
   }
 
+  export type StudentBannerWhereInput = {
+    AND?: StudentBannerWhereInput | StudentBannerWhereInput[]
+    OR?: StudentBannerWhereInput[]
+    NOT?: StudentBannerWhereInput | StudentBannerWhereInput[]
+    id?: StringFilter<"StudentBanner"> | string
+    organizationId?: StringFilter<"StudentBanner"> | string
+    title?: StringFilter<"StudentBanner"> | string
+    imageUrl?: StringFilter<"StudentBanner"> | string
+    linkUrl?: StringNullableFilter<"StudentBanner"> | string | null
+    academicCenterIds?: StringNullableListFilter<"StudentBanner">
+    startDate?: StringNullableFilter<"StudentBanner"> | string | null
+    endDate?: StringNullableFilter<"StudentBanner"> | string | null
+    isActive?: BoolFilter<"StudentBanner"> | boolean
+    createdAt?: DateTimeFilter<"StudentBanner"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+  }
+
+  export type StudentBannerOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    title?: SortOrder
+    imageUrl?: SortOrder
+    linkUrl?: SortOrderInput | SortOrder
+    academicCenterIds?: SortOrder
+    startDate?: SortOrderInput | SortOrder
+    endDate?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    organization?: OrganizationOrderByWithRelationInput
+  }
+
+  export type StudentBannerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: StudentBannerWhereInput | StudentBannerWhereInput[]
+    OR?: StudentBannerWhereInput[]
+    NOT?: StudentBannerWhereInput | StudentBannerWhereInput[]
+    organizationId?: StringFilter<"StudentBanner"> | string
+    title?: StringFilter<"StudentBanner"> | string
+    imageUrl?: StringFilter<"StudentBanner"> | string
+    linkUrl?: StringNullableFilter<"StudentBanner"> | string | null
+    academicCenterIds?: StringNullableListFilter<"StudentBanner">
+    startDate?: StringNullableFilter<"StudentBanner"> | string | null
+    endDate?: StringNullableFilter<"StudentBanner"> | string | null
+    isActive?: BoolFilter<"StudentBanner"> | boolean
+    createdAt?: DateTimeFilter<"StudentBanner"> | Date | string
+    organization?: XOR<OrganizationScalarRelationFilter, OrganizationWhereInput>
+  }, "id">
+
+  export type StudentBannerOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    title?: SortOrder
+    imageUrl?: SortOrder
+    linkUrl?: SortOrderInput | SortOrder
+    academicCenterIds?: SortOrder
+    startDate?: SortOrderInput | SortOrder
+    endDate?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    _count?: StudentBannerCountOrderByAggregateInput
+    _max?: StudentBannerMaxOrderByAggregateInput
+    _min?: StudentBannerMinOrderByAggregateInput
+  }
+
+  export type StudentBannerScalarWhereWithAggregatesInput = {
+    AND?: StudentBannerScalarWhereWithAggregatesInput | StudentBannerScalarWhereWithAggregatesInput[]
+    OR?: StudentBannerScalarWhereWithAggregatesInput[]
+    NOT?: StudentBannerScalarWhereWithAggregatesInput | StudentBannerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StudentBanner"> | string
+    organizationId?: StringWithAggregatesFilter<"StudentBanner"> | string
+    title?: StringWithAggregatesFilter<"StudentBanner"> | string
+    imageUrl?: StringWithAggregatesFilter<"StudentBanner"> | string
+    linkUrl?: StringNullableWithAggregatesFilter<"StudentBanner"> | string | null
+    academicCenterIds?: StringNullableListFilter<"StudentBanner">
+    startDate?: StringNullableWithAggregatesFilter<"StudentBanner"> | string | null
+    endDate?: StringNullableWithAggregatesFilter<"StudentBanner"> | string | null
+    isActive?: BoolWithAggregatesFilter<"StudentBanner"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"StudentBanner"> | Date | string
+  }
+
   export type AcademicClassWhereInput = {
     AND?: AcademicClassWhereInput | AcademicClassWhereInput[]
     OR?: AcademicClassWhereInput[]
@@ -179586,6 +180937,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -179696,6 +181048,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -179804,6 +181157,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -179914,6 +181268,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -189498,6 +190853,96 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type StudentBannerCreateInput = {
+    id?: string
+    title: string
+    imageUrl: string
+    linkUrl?: string | null
+    academicCenterIds?: StudentBannerCreateacademicCenterIdsInput | string[]
+    startDate?: string | null
+    endDate?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    organization: OrganizationCreateNestedOneWithoutStudentBannersInput
+  }
+
+  export type StudentBannerUncheckedCreateInput = {
+    id?: string
+    organizationId: string
+    title: string
+    imageUrl: string
+    linkUrl?: string | null
+    academicCenterIds?: StudentBannerCreateacademicCenterIdsInput | string[]
+    startDate?: string | null
+    endDate?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type StudentBannerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organization?: OrganizationUpdateOneRequiredWithoutStudentBannersNestedInput
+  }
+
+  export type StudentBannerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentBannerCreateManyInput = {
+    id?: string
+    organizationId: string
+    title: string
+    imageUrl: string
+    linkUrl?: string | null
+    academicCenterIds?: StudentBannerCreateacademicCenterIdsInput | string[]
+    startDate?: string | null
+    endDate?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type StudentBannerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentBannerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type AcademicClassCreateInput = {
     id?: string
     name: string
@@ -193512,6 +194957,12 @@ export namespace Prisma {
     none?: AcademicCenterWhereInput
   }
 
+  export type StudentBannerListRelationFilter = {
+    every?: StudentBannerWhereInput
+    some?: StudentBannerWhereInput
+    none?: StudentBannerWhereInput
+  }
+
   export type AcademicClassListRelationFilter = {
     every?: AcademicClassWhereInput
     some?: AcademicClassWhereInput
@@ -194064,6 +195515,10 @@ export namespace Prisma {
   }
 
   export type AcademicCenterOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StudentBannerOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -199509,6 +200964,43 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type StudentBannerCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    title?: SortOrder
+    imageUrl?: SortOrder
+    linkUrl?: SortOrder
+    academicCenterIds?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentBannerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    title?: SortOrder
+    imageUrl?: SortOrder
+    linkUrl?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type StudentBannerMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationId?: SortOrder
+    title?: SortOrder
+    imageUrl?: SortOrder
+    linkUrl?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type AcademicCenterScalarRelationFilter = {
     is?: AcademicCenterWhereInput
     isNot?: AcademicCenterWhereInput
@@ -201649,6 +203141,13 @@ export namespace Prisma {
     connect?: AcademicCenterWhereUniqueInput | AcademicCenterWhereUniqueInput[]
   }
 
+  export type StudentBannerCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<StudentBannerCreateWithoutOrganizationInput, StudentBannerUncheckedCreateWithoutOrganizationInput> | StudentBannerCreateWithoutOrganizationInput[] | StudentBannerUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: StudentBannerCreateOrConnectWithoutOrganizationInput | StudentBannerCreateOrConnectWithoutOrganizationInput[]
+    createMany?: StudentBannerCreateManyOrganizationInputEnvelope
+    connect?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+  }
+
   export type AcademicClassCreateNestedManyWithoutOrganizationInput = {
     create?: XOR<AcademicClassCreateWithoutOrganizationInput, AcademicClassUncheckedCreateWithoutOrganizationInput> | AcademicClassCreateWithoutOrganizationInput[] | AcademicClassUncheckedCreateWithoutOrganizationInput[]
     connectOrCreate?: AcademicClassCreateOrConnectWithoutOrganizationInput | AcademicClassCreateOrConnectWithoutOrganizationInput[]
@@ -202296,6 +203795,13 @@ export namespace Prisma {
     connectOrCreate?: AcademicCenterCreateOrConnectWithoutOrganizationInput | AcademicCenterCreateOrConnectWithoutOrganizationInput[]
     createMany?: AcademicCenterCreateManyOrganizationInputEnvelope
     connect?: AcademicCenterWhereUniqueInput | AcademicCenterWhereUniqueInput[]
+  }
+
+  export type StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput = {
+    create?: XOR<StudentBannerCreateWithoutOrganizationInput, StudentBannerUncheckedCreateWithoutOrganizationInput> | StudentBannerCreateWithoutOrganizationInput[] | StudentBannerUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: StudentBannerCreateOrConnectWithoutOrganizationInput | StudentBannerCreateOrConnectWithoutOrganizationInput[]
+    createMany?: StudentBannerCreateManyOrganizationInputEnvelope
+    connect?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
   }
 
   export type AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput = {
@@ -202980,6 +204486,20 @@ export namespace Prisma {
     update?: AcademicCenterUpdateWithWhereUniqueWithoutOrganizationInput | AcademicCenterUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: AcademicCenterUpdateManyWithWhereWithoutOrganizationInput | AcademicCenterUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: AcademicCenterScalarWhereInput | AcademicCenterScalarWhereInput[]
+  }
+
+  export type StudentBannerUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<StudentBannerCreateWithoutOrganizationInput, StudentBannerUncheckedCreateWithoutOrganizationInput> | StudentBannerCreateWithoutOrganizationInput[] | StudentBannerUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: StudentBannerCreateOrConnectWithoutOrganizationInput | StudentBannerCreateOrConnectWithoutOrganizationInput[]
+    upsert?: StudentBannerUpsertWithWhereUniqueWithoutOrganizationInput | StudentBannerUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: StudentBannerCreateManyOrganizationInputEnvelope
+    set?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    disconnect?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    delete?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    connect?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    update?: StudentBannerUpdateWithWhereUniqueWithoutOrganizationInput | StudentBannerUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: StudentBannerUpdateManyWithWhereWithoutOrganizationInput | StudentBannerUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: StudentBannerScalarWhereInput | StudentBannerScalarWhereInput[]
   }
 
   export type AcademicClassUpdateManyWithoutOrganizationNestedInput = {
@@ -204274,6 +205794,20 @@ export namespace Prisma {
     update?: AcademicCenterUpdateWithWhereUniqueWithoutOrganizationInput | AcademicCenterUpdateWithWhereUniqueWithoutOrganizationInput[]
     updateMany?: AcademicCenterUpdateManyWithWhereWithoutOrganizationInput | AcademicCenterUpdateManyWithWhereWithoutOrganizationInput[]
     deleteMany?: AcademicCenterScalarWhereInput | AcademicCenterScalarWhereInput[]
+  }
+
+  export type StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput = {
+    create?: XOR<StudentBannerCreateWithoutOrganizationInput, StudentBannerUncheckedCreateWithoutOrganizationInput> | StudentBannerCreateWithoutOrganizationInput[] | StudentBannerUncheckedCreateWithoutOrganizationInput[]
+    connectOrCreate?: StudentBannerCreateOrConnectWithoutOrganizationInput | StudentBannerCreateOrConnectWithoutOrganizationInput[]
+    upsert?: StudentBannerUpsertWithWhereUniqueWithoutOrganizationInput | StudentBannerUpsertWithWhereUniqueWithoutOrganizationInput[]
+    createMany?: StudentBannerCreateManyOrganizationInputEnvelope
+    set?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    disconnect?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    delete?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    connect?: StudentBannerWhereUniqueInput | StudentBannerWhereUniqueInput[]
+    update?: StudentBannerUpdateWithWhereUniqueWithoutOrganizationInput | StudentBannerUpdateWithWhereUniqueWithoutOrganizationInput[]
+    updateMany?: StudentBannerUpdateManyWithWhereWithoutOrganizationInput | StudentBannerUpdateManyWithWhereWithoutOrganizationInput[]
+    deleteMany?: StudentBannerScalarWhereInput | StudentBannerScalarWhereInput[]
   }
 
   export type AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput = {
@@ -217121,6 +218655,29 @@ export namespace Prisma {
     deleteMany?: AcademicClassScalarWhereInput | AcademicClassScalarWhereInput[]
   }
 
+  export type StudentBannerCreateacademicCenterIdsInput = {
+    set: string[]
+  }
+
+  export type OrganizationCreateNestedOneWithoutStudentBannersInput = {
+    create?: XOR<OrganizationCreateWithoutStudentBannersInput, OrganizationUncheckedCreateWithoutStudentBannersInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutStudentBannersInput
+    connect?: OrganizationWhereUniqueInput
+  }
+
+  export type StudentBannerUpdateacademicCenterIdsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type OrganizationUpdateOneRequiredWithoutStudentBannersNestedInput = {
+    create?: XOR<OrganizationCreateWithoutStudentBannersInput, OrganizationUncheckedCreateWithoutStudentBannersInput>
+    connectOrCreate?: OrganizationCreateOrConnectWithoutStudentBannersInput
+    upsert?: OrganizationUpsertWithoutStudentBannersInput
+    connect?: OrganizationWhereUniqueInput
+    update?: XOR<XOR<OrganizationUpdateToOneWithWhereWithoutStudentBannersInput, OrganizationUpdateWithoutStudentBannersInput>, OrganizationUncheckedUpdateWithoutStudentBannersInput>
+  }
+
   export type AcademicClassCreateprogramIdsInput = {
     set: string[]
   }
@@ -221130,6 +222687,40 @@ export namespace Prisma {
 
   export type AcademicCenterCreateManyOrganizationInputEnvelope = {
     data: AcademicCenterCreateManyOrganizationInput | AcademicCenterCreateManyOrganizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StudentBannerCreateWithoutOrganizationInput = {
+    id?: string
+    title: string
+    imageUrl: string
+    linkUrl?: string | null
+    academicCenterIds?: StudentBannerCreateacademicCenterIdsInput | string[]
+    startDate?: string | null
+    endDate?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type StudentBannerUncheckedCreateWithoutOrganizationInput = {
+    id?: string
+    title: string
+    imageUrl: string
+    linkUrl?: string | null
+    academicCenterIds?: StudentBannerCreateacademicCenterIdsInput | string[]
+    startDate?: string | null
+    endDate?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type StudentBannerCreateOrConnectWithoutOrganizationInput = {
+    where: StudentBannerWhereUniqueInput
+    create: XOR<StudentBannerCreateWithoutOrganizationInput, StudentBannerUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type StudentBannerCreateManyOrganizationInputEnvelope = {
+    data: StudentBannerCreateManyOrganizationInput | StudentBannerCreateManyOrganizationInput[]
     skipDuplicates?: boolean
   }
 
@@ -225453,6 +227044,38 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"AcademicCenter"> | Date | string
   }
 
+  export type StudentBannerUpsertWithWhereUniqueWithoutOrganizationInput = {
+    where: StudentBannerWhereUniqueInput
+    update: XOR<StudentBannerUpdateWithoutOrganizationInput, StudentBannerUncheckedUpdateWithoutOrganizationInput>
+    create: XOR<StudentBannerCreateWithoutOrganizationInput, StudentBannerUncheckedCreateWithoutOrganizationInput>
+  }
+
+  export type StudentBannerUpdateWithWhereUniqueWithoutOrganizationInput = {
+    where: StudentBannerWhereUniqueInput
+    data: XOR<StudentBannerUpdateWithoutOrganizationInput, StudentBannerUncheckedUpdateWithoutOrganizationInput>
+  }
+
+  export type StudentBannerUpdateManyWithWhereWithoutOrganizationInput = {
+    where: StudentBannerScalarWhereInput
+    data: XOR<StudentBannerUpdateManyMutationInput, StudentBannerUncheckedUpdateManyWithoutOrganizationInput>
+  }
+
+  export type StudentBannerScalarWhereInput = {
+    AND?: StudentBannerScalarWhereInput | StudentBannerScalarWhereInput[]
+    OR?: StudentBannerScalarWhereInput[]
+    NOT?: StudentBannerScalarWhereInput | StudentBannerScalarWhereInput[]
+    id?: StringFilter<"StudentBanner"> | string
+    organizationId?: StringFilter<"StudentBanner"> | string
+    title?: StringFilter<"StudentBanner"> | string
+    imageUrl?: StringFilter<"StudentBanner"> | string
+    linkUrl?: StringNullableFilter<"StudentBanner"> | string | null
+    academicCenterIds?: StringNullableListFilter<"StudentBanner">
+    startDate?: StringNullableFilter<"StudentBanner"> | string | null
+    endDate?: StringNullableFilter<"StudentBanner"> | string | null
+    isActive?: BoolFilter<"StudentBanner"> | boolean
+    createdAt?: DateTimeFilter<"StudentBanner"> | Date | string
+  }
+
   export type AcademicClassUpsertWithWhereUniqueWithoutOrganizationInput = {
     where: AcademicClassWhereUniqueInput
     update: XOR<AcademicClassUpdateWithoutOrganizationInput, AcademicClassUncheckedUpdateWithoutOrganizationInput>
@@ -228713,6 +230336,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -228821,6 +230445,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -229356,6 +230981,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -229465,6 +231091,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -230851,6 +232478,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -230960,6 +232588,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -235861,6 +237490,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -235970,6 +237600,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -239083,6 +240714,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -239192,6 +240824,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -240000,6 +241633,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -240109,6 +241743,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -240477,6 +242112,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -240586,6 +242222,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -241788,6 +243425,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -241897,6 +243535,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -242852,6 +244491,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -242961,6 +244601,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -243313,6 +244954,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -243422,6 +245064,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -243796,6 +245439,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -243905,6 +245549,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -244362,6 +246007,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -244471,6 +246117,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -245233,6 +246880,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -245342,6 +246990,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -245839,6 +247488,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -245948,6 +247598,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -246646,6 +248297,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -246755,6 +248407,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -247848,6 +249501,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -247957,6 +249611,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -249475,6 +251130,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -249584,6 +251240,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -251455,6 +253112,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -251564,6 +253222,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -253352,6 +255011,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -253461,6 +255121,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -254401,6 +256062,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -254510,6 +256172,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -254972,6 +256635,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -255081,6 +256745,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -255420,6 +257085,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -255529,6 +257195,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -255897,6 +257564,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -256006,6 +257674,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -256639,6 +258308,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -256748,6 +258418,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -257152,6 +258823,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -257261,6 +258933,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -257464,6 +259137,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -257573,6 +259247,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -257941,6 +259616,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -258050,6 +259726,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -258408,6 +260085,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -258517,6 +260195,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -258885,6 +260564,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -258994,6 +260674,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -259409,6 +261090,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -259518,6 +261200,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -259949,6 +261632,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -260058,6 +261742,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -260416,6 +262101,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -260525,6 +262211,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -260648,6 +262335,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -260757,6 +262445,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -261656,6 +263345,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -261765,6 +263455,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -262704,6 +264395,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -262813,6 +264505,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -263410,6 +265103,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -263519,6 +265213,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -264389,6 +266084,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -264498,6 +266194,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -265591,6 +267288,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -265700,6 +267398,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -267066,6 +268765,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -267175,6 +268875,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -268086,6 +269787,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -268195,6 +269897,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -269290,6 +270993,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -269399,6 +271103,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -270012,6 +271717,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -270121,6 +271827,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -271041,6 +272748,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -271150,6 +272858,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -271490,6 +273199,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -271599,6 +273309,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -272213,6 +273924,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -272322,6 +274034,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -272800,6 +274513,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -272909,6 +274623,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -273283,6 +274998,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -273392,6 +275108,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -273499,6 +275216,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -273608,6 +275326,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -273731,6 +275450,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -273840,6 +275560,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -274004,6 +275725,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -274113,6 +275835,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -274299,6 +276022,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -274408,6 +276132,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -275005,6 +276730,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
@@ -275114,6 +276840,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -276361,6 +278088,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
@@ -276470,6 +278198,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -277387,6 +279116,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -277496,6 +279226,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -279488,6 +281219,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -279597,6 +281329,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -281615,6 +283348,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -281724,6 +283458,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -282349,6 +284084,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -282458,6 +284194,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -282595,6 +284332,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -282704,6 +284442,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -282934,6 +284673,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -283043,6 +284783,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -283247,6 +284988,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -283356,6 +285098,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -283815,6 +285558,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -283924,6 +285668,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -284422,6 +286167,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -284531,6 +286277,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -284948,6 +286695,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -285057,6 +286805,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -285660,6 +287409,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -285769,6 +287519,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -286143,6 +287894,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -286252,6 +288004,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -286359,6 +288112,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -286468,6 +288222,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -286836,6 +288591,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -286945,6 +288701,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -287303,6 +289060,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -287412,6 +289170,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -287535,6 +289294,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -287644,6 +289404,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -287751,6 +289512,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -287860,6 +289622,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -288228,6 +289991,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -288337,6 +290101,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -288695,6 +290460,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -288804,6 +290570,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -289417,6 +291184,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -289526,6 +291294,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -290135,6 +291904,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -290244,6 +292014,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -290912,6 +292683,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -291021,6 +292793,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -292426,6 +294199,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -292535,6 +294309,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -293733,6 +295508,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -293842,6 +295618,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -294320,6 +296097,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -294429,6 +296207,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -294605,6 +296384,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -294714,6 +296494,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -295066,6 +296847,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -295175,6 +296957,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -295803,6 +297586,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -295912,6 +297696,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -296530,6 +298315,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -296639,6 +298425,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -297258,6 +299045,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -297367,6 +299155,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -297725,6 +299514,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -297834,6 +299624,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -298202,6 +299993,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -298311,6 +300103,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -298914,6 +300707,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -299023,6 +300817,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -299887,6 +301682,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -299996,6 +301792,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -300850,6 +302647,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -300959,6 +302757,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -301333,6 +303132,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -301442,6 +303242,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -302130,6 +303931,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -302239,6 +304041,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -303018,6 +304821,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -303127,6 +304931,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -303297,6 +305102,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -303406,6 +305212,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -303774,6 +305581,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -303883,6 +305691,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -304241,6 +306050,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -304350,6 +306160,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -304530,6 +306341,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -304639,6 +306451,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -305145,6 +306958,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -305254,6 +307068,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -305970,6 +307785,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -306079,6 +307895,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -306486,6 +308303,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -306595,6 +308413,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -307263,6 +309082,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -307372,6 +309192,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -308374,6 +310195,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -308483,6 +310305,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -309017,6 +310840,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -309126,6 +310950,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -309478,6 +311303,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -309587,6 +311413,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -310020,6 +311847,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -310129,6 +311957,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -310546,6 +312375,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -310655,6 +312485,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -311196,6 +313027,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -311305,6 +313137,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -311597,6 +313430,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -311706,6 +313540,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -312051,6 +313886,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -312160,6 +313996,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -313511,6 +315348,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -313620,6 +315458,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314245,6 +316084,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -314354,6 +316194,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -314461,6 +316302,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -314570,6 +316412,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -314995,6 +316838,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -315104,6 +316948,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -315615,6 +317460,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -315724,6 +317570,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -316042,6 +317889,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -316151,6 +317999,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -316672,6 +318521,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -316781,6 +318631,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -317359,6 +319210,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -317468,6 +319320,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -317791,6 +319644,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -317900,6 +319754,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -318268,6 +320123,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -318377,6 +320233,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -318735,6 +320592,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -318844,6 +320702,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -319189,6 +321048,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -319298,6 +321158,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -320963,6 +322824,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -321072,6 +322934,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -321244,6 +323107,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -321353,6 +323217,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -321515,6 +323380,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -321624,6 +323490,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -321910,6 +323777,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -322019,6 +323887,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -322295,6 +324164,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -322404,6 +324274,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -322772,6 +324643,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -322881,6 +324753,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -323735,6 +325608,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -323844,6 +325718,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -324421,6 +326296,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -324530,6 +326406,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -324828,6 +326705,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -324937,6 +326815,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -325104,6 +326983,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -325213,6 +327093,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -325318,6 +327199,458 @@ export namespace Prisma {
   export type AcademicClassUpdateManyWithWhereWithoutAcademicCenterInput = {
     where: AcademicClassScalarWhereInput
     data: XOR<AcademicClassUpdateManyMutationInput, AcademicClassUncheckedUpdateManyWithoutAcademicCenterInput>
+  }
+
+  export type OrganizationCreateWithoutStudentBannersInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogCreateNestedManyWithoutOrganizationInput
+    branches?: BranchCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceCreateNestedManyWithoutOrganizationInput
+    leads?: LeadCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationCreateNestedManyWithoutOrganizationInput
+    license?: LicenseCreateNestedOneWithoutOrganizationsInput
+    payments?: PaymentEntryCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionCreateNestedManyWithoutOrganizationInput
+    countries?: CountryCreateNestedManyWithoutOrganizationInput
+    polls?: PollCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestCreateNestedManyWithoutOrganizationInput
+    students?: StudentCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentCreateNestedManyWithoutOrganizationInput
+    targets?: TargetCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentCreateNestedManyWithoutOrganizationInput
+    users?: UserCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogCreateNestedManyWithoutOrganizationInput
+    subjects?: SubjectCreateNestedManyWithoutOrganizationInput
+    exams?: ExamCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationUncheckedCreateWithoutStudentBannersInput = {
+    id?: string
+    name: string
+    email: string
+    phone: string
+    address: string
+    logo?: string | null
+    customLoginSlug?: string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.OrganizationStatus
+    licenseId?: string | null
+    licenseExpiry?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
+    academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
+    announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
+    attendances?: AttendanceUncheckedCreateNestedManyWithoutOrganizationInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+    branches?: BranchUncheckedCreateNestedManyWithoutOrganizationInput
+    ceoPanels?: CeoPanelUncheckedCreateNestedManyWithoutOrganizationInput
+    collectionOverseers?: CollectionOverseerUncheckedCreateNestedManyWithoutOrganizationInput
+    complaints?: ComplaintUncheckedCreateNestedManyWithoutOrganizationInput
+    credentialRequests?: CredentialRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    departments?: DepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    designations?: DesignationUncheckedCreateNestedManyWithoutOrganizationInput
+    editDeleteRequests?: EditDeleteRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    employees?: EmployeeUncheckedCreateNestedManyWithoutOrganizationInput
+    employeeProfiles?: EmployeeProfileUncheckedCreateNestedManyWithoutOrganizationInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutOrganizationInput
+    escalations?: EscalationUncheckedCreateNestedManyWithoutOrganizationInput
+    escalationLogs?: EscalationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    expenseClaims?: ExpenseClaimUncheckedCreateNestedManyWithoutOrganizationInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    gstSettings?: GSTSettingUncheckedCreateNestedManyWithoutOrganizationInput
+    hrSettings?: HRSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+    holidays?: HolidayUncheckedCreateNestedManyWithoutOrganizationInput
+    incentiveStructures?: IncentiveStructureUncheckedCreateNestedManyWithoutOrganizationInput
+    internalMarks?: InternalMarkUncheckedCreateNestedManyWithoutOrganizationInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+    leads?: LeadUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveAllocations?: LeaveAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedCreateNestedManyWithoutOrganizationInput
+    leaveRequests?: LeaveRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    meetings?: MeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    classMeetings?: ClassMeetingUncheckedCreateNestedManyWithoutOrganizationInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+    payments?: PaymentEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentLinks?: PaymentLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    paymentSchedules?: PaymentScheduleUncheckedCreateNestedManyWithoutOrganizationInput
+    payrolls?: PayrollUncheckedCreateNestedManyWithoutOrganizationInput
+    payrollBatches?: PayrollBatchUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedCreateNestedManyWithoutOrganizationInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    countries?: CountryUncheckedCreateNestedManyWithoutOrganizationInput
+    polls?: PollUncheckedCreateNestedManyWithoutOrganizationInput
+    programs?: ProgramUncheckedCreateNestedManyWithoutOrganizationInput
+    programAllocations?: ProgramAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+    programMaterials?: ProgramMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    referralLinks?: ReferralLinkUncheckedCreateNestedManyWithoutOrganizationInput
+    reregRules?: ReregRuleUncheckedCreateNestedManyWithoutOrganizationInput
+    salaryConfigs?: SalaryConfigUncheckedCreateNestedManyWithoutOrganizationInput
+    sessionReqs?: SessionRequestUncheckedCreateNestedManyWithoutOrganizationInput
+    students?: StudentUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenters?: StudyCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studyCenterInvites?: StudyCenterInviteUncheckedCreateNestedManyWithoutOrganizationInput
+    centerWallets?: StudyCenterWalletUncheckedCreateNestedManyWithoutOrganizationInput
+    subDepartments?: SubDepartmentUncheckedCreateNestedManyWithoutOrganizationInput
+    targets?: TargetUncheckedCreateNestedManyWithoutOrganizationInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutOrganizationInput
+    universities?: UniversityUncheckedCreateNestedManyWithoutOrganizationInput
+    authFees?: UniversityAuthFeeUncheckedCreateNestedManyWithoutOrganizationInput
+    commissions?: UniversityCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+    universityPayments?: UniversityPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+    users?: UserUncheckedCreateNestedManyWithoutOrganizationInput
+    bankAccounts?: OrgBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    financeHeads?: FinanceHeadUncheckedCreateNestedManyWithoutOrganizationInput
+    incomeEntries?: IncomeEntryUncheckedCreateNestedManyWithoutOrganizationInput
+    vacancies?: VacancyUncheckedCreateNestedManyWithoutOrganizationInput
+    walletTopUps?: WalletTopUpUncheckedCreateNestedManyWithoutOrganizationInput
+    biometricDevices?: BiometricDeviceUncheckedCreateNestedManyWithoutOrganizationInput
+    examRegistrations?: ExamRegistrationUncheckedCreateNestedManyWithoutOrganizationInput
+    communicationLogs?: CommunicationLogUncheckedCreateNestedManyWithoutOrganizationInput
+    faculties?: FacultyUncheckedCreateNestedManyWithoutOrganizationInput
+    classModules?: ClassModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classTrialVideos?: ClassTrialVideoUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubts?: LessonDoubtUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonNotes?: LessonNoteUncheckedCreateNestedManyWithoutOrganizationInput
+    classSubModules?: ClassSubModuleUncheckedCreateNestedManyWithoutOrganizationInput
+    classMaterials?: ClassMaterialUncheckedCreateNestedManyWithoutOrganizationInput
+    moduleLessons?: ModuleLessonUncheckedCreateNestedManyWithoutOrganizationInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedCreateNestedManyWithoutOrganizationInput
+    studentVideoLogs?: StudentVideoLogUncheckedCreateNestedManyWithoutOrganizationInput
+    subjects?: SubjectUncheckedCreateNestedManyWithoutOrganizationInput
+    exams?: ExamUncheckedCreateNestedManyWithoutOrganizationInput
+    studentFilterTypes?: StudentFilterTypeUncheckedCreateNestedManyWithoutOrganizationInput
+    usageDays?: UsageDayUncheckedCreateNestedManyWithoutOrganizationInput
+  }
+
+  export type OrganizationCreateOrConnectWithoutStudentBannersInput = {
+    where: OrganizationWhereUniqueInput
+    create: XOR<OrganizationCreateWithoutStudentBannersInput, OrganizationUncheckedCreateWithoutStudentBannersInput>
+  }
+
+  export type OrganizationUpsertWithoutStudentBannersInput = {
+    update: XOR<OrganizationUpdateWithoutStudentBannersInput, OrganizationUncheckedUpdateWithoutStudentBannersInput>
+    create: XOR<OrganizationCreateWithoutStudentBannersInput, OrganizationUncheckedCreateWithoutStudentBannersInput>
+    where?: OrganizationWhereInput
+  }
+
+  export type OrganizationUpdateToOneWithWhereWithoutStudentBannersInput = {
+    where?: OrganizationWhereInput
+    data: XOR<OrganizationUpdateWithoutStudentBannersInput, OrganizationUncheckedUpdateWithoutStudentBannersInput>
+  }
+
+  export type OrganizationUpdateWithoutStudentBannersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUpdateManyWithoutOrganizationNestedInput
+    license?: LicenseUpdateOneWithoutOrganizationsNestedInput
+    payments?: PaymentEntryUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUpdateManyWithoutOrganizationNestedInput
+    users?: UserUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUpdateManyWithoutOrganizationNestedInput
+    subjects?: SubjectUpdateManyWithoutOrganizationNestedInput
+    exams?: ExamUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUpdateManyWithoutOrganizationNestedInput
+  }
+
+  export type OrganizationUncheckedUpdateWithoutStudentBannersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    customLoginSlug?: NullableStringFieldUpdateOperationsInput | string | null
+    loginBranding?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+    licenseId?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
+    academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+    announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
+    attendances?: AttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    branches?: BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+    ceoPanels?: CeoPanelUncheckedUpdateManyWithoutOrganizationNestedInput
+    collectionOverseers?: CollectionOverseerUncheckedUpdateManyWithoutOrganizationNestedInput
+    complaints?: ComplaintUncheckedUpdateManyWithoutOrganizationNestedInput
+    credentialRequests?: CredentialRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    departments?: DepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    designations?: DesignationUncheckedUpdateManyWithoutOrganizationNestedInput
+    editDeleteRequests?: EditDeleteRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    employees?: EmployeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    employeeProfiles?: EmployeeProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalations?: EscalationUncheckedUpdateManyWithoutOrganizationNestedInput
+    escalationLogs?: EscalationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    expenseClaims?: ExpenseClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    gstSettings?: GSTSettingUncheckedUpdateManyWithoutOrganizationNestedInput
+    hrSettings?: HRSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+    holidays?: HolidayUncheckedUpdateManyWithoutOrganizationNestedInput
+    incentiveStructures?: IncentiveStructureUncheckedUpdateManyWithoutOrganizationNestedInput
+    internalMarks?: InternalMarkUncheckedUpdateManyWithoutOrganizationNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveAllocations?: LeaveAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveCarryForwards?: LeaveCarryForwardUncheckedUpdateManyWithoutOrganizationNestedInput
+    leaveRequests?: LeaveRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    meetings?: MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMeetings?: ClassMeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+    payments?: PaymentEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentLinks?: PaymentLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    paymentSchedules?: PaymentScheduleUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrolls?: PayrollUncheckedUpdateManyWithoutOrganizationNestedInput
+    payrollBatches?: PayrollBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPartners?: StudyAbroadPartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadApplications?: StudyAbroadApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadPayouts?: StudyAbroadPartnerPayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyAbroadProgramCommissions?: StudyAbroadProgramCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    countries?: CountryUncheckedUpdateManyWithoutOrganizationNestedInput
+    polls?: PollUncheckedUpdateManyWithoutOrganizationNestedInput
+    programs?: ProgramUncheckedUpdateManyWithoutOrganizationNestedInput
+    programAllocations?: ProgramAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+    programMaterials?: ProgramMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    referralLinks?: ReferralLinkUncheckedUpdateManyWithoutOrganizationNestedInput
+    reregRules?: ReregRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    salaryConfigs?: SalaryConfigUncheckedUpdateManyWithoutOrganizationNestedInput
+    sessionReqs?: SessionRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+    students?: StudentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenters?: StudyCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studyCenterInvites?: StudyCenterInviteUncheckedUpdateManyWithoutOrganizationNestedInput
+    centerWallets?: StudyCenterWalletUncheckedUpdateManyWithoutOrganizationNestedInput
+    subDepartments?: SubDepartmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    targets?: TargetUncheckedUpdateManyWithoutOrganizationNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutOrganizationNestedInput
+    universities?: UniversityUncheckedUpdateManyWithoutOrganizationNestedInput
+    authFees?: UniversityAuthFeeUncheckedUpdateManyWithoutOrganizationNestedInput
+    commissions?: UniversityCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+    universityPayments?: UniversityPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+    users?: UserUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankAccounts?: OrgBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+    bankLedgerEntries?: BankLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    financeHeads?: FinanceHeadUncheckedUpdateManyWithoutOrganizationNestedInput
+    incomeEntries?: IncomeEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+    vacancies?: VacancyUncheckedUpdateManyWithoutOrganizationNestedInput
+    walletTopUps?: WalletTopUpUncheckedUpdateManyWithoutOrganizationNestedInput
+    biometricDevices?: BiometricDeviceUncheckedUpdateManyWithoutOrganizationNestedInput
+    examRegistrations?: ExamRegistrationUncheckedUpdateManyWithoutOrganizationNestedInput
+    communicationLogs?: CommunicationLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    faculties?: FacultyUncheckedUpdateManyWithoutOrganizationNestedInput
+    classModules?: ClassModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classTrialVideos?: ClassTrialVideoUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubts?: LessonDoubtUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonDoubtReplies?: LessonDoubtReplyUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonNotes?: LessonNoteUncheckedUpdateManyWithoutOrganizationNestedInput
+    classSubModules?: ClassSubModuleUncheckedUpdateManyWithoutOrganizationNestedInput
+    classMaterials?: ClassMaterialUncheckedUpdateManyWithoutOrganizationNestedInput
+    moduleLessons?: ModuleLessonUncheckedUpdateManyWithoutOrganizationNestedInput
+    lessonFacultyHistories?: LessonFacultyHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+    batchLessonAssignments?: BatchLessonAssignmentUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentVideoLogs?: StudentVideoLogUncheckedUpdateManyWithoutOrganizationNestedInput
+    subjects?: SubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+    exams?: ExamUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentFilterTypes?: StudentFilterTypeUncheckedUpdateManyWithoutOrganizationNestedInput
+    usageDays?: UsageDayUncheckedUpdateManyWithoutOrganizationNestedInput
   }
 
   export type StudentBatchTransferCreateWithoutAcademicClassInput = {
@@ -325455,6 +327788,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
     announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
@@ -325564,6 +327898,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
     announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -325961,6 +328296,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
     announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
@@ -326070,6 +328406,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -326280,6 +328617,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -326389,6 +328727,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -326557,6 +328896,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -326666,6 +329006,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -326812,6 +329153,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -326921,6 +329263,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -327223,6 +329566,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -327332,6 +329676,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -327518,6 +329863,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -327627,6 +329973,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -327839,6 +330186,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -327948,6 +330296,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -328184,6 +330533,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -328293,6 +330643,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -328822,6 +331173,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -328931,6 +331283,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -330049,6 +332402,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -330158,6 +332512,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -330503,6 +332858,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -330612,6 +332968,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -330929,6 +333286,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -331038,6 +333396,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -331411,6 +333770,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -331520,6 +333880,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -331888,6 +334249,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -331997,6 +334359,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -332383,6 +334746,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -332492,6 +334856,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -332809,6 +335174,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -332918,6 +335284,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -333263,6 +335630,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -333372,6 +335740,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -333691,6 +336060,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -333800,6 +336170,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -334159,6 +336530,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -334268,6 +336640,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -334477,6 +336850,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -334586,6 +336960,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -334823,6 +337198,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -334932,6 +337308,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -335146,6 +337523,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
     announcements?: AnnouncementCreateNestedManyWithoutOrganizationInput
@@ -335255,6 +337633,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
     announcements?: AnnouncementUncheckedCreateNestedManyWithoutOrganizationInput
@@ -335701,6 +338080,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
     announcements?: AnnouncementUpdateManyWithoutOrganizationNestedInput
@@ -335810,6 +338190,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     announcements?: AnnouncementUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -337302,6 +339683,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -337411,6 +339793,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -337693,6 +340076,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -337802,6 +340186,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -338174,6 +340559,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -338283,6 +340669,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -338742,6 +341129,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -338851,6 +341239,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -339182,6 +341571,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -339291,6 +341681,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -339634,6 +342025,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -339743,6 +342135,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -339851,6 +342244,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -339960,6 +342354,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -340667,6 +343062,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -340776,6 +343172,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -341417,6 +343814,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -341526,6 +343924,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -341730,6 +344129,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -341839,6 +344239,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -342015,6 +344416,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -342124,6 +344526,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -342247,6 +344650,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -342356,6 +344760,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -342463,6 +344868,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -342572,6 +344978,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -342797,6 +345204,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -342906,6 +345314,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -343127,6 +345536,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -343236,6 +345646,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -343359,6 +345770,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -343468,6 +345880,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -343575,6 +345988,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -343684,6 +346098,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -343865,6 +346280,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -343974,6 +346390,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -345021,6 +347438,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -345130,6 +347548,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -345498,6 +347917,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -345607,6 +348027,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -345965,6 +348386,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -346074,6 +348496,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -346243,6 +348666,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -346352,6 +348776,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -346475,6 +348900,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -346584,6 +349010,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -346750,6 +349177,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -346859,6 +349287,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -347347,6 +349776,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -347456,6 +349886,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -347688,6 +350119,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -347797,6 +350229,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -347973,6 +350406,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -348082,6 +350516,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -348236,6 +350671,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -348345,6 +350781,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -348489,6 +350926,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -348598,6 +351036,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -348818,6 +351257,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -348927,6 +351367,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -349129,6 +351570,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionCreateNestedManyWithoutOrganizationInput
@@ -349238,6 +351680,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedCreateNestedManyWithoutOrganizationInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedCreateNestedManyWithoutOrganizationInput
     academicCenters?: AcademicCenterUncheckedCreateNestedManyWithoutOrganizationInput
+    studentBanners?: StudentBannerUncheckedCreateNestedManyWithoutOrganizationInput
     academicClasses?: AcademicClassUncheckedCreateNestedManyWithoutOrganizationInput
     academicBatches?: AcademicBatchUncheckedCreateNestedManyWithoutOrganizationInput
     sessions?: AdmissionSessionUncheckedCreateNestedManyWithoutOrganizationInput
@@ -349541,6 +351984,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -349650,6 +352094,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -351543,6 +353988,18 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type StudentBannerCreateManyOrganizationInput = {
+    id?: string
+    title: string
+    imageUrl: string
+    linkUrl?: string | null
+    academicCenterIds?: StudentBannerCreateacademicCenterIdsInput | string[]
+    startDate?: string | null
+    endDate?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
   export type AcademicClassCreateManyOrganizationInput = {
     id?: string
     name: string
@@ -353076,6 +355533,42 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentBannerUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentBannerUncheckedUpdateWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StudentBannerUncheckedUpdateManyWithoutOrganizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    linkUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    academicCenterIds?: StudentBannerUpdateacademicCenterIdsInput | string[]
+    startDate?: NullableStringFieldUpdateOperationsInput | string | null
+    endDate?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AcademicClassUpdateWithoutOrganizationInput = {
@@ -357788,6 +360281,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUpdateManyWithoutOrganizationNestedInput
@@ -357896,6 +360390,7 @@ export namespace Prisma {
     academicSessions?: AcademicSessionUncheckedUpdateManyWithoutOrganizationNestedInput
     studentAcademicAttendances?: StudentAcademicAttendanceUncheckedUpdateManyWithoutOrganizationNestedInput
     academicCenters?: AcademicCenterUncheckedUpdateManyWithoutOrganizationNestedInput
+    studentBanners?: StudentBannerUncheckedUpdateManyWithoutOrganizationNestedInput
     academicClasses?: AcademicClassUncheckedUpdateManyWithoutOrganizationNestedInput
     academicBatches?: AcademicBatchUncheckedUpdateManyWithoutOrganizationNestedInput
     sessions?: AdmissionSessionUncheckedUpdateManyWithoutOrganizationNestedInput

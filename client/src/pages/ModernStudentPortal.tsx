@@ -57,6 +57,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
+import { StudentBanners } from '@/components/student/StudentBanners';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StudentExams } from '@/components/student/exams/StudentExams';
 import { LessonDoubtsTab } from '@/components/lms/LessonDoubtsTab';
@@ -1045,6 +1046,8 @@ export function ModernStudentPortal({ initialTab, onNavigate }: StudentPortalPro
         {/* OVERVIEW */}
         {activeTab === 'overview' && (
           <div className="space-y-6">
+
+            <StudentBanners />
 
             {/* Welcome Banner */}
             {/* <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-4 sm:p-8 text-white shadow-xl">

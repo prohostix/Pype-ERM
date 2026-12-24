@@ -45,6 +45,7 @@ import api from '@/lib/api';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { AcademicClassesPanel } from './AcademicClassesPanel';
+import { StudentBannersDialog } from './StudentBannersDialog';
 
 import { CS } from '@/lib/currency';
 import { mayOn } from '@/lib/access';
@@ -377,6 +378,8 @@ export function AcademicCentersPanel() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <StudentBannersDialog centers={centers} mayCreate={mayCreate} mayEdit={mayEdit} mayDelete={mayDelete} />
+
           {mayEdit && (
             <Button
               variant="outline"

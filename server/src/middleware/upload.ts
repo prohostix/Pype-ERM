@@ -76,3 +76,23 @@ export const billUpload = multer({
     cb(new Error('A bill must be a JPG, PNG, WebP or PDF file'));
   },
 });
+
+// Images only, for student portal banners
+const BANNER_EXTENSIONS = new Set(['.jpeg', '.jpg', '.png', '.webp']);
+
+export const bannerUpload = multer({
+  storage: multerS3({
+    s3,
+    bucket: process.env.AWS_S3_BUCKET_NAME || 'my-bucket',
+    contentType: multerS3.AUTO_CONTENT_TYPE,
+    key: (_req: Request, file: Express.Multer.File, cb: (error: any, key?: string) => void) => {
+      const ext = path.extname(file.originalname || '').toLowerCase();
+      cb(null, `banner-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
+    },
+  }),
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, cb) => {
+    if (BANNER_EXTENSIONS.has(path.extname(file.originalname || '').toLowerCase())) return cb(null, true);
+    cb(new Error('A banner must be a JPG, PNG or WebP image'));
+  },
+});

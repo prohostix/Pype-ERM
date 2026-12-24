@@ -6,6 +6,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { hashPassword, comparePassword, generateUserId } from '../utils/authUtils.js';
 import { ACCOUNT_DISABLED_MESSAGE, isAccountDisabled } from '../utils/userGuards.js';
 import { loadAccess } from '../access/load.js';
+import { canUseOrgLogin } from '../utils/sharedLogin.js';
 
 // @desc    Register user
 // @route   POST /api/v1/auth/register
@@ -139,7 +140,7 @@ export const login = asyncHandler(async (req: AuthRequest, res: Response) => {
       }
 
       // If logging in from a custom org page, restrict to that org
-      if (organizationId && faculty.organizationId !== organizationId) {
+      if (organizationId && !canUseOrgLogin(faculty.organizationId, organizationId, 'faculty')) {
         res.status(403).json({ success: false, message: 'Your account is not registered with this organization.' });
         return;
       }
@@ -178,7 +179,7 @@ export const login = asyncHandler(async (req: AuthRequest, res: Response) => {
   }
 
   // If logging in from a custom org page, restrict to that org (allow superadmin to bypass)
-  if (organizationId && user.organizationId !== organizationId && user.role !== 'superadmin') {
+  if (organizationId && !canUseOrgLogin(user.organizationId, organizationId, user.role) && user.role !== 'superadmin') {
     res.status(403).json({ success: false, message: 'Your account is not registered with this organization.' });
     return;
   }
