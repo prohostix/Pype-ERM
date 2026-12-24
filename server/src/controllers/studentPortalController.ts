@@ -101,7 +101,15 @@ export const getStudentBanners = asyncHandler(async (req: AuthRequest, res: Resp
     },
     select: { academicClass: { select: { academicCenterId: true } } }
   });
-  const centerIds = batches.map(b => b.academicClass?.academicCenterId).filter((id): id is string => Boolean(id));
+  // Online students usually have no batch; their classes, and so their center, come from the program
+  const programClasses = student.programId
+    ? await prisma.academicClass.findMany({
+        where: { organizationId: student.organizationId, academicCenter: { type: 'online' }, programIds: { has: student.programId } },
+        select: { academicCenterId: true }
+      })
+    : [];
+  const centerIds = [...batches.map(b => b.academicClass?.academicCenterId), ...programClasses.map(c => c.academicCenterId)]
+    .filter((id): id is string => Boolean(id));
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 
   const banners = await prisma.studentBanner.findMany({
